@@ -47,16 +47,16 @@ Decision: on a label the tool uses Multi-Color's 0.1 mm positive and 0.25 mm rev
 - Box Genie asks for at least 6 pt positive and 8 pt reversed text on its digitally printed boxes. [min-text-reversed-boxgenie]
 - Box Genie asks for 0.5 pt positive and 0.75 pt reversed lines on its digitally printed boxes. [min-line-reversed-boxgenie]
 
-Decision: corrugated board has no general number for parts, gaps, one-ink text or white text. Box Genie's figures apply only when the record says the press is digital, and EcoEnclose's only when it says flexo. No source was found for offset on corrugated board, so the tool stops and says to ask the printer.
+Decision: corrugated board has no general number for parts, gaps, one-ink text or white text. Box Genie's figures apply only when the record says the press is digital, and EcoEnclose's only when it says flexo. No source was found for offset on corrugated board, so the tool stops and says to ask the printer. Parts and gaps built from several inks have a number on corrugated board only for flexo, from EcoEnclose's warning on how far two colours move.
 
 Decision: text built from several inks has no safe size on corrugated board, because two inks can move a quarter inch apart. The tool asks for one ink instead.
 
 ### Flexo on cartons, labels and boxes
 The GWG 2015 packaging flexo variant has two minimum line width warning thresholds, A=0.3 and B=1.5 (points). [min-line-gwg-flexo]
 The GWG 2015 packaging flexo variant has two minimum text size warning thresholds, A=5.0 and B=14.0 (points). [min-text-gwg-flexo]
-Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels) and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, gravure and digital jobs do not get them.
+Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels), its 0.15 mm thinnest rule on folding cartons and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, gravure and digital jobs do not get them.
 
-Decision: a limit whose name ends in -flexo, -gravure or -digital applies only when the brand record names that process. With no process named, the tool stops and asks for it.
+Decision: a limit whose name ends in -offset, -flexo, -gravure or -digital applies only when the brand record names that process. With no process named, the tool stops and asks for it.
 
 ### Foil and raised finishes
 - Flyeralarm asks for a gap of at least 1 pt (0.35 mm) between hot-foil elements, with lines of at least 1 pt. [foil-gap-flyeralarm]
@@ -73,7 +73,7 @@ Multi-Color traps labels at 0.1 mm minimum and 0.12 mm maximum. [registration-tr
 A contract proof must register any two colours within 0.05 mm. [registration-proof-fogra]
 
 ### What the tool does with this
-Decision: for each material it takes the strictest number among the sources its limit rests on, adds a flexo, gravure or digital figure only when the record names that process, and says where the number came from. A flexo-only source is used for every process only where no other source was found, which is the case for parts and gaps built from several inks on corrugated board. A printer's own number in the brand record replaces it. Inches convert exactly. A point value is cut down to four decimals of a millimetre (1 pt is taken as 0.3527 mm), so art drawn to the exact size passes.
+Decision: for each material and printing process it takes the strictest of the numbers that apply to that process, and says where the number came from. A number whose sources all speak about one process is kept for that process. So a digital or gravure carton stops for part, gap and text sizes until the printer gives a number. A printer's own number in the brand record replaces it. Inches convert exactly. A point value is cut down to four decimals of a millimetre (1 pt is taken as 0.3527 mm), so art drawn to the exact size passes.
 
 ## Failure Modes (Mandatory)
 - The flexo association's tables are guidelines, not standards: smallest type and rule widths depend on the press, so the printer's own press test replaces them. [fta-print-tables-are-starting-points]

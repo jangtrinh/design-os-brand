@@ -1,6 +1,6 @@
 ---
-id: "smallest-gap-several-inks-corrugated-board"
-title: "Narrowest gap in several inks, corrugated board"
+id: "smallest-part-several-inks-corrugated-board-flexo"
+title: "Thinnest part built from several inks, corrugated board, flexo"
 object_type: "limit"
 status: "active"
 value: "6.35"
@@ -15,4 +15,4 @@ link_types:
 
 ## Notes
 
-Observed: the only source found for this number is a flexo guide. It is used for every printing process because no other was found.
+Decision: this limit applies only when the brand record names flexo as the printing process.

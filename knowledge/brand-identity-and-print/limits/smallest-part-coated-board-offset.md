@@ -1,6 +1,6 @@
 ---
-id: "smallest-part-coated-board"
-title: "Thinnest part, coated board"
+id: "smallest-part-coated-board-offset"
+title: "Thinnest part, coated board, offset"
 object_type: "limit"
 status: "active"
 value: "0.1524"
@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.

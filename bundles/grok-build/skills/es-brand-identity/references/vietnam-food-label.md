@@ -58,6 +58,8 @@ Derived: the net quantity has its own heights, by amount.
 - Tea and coffee with no added ingredients other than colouring or flavouring are outside the nutrition labelling circular. [vn-nutrition-tea-coffee-exempt]
 - Only food made, traded or circulated before 1 January 2026 may stay on sale without the nutrition declaration until its expiry date. [vn-nutrition-transition-cutoff]
 
+Observed: this pack does not yet cover the layout of the Vietnamese nutrition table, how to show allergens, or how to write food additive codes.
+
 ### Check again later
 Decision: the net quantity heights come from Circular 21/2014 as consolidated in December 2025. Read the newest consolidation before each new print run.
 

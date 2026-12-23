@@ -1,6 +1,6 @@
 ---
-id: "bleed-corrugated-board"
-title: "Ink past the cut edge, corrugated board"
+id: "bleed-corrugated-board-digital"
+title: "Ink past the cut edge, corrugated board, digital"
 object_type: "limit"
 status: "active"
 value: "6.35"
@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names digital as the printing process.

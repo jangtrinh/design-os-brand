@@ -141,7 +141,7 @@
             ]
           },
           "total_ink": {
-            "id": "total-ink-coated-board",
+            "id": "total-ink-coated-board-offset",
             "value": 280.0,
             "basis": "printer-practice",
             "evidence": [

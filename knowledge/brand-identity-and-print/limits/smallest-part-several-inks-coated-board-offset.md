@@ -1,6 +1,6 @@
 ---
-id: "smallest-part-several-inks-coated-board"
-title: "Thinnest part built from several inks, coated board"
+id: "smallest-part-several-inks-coated-board-offset"
+title: "Thinnest part built from several inks, coated board, offset"
 object_type: "limit"
 status: "active"
 value: "0.3527"
@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.

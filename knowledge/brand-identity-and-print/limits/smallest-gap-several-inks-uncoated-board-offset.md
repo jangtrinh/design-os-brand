@@ -1,6 +1,6 @@
 ---
-id: "smallest-gap-several-inks-uncoated-board"
-title: "Narrowest gap in several inks, uncoated board"
+id: "smallest-gap-several-inks-uncoated-board-offset"
+title: "Narrowest gap in several inks, uncoated board, offset"
 object_type: "limit"
 status: "active"
 value: "0.5291"
@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.

@@ -1,6 +1,6 @@
 ---
-id: "total-ink"
-title: "Most ink in one place"
+id: "total-ink-offset"
+title: "Most ink in one place, offset"
 object_type: "limit"
 status: "active"
 value: "320"
@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.

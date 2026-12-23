@@ -149,7 +149,8 @@ Sharma publishes a plain-text file of CIELAB pairs with expected CIEDE2000 value
 <!-- ease:claim id=tac-gwg-packaging-offset -->
 - The GWG 2015 packaging gravure variant warns when CMYK coverage averaged over a 15 mm square exceeds 310 percent.
 <!-- ease:claim id=tac-gwg-packaging-gravure -->
-Decision: the 310 percent limit applies only when the record names gravure as the process. The same holds for every limit whose name ends in -flexo, -gravure or -digital.
+Decision: the 310 percent limit applies only when the record names gravure as the process. The same holds for every limit whose name ends in -offset, -flexo, -gravure or -digital.
+Decision: the 320 percent figure and the carton board figures apply to offset only. A flexo or digital job on board stops until the printer gives an ink limit.
 - Graphic Packaging International limits total ink on its cartons to 280 percent, to 200 percent for heatset offset and to 250 percent on Maravac board.
 <!-- ease:claim id=tac-gpi-cartons -->
 - Quad limits total ink to 300 percent on coated and 260 percent on uncoated packaging stock, below the 300 percent of the uncoated reference profile.

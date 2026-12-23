@@ -1,13 +1,13 @@
 ---
-id: "smallest-text-several-inks-uncoated-board"
-title: "Smallest white text or text from several inks, uncoated board"
+id: "smallest-text-several-inks-coated-board-offset"
+title: "Smallest white text or text from several inks, coated board, offset"
 object_type: "limit"
 status: "active"
 value: "8"
 unit: "pt"
 compare: "at-least"
 basis: "printer-practice"
-applies_to: "uncoated-board"
+applies_to: "coated-board"
 link_types:
   - link_type: "limit-from"
     target_id: "min-text-gwg-offset"
@@ -17,3 +17,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.

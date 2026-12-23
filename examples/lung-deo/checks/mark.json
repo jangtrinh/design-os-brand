@@ -25,7 +25,7 @@
         "narrowest_gap_mm": 0.576,
         "limits": {
           "part": {
-            "id": "smallest-part-coated-board",
+            "id": "smallest-part-coated-board-offset",
             "value": 0.1524,
             "basis": "printer-practice",
             "evidence": [
@@ -33,7 +33,7 @@
             ]
           },
           "gap": {
-            "id": "smallest-gap-coated-board",
+            "id": "smallest-gap-coated-board-offset",
             "value": 0.2286,
             "basis": "printer-practice",
             "evidence": [

@@ -13,3 +13,10 @@
 - A proof sheet for the owner, and a PDF in exact inks with cut, fold and tear lines on their own spot inks.
 - `validate` and `look` for the hand-over.
 - The skill `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build, and a local MCP server.
+- A picture studio in `studio/`: it folds a pack from its own dieline, prints the real artwork on it and renders it in daylight with Blender.
+
+Known gaps:
+
+- The knowledge pack passed an outside review on a second runtime, but its stopping gate still says DEEPEN: saturation is not reached, and the
+  builder's live re-check cannot read PDF sources, so all 26 PDF captures count as not found again. Two
+  Vietnamese office pages did not answer either. The quotes do match the captured files.

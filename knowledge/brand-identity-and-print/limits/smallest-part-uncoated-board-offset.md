@@ -1,6 +1,6 @@
 ---
-id: "smallest-part-uncoated-board"
-title: "Thinnest part, uncoated board"
+id: "smallest-part-uncoated-board-offset"
+title: "Thinnest part, uncoated board, offset"
 object_type: "limit"
 status: "active"
 value: "0.1524"
@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.

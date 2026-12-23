@@ -1,0 +1,872 @@
+{
+  "reviewer_runtime": "antigravity",
+  "verdict": "pass",
+  "note": "Fifth review by gemini-4-neon-medium. The captured Graphic Packaging guide was not shown to the reviewer, so five winning values that rest on it were not checked by a second runtime.",
+  "reviewed_at": "2026-12-23T16:43:26+00:00",
+  "ledger_sha256": "c8aa67aea1d0bb348824695a0a583adfc943d86a87c0e761e362d59fa20980a9",
+  "captures_sha256": "2024f55673b429629b27305344f99ccb720b91687a205a6b9d13dda70d40eae3",
+  "claims_sha256": "81a10726ccfa6539779cb4ba0d3fe3ea0d8188f325185431f69b2f12ff1d6f21",
+  "confirm_version_na": false,
+  "confirm_execution_na": false,
+  "sources": [
+    {
+      "url": "https://www.designtokens.org/tr/2025.10/format/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-dtcg-format-2025-10.txt",
+      "status": "ok",
+      "quotes_found": 7,
+      "quotes_total": 7,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://registry.color.org/profile-registry/PSOcoated_v3",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-icc-registry-psocoated-v3.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.designtokens.org/tr/2025.10/color/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-dtcg-color-2025-10.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://eci.org/doku.php?id=en:colorstandards_offset",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-eci-offset.txt",
+      "status": "ok",
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://fogra.org/en/downloads/work-tools/characterisation-data",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-fogra-chardata.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-sharma-ciede2000.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/design-tokens/community-group/main/test-suite/tests/2025.10/format/negative/dimensions/dimension-string-value.json",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-dtcg-test-dimension-string.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/design-tokens/community-group/main/schemas/src/2025.10/format/values/color.json",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-dtcg-schema-color.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/style-dictionary/style-dictionary/main/docs/src/content/docs/info/DTCG.mdx",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-sd-dtcg.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/style-dictionary/style-dictionary/main/docs/src/content/docs/info/tokens.md",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-sd-tokens.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/20/contrast-minimum.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag-sc-contrast-minimum.txt",
+      "status": "ok",
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/20/use-of-color.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag-sc-use-of-color.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/21/non-text-contrast.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag-sc-non-text-contrast.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/large-scale.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag-terms-large-scale.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag/main/understanding/20/contrast-minimum.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag-understanding-contrast-minimum.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://color.org/ICC_white_paper_9_workflow.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-icc-wp9.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 2,
+      "missing_atoms": [
+        "b-044",
+        "b-045"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag/main/understanding/21/non-text-contrast.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag-understanding-non-text-contrast.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://registry.color.org/profile-registry/GRACoL2013_CRPC6",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-icc-registry-gracol2013-crpc6.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.printing.org/library/standards/specifications-for-print-production/gracol",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-idealliance-gracol.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://eci.org/doku.php?id=en:downloads",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-eci-downloads.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/10/37signed-1770718448911444649723.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-decree-37-2026-goods-labels.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 24,
+      "missing_atoms": [
+        "c-125",
+        "c-126",
+        "c-127",
+        "c-129",
+        "c-130",
+        "c-131",
+        "c-132",
+        "c-133",
+        "c-134",
+        "c-135",
+        "c-136",
+        "c-137",
+        "c-138",
+        "c-139",
+        "c-143",
+        "c-150",
+        "c-159",
+        "c-160",
+        "c-161",
+        "r-212",
+        "r-213",
+        "r-214",
+        "r-215",
+        "r-216"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/wcag3/main/guidelines/groups/text-and-wording/text-appearance/text-contrast-sufficient-minimum.md",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-wcag3-text-contrast-minimum.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Myndex/SAPC-APCA/master/documentation/APCA_in_a_Nutshell.md",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-apca-nutshell.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://registry.color.org/profile-registry/PSOuncoated_v3_FOGRA52",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-icc-registry-psouncoated-v3.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://colour.readthedocs.io/en/latest/_modules/colour/blindness/machado2009.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-colour-machado.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.proof.de/wp-content/uploads/2021/12/Pruefbericht_Fogra_Zertifikat_Proof_GmbH_2021_34558_SpotCert.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-fogra-spotcert-2021.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 4,
+      "missing_atoms": [
+        "b-058",
+        "b-059",
+        "b-063",
+        "b-089"
+      ]
+    },
+    {
+      "url": "https://cdn.standards.iteh.ai/samples/63032/4706ee36178048dfaf9841b99e9973a9/ISO-12647-7-2013.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-iso-12647-7-preview.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 3,
+      "missing_atoms": [
+        "b-061",
+        "b-062",
+        "b-115"
+      ]
+    },
+    {
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/30-byt.signed.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-circular-30-2026-nutrition.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 11,
+      "missing_atoms": [
+        "c-152",
+        "c-153",
+        "c-154",
+        "c-155",
+        "c-156",
+        "c-162",
+        "c-163",
+        "r-218",
+        "r-219",
+        "r-220",
+        "r-221"
+      ]
+    },
+    {
+      "url": "https://medlineplus.gov/genetics/condition/color-vision-deficiency",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-medlineplus-cvd.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/22/469344-1776837714_v1_1776849804_signed.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-resolution-15-2026-suspension.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "c-158"
+      ]
+    },
+    {
+      "url": "https://daltonlens.org/opensource-cvd-simulation/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-daltonlens-review.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://gwg.org/wp-content/uploads/2026/05/GWG2022_differences-1.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-gwg-2022-differences.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "r-236"
+      ]
+    },
+    {
+      "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-gwg-packaging-2015.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 12,
+      "missing_atoms": [
+        "b-055",
+        "b-065",
+        "b-066",
+        "b-070",
+        "b-071",
+        "b-072",
+        "b-073",
+        "b-109",
+        "b-111",
+        "d-190",
+        "r-203",
+        "r-237"
+      ]
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22472762&resultType=core&format=json",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-birch-prevalence-abstract.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/googlefonts/glyphsets/main/Lib/glyphsets/results/nam/GF_Latin_Vietnamese.nam",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-gf-glyphset-vietnamese-nam.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/googlefonts/gf-docs/main/VerticalMetrics/README.md",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-gf-vertical-metrics.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/vi.xml",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-cldr-vi.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/w3c/csswg-drafts/main/css-color-5/Overview.bs",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-w3c-css-color-5.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-7/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-unicode-core-ch7.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://vietnamesetypography.com/design-challenges/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-vntype-design-challenges.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://vietnamesetypography.com/alphabet/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-vntype-alphabet.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://googlefonts.github.io/gf-guide/diacritics.html",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-gf-guide-diacritics.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/os2",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-ms-opentype-os2.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://openfontlicense.org/ofl-faq/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-ofl-faq.txt",
+      "status": "ok",
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-fta-first-7-design-guide.txt",
+      "status": "unreachable",
+      "quotes_found": 0,
+      "quotes_total": 5,
+      "missing_atoms": [
+        "b-085",
+        "b-086",
+        "b-087",
+        "b-094",
+        "r-200"
+      ]
+    },
+    {
+      "url": "https://tcvn.gov.vn/wp-content/uploads/2026/02/Van-ban-hop-nhat-Thong-tu-Quy-dinh-ve-do-luong-doi-voi-luong-cua-hang-dong-goi-san.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-vbhn-05-2025-prepackaged-quantity.txt",
+      "status": "unreachable",
+      "quotes_found": 0,
+      "quotes_total": 8,
+      "missing_atoms": [
+        "c-144",
+        "c-145",
+        "c-146",
+        "c-147",
+        "c-148",
+        "c-149",
+        "c-151",
+        "r-217"
+      ]
+    },
+    {
+      "url": "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh-ta-chuong-trinh-sach-giao-khoa-giao-duc-pho-thong-214530",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-moet-1989-orthography.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-boxgenie-artwork.txt",
+      "status": "unreachable",
+      "quotes_found": 0,
+      "quotes_total": 8,
+      "missing_atoms": [
+        "b-078",
+        "b-079",
+        "b-097",
+        "b-121",
+        "d-196",
+        "r-232",
+        "r-233",
+        "r-234"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0263/0788/7138/files/BoxMart_Artwork_Specification_2023.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-boxmart-artwork.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 2,
+      "missing_atoms": [
+        "b-049",
+        "b-096"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/design-tokens/community-group/main/schemas/src/2025.10/format/values/typography.json",
+      "path": "_evidence/brand-identity-and-print-261223/sources/a-dtcg-schema-typography.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-graphicpkg-guide.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 14,
+      "missing_atoms": [
+        "b-056",
+        "b-060",
+        "b-067",
+        "b-100",
+        "b-101",
+        "b-103",
+        "b-106",
+        "b-110",
+        "b-112",
+        "b-113",
+        "r-202",
+        "r-207",
+        "r-208",
+        "r-209"
+      ]
+    },
+    {
+      "url": "https://www.quad.com/wp-content/uploads/2023/10/quad-packaging-lithographic-print-specs.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-quad-packaging.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 9,
+      "missing_atoms": [
+        "b-057",
+        "b-076",
+        "b-077",
+        "b-099",
+        "b-118",
+        "b-120",
+        "d-191",
+        "d-192",
+        "d-195"
+      ]
+    },
+    {
+      "url": "https://www.immij.com/wp-content/uploads/2026/05/immij-artwork-preparation-guide-for-packaging-14052026-V2.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-immij-packaging.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 5,
+      "missing_atoms": [
+        "b-074",
+        "b-075",
+        "b-095",
+        "b-098",
+        "b-102"
+      ]
+    },
+    {
+      "url": "https://www.flyeralarm.com/sheets/en/aufkl_etkb_qxs_fp.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-flyeralarm-foil.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 3,
+      "missing_atoms": [
+        "b-090",
+        "b-117",
+        "r-211"
+      ]
+    },
+    {
+      "url": "https://www.topac.de/fileadmin/content/c_Leistungen/Foil_embossing.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-topac-foil.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "b-092"
+      ]
+    },
+    {
+      "url": "https://scodix.com/wp-content/uploads/2025/11/Scodix-Digital-Embellishment-Checklist.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-scodix-checklist.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "b-091"
+      ]
+    },
+    {
+      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-ecoenclose-box-art.txt",
+      "status": "ok",
+      "quotes_found": 7,
+      "quotes_total": 7,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://vncheck.vn/blog/nghi-dinh-37-2026-ghi-nhan-hang-hoa-dieu-chinh-bao-bi",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-vncheck-decree37-guide.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/02/15.signed.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-decree-15-2018-self-declaration.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 4,
+      "missing_atoms": [
+        "c-157",
+        "r-222",
+        "r-223",
+        "r-229"
+      ]
+    },
+    {
+      "url": "https://inovarpackaging.com/wp-content/uploads/2024/07/AL-ART-SPECIFICATIONS-2024-1.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-inovar-art-specs.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 3,
+      "missing_atoms": [
+        "b-082",
+        "d-193",
+        "d-198"
+      ]
+    },
+    {
+      "url": "https://www.mcclabel.com/wp-content/uploads/2023/06/MCC_Artwork_Guidelines.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-mcc-artwork.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 7,
+      "missing_atoms": [
+        "b-083",
+        "b-084",
+        "b-119",
+        "d-197",
+        "d-199",
+        "r-210",
+        "r-235"
+      ]
+    },
+    {
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/160-vbhn-vpqh.signed.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-ip-law-vbhn-160.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 11,
+      "missing_atoms": [
+        "c-164",
+        "c-165",
+        "c-166",
+        "c-167",
+        "c-168",
+        "c-170",
+        "c-178",
+        "r-224",
+        "r-225",
+        "r-226",
+        "r-227"
+      ]
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-19593-1-2018",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-evs-19593-1-2018.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.wipo.int/en/web/global-brand-database/terms_and_conditions",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-wipo-gbd-terms.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.wipo.int/en/web/madrid-system/how_to/search/index",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-wipo-madrid-search.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.wipo.int/en/web/classification-vienna/faq",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-wipo-vienna-faq.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.uspto.gov/trademarks/search/federal-trademark-searching",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-uspto-federal-searching.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.uspto.gov/trademarks/search/likelihood-confusion",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-uspto-likelihood-confusion.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://nclpub.wipo.int/enfr/?basic_numbers=show&class_number=30&explanatory_notes=show&lang=en&mode=flat",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-wipo-nice-class30.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.euipo.europa.eu/en/trade-marks/before-applying/availability",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-euipo-availability.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.fefco.org/technical-information/fefco-code",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-fefco-code.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-uspto-clearance.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://nclpub.wipo.int/enfr/?basic_numbers=show&class_number=32&explanatory_notes=show&lang=en&mode=flat",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-wipo-nice-class32.txt",
+      "status": "ok",
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://nclpub.wipo.int/enfr/?basic_numbers=show&class_number=43&explanatory_notes=show&lang=en&mode=flat",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-wipo-nice-class43.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.ipvietnam.gov.vn/en/thong-bao/-/asset_publisher/bHEp9KzHjHwY/content/gioi-thieu-va-huong-dan-su-dung-cong-cu-tra-cuu-nhan-hieu-global-brand-database",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-ipvn-gbd-guide.txt",
+      "status": "unreachable",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "c-180"
+      ]
+    },
+    {
+      "url": "https://ipvietnam.gov.vn/nghien-cuu-ao-tao/-/asset_publisher/3KJODm0i3vkR/content/huong-dan-su-dung-thu-vien-so-ve-so-huu-cong-nghiep-tren-nen-tang-wipo-publish-e-tra-cuu-nhan-hieu-nop-on-tai-viet-nam",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-ipvn-wipopublish-guide.txt",
+      "status": "unreachable",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "c-171"
+      ]
+    },
+    {
+      "url": "https://printplanet.com/attachments/whitepaper_processing_steps_final-pdf.249755/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-gwg-ps-whitepaper.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 3,
+      "missing_atoms": [
+        "b-105",
+        "b-107",
+        "b-122"
+      ]
+    },
+    {
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/04/43.signed.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-decree-43-2017-goods-labels.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "c-142"
+      ]
+    },
+    {
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/12/111.signed.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/c-decree-111-2021-amendment.txt",
+      "status": "ok",
+      "quotes_found": 0,
+      "quotes_total": 1,
+      "missing_atoms": [
+        "c-141"
+      ]
+    },
+    {
+      "url": "https://www.kiilto.com/solution/corrugated-board-and-case-manufacture/",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-kiilto-cartons.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.gs1au.org/resources/how-to-guides/creating-and-printing-barcodes",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-gs1au-barcodes.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-15930-7-2010",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-evs-iso-15930-7.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-12647-7-2016",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-evs-iso-12647-7.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-19593-1-2026",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-evs-iso-19593-1.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf",
+      "path": "_evidence/brand-identity-and-print-261223/sources/b-fta-first-7-tables.txt",
+      "status": "unreachable",
+      "quotes_found": 0,
+      "quotes_total": 5,
+      "missing_atoms": [
+        "d-185",
+        "d-186",
+        "d-187",
+        "d-188",
+        "d-189"
+      ]
+    }
+  ]
+}

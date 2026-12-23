@@ -47,8 +47,8 @@
    ]
   },
   {
-   "id": "bleed-corrugated-board",
-   "title": "Ink past the cut edge, corrugated board",
+   "id": "bleed-corrugated-board-digital",
+   "title": "Ink past the cut edge, corrugated board, digital",
    "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
@@ -168,8 +168,8 @@
    ]
   },
   {
-   "id": "glue-ink-overlap-coated-board",
-   "title": "Ink onto the glue flap, coated board",
+   "id": "glue-ink-overlap-coated-board-offset",
+   "title": "Ink onto the glue flap, coated board, offset",
    "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
@@ -190,8 +190,8 @@
    ]
   },
   {
-   "id": "glue-ink-overlap-corrugated-board",
-   "title": "Ink onto the glue flap, corrugated board",
+   "id": "glue-ink-overlap-corrugated-board-digital",
+   "title": "Ink onto the glue flap, corrugated board, digital",
    "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
@@ -212,8 +212,8 @@
    ]
   },
   {
-   "id": "glue-ink-overlap-uncoated-board",
-   "title": "Ink onto the glue flap, uncoated board",
+   "id": "glue-ink-overlap-uncoated-board-offset",
+   "title": "Ink onto the glue flap, uncoated board, offset",
    "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
@@ -420,22 +420,17 @@
    ]
   },
   {
-   "id": "safe-from-cut-corrugated-board",
-   "title": "Distance from a cut, corrugated board",
-   "value": "6.35",
+   "id": "safe-from-cut-corrugated-board-digital",
+   "title": "Distance from a cut, corrugated board, digital",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "corrugated-board",
    "claims": [
-    "carton-copy-distance-gpi",
     "corrugated-margin-boxgenie"
    ],
    "sources": [
-    {
-     "publisher": "Graphic Packaging International",
-     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
-    },
     {
      "publisher": "Box Genie",
      "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
@@ -489,22 +484,17 @@
    ]
   },
   {
-   "id": "safe-from-fold-corrugated-board",
-   "title": "Distance from a fold, corrugated board",
-   "value": "6.35",
+   "id": "safe-from-fold-corrugated-board-digital",
+   "title": "Distance from a fold, corrugated board, digital",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "corrugated-board",
    "claims": [
-    "carton-copy-distance-gpi",
     "corrugated-margin-boxgenie"
    ],
    "sources": [
-    {
-     "publisher": "Graphic Packaging International",
-     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
-    },
     {
      "publisher": "Box Genie",
      "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
@@ -614,8 +604,8 @@
    ]
   },
   {
-   "id": "smallest-gap-coated-board",
-   "title": "Narrowest gap, coated board",
+   "id": "smallest-gap-coated-board-offset",
+   "title": "Narrowest gap, coated board, offset",
    "value": "0.2286",
    "unit": "mm",
    "compare": "at-least",
@@ -729,8 +719,8 @@
    ]
   },
   {
-   "id": "smallest-gap-several-inks-coated-board",
-   "title": "Narrowest gap in several inks, coated board",
+   "id": "smallest-gap-several-inks-coated-board-offset",
+   "title": "Narrowest gap in several inks, coated board, offset",
    "value": "0.5291",
    "unit": "mm",
    "compare": "at-least",
@@ -747,8 +737,8 @@
    ]
   },
   {
-   "id": "smallest-gap-several-inks-corrugated-board",
-   "title": "Narrowest gap in several inks, corrugated board",
+   "id": "smallest-gap-several-inks-corrugated-board-flexo",
+   "title": "Narrowest gap in several inks, corrugated board, flexo",
    "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
@@ -784,8 +774,8 @@
    ]
   },
   {
-   "id": "smallest-gap-several-inks-uncoated-board",
-   "title": "Narrowest gap in several inks, uncoated board",
+   "id": "smallest-gap-several-inks-uncoated-board-offset",
+   "title": "Narrowest gap in several inks, uncoated board, offset",
    "value": "0.5291",
    "unit": "mm",
    "compare": "at-least",
@@ -821,8 +811,8 @@
    ]
   },
   {
-   "id": "smallest-gap-uncoated-board",
-   "title": "Narrowest gap, uncoated board",
+   "id": "smallest-gap-uncoated-board-offset",
+   "title": "Narrowest gap, uncoated board, offset",
    "value": "0.2286",
    "unit": "mm",
    "compare": "at-least",
@@ -880,8 +870,26 @@
    ]
   },
   {
-   "id": "smallest-part-coated-board",
-   "title": "Thinnest part, coated board",
+   "id": "smallest-part-coated-board-flexo",
+   "title": "Thinnest part, coated board, flexo",
+   "value": "0.15",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "coated-board",
+   "claims": [
+    "fta-rule-folding-carton"
+   ],
+   "sources": [
+    {
+     "publisher": "Flexographic Technical Association",
+     "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "smallest-part-coated-board-offset",
+   "title": "Thinnest part, coated board, offset",
    "value": "0.1524",
    "unit": "mm",
    "compare": "at-least",
@@ -990,8 +998,8 @@
    ]
   },
   {
-   "id": "smallest-part-several-inks-coated-board",
-   "title": "Thinnest part built from several inks, coated board",
+   "id": "smallest-part-several-inks-coated-board-offset",
+   "title": "Thinnest part built from several inks, coated board, offset",
    "value": "0.3527",
    "unit": "mm",
    "compare": "at-least",
@@ -1008,8 +1016,8 @@
    ]
   },
   {
-   "id": "smallest-part-several-inks-corrugated-board",
-   "title": "Thinnest part built from several inks, corrugated board",
+   "id": "smallest-part-several-inks-corrugated-board-flexo",
+   "title": "Thinnest part built from several inks, corrugated board, flexo",
    "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
@@ -1045,8 +1053,8 @@
    ]
   },
   {
-   "id": "smallest-part-several-inks-uncoated-board",
-   "title": "Thinnest part built from several inks, uncoated board",
+   "id": "smallest-part-several-inks-uncoated-board-offset",
+   "title": "Thinnest part built from several inks, uncoated board, offset",
    "value": "0.3527",
    "unit": "mm",
    "compare": "at-least",
@@ -1063,8 +1071,26 @@
    ]
   },
   {
-   "id": "smallest-part-uncoated-board",
-   "title": "Thinnest part, uncoated board",
+   "id": "smallest-part-uncoated-board-flexo",
+   "title": "Thinnest part, uncoated board, flexo",
+   "value": "0.15",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "uncoated-board",
+   "claims": [
+    "fta-rule-folding-carton"
+   ],
+   "sources": [
+    {
+     "publisher": "Flexographic Technical Association",
+     "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "smallest-part-uncoated-board-offset",
+   "title": "Thinnest part, uncoated board, offset",
    "value": "0.1524",
    "unit": "mm",
    "compare": "at-least",
@@ -1135,8 +1161,8 @@
    ]
   },
   {
-   "id": "smallest-text-coated-board",
-   "title": "Smallest text in one ink, coated board",
+   "id": "smallest-text-coated-board-offset",
+   "title": "Smallest text in one ink, coated board, offset",
    "value": "4",
    "unit": "pt",
    "compare": "at-least",
@@ -1245,8 +1271,8 @@
    ]
   },
   {
-   "id": "smallest-text-several-inks-coated-board",
-   "title": "Smallest white text or text from several inks, coated board",
+   "id": "smallest-text-several-inks-coated-board-offset",
+   "title": "Smallest white text or text from several inks, coated board, offset",
    "value": "8",
    "unit": "pt",
    "compare": "at-least",
@@ -1283,8 +1309,8 @@
    ]
   },
   {
-   "id": "smallest-text-several-inks-uncoated-board",
-   "title": "Smallest white text or text from several inks, uncoated board",
+   "id": "smallest-text-several-inks-uncoated-board-offset",
+   "title": "Smallest white text or text from several inks, uncoated board, offset",
    "value": "8",
    "unit": "pt",
    "compare": "at-least",
@@ -1320,8 +1346,8 @@
    ]
   },
   {
-   "id": "smallest-text-uncoated-board",
-   "title": "Smallest text in one ink, uncoated board",
+   "id": "smallest-text-uncoated-board-offset",
+   "title": "Smallest text in one ink, uncoated board, offset",
    "value": "4",
    "unit": "pt",
    "compare": "at-least",
@@ -1392,8 +1418,8 @@
    ]
   },
   {
-   "id": "total-ink-coated-board",
-   "title": "Most ink in one place, coated board",
+   "id": "total-ink-coated-board-offset",
+   "title": "Most ink in one place, coated board, offset",
    "value": "280",
    "unit": "percent",
    "compare": "at-most",
@@ -1433,8 +1459,26 @@
    ]
   },
   {
-   "id": "total-ink-uncoated-board",
-   "title": "Most ink in one place, uncoated board",
+   "id": "total-ink-offset",
+   "title": "Most ink in one place, offset",
+   "value": "320",
+   "unit": "percent",
+   "compare": "at-most",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "tac-gwg-packaging-offset"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
+   "id": "total-ink-uncoated-board-offset",
+   "title": "Most ink in one place, uncoated board, offset",
    "value": "260",
    "unit": "percent",
    "compare": "at-most",
@@ -1452,24 +1496,6 @@
     {
      "publisher": "International Color Consortium",
      "url": "https://registry.color.org/profile-registry/PSOuncoated_v3_FOGRA52"
-    }
-   ]
-  },
-  {
-   "id": "total-ink",
-   "title": "Most ink in one place",
-   "value": "320",
-   "unit": "percent",
-   "compare": "at-most",
-   "basis": "printer-practice",
-   "applies_to": "any",
-   "claims": [
-    "tac-gwg-packaging-offset"
-   ],
-   "sources": [
-    {
-     "publisher": "Ghent Workgroup",
-     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
     }
    ]
   }

@@ -1,6 +1,6 @@
 ---
-id: "total-ink-uncoated-board"
-title: "Most ink in one place, uncoated board"
+id: "total-ink-uncoated-board-offset"
+title: "Most ink in one place, uncoated board, offset"
 object_type: "limit"
 status: "active"
 value: "260"
@@ -17,3 +17,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names offset as the printing process.
