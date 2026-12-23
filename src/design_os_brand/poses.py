@@ -1,32 +1,43 @@
 """Show a pack in space from its print artwork, in as many positions as it opens. Nothing is redrawn.
 
-A poses file lists faces. Each face puts one panel of one surface in space: where its top left corner stands,
-which way its width runs and which way its height runs, as (across, away, up) in millimetres.
-The unprinted side shows by itself when a face is turned away.
+A poses file lists positions. Each one lists packs, folded from their dielines by `fold`, and plain shapes for what
+is not printed here, such as a pouch or a cord. The unprinted side shows by itself when a panel is turned away.
+Points in space are (across, away, up) in millimetres.
 """
 import json
+from dataclasses import dataclass
 from math import cos, radians, sin
 
-from design_os_brand import compose, dieline, record as rec, svg
+from shapely import make_valid
+from shapely.geometry import Polygon
+
+from design_os_brand import compose, dieline, fold, record as rec, svg
+from design_os_brand.fold import FoldError, cross, dot
 
 TURN, TILT, GAP = 32, 22, 24
 BOARD = "#f3f1ec"
-PANEL = {"surface", "panel", "at", "across", "down"}
+PACK = {"surface", "root", "at", "across", "down"}
+PACK_MORE = {"id", "folds", "layer", "layers", "hide", "shades", "inside"}
 SHAPE = {"points", "fill"}
-MORE = {"layer", "inside", "shade"}
-EVEN = 1e-3
+SHAPE_MORE = {"layer", "shade", "edge"}
+POSE = {"name", "turn", "tilt", "packs", "shapes", "glued", "through"}
+EVEN, LEVEL = 1e-3, 0.02
 
 
 class PoseError(Exception):
     """The poses file cannot be shown. The message says what to change."""
 
 
-def _dot(a, b):
-    return sum(p * q for p, q in zip(a, b))
-
-
-def _cross(a, b):
-    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+@dataclass
+class Face:
+    """One flat piece of the picture: what it looks like, where it is on the page, and how near each point of it is."""
+    title: str
+    text: str
+    page: object
+    normal: tuple
+    zero: tuple
+    layer: float
+    turned_to_us: bool
 
 
 class Camera:
@@ -41,22 +52,24 @@ class Camera:
         self.near = (sin(turn) * cos(tilt), -cos(turn) * cos(tilt), sin(tilt))
 
     def seen(self, point):
-        return _dot(point, self.right), -_dot(point, self.up)
+        return dot(point, self.right), -dot(point, self.up)
+
+    def depth(self, face, x, y):
+        """How near the point of a face is that the page shows at x, y."""
+        start = [x * r - y * u for r, u in zip(self.right, self.up)]
+        return dot([z - s for z, s in zip(face.zero, start)], face.normal) / dot(self.near, face.normal)
 
 
-def _along(name, face):
-    """The two directions of a face must be square to each other and one millimetre long, or the print would stretch."""
-    a, d = face["across"], face["down"]
-    if abs(_dot(a, a) - 1) > EVEN or abs(_dot(d, d) - 1) > EVEN or abs(_dot(a, d)) > EVEN:
-        raise PoseError(f"{name}: across and down must be square to each other and have length 1")
-    return a, d
-
-
-def _fields(name, face):
-    needed = PANEL if "surface" in face else SHAPE
-    wrong = sorted((set(face) - needed - MORE) | (needed - set(face)))
+def _fields(name, entry, needed, more):
+    wrong = sorted((set(entry) - needed - more) | (needed - set(entry)))
     if wrong:
-        raise PoseError(f"{name}: a face needs {', '.join(sorted(needed))} and may have {', '.join(sorted(MORE))}; look at {', '.join(wrong)}")
+        raise PoseError(f"{name} needs {', '.join(sorted(needed))} and may have {', '.join(sorted(more))}; look at {', '.join(wrong)}")
+
+
+def _square(name, pack):
+    a, d = pack["across"], pack["down"]
+    if abs(dot(a, a) - 1) > EVEN or abs(dot(d, d) - 1) > EVEN or abs(dot(a, d)) > EVEN:
+        raise PoseError(f"{name}: across and down must be square to each other and have length 1")
 
 
 def _path(area, place=lambda p: p):
@@ -64,22 +77,32 @@ def _path(area, place=lambda p: p):
     return "".join("M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in map(place, ring.coords[:-1])) + "Z" for ring in rings)
 
 
-class _Stage:
-    """Everything the faces share: the camera, the dielines and the artwork, each put in the file once."""
+class Stage:
+    """Everything the positions of one file share: the record, the dielines and the artwork, each read once."""
 
-    def __init__(self, folder, data, camera):
-        self.folder, self.data, self.camera, self.boxes, self.defs = folder, data, camera, {}, []
+    def __init__(self, folder, data=None):
+        self.folder, self.data, self.boxes, self.art, self.clips = folder, data or rec.load(folder), {}, {}, {}
 
     def box(self, ident):
         if ident not in self.boxes:
-            surface = compose.find_surface(self.data, ident)
-            cut = surface["dieline"]
+            cut = compose.find_surface(self.data, ident)["dieline"]
             self.boxes[ident] = dieline.read(rec.inside(self.folder, cut["svg"]), cut["style"], cut["size_mm"])
-            text = rec.inside(self.folder, surface["artwork"]).read_text(encoding="utf-8")
-            svg.read_text(text)
-            body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")].replace(' id="', ' data-id="')
-            self.defs.append(f'<g id="art-{ident}">{body}</g>')
         return self.boxes[ident]
+
+    def fold(self, pose):
+        """Every pack of one position, folded: [(entry, {panel: Placed})]."""
+        name, done = pose.get("name", "pose"), []
+        _fields(name, pose, {"packs"}, POSE)
+        for pack in pose["packs"]:
+            here = f"{name}, {pack.get('id', pack.get('surface', 'pack'))}"
+            _fields(here, pack, PACK, PACK_MORE)
+            _square(here, pack)
+            done.append((pack, fold.fold(self.box(pack["surface"]), pack)))
+        return done
+
+    def findings(self, pose):
+        placed = [p for pack, panels in self.fold(pose) for n, p in panels.items() if n not in pack.get("hide", [])]
+        return list(fold.check(pose.get("name", "pose"), placed, pose.get("glued", ()), through=pose.get("through", ())))
 
     def colour(self, role):
         for colour in self.data["colours"]:
@@ -89,72 +112,103 @@ class _Stage:
             return role
         raise PoseError(f"no colour has the role {role}")
 
-    def shade(self, normal, face):
-        """Light falls from the front and above. A face that turns away from it gets darker."""
-        if "shade" in face:
-            return face["shade"]
-        return round(max(0.0, min(0.24, 0.17 * (0.86 - _dot(normal, self.camera.light)))), 3)
+    def _artwork(self, ident):
+        if ident not in self.art:
+            text = rec.inside(self.folder, compose.find_surface(self.data, ident)["artwork"]).read_text(encoding="utf-8")
+            svg.read_text(text)
+            body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")].replace(' id="', ' data-id="')
+            self.art[ident] = f'<g id="art-{ident}">{body}</g>'
 
-    def panel(self, name, face):
-        box = self.box(face["surface"])
-        if face["panel"] not in box.panels:
-            raise PoseError(f"{name}: {face['surface']} has no panel {face['panel']}; it has {', '.join(box.panels)}")
-        area, (a, d) = box.panels[face["panel"]], _along(name, face)
-        left, top = area.bounds[:2]
-
-        def place(p):
-            x, y = p[0] - left, p[1] - top
-            return self.camera.seen([at + x * i + y * j for at, i, j in zip(face["at"], a, d)])
-        printed = _cross(d, a)
-        front = _dot(printed, self.camera.near) > 0
-        normal = printed if front else tuple(-v for v in printed)
-        edge, ident = _path(area, place), f"clip-{face['surface']}-{face['panel']}"
-        out = f'<path d="{edge}" fill="{self.colour(face["inside"]) if "inside" in face and not front else BOARD if not front else "#ffffff"}" fill-rule="evenodd"/>'
+    def panel(self, camera, pack, spot):
+        """One panel of a pack: its print when it looks at us, bare board when it does not."""
+        ident, clip = pack["surface"], f"clip-{pack['surface']}-{spot.name}"
+        place, front = (lambda p: camera.seen(spot.at(*p))), dot(spot.printed, camera.near) > 0
+        normal = spot.printed if front else tuple(-v for v in spot.printed)
+        edge = _path(spot.area, place)
+        ground = "#ffffff" if front else self.colour(pack["inside"]) if "inside" in pack else BOARD
+        text = f'<path d="{edge}" fill="{ground}" fill-rule="evenodd"/>'
         if front:
-            if not any(f'id="{ident}"' in part for part in self.defs):
-                self.defs.append(f'<clipPath id="{ident}"><path d="{_path(area)}" clip-rule="evenodd"/></clipPath>')
-            (x0, y0), (x1, y1), (x2, y2) = (place(p) for p in ((left, top), (left + 1, top), (left, top + 1)))
-            m = (x1 - x0, y1 - y0, x2 - x0, y2 - y0)
-            m += (x0 - m[0] * left - m[2] * top, y0 - m[1] * left - m[3] * top)
-            out += (f'<g transform="matrix({" ".join(f"{v:.6f}" for v in m)})"><g clip-path="url(#{ident})">'
-                    f'<use href="#art-{face["surface"]}"/></g></g>')
-        out += (f'<path d="{edge}" fill="#000000" fill-opacity="{self.shade(normal, face)}" fill-rule="evenodd" stroke="#000000" '
-                'stroke-opacity="0.2" stroke-width="0.25" stroke-linejoin="round"/>')
-        middle = area.representative_point() if area.interiors else area.centroid
-        spot = [at + (middle.x - left) * i + (middle.y - top) * j for at, i, j in zip(face["at"], a, d)]
-        return out, [place(p) for p in area.exterior.coords], _dot(spot, self.camera.near)
+            self._artwork(ident)
+            self.clips[clip] = f'<clipPath id="{clip}"><path d="{_path(spot.area)}" clip-rule="evenodd"/></clipPath>'
+            (x0, y0), (x1, y1), (x2, y2) = (place(p) for p in ((0, 0), (1, 0), (0, 1)))
+            matrix = " ".join(f"{v:.6f}" for v in (x1 - x0, y1 - y0, x2 - x0, y2 - y0, x0, y0))
+            text += f'<g transform="matrix({matrix})"><g clip-path="url(#{clip})"><use href="#art-{ident}"/></g></g>'
+        light = round(max(0.0, min(0.24, 0.17 * (0.86 - dot(normal, camera.light)))), 3)
+        text += (f'<path d="{edge}" fill="#000000" fill-opacity="{pack.get("shades", {}).get(spot.name, light)}" fill-rule="evenodd" '
+                 'stroke="#000000" stroke-opacity="0.2" stroke-width="0.25" stroke-linejoin="round"/>')
+        page = Polygon([place(p) for p in spot.area.exterior.coords], [[place(p) for p in ring.coords] for ring in spot.area.interiors])
+        layer = pack.get("layers", {}).get(spot.name, pack.get("layer", 0))
+        return Face(f"{spot.pack}:{spot.name}", text, page, spot.printed, spot.zero, layer, front)
 
-    def shape(self, name, face):
-        """A plain flat shape, for what is not printed here: a pouch, a rib, a cord."""
-        points = face["points"]
-        if len(points) < 3:
-            raise PoseError(f"{name}: a shape needs three points or more")
-        seen = [self.camera.seen(p) for p in points]
+    def shape(self, name, camera, entry):
+        """A plain flat shape, for what is not printed here."""
+        _fields(name, entry, SHAPE, SHAPE_MORE)
+        points = entry["points"]
+        normal = max((cross([q - p for p, q in zip(points[0], points[i])], [q - p for p, q in zip(points[0], points[i + 1])])
+                      for i in range(1, len(points) - 1)), key=lambda n: dot(n, n), default=(0, 0, 0))
+        if dot(normal, normal) < EVEN:
+            raise PoseError(f"{name}: a shape needs three points that are not on one line")
+        seen = [camera.seen(p) for p in points]
         flat = " ".join(f"{x:.3f},{y:.3f}" for x, y in seen)
-        out = (f'<polygon points="{flat}" fill="{self.colour(face["fill"])}" stroke="#000000" stroke-opacity="0.25" stroke-width="0.25" stroke-linejoin="round"/>'
-               f'<polygon points="{flat}" fill="#000000" fill-opacity="{face.get("shade", 0)}"/>')
-        return out, seen, _dot([sum(v) / len(points) for v in zip(*points)], self.camera.near)
+        text = (f'<polygon points="{flat}" fill="{self.colour(entry["fill"])}"/><polygon points="{flat}" fill="#000000" fill-opacity="{entry.get("shade", 0)}" '
+                f'stroke="{self.colour(entry["edge"]) if "edge" in entry else "#000000"}" stroke-opacity="{1 if "edge" in entry else 0.25}" '
+                'stroke-width="0.3" stroke-linejoin="round"/>')
+        return Face(name, text, Polygon(seen), normal, tuple(points[0]), entry.get("layer", 0), True)
 
 
-def view(folder, pose, data=None, prefix=""):
+def _behind(camera, one, two, glued):
+    """True when face `one` must be drawn before face `two`, False for the other way, None when it does not matter."""
+    if one.layer != two.layer:
+        return one.layer < two.layer
+    if min(abs(dot(camera.near, f.normal)) / dot(f.normal, f.normal) ** 0.5 for f in (one, two)) < EVEN:
+        return None
+    over = make_valid(one.page).intersection(make_valid(two.page))
+    if over.area < 0.05:
+        return None
+    spots = [over.representative_point(), *[p.representative_point() for p in getattr(over, "geoms", []) if p.area > 0.05]]
+    apart = max((camera.depth(two, p.x, p.y) - camera.depth(one, p.x, p.y) for p in spots), key=abs)
+    if abs(apart) > LEVEL:
+        return apart > 0
+    # a glued flap lies behind the printed side of its wall
+    if (one.title, two.title) in glued:
+        return two.turned_to_us
+    return not one.turned_to_us if (two.title, one.title) in glued else None
+
+
+def _order(camera, faces, glued):
+    """Far faces first. Where the faces overlap in a ring, the one whose middle is farthest goes first."""
+    before = {n: set() for n in range(len(faces))}
+    for i, one in enumerate(faces):
+        for j in range(i + 1, len(faces)):
+            told = _behind(camera, one, faces[j], glued)
+            if told is not None:
+                before[j if told else i].add(i if told else j)
+    far = [camera.depth(f, *f.page.centroid.coords[0]) if abs(dot(camera.near, f.normal)) > EVEN else 0 for f in faces]
+    rows = []
+    while before:
+        free = [n for n, needs in before.items() if not needs] or list(before)
+        pick = min(free, key=lambda n: (far[n], n))
+        rows.append(pick)
+        del before[pick]
+        for needs in before.values():
+            needs.discard(pick)
+    return [faces[n] for n in rows]
+
+
+def view(stage, pose, prefix=""):
     """One position. Returns (definitions, drawing, bounds)."""
-    data = data or rec.load(folder)
-    name = pose.get("name", "pose")
-    stage, drawn, seen = _Stage(folder, data, Camera(pose.get("turn", TURN), pose.get("tilt", TILT))), [], []
-    for number, face in enumerate(pose["faces"], 1):
-        here = f"{name}, face {number}"
-        _fields(here, face)
-        text, points, near = (stage.panel if "surface" in face else stage.shape)(here, face)
-        drawn.append((face.get("layer", 0), near, number, text))
-        seen += points
-    if not drawn:
-        raise PoseError(f"{name}: a pose needs at least one face")
-    xs, ys = [p[0] for p in seen], [p[1] for p in seen]
-    body = "".join(text for *_, text in sorted(drawn, key=lambda row: row[:3]))
-    defs = "".join(stage.defs)
+    camera, name = Camera(pose.get("turn", TURN), pose.get("tilt", TILT)), pose.get("name", "pose")
+    stage.art, stage.clips = {}, {}
+    faces = [stage.panel(camera, pack, spot) for pack, panels in stage.fold(pose) for n, spot in panels.items() if n not in pack.get("hide", [])]
+    faces += [stage.shape(f"{name}, shape {n}", camera, entry) for n, entry in enumerate(pose.get("shapes", []), 1)]
+    if not faces:
+        raise PoseError(f"{name}: a position needs at least one panel or shape")
+    body = "".join(f.text for f in _order(camera, faces, {tuple(pair) for pair in pose.get("glued", ())}))
+    defs = "".join([*stage.art.values(), *stage.clips.values()])
     for word in ("art-", "clip-"):
         defs, body = defs.replace(f'id="{word}', f'id="{prefix}{word}'), body.replace(f"#{word}", f"#{prefix}{word}")
-    return defs, body, (min(xs), min(ys), max(xs), max(ys))
+    edges = [f.page.bounds for f in faces]
+    return defs, body, (min(b[0] for b in edges), min(b[1] for b in edges), max(b[2] for b in edges), max(b[3] for b in edges))
 
 
 def load(folder, file):
@@ -163,19 +217,29 @@ def load(folder, file):
         plan = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
         raise PoseError(f"{file} is not valid JSON at line {error.lineno}: {error.msg}") from None
-    if not isinstance(plan, dict) or not plan.get("poses"):
-        raise PoseError(f"{file} needs a list called poses with at least one pose")
+    if not isinstance(plan, dict) or set(plan) != {"poses"} or not plan["poses"]:
+        raise PoseError(f"{file} needs one list called poses, with at least one position")
     return plan["poses"]
 
 
-def sheet(folder, file):
-    """Every position side by side, all at one scale and standing on one line."""
-    data, parts, x = rec.load(folder), [], 0.0
-    views = [view(folder, pose, data, f"p{n}-") for n, pose in enumerate(load(folder, file), 1)]
+def check(folder, file, data=None):
+    """Findings of every position in a poses file."""
+    stage = Stage(folder, data)
+    return [found for pose in load(folder, file) for found in stage.findings(pose)]
+
+
+def row(folder, file, data=None):
+    """Every position side by side, at one scale and standing on one line. Returns (drawing, width, height) in millimetres."""
+    stage, parts, x = Stage(folder, data), [], 0.0
+    views = [view(stage, pose, f"p{n}-") for n, pose in enumerate(load(folder, file), 1)]
     high = max(b[3] - b[1] for *_, b in views)
     for defs, body, (left, _, right, bottom) in views:
         parts.append(f'<defs>{defs}</defs><g transform="translate({x - left:.3f} {high - bottom:.3f})">{body}</g>')
         x += right - left + GAP
-    wide = x - GAP
-    page = f"{-GAP / 2:g} {-GAP / 2:g} {wide + GAP:.3f} {high + GAP:.3f}"
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{page}">{"".join(parts)}</svg>\n'
+    return "".join(parts), x - GAP, high
+
+
+def sheet(folder, file):
+    drawing, wide, high = row(folder, file)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-GAP / 2:g} {-GAP / 2:g} {wide + GAP:.3f} {high + GAP:.3f}">'
+            f'{drawing}</svg>\n')

@@ -8,8 +8,12 @@ from design_os_brand import cli, compose, dieline, gates, limits, validation
 
 HERE = Path(__file__).parent
 FLOOD = ({"panels", "colour"}, set())
-DRAWN = "SVG in mm with the layers CUT, CREASE, PLEAT, GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside each panel"
+DRAWN = "SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts to tear), GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside each panel"
 FORM = "the id of one of the mark's forms, for a surface where the master is too fine; without it the surface carries the master"
+POSES = ("a JSON file with the positions a drawn pack opens through: {poses: [{name, turn, tilt, packs: [{id, surface, root, at, across, down, "
+         "folds {panel: degrees}, hide, layer, layers, shades, inside}], shapes: [{points, fill, edge, shade, layer}], glued: [[pack:flap, pack:wall]], "
+         "through: [[pack:panel, pack:panel]]}]}. 90 is a box corner with the print outside. `check artwork` folds every position and reports "
+         "panels that cut through each other and flaps that miss their wall")
 TURN = "degrees, clockwise, from 0 up to 360; x and y stay the top left corner of what is seen, or the start of the baseline for text"
 SPEC = "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)"
 
@@ -48,7 +52,7 @@ def _shape():
 def _surface():
     fields = _shape()["surfaces"]["items"]["properties"]
     return {"material": fields["material"]["enum"], "process": fields["process"]["enum"], "dieline style": list(dieline.STYLES),
-            "dieline style drawn": DRAWN, "mark_form": FORM}
+            "dieline style drawn": DRAWN, "mark_form": FORM, "poses": POSES}
 
 
 def data():

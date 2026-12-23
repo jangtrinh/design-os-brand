@@ -6,7 +6,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 from shapely.prepared import prep
 
-from design_os_brand import dieline, fineprint, label, limits, record as rec, svg, typeface
+from design_os_brand import dieline, fineprint, label, limits, poses, record as rec, svg, typeface
 from design_os_brand.compose import hex_of
 from design_os_brand.mark import visible_by_colour
 
@@ -71,6 +71,8 @@ def _surface(folder, data, surface):
     if art.box.glue:
         found += [*_glue(art, printed, limit("glue-ink-overlap")), *_wrap(art)]
     found += _text(folder, data, art)
+    if "poses" in surface:
+        found += poses.check(folder, surface["poses"], data)
     marks = _marks(folder, data, art, surface)
     found += fineprint.check(data, surface, art, marks)
     found += label.check(folder, data, surface, art)
@@ -91,7 +93,7 @@ def _safe(art, limit_of):
     """Content must stay inside its panel and away from its edges. One finding per panel and edge kind."""
     for name, shapes in art.content.items():
         panel, ink = art.box.panels[name], unary_union([s.area for s in shapes])
-        for edge, lines in (("cut", art.box.cuts), ("fold", art.box.folds)):
+        for edge, lines in (("cut", art.box.cuts), ("fold", art.box.creases)):
             own = panel.boundary.intersection(lines.buffer(SLACK))
             if own.is_empty:
                 continue

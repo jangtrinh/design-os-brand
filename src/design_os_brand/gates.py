@@ -38,6 +38,11 @@ def _check_view(data, name):
     return view(data, CHECK_SECTIONS[name], name)
 
 
+def pack_files(surface):
+    """What a printed surface is made from: its dieline, its artwork, and how it folds if the record says so."""
+    return [surface["dieline"]["svg"], surface["artwork"], *([surface["poses"]] if "poses" in surface else [])]
+
+
 def files_of(data, gate):
     """Files a gate always binds, read from the record so nobody has to remember them."""
     if gate == "taste":
@@ -47,7 +52,7 @@ def files_of(data, gate):
     if gate == "system":
         return list(dict.fromkeys(face["file"] for face in data["type"]))
     if gate == "packaging":
-        return [p for s in data["surfaces"] if "artwork" in s for p in (s["dieline"]["svg"], s["artwork"])]
+        return [p for s in data["surfaces"] if "artwork" in s for p in pack_files(s)]
     return []
 
 

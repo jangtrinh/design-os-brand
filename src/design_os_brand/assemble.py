@@ -17,7 +17,8 @@ class SpecError(Exception):
 def _needed(record, layouts):
     """Files that must exist before anything can be made."""
     names = [*gates.files_of(record, "mark"), *(f["file"] for f in record["type"]), *(h["file"] for h in record["taste"]["heroes"]),
-             *(s["dieline"]["svg"] for s in record["surfaces"] if s["dieline"]["style"] == dieline.DRAWN)]
+             *(s["dieline"]["svg"] for s in record["surfaces"] if s["dieline"]["style"] == dieline.DRAWN),
+             *(s["poses"] for s in record["surfaces"] if "poses" in s)]
     for plan in layouts.values():
         names += [part["file"] for part in plan.get("scenes", []) + plan.get("items", []) if "file" in part]
     return list(dict.fromkeys(names))

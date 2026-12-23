@@ -33,7 +33,7 @@ def _files_of(data):
     yield from ((f"/mark/forms/{form['id']}", form["file"]) for form in data["mark"].get("forms", []))
     yield from ((f"/type/{face['role']}", face["file"]) for face in data["type"])
     for surface in data["surfaces"]:
-        yield from ((f"/surfaces/{surface['id']}/{key}", surface[key]) for key in ("layout", "artwork") if key in surface)
+        yield from ((f"/surfaces/{surface['id']}/{key}", surface[key]) for key in ("layout", "artwork", "poses") if key in surface)
         if "dieline" in surface:
             yield f"/surfaces/{surface['id']}/dieline", surface["dieline"]["svg"]
 

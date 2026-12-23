@@ -204,7 +204,8 @@
             }
           },
           "layout": { "$ref": "#/$defs/path" },
-          "artwork": { "$ref": "#/$defs/path" }
+          "artwork": { "$ref": "#/$defs/path" },
+          "poses": { "$ref": "#/$defs/path" }
         }
       }
     },

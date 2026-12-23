@@ -9,7 +9,7 @@ RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artw
 def _files(data, name):
     """Every file a check reads, so its receipt goes stale when one of them changes."""
     fonts, marks = [f["file"] for f in data.get("type", [])], gates.files_of(data, "mark") if "mark" in data else []
-    boxes = [p for s in data.get("surfaces", []) if "artwork" in s for p in (s["dieline"]["svg"], s["artwork"])]
+    boxes = [p for s in data.get("surfaces", []) if "artwork" in s for p in gates.pack_files(s)]
     found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts}[name]
     return list(dict.fromkeys(found))
 

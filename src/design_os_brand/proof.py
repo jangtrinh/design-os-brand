@@ -1,20 +1,20 @@
 """One sheet an owner can approve from: the flat artwork on its dieline, the folded pack from the same file, and the numbers."""
 from xml.sax.saxutils import escape
 
-from design_os_brand import artwork, colour, dieline, folded, mark, record as rec, svg, typeface
+from design_os_brand import artwork, colour, dieline, folded, mark, poses, record as rec, svg, typeface
 from design_os_brand.compose import find_surface, hex_of
 
 WIDE, EDGE = 420, 14
 INK, QUIET, LINE, BAD, GOOD = "#1c211e", "#5a635d", "#d3d9d5", "#b3141c", "#1d6b43"
-CUT, FOLD = "#d6007f", "#007fb8"
+CUT, FOLD, TEAR = "#d6007f", "#007fb8", "#c2570c"
 SWATCH = 34
 WORDS = {
-    "vi": {"pass": "Đạt mọi phép kiểm", "fail": "chỗ phải sửa", "cut": "đường cắt", "fold": "đường gấp",
+    "vi": {"pass": "Đạt mọi phép kiểm", "fail": "chỗ phải sửa", "cut": "đường cắt", "fold": "đường gấp", "tear": "đường xé",
            "colours": "Màu: màn hình | bản in", "numbers": "Sát giới hạn nhất", "text": "Chữ nhỏ nhất", "tone": "Tương phản thấp nhất",
            "part": "Nét mảnh nhất của logo", "gap": "Khe hẹp nhất của logo", "ink": "Tổng mực cao nhất", "shift": "Lệch màu lớn nhất",
            "least": "tối thiểu", "most": "tối đa", "note": "Bản xem thử, chưa phải bản in thử của nhà in.", "unknown": "chưa đo được",
            "spot": "mực pha", "off": "lệch", "mark": "Logo ở cỡ in trên bao bì"},
-    "en": {"pass": "All checks pass", "fail": "to fix", "cut": "cut line", "fold": "fold line",
+    "en": {"pass": "All checks pass", "fail": "to fix", "cut": "cut line", "fold": "fold line", "tear": "tear line",
            "colours": "Colour: screen | print", "numbers": "Closest to the limit", "text": "Smallest text", "tone": "Lowest contrast",
            "part": "Thinnest part of the mark", "gap": "Narrowest gap in the mark", "ink": "Most ink in one place", "shift": "Largest colour shift",
            "least": "at least", "most": "at most", "note": "A proof for review. The printer's own proof is still needed.", "unknown": "not measured",
@@ -65,7 +65,7 @@ def build(folder, surface_id):
     _head(sheet, data, surface, words, open_ones, rows["colour"]["state"] == "measured")
     left, top, right, bottom = art.box.blank.bounds
     split = 222 if right - left < 2 * (bottom - top) else 276
-    foot = max(_flat(sheet, art, found, words, split - 26), _folded(sheet, surface, art, split))
+    foot = max(_flat(sheet, art, found, words, split - 26), _folded(sheet, folder, surface, art, split))
     beside = len(data["colours"]) * SWATCH + 16 + surface["mark_width_mm"] < 222 - EDGE
     at = (EDGE + len(data["colours"]) * SWATCH + 16, foot + 12) if beside else (split, foot + 12)
     drop = _mark(sheet, folder, data, surface, words, at)
@@ -95,16 +95,17 @@ def _flat(sheet, art, found, words, wide):
     left, top, right, bottom = art.box.blank.bounds
     k = min(wide / (right - left + 6), 180 / (bottom - top + 6))
     x, y = EDGE - (left - 3) * k, 40 - (top - 3) * k
+    shown = [row for row in ((art.box.cuts, CUT, "", "cut"), (art.box.folds, FOLD, ' stroke-dasharray="1.6 1"', "fold"),
+                             (art.box.tears, TEAR, ' stroke-dasharray="0.8 0.8"', "tear")) if not row[0].is_empty]
     lines = "".join(f'<path d="{_strokes(lines)}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="{0.6 / k:.3f}"/>'
                     f'<path d="{_strokes(lines)}" stroke="{ink}" stroke-width="{0.25 / k:.3f}"{dash}/>'
-                    for lines, ink, dash in ((art.box.cuts, CUT, ""), (art.box.folds, FOLD, ' stroke-dasharray="1.6 1"')))
+                    for lines, ink, dash, _ in shown)
     sheet.add(f'<g transform="translate({x:.3f} {y:.3f}) scale({k:.5f})"><use href="#art"/><g fill="none">{lines}</g></g>')
     foot = 40 + (bottom - top + 6) * k + 4
-    sheet.add(f'<path d="M{EDGE} {foot - 1}h8" stroke="{CUT}" stroke-width="0.4"/>')
-    word = sheet.say(EDGE + 10, foot, 3, words["cut"], QUIET)
-    if not art.box.folds.is_empty:
-        sheet.add(f'<path d="M{EDGE + word + 16} {foot - 1}h8" stroke="{FOLD}" stroke-width="0.4" stroke-dasharray="1.6 1"/>')
-        sheet.say(EDGE + word + 26, foot, 3, words["fold"], QUIET)
+    at = EDGE
+    for _, ink, dash, name in shown:
+        sheet.add(f'<path d="M{at:.3f} {foot - 1}h8" stroke="{ink}" stroke-width="0.4"{dash}/>')
+        at += sheet.say(at + 10, foot, 3, words[name], QUIET) + 16
     panels = list(dict.fromkeys(f.get("panel") for f in found if f.get("panel") in art.box.panels))
     for panel in panels:
         kinds = [f for f in found if f.get("panel") == panel]
@@ -120,9 +121,14 @@ def _strokes(lines):
                    for part in getattr(lines, "geoms", [lines]) if not part.is_empty)
 
 
-def _folded(sheet, surface, art, start):
+def _folded(sheet, folder, surface, art, start):
     """The pack from the same artwork: a box from two sides, or a label around a jar. Returns where it ends on the sheet."""
     cut, room = surface["dieline"], WIDE - EDGE - start
+    if "poses" in surface:
+        drawing, wide, high = poses.row(folder, surface["poses"])
+        k = min(room / wide, 132 / high, 2)
+        sheet.add(f'<g transform="translate({start + (room - wide * k) / 2:.3f} 42) scale({k:.5f})">{drawing}</g>')
+        return 42 + high * k
     if cut["style"] in dieline.BOXES:
         views = [folded.view(art.box, cut["size_mm"], side) for side in ("front", "back")]
     elif "around_mm" in cut:

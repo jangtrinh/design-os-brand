@@ -34,6 +34,12 @@ class Dieline:
     blank: object
     cuts: object
     folds: object
+    tears: object = LineString()
+
+    @property
+    def creases(self):
+        """Every line the board turns on: pressed folds, and rows of small cuts that are folded first and torn later."""
+        return unary_union([self.folds, self.tears])
 
     @property
     def glue(self):
@@ -61,7 +67,7 @@ def generate(style, size):
     if style == FLAT:
         return _flat(size["width"], size["height"])
     if style == DRAWN:
-        raise DielineError("this form is drawn by hand: save its CUT, CREASE, PLEAT, GLUE and NAMES layers in the file the record names")
+        raise DielineError("this form is drawn by hand: save its CUT, CREASE, PLEAT, PERF, GLUE and NAMES layers in the file the record names")
     tool = generator()
     if not tool:
         raise DielineError("design-os-origami was not found; install it or set DESIGN_OS_ORIGAMI to its folder")
@@ -107,15 +113,15 @@ def _lines(root, group):
 def read(path, style, size):
     _known(style, size)
     root = ElementTree.fromstring(Path(path).read_text(encoding="utf-8"))
-    cuts, folds, glue = (_lines(root, name) for name in ("CUT", "CREASE", "GLUE"))
-    faces = list(polygonize(unary_union([cuts, folds])))
+    cuts, folds, glue, tears = (_lines(root, name) for name in ("CUT", "CREASE", "GLUE", "PERF"))
+    faces = list(polygonize(unary_union([cuts, folds, tears])))
     if style == DRAWN:
         panels = _by_points(faces, root, size)
         folds = unary_union([folds, _lines(root, "PLEAT")])  # a pleat is folded like a crease, but a picture may run over it
     else:
         panels = _label(faces, size) if style == FLAT else _name(faces, glue, size)
     box = tuple(float(v) for v in root.get("viewBox").split())
-    return Dieline(box, panels, unary_union(list(panels.values())), cuts, folds)
+    return Dieline(box, panels, unary_union(list(panels.values())), cuts, folds, tears)
 
 
 def _size(face):

@@ -4,7 +4,8 @@ from design_os_brand.compose import find_surface, hex_of
 from design_os_brand.fineprint import PT
 
 OVERPRINT_BELOW_PT = 12
-LINES = {"cuts": ("Dieline", (0, 100, 0, 0), ""), "folds": ("Crease", (100, 0, 0, 0), "2 1")}
+LINES = {"cuts": ("Dieline", (0, 100, 0, 0), ""), "folds": ("Crease", (100, 0, 0, 0), "2 1"),
+         "tears": ("Perforation", (0, 60, 100, 0), "1 1")}
 BLACK = [0, 0, 0, 100]
 
 
