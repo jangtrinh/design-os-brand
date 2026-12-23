@@ -35,6 +35,7 @@ class Shape:
     groups: tuple
     contours: list
     even_odd: bool
+    data: dict
 
 
 @dataclass
@@ -147,7 +148,8 @@ def _walk(node, move, fill, rule, groups, problems, found):
         problems.append(f"<{tag}> encloses no area")
         return
     own = groups + (node.get("id"),) if node.get("id") else groups
-    found.append(Shape(area, colour, own, pen.commands, rule == "evenodd"))
+    data = {name[5:]: value for name, value in node.attrib.items() if name.startswith("data-")}
+    found.append(Shape(area, colour, own, pen.commands, rule == "evenodd", data))
 
 
 def _move(text, problems):

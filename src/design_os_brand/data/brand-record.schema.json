@@ -177,6 +177,7 @@
               "svg": { "$ref": "#/$defs/path" }
             }
           },
+          "layout": { "$ref": "#/$defs/path" },
           "artwork": { "$ref": "#/$defs/path" }
         }
       }
