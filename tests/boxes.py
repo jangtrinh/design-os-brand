@@ -30,7 +30,7 @@ def box(brand):
     (brand / "mark/master.svg").write_text(MASTER, encoding="utf-8")
     fontmaker.make(brand / "fonts/body.ttf")
     data["colours"] = [{"role": "ink", "name": "Leaf", "srgb": [26 / 255, 51 / 255, 38 / 255], "cmyk": [0, 0, 0, 100]},
-                       {"role": "sun", "name": "Sun", "srgb": [221 / 255, 153 / 255, 51 / 255], "spot": "Sun ink"},
+                       {"role": "sun", "name": "Sun", "srgb": [221 / 255, 153 / 255, 51 / 255], "spot": "Sun ink", "cmyk": [10, 45, 85, 0]},
                        {"role": "paper", "name": "Rice", "srgb": [1, 1, 1], "cmyk": [0, 0, 0, 0]}]
     data["surfaces"][0].update(mark_width_mm=30, layout="box/layout.json")
     data["surfaces"][0]["dieline"]["size_mm"] = {"width": 80, "depth": 45, "height": 120}
