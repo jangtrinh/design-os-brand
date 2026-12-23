@@ -1,0 +1,14 @@
+{
+  "run_id": "brand-identity-and-print-261223",
+  "round": 0,
+  "status": "RUNNING",
+  "budget_used": 108,
+  "budget_total": 400,
+  "remaining_budget_calls": 292,
+  "gaps": [],
+  "resolved": [],
+  "required_claim_ids": [],
+  "minimum_independent_sources": 2,
+  "last_weighted_delta": null,
+  "researcher_runtime": "claude-code"
+}

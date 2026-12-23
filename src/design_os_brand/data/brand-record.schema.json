@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jangtrinh/design-os-brand/brand-record.schema.json",
+  "title": "Brand record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "identity", "approvals"],
+  "properties": {
+    "format": { "const": "design-os-brand/1" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "languages", "category", "offer", "owners"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "languages": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" } },
+        "category": { "$ref": "#/$defs/text" },
+        "offer": { "$ref": "#/$defs/text" },
+        "owners": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "foundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audience", "promise", "proof", "character", "refuses"],
+      "properties": {
+        "audience": { "$ref": "#/$defs/text" },
+        "promise": { "$ref": "#/$defs/text" },
+        "proof": { "$ref": "#/$defs/texts" },
+        "character": { "$ref": "#/$defs/texts" },
+        "refuses": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "taste": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heroes", "lane", "vetoes"],
+      "properties": {
+        "heroes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "file", "why"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "file": { "$ref": "#/$defs/path" },
+              "why": { "$ref": "#/$defs/text" },
+              "source": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "lane": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "why"],
+          "properties": { "name": { "$ref": "#/$defs/text" }, "why": { "$ref": "#/$defs/text" } }
+        },
+        "vetoes": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "mark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "master", "clear_space", "min_width_px"],
+      "properties": {
+        "kind": { "enum": ["wordmark", "combination", "integrated", "symbol"] },
+        "master": { "$ref": "#/$defs/path" },
+        "clear_space": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["share_of_height"],
+          "properties": { "share_of_height": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 } }
+        },
+        "min_width_px": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "colours": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "name", "srgb"],
+        "properties": {
+          "role": { "$ref": "#/$defs/id" },
+          "name": { "$ref": "#/$defs/text" },
+          "srgb": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+          "spot": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["front", "back", "use"],
+        "properties": {
+          "front": { "$ref": "#/$defs/id" },
+          "back": { "$ref": "#/$defs/id" },
+          "use": { "enum": ["text", "large-text", "graphic"] }
+        }
+      }
+    },
+    "type": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "family", "file", "licence", "languages"],
+        "properties": {
+          "role": { "$ref": "#/$defs/id" },
+          "family": { "$ref": "#/$defs/text" },
+          "file": { "$ref": "#/$defs/path" },
+          "licence": { "$ref": "#/$defs/text" },
+          "languages": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" } }
+        }
+      }
+    },
+    "print": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition"],
+      "properties": {
+        "condition": { "$ref": "#/$defs/text" },
+        "profile_name": { "$ref": "#/$defs/text" },
+        "profile_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "object", "material", "mark_width_mm"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "object": { "$ref": "#/$defs/text" },
+          "material": { "enum": ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label", "screen"] },
+          "mark_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "printer_limits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["limit", "value", "evidence"],
+              "properties": {
+                "limit": { "$ref": "#/$defs/id" },
+                "value": { "type": "number", "exclusiveMinimum": 0 },
+                "evidence": { "$ref": "#/$defs/text" }
+              }
+            }
+          },
+          "dieline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["generator", "style", "size_mm", "svg"],
+            "properties": {
+              "generator": { "const": "design-os-origami" },
+              "style": { "$ref": "#/$defs/id" },
+              "size_mm": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["width", "depth", "height"],
+                "properties": {
+                  "width": { "type": "number", "exclusiveMinimum": 0 },
+                  "depth": { "type": "number", "exclusiveMinimum": 0 },
+                  "height": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              },
+              "svg": { "$ref": "#/$defs/path" }
+            }
+          },
+          "artwork": { "$ref": "#/$defs/path" }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "basis", "owner"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "statement": { "$ref": "#/$defs/text" },
+          "basis": { "enum": ["decided", "measured", "source", "proposed"] },
+          "owner": { "$ref": "#/$defs/text" },
+          "evidence": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "who", "at", "words", "sections_sha256", "files", "previous", "seal"],
+        "properties": {
+          "gate": { "enum": ["foundation", "taste", "mark", "system", "packaging", "release"] },
+          "who": { "$ref": "#/$defs/text" },
+          "at": { "$ref": "#/$defs/text" },
+          "words": { "$ref": "#/$defs/text" },
+          "sections_sha256": { "$ref": "#/$defs/sha256" },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256"],
+              "properties": { "path": { "$ref": "#/$defs/path" }, "sha256": { "$ref": "#/$defs/sha256" } }
+            }
+          },
+          "previous": { "type": "string", "pattern": "^([0-9a-f]{64})?$" },
+          "seal": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "texts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))\\S.*$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

@@ -1,0 +1,42 @@
+# ontology.proposal.yaml: copy to ontology.yaml only after the owner approves
+#
+# Question the pack answers: what must be true, with a number and a source, for a brand
+# to survive from a screen file to a printed box with a Vietnamese label?
+#
+# Starter types stay as they are. Two types and one link are added.
+object_types:
+  limit:
+    folder: limits
+    properties:
+      - {name: value, type: string, required: true}
+      - {name: unit, type: enum, values: [mm, pt, px, ratio, percent, delta-e-2000, count], required: true}
+      - {name: compare, type: enum, values: [at-least, at-most, equal], required: true}
+      - {name: basis, type: enum, values: [standard, regulation, printer-practice, owner-decision], required: true}
+      - {name: applies_to, type: enum, values: [any, coated-board, uncoated-board, corrugated-board, adhesive-label, screen], required: true}
+  standard:
+    folder: entities
+    properties:
+      - {name: area, type: enum, values: [token-format, colour-print, packaging-file, text-and-font, accessibility, food-label, trademark], required: true}
+      - {name: state, type: enum, values: [in-force, draft, replaced], required: true}
+link_types:
+  - {link_type: limit-from, from: limit, to: claim, cardinality: many-to-many}
+  - {link_type: about, from: [sourced-document, claim, limit], to: [entity, standard], cardinality: many-to-many}
+documents:
+  - brand-record-and-tokens: what the record holds and how colour and size are exported
+  - mark-at-small-size: the smallest gap and part that still prints, per material
+  - colour-from-screen-to-press: named print profile, colour difference, total ink
+  - contrast-and-colour-vision: readable pairs and colour-blind checks
+  - vietnamese-letters-in-fonts: every letter with tone marks, room for stacked marks
+  - folding-carton-artwork: bleed, safe margin, glue area, how cut and fold lines are named
+  - vietnam-food-label: what the law requires on the pack and how large the letters must be
+  - name-and-mark-screening: what a search can show and what only a lawyer can say
+rationale:
+  - limit: the reference kit keeps its numbers in prose and in code, so they can disagree. Here the
+    code reads each number from this folder. A number with no claim behind it stops the build.
+  - basis: a law, a standard, one printer's habit and an owner's choice do not carry equal weight. The
+    report must say which one failed.
+  - standard: four or more documents point at the same specifications. The state value stops an old
+    decree or a draft from being quoted as current.
+cost:
+  - every number needs five values and a link to a claim; about 25 numbers are expected
+  - every specification needs two values; about 12 are expected

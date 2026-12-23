@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "design-os-brand"
+version = "0.1.0"
+description = "One brand record from brief to printed box: hash-bound approvals, measured colour, Vietnamese type and real dielines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-PolyForm-Shield-1.0.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Jang Trinh" }]
+keywords = ["brand", "logo", "packaging", "dieline", "icc", "design-tokens", "vietnamese"]
+dependencies = ["pillow>=11", "fonttools>=4.55", "shapely>=2.0.6", "uharfbuzz>=0.45"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+design-os-brand = "design_os_brand.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+design_os_brand = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q -p no:cacheprovider"

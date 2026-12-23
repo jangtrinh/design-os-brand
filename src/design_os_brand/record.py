@@ -1,0 +1,143 @@
+"""Read, check and write the brand record. A missing or unclear value is an error, never a default."""
+import hashlib
+import json
+import os
+import tempfile
+import unicodedata
+from importlib import resources
+from pathlib import Path
+
+from design_os_brand import schema as schema_checker
+
+FILE = "brand.json"
+FORMAT = "design-os-brand/1"
+
+
+class RecordError(Exception):
+    """The record cannot be used. The message says what to do."""
+
+
+def schema():
+    text = resources.files("design_os_brand").joinpath("data/brand-record.schema.json").read_text(encoding="utf-8")
+    return json.loads(text)
+
+
+def check_against(rules, value):
+    return schema_checker.check(rules, value)
+
+
+def new_record(name, languages, category, offer, owners):
+    identity = {"name": name, "languages": languages, "category": category, "offer": offer, "owners": owners}
+    return {"format": FORMAT, "identity": identity, "approvals": []}
+
+
+def create(folder, name, languages, category, offer, owners):
+    folder = Path(folder)
+    if (folder / FILE).exists():
+        raise RecordError(f"{folder / FILE} is already there; it was not changed")
+    data = new_record(name, languages, category, offer, owners)
+    found = problems(data)
+    if found:
+        raise RecordError("; ".join(found))
+    folder.mkdir(parents=True, exist_ok=True)
+    save(folder, data)
+    return data
+
+
+def _no_repeats(pairs):
+    seen = {}
+    for key, value in pairs:
+        if key in seen:
+            raise RecordError(f"{FILE}: '{key}' appears twice in one object")
+        seen[key] = value
+    return seen
+
+
+def load(folder):
+    path = Path(folder) / FILE
+    try:
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_no_repeats)
+    except FileNotFoundError:
+        raise RecordError(f"{path} does not exist; start with `design-os-brand init`") from None
+    except json.JSONDecodeError as error:
+        raise RecordError(f"{path} is not valid JSON at line {error.lineno}: {error.msg}") from None
+
+
+def save(folder, data):
+    """Write to a temporary file first, so a stop in the middle leaves the old record whole."""
+    path = Path(folder) / FILE
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    handle, name = tempfile.mkstemp(dir=folder, prefix=".brand-", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        os.chmod(name, 0o644)
+        os.replace(name, path)
+    except BaseException:
+        Path(name).unlink(missing_ok=True)
+        raise
+
+
+def inside(folder, relative):
+    """Resolve a path from the record and refuse one that leaves the brand folder, links included."""
+    root = Path(folder).resolve()
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root):
+        raise RecordError(f"{relative} points outside the brand folder")
+    return path
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def canonical_digest(value):
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def problems(data):
+    """Every reason the record cannot be used, as `/path: reason`."""
+    found = check_against(schema(), data)
+    if isinstance(data, dict):
+        found += _split_accents(data, "")
+    return found if found else _disagreements(data)
+
+
+def _split_accents(value, path):
+    if isinstance(value, dict):
+        return [p for key, child in value.items() for p in _split_accents(child, f"{path}/{key}")]
+    if isinstance(value, list):
+        return [p for index, child in enumerate(value) for p in _split_accents(child, f"{path}/{index}")]
+    if isinstance(value, str) and unicodedata.normalize("NFC", value) != value:
+        return [f"{path}: accents are stored apart from their letters; save the text as NFC"]
+    return []
+
+
+def _repeats(items, key, path):
+    seen = set()
+    for index, item in enumerate(items):
+        if item[key] in seen:
+            yield f"{path}/{index}/{key}: {key} '{item[key]}' is used twice"
+        seen.add(item[key])
+
+
+def _disagreements(data):
+    found = []
+    for path, key in (("colours", "role"), ("surfaces", "id"), ("rules", "id")):
+        found += _repeats(data.get(path, []), key, f"/{path}")
+    found += _repeats(data.get("taste", {}).get("heroes", []), "id", "/taste/heroes")
+    roles = {colour["role"] for colour in data.get("colours", [])}
+    for index, pair in enumerate(data.get("pairs", [])):
+        for side in ("front", "back"):
+            if pair[side] not in roles:
+                found.append(f"/pairs/{index}/{side}: no colour has the role '{pair[side]}'")
+    if data.get("type"):
+        covered = {language for face in data["type"] for language in face["languages"]}
+        for language in data["identity"]["languages"]:
+            if language not in covered:
+                found.append(f"/type: no font covers '{language}', which the brand uses")
+    for index, rule in enumerate(data.get("rules", [])):
+        if rule["basis"] in ("source", "measured") and "evidence" not in rule:
+            found.append(f"/rules/{index}/evidence: a rule with basis '{rule['basis']}' needs evidence")
+    return found
