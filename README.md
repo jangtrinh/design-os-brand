@@ -8,27 +8,23 @@ the label shows what the law asks. An owner approves the rest, in their own word
 
 ## Examples
 
-These brands are invented. Each sheet comes from the tool: the flat artwork on its dieline, the folded pack from the same file, and the
-numbers that came closest to their limit.
+These brands are invented and nothing here was made in card. The pictures are computer pictures of the print files: the pack is folded from
+its own dieline and wears the artwork that goes to the printer. Each proof sheet shows that artwork flat, the folded pack, and the numbers
+that came closest to their limit.
 
 <!-- examples:start -->
-**Chấm Phá** (flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks). [Record](examples/cham-pha/brand.json)
+**Chấm Phá** (flexo on adhesive-label). [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg).
 
 ![Chấm Phá: flat artwork on its dieline, the folded pack and the measured numbers](examples/cham-pha/proof/jar-label.svg)
 
-**Lưng Đèo** (tuck-box, 78 x 48 x 120 mm, offset on coated-board; drawn, 295.5 x 475.7 mm, offset on coated-board; drawn, 675.33 x 206.96 mm, offset on coated-board; drawn, 501.6 x 316.36 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board). [Record](examples/lung-deo/brand.json)
+**Lưng Đèo** (offset on coated-board). [Record](examples/lung-deo/brand.json). Proof sheets: [Hộp giấy cho 50 g trà](examples/lung-deo/proof/tea-box.svg), [Hộp Lái lên đèo cho 50 g trà](examples/lung-deo/proof/climb-box.svg), [Hộp Nửa đường cho 50 g trà, hai nửa mở ra thành con đèo](examples/lung-deo/proof/halfway-box.svg), [Hộp mười lăm tầng cho 45 g trà: nắp và thân](examples/lung-deo/proof/levels-box.svg), [Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng, bìa 230 g/m²](examples/lung-deo/proof/levels-strip.svg), [Mặt sau của dải mười lăm bậc, in cùng tờ bìa](examples/lung-deo/proof/levels-strip-back.svg).
 
-![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/tea-box.svg)
-
-![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/climb-box.svg)
-
-![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/halfway-box.svg)
-
-![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/levels-box.svg)
-
-![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/levels-strip.svg)
-
-![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/levels-strip-back.svg)
+<p>
+<img src="examples/lung-deo/stage/climb.jpg" height="300" alt="Lưng Đèo, folded in the picture studio from its print file">
+<img src="examples/lung-deo/stage/halfway.jpg" height="300" alt="Lưng Đèo, folded in the picture studio from its print file">
+<img src="examples/lung-deo/stage/levels.jpg" height="300" alt="Lưng Đèo, folded in the picture studio from its print file">
+<img src="examples/lung-deo/stage/tea.jpg" height="300" alt="Lưng Đèo, folded in the picture studio from its print file">
+</p>
 
 <!-- examples:end -->
 

@@ -18,8 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
+import gallery  # noqa: E402
 from design_os_brand import assemble, contract, record as rec  # noqa: E402
 
 SKILL = ROOT / "skills/es-brand-identity"
@@ -73,6 +74,18 @@ def _about(data):
     return "; ".join(rows)
 
 
+def _shown(folder, data, place):
+    """One brand on the front page: its studio pictures, or its first proof sheet while it has none, and a link to every sheet."""
+    name, pictures = data["identity"]["name"], [shot.relative_to(ROOT).as_posix() for shot in gallery.current(folder)]
+    sheets = [s for s in data["surfaces"] if (folder / f"proof/{s['id']}.svg").is_file()]
+    press = list(dict.fromkeys(f"{s['process']} on {s['material']}" for s in data["surfaces"]))
+    links = ", ".join(f"[{s['object']}]({place}/proof/{s['id']}.svg)" for s in sheets)
+    rows = [f"**{name}** ({'; '.join(press)}). [Record]({place}/brand.json). Proof sheets: {links}.", ""]
+    if pictures:
+        return rows + ["<p>", *(f'<img src="{shot}" height="300" alt="{name}, folded in the picture studio from its print file">' for shot in pictures), "</p>", ""]
+    return rows + [f"![{name}: flat artwork on its dieline, the folded pack and the measured numbers]({place}/proof/{s['id']}.svg)\n" for s in sheets[:1]]
+
+
 def _fonts():
     for folder in brands():
         for face in rec.load(folder)["type"]:
@@ -107,9 +120,7 @@ def expected():
         data, place = rec.load(folder), folder.relative_to(ROOT).as_posix()
         made[SKILL / "examples" / f"{folder.name}.json"] = _lines(assemble.spec_of(folder, place)) + "\n"
         specs.append(f"- [{data['identity']['name']}](examples/{folder.name}.json): {_about(data)}")
-        shown += [f"**{data['identity']['name']}** ({_about(data)}). [Record]({place}/brand.json)", ""]
-        shown += [f"![{data['identity']['name']}: flat artwork on its dieline, the folded pack and the measured numbers]({place}/proof/{s['id']}.svg)\n"
-                  for s in data["surfaces"] if (folder / f"proof/{s['id']}.svg").is_file()]
+        shown += _shown(folder, data, place)
     page, front, thanks = SKILL / "SKILL.md", ROOT / "README.md", ROOT / "ATTRIBUTION.md"
     text = _block(page.read_text(encoding="utf-8"), "examples", specs)
     made[page] = _block(text, "references", refs)

@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 import pytest
+from PIL import Image
 
 from design_os_brand import contract, pictures, validation
 from shipped import FOLDERS, ROOT
@@ -106,6 +107,22 @@ def test_an_edited_contract_reference_or_example_is_noticed(tmp_path, monkeypatc
         path.write_text(kept, encoding="utf-8")
     (tool.SKILL / "examples/gone.json").write_text("{}", encoding="utf-8")
     assert tool.main(["--check"]) == 1 and "no longer made" in capsys.readouterr().out
+
+
+def test_the_front_page_drops_a_picture_when_its_pack_changes(tmp_path):
+    tool, folder = script("gallery"), tmp_path / "lung-deo"
+    shutil.copytree(ROOT / "examples/lung-deo", folder)
+    for old in folder.glob("stage/*.jpg"):
+        old.unlink()
+    assert list(tool.current(folder)) == []
+    Image.new("RGB", (60, 40), "#55a64a").save(tmp_path / "shot.png")
+    shot, other = (tool.keep(folder, folder / f"stage/{name}.json", tmp_path / "shot.png") for name in ("climb", "tea"))
+    assert list(tool.current(folder)) == [shot, other]
+    artwork = folder / "climb/artwork.svg"
+    artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", "<!-- moved --></svg>"), encoding="utf-8")
+    assert list(tool.current(folder)) == [other]
+    (folder / "stage/tea.json").write_text((folder / "stage/tea.json").read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    assert list(tool.current(folder)) == []
 
 
 def test_an_old_extra_or_linked_bundle_file_is_noticed(tmp_path, monkeypatch, capsys):

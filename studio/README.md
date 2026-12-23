@@ -16,6 +16,17 @@ blender -b --factory-startup --python-exit-code 1 --python studio/stage.py -- OU
 
 The first command stops when a pack does not close or has no artwork. The last number is the sample count; 96 is enough to judge a layout.
 
+To show a picture on the front page, keep it beside its scene and make the page again. The page drops a picture as soon as its artwork,
+dieline or scene changes, so take it again after a change.
+
+```bash
+python scripts/gallery.py BRAND SCENE.json picture.png
+```
+
+```bash
+python scripts/skill_files.py
+```
+
 ## A scene
 
 Sizes are millimetres, angles are degrees.
