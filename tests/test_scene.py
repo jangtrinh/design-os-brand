@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 
 import pytest
-from shapely.geometry import MultiPolygon, box as frame
+from shapely.geometry import MultiPolygon, Polygon, box as frame
 from shapely.ops import unary_union
 
 from boxes import BODY, box, fixed_limits, kinds, lay  # noqa: F401
@@ -75,3 +75,14 @@ def test_a_picture_cut_at_the_edge_leaves_no_crumb():
     hill, crumb = frame(0, 0, 10, 12), frame(20, 9.9, 20.2, 12)
     shape = SimpleNamespace(area=MultiPolygon([hill, crumb]), fill="#000000", even_odd=False)
     assert compose._Page.clipped(shape, (1, 0, 0), frame(0, 0, 30, 10), {}, "").count("M") == 1
+
+
+def test_one_shape_is_always_the_same_text():
+    """Another machine gives the parts back in another order, from another corner, the other way round."""
+    ring, hole = [(0, 0), (9, 0), (9, 9), (0, 9)], [(2, 2), (2, 4), (4, 4), (4, 2)]
+    first, second = Polygon(ring, [hole, [(6, 6), (6, 8), (8, 8), (8, 6)]]), frame(20.0004, 0, 30, 5)
+    again = Polygon((ring[2:] + ring[:2])[::-1], [[(8, 8), (8, 6), (6, 6), (6, 8)], hole[::-1]])
+    moved = Polygon([(30, 5), (20.0001, 5), (20.0001, 0), (30, 0)])
+    text = compose.path_of(MultiPolygon([first, second]))
+    assert text == compose.path_of(MultiPolygon([moved, again])) and text.count("Z") == 4
+    assert compose.path_of(first) != compose.path_of(Polygon(ring))

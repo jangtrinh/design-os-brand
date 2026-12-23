@@ -40,7 +40,7 @@ def write(folder, surface_id, draft=False, into=None):
     surface = find_surface(data, surface_id)
     if "dieline" not in surface or "artwork" not in surface:
         raise PrintError(f"surface {surface_id} has no dieline or no artwork")
-    left = [f for f in artwork.check(folder)["findings"] if f["surface"] == surface_id]
+    left = artwork.check(folder, surface_id)["findings"]
     if left:
         raise PrintError(f"{len(left)} finding(s) on {surface_id} must be fixed first; run `check artwork`")
     state = next(row for row in gates.status(folder) if row["gate"] == "packaging")

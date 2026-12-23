@@ -27,6 +27,17 @@ python scripts/gallery.py BRAND SCENE.json picture.png
 python scripts/skill_files.py
 ```
 
+## One page for a brand
+
+A picture of the whole range on top, and under it the mark in its free space, the inks with their mix, the letters, the pattern and the rules.
+All of it is read from the record. `python studio/board.py --help` lists the keys of `BRAND/board/board.json`.
+
+```bash
+python studio/board.py BRAND family.png
+```
+
+The front page drops this one too when the range, a colour or a rule changes.
+
 ## A scene
 
 Sizes are millimetres, angles are degrees.

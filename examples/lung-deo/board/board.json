@@ -1,0 +1,7 @@
+{
+ "scene": "stage/family.json",
+ "crop": [0, 0.0625, 1],
+ "pattern": {"file": "coasters/artwork.svg", "crop": [13, 16, 84]},
+ "sample": "Trà xanh",
+ "inks": ["pine", "leaf", "bud", "paper"]
+}

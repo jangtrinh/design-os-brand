@@ -20,6 +20,9 @@
 - The tea example is a range of seven: four boxes, a single tea bag with its card, coasters whose road joins at every edge, and a refill bag. Small
   marks are printed in one ready-mixed green ink, because two greens that shift against each other close the gaps of the drawing.
 - The tea example has a screen set drawn by the same code as its packs: avatar, cover, and three posts that join into one road.
+- `studio/board.py` puts a brand on one page, read from its record: the range, the mark in its free space, inks, letters, pattern and rules.
+- One layout makes the same artwork file on every machine. Cut shapes came back in another order on Linux.
+- `print` checks only the pack it prints. `validate` on ten packs takes a third of the time.
 - The bleed check no longer stops on a panel that has a fold on every side.
 - The tests can be split: `pytest --part 2/4` runs the second of four shares.
 

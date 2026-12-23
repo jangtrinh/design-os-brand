@@ -19,8 +19,10 @@ that came closest to their limit.
 
 **Lưng Đèo** (offset on coated-board). [Record](examples/lung-deo/brand.json). Proof sheets: [Hộp giấy cho 50 g trà](examples/lung-deo/proof/tea-box.svg), [Hộp Lái lên đèo cho 50 g trà](examples/lung-deo/proof/climb-box.svg), [Hộp Nửa đường cho 50 g trà, hai nửa mở ra thành con đèo](examples/lung-deo/proof/halfway-box.svg), [Hộp mười lăm tầng cho 45 g trà: nắp và thân](examples/lung-deo/proof/levels-box.svg), [Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng, bìa 230 g/m²](examples/lung-deo/proof/levels-strip.svg), [Mặt sau của dải mười lăm bậc, in cùng tờ bìa](examples/lung-deo/proof/levels-strip-back.svg), [Túi ngoài của gói trà Thả dây 3 g, giấy ghép màng, gấp cạnh trái; giới hạn in tạm theo bìa tráng](examples/lung-deo/proof/sachet-bag.svg), [Thẻ treo miệng ly của gói trà Thả dây, dây trà quấn qua năm khe](examples/lung-deo/proof/sachet-tag.svg), [Bốn tấm lót ly Nối đường, 90 × 90 mm, tờ in tráng bồi lên bìa dày 1,5 mm; nửa trái là mặt trước, nửa phải là mặt sau](examples/lung-deo/proof/coasters.svg), [Túi trà Đi tiếp 50 g, giấy ghép màng, đáy phẳng, tờ phẳng chưa gấp; giới hạn in tạm theo bìa tráng](examples/lung-deo/proof/refill-bag.svg).
 
+<img src="examples/lung-deo/board/board.jpg" width="100%" alt="Lưng Đèo on one page: the range, the mark, inks, letters, pattern and rules">
+
 <p>
-<img src="examples/lung-deo/stage/family.jpg" width="100%" alt="Lưng Đèo, folded in the picture studio from its print file">
+<img src="examples/lung-deo/stage/family.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
 <img src="examples/lung-deo/stage/climb.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
 <img src="examples/lung-deo/stage/coasters.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
 <img src="examples/lung-deo/stage/halfway.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">

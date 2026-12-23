@@ -125,6 +125,46 @@ def test_the_front_page_drops_a_picture_when_its_pack_changes(tmp_path):
     assert list(tool.current(folder)) == []
 
 
+def test_a_picture_follows_the_helpers_of_its_maker_and_every_drawing_it_does_not_name(tmp_path):
+    tool, folder = script("gallery"), tmp_path / "cham-pha"
+    shutil.copytree(ROOT / "examples/cham-pha", folder)
+    stage = folder / "stage"
+    stage.mkdir(exist_ok=True)
+    (stage / "maker.py").write_text("import json\nimport helper, bpy\nfrom other import cloth\n", encoding="utf-8")
+    for name in ("helper", "other", "unused"):
+        (stage / f"{name}.py").write_text("size = 1\n", encoding="utf-8")
+    scene = stage / "table.json"
+    scene.write_text(json.dumps({"items": [{"maker": "stage/maker.py"}]}), encoding="utf-8")
+    names = {path.relative_to(folder.resolve()).as_posix() for path in tool.sources(folder.resolve(), scene.resolve())}
+    assert names >= {"stage/maker.py", "stage/helper.py", "stage/other.py", "label/artwork.svg"} and "stage/unused.py" not in names
+    scene.write_text(json.dumps({"items": [{"maker": "stage/maker.py", "label": "jar-label", "geometry": "stage/unused.py"}]}), encoding="utf-8")
+    assert "stage/unused.py" in {path.relative_to(folder.resolve()).as_posix() for path in tool.sources(folder.resolve(), scene.resolve())}
+
+
+def test_the_brand_page_is_dropped_when_a_rule_or_the_range_changes(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "studio"))
+    import board
+    folder = tmp_path / "lung-deo"
+    shutil.copytree(ROOT / "examples/lung-deo", folder)
+    Image.new("RGB", (240, 150), "#e6ebdf").save(tmp_path / "shot.png")
+    shot, drawn = board.main(folder, tmp_path / "shot.png")
+    assert board.current(folder) == shot and drawn.startswith(b"\x89PNG")
+    kept = (folder / "brand.json").read_text(encoding="utf-8")
+    data = json.loads(kept)
+    data["approvals"] = []
+    (folder / "brand.json").write_text(json.dumps(data), encoding="utf-8")
+    assert board.current(folder) == shot
+    data["rules"][0]["statement"] += " mãi"
+    (folder / "brand.json").write_text(json.dumps(data), encoding="utf-8")
+    assert board.current(folder) is None
+    (folder / "brand.json").write_text(kept, encoding="utf-8")
+    artwork = folder / "climb/artwork.svg"
+    artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", "<!-- moved --></svg>"), encoding="utf-8")
+    assert board.current(folder) is None
+    with pytest.raises(SystemExit, match="take it again"):
+        board.main(folder)
+
+
 def test_an_old_extra_or_linked_bundle_file_is_noticed(tmp_path, monkeypatch, capsys):
     tool = script("sync_host_bundles")
     shutil.copytree(SKILL, tmp_path / tool.SKILL)

@@ -2,12 +2,13 @@
 """Keep the studio pictures the front page shows, and drop one as soon as its pack has changed.
 
 A picture stands beside its scene, with the same name: stage/climb.json and stage/climb.jpg. It carries the hash of everything it was made
-from: the scene, the positions, the dielines, the artwork and the maker. When one of those changes the page no longer shows the picture.
+from: the scene, the positions, the dielines, the artwork, the maker and its helpers. When one of those changes the page no longer shows the picture.
 
 Usage: python scripts/gallery.py BRAND SCENE.json PICTURE.png
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,17 +23,32 @@ from design_os_brand import compose, record as rec  # noqa: E402
 TALL = 1000
 
 
+def _maker(path):
+    """A maker and the helpers beside it that it imports."""
+    found, left = set(), [path]
+    while left:
+        one = left.pop()
+        if one not in found:
+            found.add(one)
+            named = re.findall(r"^(?:from|import) ([\w, ]+?)(?: import .*)?$", one.read_text(encoding="utf-8"), re.M)
+            left += [one.with_name(f"{name}.py") for line in named for name in re.split(r"[, ]+", line) if one.with_name(f"{name}.py").is_file()]
+    return found
+
+
 def sources(folder, scene):
     """Every file the picture of this scene is made from, in one fixed order."""
     data, used, files = rec.load(folder), set(), {scene}
     for item in json.loads(scene.read_text(encoding="utf-8"))["items"]:
+        files |= {rec.inside(folder, value) for value in item.values() if isinstance(value, str) and "/" in value}
+        if "maker" in item:
+            files |= _maker(rec.inside(folder, item["maker"]))
         if "pack" in item:
-            files.add(rec.inside(folder, item["pack"]))
             plan = json.loads(rec.inside(folder, item["pack"]).read_text(encoding="utf-8"))["poses"]
             used |= {pack["surface"] for pose in plan for pack in pose["packs"]}
-        else:
+        elif "label" in item:
             used.add(item["label"])
-            files.add(rec.inside(folder, item["maker"]))
+        else:                                                      # it does not say what it shows, so it may show anything
+            used |= {surface["id"] for surface in data["surfaces"] if "artwork" in surface}
     for ident in used:
         surface = compose.find_surface(data, ident)
         files |= {rec.inside(folder, surface["artwork"]), rec.inside(folder, surface["dieline"]["svg"])}
