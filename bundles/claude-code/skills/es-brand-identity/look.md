@@ -22,7 +22,7 @@ One failed item gives exit code 1.
 
 ## Judged by an eye
 
-Open the pictures at full size. Write one sentence for each item, and say who looked. The maker does not judge L6 and L7.
+Open the pictures at full size. Write one sentence for each item, and say who looked. The maker does not judge L6, L7 and L15.
 
 | Item | Fails when |
 | --- | --- |
@@ -35,6 +35,9 @@ Open the pictures at full size. Write one sentence for each item, and say who lo
 | L12 The mark when small | A gap closes, a mark on a letter is lost, or the shape becomes something else at its smallest screen size |
 | L13 The letters | A Vietnamese mark touches a letter or the line above, a word breaks badly, or the text is crowded |
 | L14 The movement | For a drawn pack: a stranger who sees the positions cannot say what a hand does first, or no sample was cut from the real board and the hand-over does not say so |
+| L15 A stranger sees the goods | Every word in a product picture is blurred, and at least two fresh viewers see one picture each. They say what is inside, what it reminds them of, and whether they would eat, drink or use it. Most of them name something that nobody would buy for that use, or all of them say no |
+
+When L15 fails, ask what caused the reading before you change the pack. Often it is the goods in the picture: their colour, grain and moisture.
 
 Two people looking at the same sheet can disagree. Write both views down and let the owner decide, except for L6, where one is enough.
 

@@ -29,6 +29,8 @@
   print files with their cut and fold lines, measured drawings for the maker, and what nobody has tested yet.
 - The chilli salt example has a range too: a tray of eight pieces that break off, in two strengths, a glass bowl whose lid is the dipping dish, a refill
   bag and a pocket sachet, bamboo picks on a card, and a tray of five plates. Its screen set is drawn by the same code.
+- `studio/pack.py` puts everything a printer, a maker and an owner need in one folder, with a first page that says what is still a draft.
+- The look checklist asks a stranger about the goods too (L15): every word in a product picture is blurred, and the viewer says what is inside.
 
 Known gaps:
 

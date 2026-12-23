@@ -50,6 +50,16 @@ It takes the kept picture of each scene and stops when one no longer shows the p
 in pink and their fold and tear lines in dashed blue. `--help` lists the extra keys, for example `white`: a dark colour of the brand on which the
 mark is shown all in white. `drawings` adds pages for the maker with measured drawings of the pieces that are not flat print: a tray, a bowl, a card of bamboo.
 
+## The folder to hand over
+
+```bash
+python studio/pack.py BRAND OUT PICTURES
+```
+
+It puts the book, the brand page, the marks, the print files, the drawings, the pictures, the screen set, the inks and the letters with their
+licences in one folder. The first file says what is still a draft, which gates wait for the owner and what nobody has tested. A missing print file,
+a font without its licence or an old brand page stops it. `PICTURES` is optional: a folder with the large renders.
+
 ## A scene
 
 Sizes are millimetres, angles are degrees.

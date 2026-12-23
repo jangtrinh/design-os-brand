@@ -57,7 +57,7 @@ python3 look.py BRAND --out FOLDER
 ```
 
 [validate.py](validate.py) prints `<check>: <what to fix>` for each problem, or `ok`. [look.py](look.py) measures L1 to L5.
-Open the sheet and judge L6 to L14 yourself, with fresh viewers for L6 and L7. An exit code of 0 is not a finished look.
+Open the sheet and judge L6 to L15 yourself, with fresh viewers for L6, L7 and L15. An exit code of 0 is not a finished look.
 
 ## 4. Hand over
 
@@ -66,7 +66,7 @@ Use these words, and fill in every line:
 ```text
 OUTPUT: <brand folder, proof sheet, print file>
 VALIDATE: <exit code, and `ok` or the lines>
-LOOK: <exit code, sheet path, one sentence for each of L6 to L14 and who looked> or NOT RUN: <reason>
+LOOK: <exit code, sheet path, one sentence for each of L6 to L15 and who looked> or NOT RUN: <reason>
 GATES: <opened by whom> / <still waiting>
 NOT VERIFIED: the printer's own proof; the file is not PDF/X; name, mark and label checks are screening, not legal advice
 OPEN: <values nobody has decided, limits the printer must confirm>

@@ -97,3 +97,8 @@ Rejected when: L9 fails.
 Statement: the front says who, what and how much; the pattern survives every corner; the marks on the letters stay clear.
 Keep it (API): judge the folded views and the print file on the look sheet.
 Rejected when: L10, L11, L12 or L13 fails.
+
+## 20. The goods look like the goods
+Statement: without a single word, a stranger can say what kind of thing is inside and would use it for that.
+Keep it (API): make the goods from the real thing, its colour, grain and moisture; blur the words in the picture and show it to fresh viewers.
+Rejected when: L15 fails.

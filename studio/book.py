@@ -24,6 +24,7 @@ from pathlib import Path
 from PIL import Image
 
 import flats
+from design_os_brand.colour import lab_of
 from board import kept, plan_of
 from page import LETTERS, Page, hex_of, on_white, rec
 
@@ -31,10 +32,10 @@ W, H, SIDE, PHOTO = 2400, 1800, 130, 1500
 WORDS = {
     "vi": {"who": "Cho ai", "proof": "Vì sao tin", "never": "Không làm", "seed": "Cảm hứng", "free": "Khoảng trống quanh logo bằng {0}% chiều cao logo",
            "least": "Trên màn hình không nhỏ hơn {0} px chiều ngang", "ratio": "chữ {0} trên {1}, tương phản {2}", "flat": "File in",
-           "draft": "bản nháp", "final": "bản đã duyệt", "none": "chưa có file in", "folded": "gấp xong {0}", "cut": "Nét hồng: cắt.", "fold": "Nét xanh đứt: gấp.", "drawings": "Bản vẽ cho xưởng", "units": "Đơn vị mm.", "open": "Còn phải thử", "avoid": "Tránh"},
+           "draft": "bản nháp", "final": "bản đã duyệt", "none": "chưa có file in", "folded": "gấp xong {0}", "cut": "Nét hồng: cắt.", "fold": "Nét xanh đứt: gấp.", "units": "Bản vẽ cho xưởng, đơn vị mm. Trang này đã thu nhỏ: làm theo số ghi trên hình.", "equal": "{0} tấm, mỗi tấm {1}", "sheet": "cả tờ {0}", "open": "Còn phải thử", "avoid": "Tránh"},
     "en": {"who": "For", "proof": "Proof", "never": "Never", "seed": "Where it comes from", "free": "Free space round the mark: {0}% of its height",
            "least": "On a screen no narrower than {0} px", "ratio": "{0} text on {1}, contrast {2}", "flat": "Print files",
-           "draft": "draft", "final": "approved", "none": "no print file yet", "folded": "{0} when folded", "cut": "Pink: cut.", "fold": "Blue dashes: fold.", "drawings": "Drawings for the maker", "units": "All sizes in mm.", "open": "Still to be tested", "avoid": "Avoid"},
+           "draft": "draft", "final": "approved", "none": "no print file yet", "folded": "{0} when folded", "cut": "Pink: cut.", "fold": "Blue dashes: fold.", "units": "Drawing for the maker, in mm. This page is reduced: go by the numbers.", "equal": "{0} pieces, {1} each", "sheet": "whole sheet {0}", "open": "Still to be tested", "avoid": "Avoid"},
 }
 
 
@@ -119,6 +120,8 @@ class Book:
             y = page.tell(x + 40, 1210, one["name"], 44, step - 60, 54, page.bold)
             y = page.tell(x + 40, y + 6, page.mix(role), 30, step - 60, 42)
             page.say(x + 40, y, hex_of(one["srgb"]), 30, ink=page.soft)
+            if "spot" in one:                                        # what an ink maker matches by eye and by meter
+                page.say(x + 40, y + 42, "Lab D50 " + " ".join(f"{v:.0f}" for v in lab_of(one["srgb"])), 30, ink=page.soft)
         pairs = [pair for pair in self.data["pairs"] if pair["use"] == "text" and {pair["front"], pair["back"]} <= set(page.known)][:3]
         wide = (W - 2 * SIDE - 60 * (len(pairs) - 1)) / max(1, len(pairs))
         for n, pair in enumerate(pairs):
@@ -180,10 +183,9 @@ class Book:
         for first in range(0, len(rows), most):
             flats.draw(self.page(on_white(Page(self.brand, 1, 1).ink, 0.09)), (W, H, SIDE), self.words, rows[first:first + most], first == 0)
 
-    def drawings(self, most=2):
-        rows = self.plan.get("drawings", [])
-        for first in range(0, len(rows), most):
-            flats.drawings(self.page(), (W, H, SIDE), self.words, rows[first:first + most], first == 0)
+    def drawings(self):
+        for row in self.plan.get("drawings", []):
+            flats.drawing(self.page(), (W, H, SIDE), self.words, row)
 
     def still_open(self):
         page, y = self.page(), 470

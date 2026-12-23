@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from PIL import Image
+from shapely.geometry import MultiPolygon, box
 
 ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "examples/lung-deo"
@@ -59,14 +60,14 @@ def test_the_book_has_a_page_for_each_object_and_stops_at_an_old_picture(studio,
 
 def test_a_box_gives_its_flat_size_and_its_folded_size(studio):
     words = studio[0].WORDS["en"]
-    said = lambda size, flat: studio[2].measured(words, size, flat).replace("\u00a0", " ")
+    said = lambda size, flat: studio[2].measured(words, size, box(*flat)).replace("\u00a0", " ")
     assert said({"width": 78, "depth": 48, "height": 120}, (10, 10, 287.9, 266.4)) == "278 × 256 mm, 78 × 48 × 120 mm when folded"
     assert said({"width": 150, "height": 50}, (10, 10, 160, 60)) == "150 × 50 mm"
 
 
 def test_a_size_is_never_broken_over_two_lines(studio):
     sheet = studio[1].Page(BRAND, 2400, 1800)
-    size = studio[2].measured(studio[0].WORDS["en"], {"width": 78, "depth": 48, "height": 120}, (0, 0, 268, 246))
+    size = studio[2].measured(studio[0].WORDS["en"], {"width": 78, "depth": 48, "height": 120}, box(0, 0, 268, 246))
     lines = sheet.lines(size + ", draft", 32, 400)
     assert len(lines) > 1 and all(line.count("×") in (0, 1, 2) for line in lines) and any("78\u00a0×\u00a048\u00a0×\u00a0120\u00a0mm" in line for line in lines)
 
@@ -128,7 +129,7 @@ def test_the_screen_page_keeps_its_margins(studio):
     assert len(boxes) == 5 and all(x >= edge - 1 and x + w <= studio[0].W - edge + 1 and y + h <= studio[0].H - edge + 1 for x, y, w, h in boxes)
 
 
-def test_the_maker_gets_the_measured_drawings_two_to_a_page(studio):
+def test_the_maker_gets_a_page_for_each_measured_drawing(studio):
     made = studio[0].Book(BRAND)
     made.plan["drawings"] = [{"file": "mark/master.svg", "name": f"Piece {n}", "size": f"{n} mm"} for n in range(3)]
     said, say = [], studio[1].Page.say
@@ -137,7 +138,15 @@ def test_the_maker_gets_the_measured_drawings_two_to_a_page(studio):
         made.drawings()
     finally:
         studio[1].Page.say = say
-    assert len(made.pages) == 2 and said.count(made.words["drawings"]) == 1 and {"Piece 0", "Piece 2", "2 mm"} <= set(said)
+    assert len(made.pages) == 3 and said.count(made.words["units"]) == 3 and {"Piece 0", "Piece 2", "2 mm"} <= set(said)
+
+
+def test_equal_pieces_are_measured_one_by_one(studio):
+    words, one = studio[0].WORDS["en"], box(0, 0, 90, 50)
+    size = {"width": 200, "height": 50}
+    assert studio[0].flats.measured(words, size, MultiPolygon([one, box(110, 0, 200, 50)])) == "2 pieces, 90\u00a0×\u00a050\u00a0mm each"
+    assert studio[0].flats.measured(words, size, MultiPolygon([one, box(110, 0, 200, 30)])) == "whole sheet 200\u00a0×\u00a050\u00a0mm"
+    assert studio[0].flats.measured(words, {"width": 90, "height": 50}, one) == "90\u00a0×\u00a050\u00a0mm"
 
 
 def test_a_phrase_that_belongs_together_is_not_broken(studio):

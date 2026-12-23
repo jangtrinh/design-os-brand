@@ -1,0 +1,68 @@
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+BRAND = ROOT / "examples/cham-pha"
+
+
+@pytest.fixture
+def pack(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "studio"))
+    import pack
+    monkeypatch.setattr(pack.book, "main", lambda brand, out: Path(out).write_bytes(b"%PDF-"))         # the book has its own tests
+    return pack
+
+
+@pytest.fixture
+def brand(tmp_path):
+    return Path(shutil.copytree(BRAND, tmp_path / "brand", ignore=shutil.ignore_patterns("__pycache__")))
+
+
+def test_a_name_becomes_a_file_name_that_every_system_reads(pack):
+    assert pack.plain("Đề can: Bẻ Mảnh 24%") == "de-can-be-manh-24"
+
+
+def test_everything_a_printer_and_a_maker_need_is_in_the_folder(pack, brand, tmp_path):
+    out = tmp_path / "out"
+    count = pack.Pack(brand, out).build()
+    files = {file.relative_to(out).as_posix() for file in out.rglob("*") if file.is_file()}
+    plan, data = json.loads((brand / "board/board.json").read_text()), json.loads((brand / "brand.json").read_text())
+    assert count == len(files) == len((out / "SHA256SUMS").read_text().splitlines()) + 1
+    assert {f"file-in/{s['id']}-draft.pdf" for s in data["surfaces"] if s["id"] not in plan.get("leave", [])} <= files
+    assert {"logo/master.svg", "logo/master.png", "mau-va-chu/brand.tokens.json", "so-thuong-hieu.pdf", "to-tong-quan.jpg"} <= files
+    assert len([name for name in files if name.startswith("ban-ve/")]) == len(plan["drawings"])
+    assert any(name.endswith("OFL.txt") for name in files)
+    first = (out / "DOC-TRUOC.md").read_text()
+    assert "bản nháp, không đem in" in first and "logo, màu và chữ" in first and all(row in first for row in plan["open"])
+
+
+def test_the_large_render_is_found_by_what_it_shows(pack, tmp_path):
+    shot = Image.linear_gradient("L").resize((400, 300)).convert("RGB")
+    shot.resize((200, 150)).save(tmp_path / "small.jpg")
+    shot.save(tmp_path / "any-name.png")
+    shot.rotate(180).save(tmp_path / "other.png")
+    assert pack.large(tmp_path / "small.jpg", [tmp_path / "other.png", tmp_path / "any-name.png"]).name == "any-name.png"
+    assert pack.large(tmp_path / "small.jpg", [tmp_path / "other.png"]) is None
+
+
+@pytest.mark.parametrize("fault, said", [
+    (lambda brand: (brand / "print/pouch-draft.pdf").unlink(), "pouch has no print file"),
+    (lambda brand: [file.unlink() for file in (brand / "fonts").glob("Bricolage*.txt")], "no licence text"),
+    (lambda brand: Image.new("RGB", (90, 60)).save(brand / "board/board.jpg"), "older than the record"),
+])
+def test_a_folder_with_a_gap_is_not_handed_over(pack, brand, tmp_path, fault, said):
+    fault(brand)
+    with pytest.raises(SystemExit, match=said):
+        pack.Pack(brand, tmp_path / "out").build()
+
+
+def test_a_folder_that_holds_something_is_left_alone(pack, brand, tmp_path):
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out/mine.txt").write_text("keep")
+    with pytest.raises(SystemExit, match="not empty"):
+        pack.Pack(brand, tmp_path / "out").build()
+    assert [file.name for file in (tmp_path / "out").iterdir()] == ["mine.txt"]
