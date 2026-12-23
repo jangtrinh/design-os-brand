@@ -188,3 +188,26 @@ def cord(name, points, thick, skin):
     thing = bpy.data.objects.new(name, curve)
     bpy.context.collection.objects.link(thing)
     return thing
+
+
+def pouch(name, size, skin, seal=12.0, fold=14.0, soft_mm=3.0):
+    """A filled paper pouch with a flat seal on top. `size` is (wide, deep, high) up to the seal; it stands on the ground, middle at 0, 0."""
+    (wide, deep, high), rows, points = size, [], []
+    ring = 48
+    levels = [(0.0, 0.94), (4.0, 1.0), (high - fold, 1.0)] + [(high - fold + fold * k / 8, (1 - k / 8) ** 0.8) for k in range(1, 9)] + [(high + seal, 0.0)]
+    for z, thick in levels:
+        half, rows_at = max(deep / 2 * thick, 0.12), []
+        for n in range(ring):
+            a = 2 * pi * n / ring
+            x = wide / 2 * max(-1, min(1, 1.35 * cos(a)))
+            y = half * max(-1, min(1, 1.35 * sin(a)))
+            belly = 1 + 0.05 * thick * cos(x / wide * pi) * sin(pi * min(z / high, 1))
+            rows_at.append(len(points))
+            points.append((x, y * belly, z))
+        rows.append(rows_at)
+    faces = [(low[n], low[(n + 1) % ring], up[(n + 1) % ring], up[n]) for low, up in zip(rows, rows[1:]) for n in range(ring)]
+    thing = _object(name, points, [*faces, rows[0][::-1], rows[-1]], skin)
+    thing.data.validate()
+    edge = thing.modifiers.new("edge", "BEVEL")
+    edge.width, edge.segments, edge.limit_method = 0.3 * soft_mm * MM, 3, "ANGLE"
+    return thing

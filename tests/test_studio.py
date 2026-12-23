@@ -1,11 +1,13 @@
 """What the picture studio is given: the same folded pack and the same artwork file as the checks and the printer."""
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
-from design_os_brand import record as rec
+from design_os_brand import compose, record as rec
 from test_poses import DEEP, HIGH, SHUT, WIDE, put
 
 ROOT = Path(__file__).parents[1]
@@ -54,3 +56,13 @@ def test_a_position_nobody_wrote_and_a_surface_without_artwork_say_so(brand):
     rec.save(brand, data)
     with pytest.raises(SystemExit, match="no artwork file yet"):
         scene(brand)
+
+
+def test_board_without_ink_is_paper_and_not_a_hole(brand):
+    put(brand)
+    art = brand / "box/sleeve-art.svg"
+    art.write_text(re.sub(r"<path [^>]*/>", '<path d="M0 0H10V10H0Z" fill="#112233"/>', art.read_text(encoding="utf-8")), encoding="utf-8")
+    image = Image.open(scene(brand)["art"]["sleeve"]["file"]).convert("RGBA")
+    paper = tuple(int(compose.hex_of(next(c["srgb"] for c in rec.load(brand)["colours"] if c["role"] == "paper"))[i:i + 2], 16) for i in (1, 3, 5))
+    assert image.getpixel((5, 5)) == (0x11, 0x22, 0x33, 255)
+    assert image.getpixel((image.width - 5, image.height - 5)) == (*paper, 255)

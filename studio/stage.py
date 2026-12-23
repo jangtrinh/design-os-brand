@@ -11,6 +11,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import delaunay_2d_cdt
 
@@ -53,27 +54,68 @@ def material(name, colour=None, image=None, rough=0.6, coat=0.0, grain=0.0, grai
     return made
 
 
+def within(spot, ring):
+    """Is a spot of the sheet inside this outline?"""
+    x, y, inside = *spot, False
+    for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            inside = not inside
+    return inside
+
+
+def skin_places(panels):
+    """Where the printed skin runs at each fold corner. A panel stands for the middle of its board, so the skin lies half a board
+    in front of every panel that meets there; two panels folded flat on each other have no such place and keep the corner."""
+    meet = {}
+    for panel in panels:
+        for ring in panel["rings"]:
+            for p in ring:
+                if p["fold"]:
+                    meet.setdefault(corner(p), []).append(tuple(Vector(panel["normal"]).normalized()))
+    places = {}
+    for key, normals in meet.items():
+        normals = np.array(sorted(set(tuple(round(v, 4) for v in n) for n in normals)))
+        shift = np.linalg.lstsq(normals, np.full(len(normals), BOARD_MM / 2), rcond=0.05)[0]
+        places[key] = Vector(shift) if np.linalg.norm(shift) < BOARD_MM else Vector((0, 0, 0))
+    return places
+
+
+def on_sheet(panel):
+    """From a place on this panel back to its place on the sheet, so a skin moved by half a board keeps its print straight."""
+    points = [p for ring in panel["rings"] for p in ring]
+    space, sheet = (np.array([p[k] for p in points], dtype=float) for k in ("space", "sheet"))
+    back = np.linalg.lstsq(space - space.mean(0), sheet - sheet.mean(0), rcond=1e-6)[0]
+    return lambda place: (np.array(place) - space.mean(0)) @ back + sheet.mean(0)
+
+
+def corner(point):
+    return tuple(round(v, 1) for v in (*point["sheet"], *point["space"]))
+
+
 def pack(name, folded, art, look):
     """A folded pack: the printed skin is one piece that bends round each fold, the board behind it has its thickness."""
     mesh, bm = bpy.data.meshes.new(name), bmesh.new()
     uv, weight = bm.loops.layers.uv.new("art"), bm.edges.layers.float.new("bevel_weight_edge")
-    page, skin = art["page"], {}
+    page, skin, places = art["page"], {}, skin_places(folded["panels"])
     for panel in folded["panels"]:
-        inward = Vector(panel["normal"]).normalized() * -BOARD_MM * MM
+        half = Vector(panel["normal"]).normalized() * BOARD_MM / 2
+        holes = [[p["sheet"] for p in ring] for ring in panel["rings"][1:]]
         points = [p for ring in panel["rings"] for p in ring]
         edges, start = [], 0
         for ring in panel["rings"]:
             edges += [(start + i, start + (i + 1) % len(ring)) for i in range(len(ring))]
             start += len(ring)
-        flat, _, faces, origin, *_ = delaunay_2d_cdt([Vector(p["sheet"]) for p in points], edges, [], 5, 1e-4)
-        front, back, sheet = [], [], []
-        for n, place in enumerate(flat):
+        flat, _, faces, origin, *_ = delaunay_2d_cdt([Vector(p["sheet"]) for p in points], edges, [], 1, 1e-4)
+        faces = [f for f in faces if not any(within(sum((flat[i] for i in f), Vector((0, 0))) / len(f), h) for h in holes)]
+        front, back, sheet, where = [], [], [], on_sheet(panel)
+        for n in range(len(flat)):
             point = points[origin[n][0]]
-            key = ("fold",) + tuple(round(v, 1) for v in (*point["sheet"], *point["space"])) if point["fold"] else (panel["name"], n)
-            skin[key] = skin.get(key) or bm.verts.new(Vector(point["space"]) * MM)
+            key = corner(point) if point["fold"] else (panel["name"], n)
+            skin[key] = skin.get(key) or bm.verts.new((Vector(point["space"]) + (places[key] if point["fold"] else half)) * MM)
             front.append(skin[key])
-            back.append(bm.verts.new(Vector(point["space"]) * MM + inward))
-            sheet.append(((place.x - page[0]) / page[2], 1 - (place.y - page[1]) / page[3]))
+            back.append(bm.verts.new((Vector(point["space"]) - half) * MM))
+            x, y = where(skin[key].co / MM)
+            sheet.append(((x - page[0]) / page[2], 1 - (y - page[1]) / page[3]))
         out = Vector(panel["normal"])
         for face in faces:
             a, b, c = (Vector(points[origin[i][0]]["space"]) for i in face[:3])

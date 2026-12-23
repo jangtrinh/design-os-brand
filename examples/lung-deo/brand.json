@@ -214,6 +214,38 @@
       },
       "layout": "box/layout.json",
       "artwork": "box/artwork.svg"
+    },
+    {
+      "id": "climb-box",
+      "object": "Hộp Lái lên đèo cho 50 g trà",
+      "material": "coated-board",
+      "process": "offset",
+      "mark_width_mm": 58,
+      "press": {
+        "condition": "ISO coated, offset 4 màu",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "dieline": {
+        "generator": "design-os-brand",
+        "style": "drawn",
+        "size_mm": {
+          "width": 295.5,
+          "height": 475.7
+        },
+        "svg": "climb/dieline.svg"
+      },
+      "label": {
+        "market": "VN",
+        "goods": "food",
+        "net_amount": 50,
+        "net_unit": "g",
+        "nutrition": "exempt",
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"
+      },
+      "layout": "climb/layout.json",
+      "artwork": "climb/artwork.svg",
+      "poses": "climb/poses.json"
     }
   ],
   "rules": [

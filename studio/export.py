@@ -52,7 +52,7 @@ def panels(box, placed, hide=()):
 
 
 def picture(folder, data, ident, out):
-    """The artwork file as pixels, and the size of its page in mm."""
+    """The artwork file as pixels, and the size of its page in mm. Where nothing is printed the board shows, so it is laid on paper white."""
     surface = compose.find_surface(data, ident)
     if not surface.get("artwork"):
         raise SystemExit(f"{ident}: it has no artwork file yet, so there is nothing to photograph; compose it first")
@@ -60,7 +60,8 @@ def picture(folder, data, ident, out):
     text = source.read_text(encoding="utf-8")
     page = [float(v) for v in text.split('viewBox="')[1].split('"')[0].split()]
     file = out / f"{ident}.png"
-    subprocess.run(["rsvg-convert", "-w", str(round(page[2] * DOTS_PER_MM)), str(source), "-o", str(file)], check=True)
+    paper = next((compose.hex_of(c["srgb"]) for c in data["colours"] if c["role"] == "paper"), "#ffffff")
+    subprocess.run(["rsvg-convert", "-w", str(round(page[2] * DOTS_PER_MM)), "-b", paper, str(source), "-o", str(file)], check=True)
     return {"file": str(file.resolve()), "page": page}
 
 

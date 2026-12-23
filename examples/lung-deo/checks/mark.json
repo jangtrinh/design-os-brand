@@ -2,7 +2,7 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "f9ee7dad48662007e07eaba63abde70717f2c66dffff5492c2e842be89a9cce5",
+  "sections_sha256": "5d9580974842651a30a90ed0bd4d998a67ce78a60b25ffe469b660d91a5b1158",
   "files": [
     {
       "path": "mark/master.svg",
@@ -23,6 +23,34 @@
         "form": "master",
         "thinnest_part_mm": 0.736,
         "narrowest_gap_mm": 0.576,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "climb-box",
+        "material": "coated-board",
+        "mark_width_mm": 58,
+        "form": "master",
+        "thinnest_part_mm": 0.688,
+        "narrowest_gap_mm": 0.539,
         "limits": {
           "part": {
             "id": "smallest-part-coated-board-offset",

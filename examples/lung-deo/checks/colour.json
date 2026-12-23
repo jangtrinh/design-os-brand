@@ -2,7 +2,7 @@
   "check": "colour",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "07e642ad629b4f8e0115ff9e7bf68fb7d48bb4564e7f5a4dd777cad58f97beea",
+  "sections_sha256": "d64edd1b0fa3875371ab81fcc660ae34bcd2f76429fe94dba4944736d7cf5ccb",
   "files": [],
   "result": {
     "ok": true,
@@ -10,6 +10,149 @@
     "surfaces": [
       {
         "surface": "tea-box",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "ISO coated, offset 4 màu",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "climb-box",
         "material": "coated-board",
         "colours": [
           {

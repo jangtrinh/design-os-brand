@@ -1,0 +1,368 @@
+{
+ "floods": [
+  {
+   "panels": [
+    "left",
+    "front",
+    "right",
+    "back"
+   ],
+   "colour": "paper"
+  },
+  {
+   "panels": [
+    "floor",
+    "floor-tuck",
+    "dust-left",
+    "dust-right",
+    "cap-1"
+   ],
+   "colour": "pine"
+  }
+ ],
+ "scenes": [
+  {
+   "panels": [
+    "left",
+    "front",
+    "right",
+    "back"
+   ],
+   "file": "climb/hills-around.svg",
+   "x": 0.0,
+   "y": 55.5255,
+   "width": 267.5,
+   "wraps": true
+  },
+  {
+   "panels": [
+    "tray-left",
+    "tray-front",
+    "tray-right",
+    "tray-back",
+    "lid",
+    "lid-flap",
+    "rim"
+   ],
+   "file": "climb/hills-above.svg",
+   "x": -228.0,
+   "y": 73.0003,
+   "width": 294.0
+  }
+ ],
+ "items": [
+  {
+   "panel": "front",
+   "kind": "mark",
+   "x": 13,
+   "y": 8,
+   "width": 58
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 12.8,
+   "y": 44,
+   "size_mm": 11.6,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "Trà xanh"
+   ],
+   "label": "product-name"
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 13,
+   "y": 52.4,
+   "size_mm": 4.4,
+   "font": "text",
+   "colour": "black",
+   "lines": [
+    "một tôm hai lá"
+   ]
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 71.5,
+   "y": 52.4,
+   "size_mm": 7.4,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "50 g"
+   ],
+   "align": "end",
+   "label": "net-quantity"
+  },
+  {
+   "panel": "lid",
+   "kind": "mark",
+   "x": 5,
+   "y": 11.2,
+   "width": 58,
+   "recolour": {
+    "leaf": "paper",
+    "pine": "paper"
+   }
+  },
+  {
+   "panel": "lid",
+   "kind": "text",
+   "x": 34.0,
+   "y": 38.6,
+   "size_mm": 3,
+   "font": "label",
+   "colour": "paper",
+   "lines": [
+    "Lái nút theo đường để mở"
+   ],
+   "align": "middle"
+  },
+  {
+   "panel": "cap-1",
+   "kind": "drawing",
+   "x": 3.2,
+   "y": 3.2,
+   "width": 10.6,
+   "file": "climb/wheel.svg",
+   "turn": 180
+  },
+  {
+   "panel": "left",
+   "kind": "text",
+   "x": 7,
+   "y": 18,
+   "size_mm": 9,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "3 g"
+   ]
+  },
+  {
+   "panel": "left",
+   "kind": "text",
+   "x": 7,
+   "y": 22.6,
+   "size_mm": 2.7,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "cho 150 ml nước"
+   ]
+  },
+  {
+   "panel": "left",
+   "kind": "text",
+   "x": 7,
+   "y": 33.5,
+   "size_mm": 9,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "80 °C"
+   ]
+  },
+  {
+   "panel": "left",
+   "kind": "text",
+   "x": 7,
+   "y": 38.1,
+   "size_mm": 2.7,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "nước sôi để nguội bớt"
+   ]
+  },
+  {
+   "panel": "left",
+   "kind": "text",
+   "x": 7,
+   "y": 49.0,
+   "size_mm": 9,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "2 phút"
+   ]
+  },
+  {
+   "panel": "left",
+   "kind": "text",
+   "x": 7,
+   "y": 53.6,
+   "size_mm": 2.7,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "ủ, rồi rót cạn"
+   ]
+  },
+  {
+   "panel": "right",
+   "kind": "text",
+   "x": 7,
+   "y": 17,
+   "size_mm": 7,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "Chậm lớn,",
+    "đậm vị."
+   ],
+   "leading": 1.15
+  },
+  {
+   "panel": "right",
+   "kind": "text",
+   "x": 7,
+   "y": 33,
+   "size_mm": 2.7,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Ở lưng chừng đèo, đêm lạnh",
+    "làm búp trà lớn chậm.",
+    "Búp nhỏ, dày và đậm."
+   ],
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 13,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Thành phần: 100% búp trà xanh"
+   ],
+   "label": "ingredients",
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 18.3,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Bảo quản: nơi khô mát, đậy kín sau khi mở"
+   ],
+   "label": "storage",
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 23.6,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Cảnh báo: không dùng khi trà ẩm, mốc hoặc có mùi lạ"
+   ],
+   "label": "warnings",
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 28.9,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Ngày sản xuất: xem ở đáy hộp"
+   ],
+   "label": "made-on",
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 34.2,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Hạn sử dụng: 18 tháng kể từ ngày sản xuất"
+   ],
+   "label": "best-before",
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 39.5,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Sản xuất tại Việt Nam"
+   ],
+   "label": "origin",
+   "leading": 1.5
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 9,
+   "y": 44.8,
+   "size_mm": 2.4,
+   "font": "label",
+   "colour": "black",
+   "lines": [
+    "Cơ sở trà Lưng Đèo (tên giả định)",
+    "1 đường Ví Dụ, phường Mẫu, Việt Nam"
+   ],
+   "label": "responsible",
+   "leading": 1.5
+  },
+  {
+   "panel": "floor",
+   "kind": "text",
+   "x": 9,
+   "y": 11,
+   "size_mm": 3,
+   "font": "label",
+   "colour": "paper",
+   "lines": [
+    "Ngày sản xuất, số lô"
+   ]
+  },
+  {
+   "panel": "floor",
+   "kind": "drawing",
+   "x": 9,
+   "y": 13.5,
+   "width": 50,
+   "file": "climb/date-field.svg"
+  },
+  {
+   "panel": "floor",
+   "kind": "text",
+   "x": 9,
+   "y": 36,
+   "size_mm": 3,
+   "font": "label",
+   "colour": "paper",
+   "lines": [
+    "Mẫu thử của design-os-brand,",
+    "không phải hàng bán"
+   ],
+   "leading": 1.4
+  }
+ ]
+}

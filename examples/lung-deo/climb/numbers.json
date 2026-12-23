@@ -1,0 +1,307 @@
+{
+ "sleeve": {
+  "width": {
+   "value": 84,
+   "unit": "mm"
+  },
+  "depth": {
+   "value": 50,
+   "unit": "mm"
+  },
+  "height": {
+   "value": 128,
+   "unit": "mm"
+  }
+ },
+ "inside_the_tray": {
+  "width": {
+   "value": 79.5,
+   "unit": "mm"
+  },
+  "depth": {
+   "value": 42.0,
+   "unit": "mm"
+  },
+  "height": {
+   "value": 124.25,
+   "unit": "mm"
+  },
+  "volume": {
+   "value": 414.87,
+   "unit": "ml"
+  },
+  "filled_by_50_g": {
+   "value": 72.31,
+   "unit": "%",
+   "note": "300 ml for 50 g is a design figure, not a measurement of this tea"
+  }
+ },
+ "road": {
+  "length": {
+   "value": 208.9,
+   "unit": "mm"
+  },
+  "cut_width": {
+   "value": 6.0,
+   "unit": "mm"
+  },
+  "bends": {
+   "value": 3,
+   "unit": "bends"
+  },
+  "white_at_the_foot": {
+   "value": 10.6,
+   "unit": "mm"
+  },
+  "white_at_the_top": {
+   "value": 7.4,
+   "unit": "mm"
+  }
+ },
+ "tray_rises": {
+  "halfway": {
+   "value": 18.58,
+   "unit": "mm"
+  },
+  "top": {
+   "value": 50.03,
+   "unit": "mm"
+  },
+  "halfway_on_the_road": {
+   "value": 50.0,
+   "unit": "%"
+  }
+ },
+ "lid_flap": {
+  "length": {
+   "value": 43.28,
+   "unit": "mm"
+  },
+  "held_closed": {
+   "value": 44.53,
+   "unit": "mm"
+  },
+  "held_halfway": {
+   "value": 25.94,
+   "unit": "mm"
+  },
+  "clear_of_the_sleeve_at_the_top": {
+   "value": 5.5,
+   "unit": "mm"
+  }
+ },
+ "button": {
+  "cap": {
+   "value": 17.0,
+   "unit": "mm"
+  },
+  "stem": {
+   "value": 5.0,
+   "unit": "mm"
+  },
+  "stem_length": {
+   "value": 3.0,
+   "unit": "mm"
+  },
+  "flange": {
+   "value": 17.0,
+   "unit": "mm"
+  },
+  "discs": {
+   "value": 9,
+   "unit": "pieces"
+  }
+ },
+ "pieces_in_the_pack": {
+  "value": 12,
+  "unit": "pieces",
+  "note": "sleeve, tray, the discs of the button, and the pouch; glued up, the hand feels one box and one pouch"
+ },
+ "movement": [
+  {
+   "claim": "stem has room in the road",
+   "at_least": 0.45,
+   "value": 0.49,
+   "unit": "mm"
+  },
+  {
+   "claim": "stem has room in the slit of the tray",
+   "at_least": 0.45,
+   "value": 0.5,
+   "unit": "mm"
+  },
+  {
+   "claim": "flange covers the slit above and below",
+   "at_least": 3,
+   "value": 5.5,
+   "unit": "mm"
+  },
+  {
+   "claim": "flange stays clear of every other wall of its cavity",
+   "at_least": 0.5,
+   "value": 1.0,
+   "unit": "mm"
+  },
+  {
+   "claim": "room behind the flange",
+   "at_least": 0.5,
+   "value": 2.0,
+   "unit": "mm"
+  },
+  {
+   "claim": "wall behind the slit is wider than the slit all round",
+   "at_least": 3,
+   "value": 6.15,
+   "unit": "mm"
+  },
+  {
+   "claim": "cap lies over the card on both sides of the road",
+   "at_least": 3,
+   "value": 5.49,
+   "unit": "mm"
+  },
+  {
+   "claim": "lift never goes down on the way up: gentlest slope",
+   "at_least": 0,
+   "value": 0.0,
+   "unit": "degrees"
+  },
+  {
+   "claim": "lift at the top",
+   "at_least": 40,
+   "value": 50.03,
+   "unit": "mm"
+  },
+  {
+   "claim": "flap is held at the foot",
+   "at_least": 20,
+   "value": 44.53,
+   "unit": "mm"
+  },
+  {
+   "claim": "flap is still held when the last bend begins",
+   "at_least": 5,
+   "value": 9.51,
+   "unit": "mm"
+  },
+  {
+   "claim": "flap has left the sleeve at the top",
+   "at_least": 5,
+   "value": 5.5,
+   "unit": "mm"
+  },
+  {
+   "claim": "flap stays away from the road",
+   "at_least": 5,
+   "value": 19.44,
+   "unit": "mm"
+  },
+  {
+   "claim": "tray play, left",
+   "at_least": 1,
+   "value": 1.0,
+   "unit": "mm"
+  },
+  {
+   "claim": "tray play, right",
+   "at_least": 1,
+   "value": 1.0,
+   "unit": "mm"
+  },
+  {
+   "claim": "tray play, front",
+   "at_least": 1,
+   "value": 1.0,
+   "unit": "mm"
+  },
+  {
+   "claim": "tray play, back",
+   "at_least": 1,
+   "value": 1.0,
+   "unit": "mm"
+  },
+  {
+   "claim": "flap has room to slip back behind the front",
+   "at_least": 0.5,
+   "value": 0.9,
+   "unit": "mm"
+  },
+  {
+   "claim": "stem is longer than the two walls and the room between them",
+   "at_least": 0.5,
+   "value": 0.5,
+   "unit": "mm"
+  },
+  {
+   "claim": "narrowest card between two bends",
+   "at_least": 8,
+   "value": 8.2,
+   "unit": "mm"
+  },
+  {
+   "claim": "button rests at the foot, halfway and at the top: 8 degrees less the slope there",
+   "at_least": 0,
+   "value": 5.4,
+   "unit": "degrees"
+  }
+ ],
+ "print_on_the_tray_to_what_the_road_uncovers": {
+  "value": 10.74,
+  "unit": "mm"
+ },
+ "weight": {
+  "sleeve": {
+   "value": 15.71,
+   "unit": "g"
+  },
+  "tray": {
+   "value": 22.34,
+   "unit": "g"
+  },
+  "button": {
+   "value": 0.3,
+   "unit": "g"
+  },
+  "lifted_by_the_finger": {
+   "value": 0.77,
+   "unit": "N",
+   "note": "tea, 6 g for the pouch, tray and button; straight up, before friction"
+  }
+ },
+ "binding": {
+  "value": 0.24,
+  "unit": "share",
+  "note": "2 x friction 0.4 x lever / engaged length at the top; a drawer jams at 1"
+ },
+ "light_in_the_empty_foot": {
+  "halfway": {
+   "value": 12.6,
+   "unit": "% of white outside",
+   "note": "an estimate"
+  },
+  "top": {
+   "value": 19.89,
+   "unit": "% of white outside",
+   "note": "an estimate"
+  }
+ },
+ "sheet": {
+  "width": {
+   "value": 295.5,
+   "unit": "mm"
+  },
+  "height": {
+   "value": 475.7,
+   "unit": "mm"
+  },
+  "boxes_on_500_x_700": {
+   "value": 2,
+   "unit": "boxes",
+   "note": "with 3.5 mm bleed all round and 12 mm for the grippers"
+  },
+  "board_used": {
+   "value": 72.74,
+   "unit": "% of the bounding size"
+  }
+ }
+}

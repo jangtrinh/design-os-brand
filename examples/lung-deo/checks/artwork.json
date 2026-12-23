@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "94ebff940ef71d0624f9cb3d24506de09f58a63ef7a9cfd016642fc7e7351df0",
+  "sections_sha256": "dc6130676abaf3ccb5fa184a3d0e9d09c7608aa9bef1839706a19bc625402f3e",
   "files": [
     {
       "path": "mark/master.svg",
@@ -27,6 +27,18 @@
     {
       "path": "box/artwork.svg",
       "sha256": "a21edcc724b93aff7105d5e2e4f79c30a5fab884ed4be7e7c4edcd5f0b0a6844"
+    },
+    {
+      "path": "climb/dieline.svg",
+      "sha256": "714cec2cbd74bb48d837e6342433082a9104338b383ebbbed828a3f4df8a61dd"
+    },
+    {
+      "path": "climb/artwork.svg",
+      "sha256": "35865762a2c52bd05a54e8b46e7e0e060d822d1e6124ee5d9ef8f5655a7dd40c"
+    },
+    {
+      "path": "climb/poses.json",
+      "sha256": "5116e6a713afd8d7966281fcfe7d9d31887730167414fa2ae65081a601426b47"
     }
   ],
   "result": {
@@ -50,6 +62,26 @@
         },
         "bleed_mm": 3.175,
         "mark_width_mm": 62.00007174000001
+      },
+      {
+        "surface": "climb-box",
+        "panels": [
+          "back",
+          "cap-1",
+          "floor",
+          "front",
+          "left",
+          "lid",
+          "right"
+        ],
+        "closest": {
+          "text_pt": 8.5,
+          "text_limit_pt": 8.0,
+          "contrast": 9.02,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 3.175,
+        "mark_width_mm": 58.00007862000001
       }
     ],
     "findings": []
