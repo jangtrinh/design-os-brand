@@ -1,0 +1,38 @@
+# Picture studio
+
+One table in morning sun, for every brand. A pack is folded from its own dieline and wears the artwork file that goes to the printer.
+Nothing is painted on by hand, so a picture cannot promise what the print file does not hold. It is still a computer picture: say so when you
+show it, and say that nothing was made in card.
+
+It needs Blender 5.2 and `rsvg-convert`. The checks and the print files do not need it.
+
+```bash
+python studio/export.py BRAND SCENE.json OUT
+```
+
+```bash
+blender -b --factory-startup --python-exit-code 1 --python studio/stage.py -- OUT/ready.json picture.png 192
+```
+
+The first command stops when a pack does not close or has no artwork. The last number is the sample count; 96 is enough to judge a layout.
+
+## A scene
+
+Sizes are millimetres, angles are degrees.
+
+| Key | Holds |
+| --- | --- |
+| `size` | Width and height of the picture in pixels |
+| `table`, `reach` | A colour role or `#rrggbb`, and how far the table goes |
+| `camera` | `look` at a point, `turn` round it, `tilt` down on it, `away`, `lens`, and `sharp` as an f-stop |
+| `sun`, `sun_high`, `sun_soft`, `light`, `sky` | Where the sun stands, how soft it is, how strong it and the sky are. Leave them out to match the other pictures |
+| `items` | What stands on the table |
+
+An item is one of two things:
+
+- `pack`: a positions file, as the surface field `poses` names it, with `pose`, `at`, `turn` and `look` (`rough`, `coat`, `grain`).
+- `label`: a surface id, with `maker`: a Python file of the brand that builds the object. It defines `make(item, plan)` and finds `stage.py` as `studio`
+  and the shapes of `objects.py` there: turned glass, a label round a jar, grains, a strip, wood, cord.
+
+Keep one light, one lens and one table for a whole range. Paper white should read near `#f3f1ec` and a brand colour in the sun near its own value;
+measure a pixel before changing the light.

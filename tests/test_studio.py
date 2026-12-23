@@ -1,0 +1,56 @@
+"""What the picture studio is given: the same folded pack and the same artwork file as the checks and the printer."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from design_os_brand import record as rec
+from test_poses import DEEP, HIGH, SHUT, WIDE, put
+
+ROOT = Path(__file__).parents[1]
+spec = importlib.util.spec_from_file_location("studio_export", ROOT / "studio/export.py")
+export = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(export)
+
+
+def scene(brand, poses=(SHUT,), **item):
+    (brand / "box/poses.json").write_text(json.dumps({"poses": list(poses)}), encoding="utf-8")
+    (brand / "scene.json").write_text(json.dumps({"size": [10, 10], "items": [{"pack": "box/poses.json", **item}]}), encoding="utf-8")
+    export.main(brand, brand / "scene.json", brand / "out")
+    return json.loads((brand / "out/ready.json").read_text(encoding="utf-8"))
+
+
+def test_the_pack_and_its_artwork_reach_the_table_at_true_size(brand):
+    put(brand)
+    ready = scene(brand)
+    panels = {p["name"]: p for p in ready["items"][0]["folded"][0]["panels"]}
+    spots = [[round(v, 3) for v in c["space"]] for p in panels.values() for c in p["rings"][0]]
+    assert [max(s[i] for s in spots) for i in range(3)] == [WIDE, DEEP, HIGH]
+    assert len(panels["front"]["rings"]) == 2, "the window is an opening"
+    art = ready["art"]["sleeve"]
+    assert Path(art["file"]).stat().st_size > 0 and art["page"][3] == HIGH
+
+
+def test_both_sides_of_a_fold_share_their_corners(brand):
+    put(brand)
+    front, right = (next(p for p in scene(brand)["items"][0]["folded"][0]["panels"] if p["name"] == n) for n in ("front", "right"))
+    on = [{tuple(round(v, 3) for v in c["space"]) for c in p["rings"][0] if c["fold"]} for p in (front, right)]
+    assert on[0] & on[1] == {(WIDE, 0, 0), (WIDE, 0, HIGH)}
+
+
+def test_a_pack_that_does_not_close_is_not_photographed(brand):
+    put(brand, back=36)
+    with pytest.raises(SystemExit, match="does not close"):
+        scene(brand)
+
+
+def test_a_position_nobody_wrote_and_a_surface_without_artwork_say_so(brand):
+    put(brand)
+    with pytest.raises(SystemExit, match="it has shut"):
+        scene(brand, pose="open")
+    data = rec.load(brand)
+    del data["surfaces"][0]["artwork"]
+    rec.save(brand, data)
+    with pytest.raises(SystemExit, match="no artwork file yet"):
+        scene(brand)

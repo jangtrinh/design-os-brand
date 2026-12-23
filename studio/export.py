@@ -53,7 +53,10 @@ def panels(box, placed, hide=()):
 
 def picture(folder, data, ident, out):
     """The artwork file as pixels, and the size of its page in mm."""
-    source = rec.inside(folder, compose.find_surface(data, ident)["artwork"])
+    surface = compose.find_surface(data, ident)
+    if not surface.get("artwork"):
+        raise SystemExit(f"{ident}: it has no artwork file yet, so there is nothing to photograph; compose it first")
+    source = rec.inside(folder, surface["artwork"])
     text = source.read_text(encoding="utf-8")
     page = [float(v) for v in text.split('viewBox="')[1].split('"')[0].split()]
     file = out / f"{ident}.png"
@@ -69,7 +72,9 @@ def main(brand, scene, out):
     for item in plan["items"]:
         if "pack" in item:
             file = json.loads((brand / item["pack"]).read_text(encoding="utf-8"))["poses"]
-            pose = next(p for p in file if p.get("name") == item["pose"]) if "pose" in item else file[0]
+            pose = next((p for p in file if p.get("name") == item["pose"]), None) if "pose" in item else file[0]
+            if pose is None:
+                raise SystemExit(f"{item['pack']}: no position is called {item['pose']!r}; it has {', '.join(p.get('name', '?') for p in file)}")
             found = stage.findings(pose)
             if found:
                 raise SystemExit(f"{item['pack']}: the pack does not close: {found[0]}")
