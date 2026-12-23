@@ -3,7 +3,7 @@ id: "smallest-part-several-inks-adhesive-label-flexo"
 title: "Thinnest part in several inks, adhesive label, flexo"
 object_type: "limit"
 status: "active"
-value: "0.5292"
+value: "0.5291"
 unit: "mm"
 compare: "at-least"
 basis: "printer-practice"
@@ -17,3 +17,4 @@ link_types:
 
 ## Notes
 
+Decision: this limit applies only when the brand record names flexo as the printing process.

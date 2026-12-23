@@ -129,13 +129,14 @@ A box is printed flat, cut, folded and glued. Each step moves by a millimetre or
 <!-- ease:claim id=label-margin-amherst -->
 - Multi-Color asks for text and graphics to stay 1.8 mm away from the cut edge of a label.
 <!-- ease:claim id=label-margin-mcc -->
+Observed: the Multi-Color capture is a two-column page. The line that holds 1.8 mm also holds words of the other column, so the quote on file is the opening of the same left-column sentence, and a person can read the number on capture line 64.
 - Flyeralarm asks for a safety distance of 4 mm on its foil stickers, more than twice what label printers ask. Decision: the tool uses the label printers' number, and a sticker shop's own number goes in the brand record.
 <!-- ease:claim id=sticker-margin-flyeralarm -->
 
 ### Glue
 Glue areas defined on the dieline are kept free of ink and coating, and graphics stay outside them.
 <!-- ease:claim id=glue-area-free-of-print -->
-Ink is still bled onto glue flap edges: printers ask for bleed on glue flaps, from 0.125 inch (3.2 mm) to 0.25 inch. Decision: a background runs onto the glue flap by that distance, enough to hide a small shift, and stops there. The rest of the flap stays bare for the glue. Ask the printer where the glue starts; if it starts closer to the fold, their number wins.
+Ink is still bled onto glue flap edges: printers ask for bleed on glue flaps, from 0.125 inch (3.2 mm) to 0.25 inch. Decision: a background runs onto the glue flap by that distance, enough to hide a small shift, and stops there. The rest of the flap stays bare for the glue. Ask the printer where the glue starts; if it starts closer to the fold, their number wins. Decision: the tool uses this number both ways: ink must run that far onto the flap, and any ink beyond it is a finding.
 <!-- ease:claim id=glue-area-bleed-onto-flap -->
 
 ### The file

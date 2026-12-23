@@ -17,6 +17,8 @@ def pick(name, material="any", surface=None):
     for own in (surface or {}).get("printer_limits", []):
         if own["limit"] == name:
             return {"id": name, "value": own["value"], "basis": "printer", "evidence": own["evidence"]}
+    if surface and material != "screen" and "process" not in surface:
+        raise LimitError(f"surface {surface.get('id', '?')} does not say how it is printed; offset and flexo have different limits, so add its process")
     process, known = (surface or {}).get("process", "any"), table()
     names = (f"{name}-{material}-{process}", f"{name}-{process}", f"{name}-{material}", name)
     rows = [known[n] for n in names if n in known]

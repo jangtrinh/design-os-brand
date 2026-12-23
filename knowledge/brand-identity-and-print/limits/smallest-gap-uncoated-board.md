@@ -12,8 +12,6 @@ link_types:
   - link_type: "limit-from"
     target_id: "carton-line-reversed-gpi"
   - link_type: "limit-from"
-    target_id: "fta-rule-folding-carton"
-  - link_type: "limit-from"
     target_id: "min-line-reversed-quad"
 ---
 

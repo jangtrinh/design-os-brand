@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Observed: the only source found for this number is a flexo guide. It is used for every printing process because no other was found.

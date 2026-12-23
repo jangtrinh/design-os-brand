@@ -177,6 +177,8 @@ The GWG 2015 packaging offset variant has two minimum text size warning threshol
 - Multi-Color asks for label text of at least 3 pt positive, 4 pt reversed and 6 pt when built from several inks.
 <!-- ease:claim id=min-text-label-mcc -->
 
+Decision: for every process the tool uses the Amherst figures for flexo or screen labels, which are stricter than its digital ones.
+
 ### Corrugated board
 - EcoEnclose asks for positive strokes of at least 1 pt on flexo shipping boxes.
 <!-- ease:claim id=corrugated-line-positive-ecoenclose -->
@@ -193,12 +195,14 @@ The GWG 2015 packaging offset variant has two minimum text size warning threshol
 
 Decision: text built from several inks has no safe size on corrugated board, because two inks can move a quarter inch apart. The tool asks for one ink instead.
 
-### Flexo on cartons and labels
+### Flexo on cartons, labels and boxes
 The GWG 2015 packaging flexo variant has two minimum line width warning thresholds, A=0.3 and B=1.5 (points).
 <!-- ease:claim id=min-line-gwg-flexo -->
 The GWG 2015 packaging flexo variant has two minimum text size warning thresholds, A=5.0 and B=14.0 (points).
 <!-- ease:claim id=min-text-gwg-flexo -->
-Decision: these stricter numbers apply only when the record says the press is flexo. Offset keeps its own.
+Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels) and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, digital and unnamed processes do not get them.
+
+Decision: a limit whose name ends in -flexo or -gravure applies only when the brand record names that process. With no process named, the tool stops and asks for it.
 
 ### Foil and raised finishes
 - Flyeralarm asks for a gap of at least 1 pt (0.35 mm) between hot-foil elements, with lines of at least 1 pt.
@@ -209,6 +213,8 @@ Decision: these stricter numbers apply only when the record says the press is fl
 <!-- ease:claim id=foil-negative-flyeralarm -->
 - Topac asks for recessed (knocked-out) foil elements of at least 0.7 mm, twice the Flyeralarm figure, and lines of at least 0.3 mm.
 <!-- ease:claim id=foil-negative-topac -->
+
+Decision: the tool does not check foil. A person checks it against these numbers: gaps and lines of at least 1 pt (0.35 mm) from Flyeralarm, knocked-out elements of at least 0.7 mm and lines of at least 0.3 mm from Topac, and 0.5 to 1 mm spacing around small details from Scodix.
 
 ### Keeping two inks together
 When trapping two colours, spread the lighter colour under the dominant one.
@@ -221,7 +227,7 @@ A contract proof must register any two colours within 0.05 mm.
 <!-- ease:claim id=registration-proof-fogra -->
 
 ### What the tool does with this
-Decision: for each material and printing process it takes the strictest number a carton, label or box printer publishes for that process, and says where it came from. A printer's own number in the brand record replaces it. Inches and points are converted without rounding, so art drawn to exactly 1/8 inch passes.
+Decision: for each material it takes the strictest number among the sources its limit rests on, adds the flexo or gravure figure only when the record names that process, and says where the number came from. A flexo-only source is used for every process only where no other source was found, which is the case for parts and gaps built from several inks on corrugated board. A printer's own number in the brand record replaces it. Inches convert exactly. A point value is cut down to four decimals of a millimetre (1 pt is taken as 0.3527 mm), so art drawn to the exact size passes.
 
 ## Failure Modes (Mandatory)
 - The flexo association's tables are guidelines, not standards: smallest type and rule widths depend on the press, so the printer's own press test replaces them.

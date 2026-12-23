@@ -12,7 +12,7 @@ evidence:
     run: "brand-identity-and-print-261223"
     source: "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"
     evidence_uri: "_evidence/brand-identity-and-print-261223/sources/c-decree-37-2026-goods-labels.txt"
-    quote: "thì hạn sử dụng được phép ghi là\nCÔNG BÁO/Số 93/Ngày 09-02-2026 41\nkhoảng thời gian kể từ ngày sản xuất"
+    quote: "thì hạn sử dụng được phép ghi là\nCÔNG BÁO/Số 93/Ngày 09-02-2026 41\nkhoảng thời gian kể từ ngày sản xuất và ngược lại nếu nhãn hàng hóa đã ghi\nhạn sử dụng thì ngày sản xuất được phép ghi là khoảng thời gian trước hạn\nsử dụng."
 link_types:
   - link_type: "supported-by"
     target_id: "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"

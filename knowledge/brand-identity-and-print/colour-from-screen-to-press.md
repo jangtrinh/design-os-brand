@@ -113,7 +113,7 @@ A screen colour has no fixed ink mix. The mix depends on the press, the paper an
 
 ## Core Knowledge Content
 ### Choose the press profile
-- FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) the condition for wood-free uncoated white paper with optical brighteners, both for ISO 12647-2:2013 offset.
+- FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) the condition for wood-free uncoated white paper with optical brighteners, both for ISO 12647-2:2013 offset. Metered quality control of proof and production printing for these conditions needs a device with measurement mode M1 (D50 with UV content). Process control of production printing does not require existing M0 devices to be replaced.
 <!-- ease:claim id=print-condition-fogra51-52-current -->
 - ECI lists ISO Coated v2 (the FOGRA39 profile) under old versions, to be used only for processing older files.
 <!-- ease:claim id=print-condition-fogra39-replaced -->
@@ -145,6 +145,7 @@ Sharma publishes a plain-text file of CIELAB pairs with expected CIEDE2000 value
 <!-- ease:claim id=tac-gwg-packaging-offset -->
 - The GWG 2015 packaging gravure variant warns when CMYK coverage averaged over a 15 mm square exceeds 310 percent.
 <!-- ease:claim id=tac-gwg-packaging-gravure -->
+Decision: the 310 percent limit applies only when the record names gravure as the process. The same holds for every limit whose name ends in -flexo or -gravure.
 - Graphic Packaging International limits total ink on its cartons to 280 percent, to 200 percent for heatset offset and to 250 percent on Maravac board.
 <!-- ease:claim id=tac-gpi-cartons -->
 - Quad limits total ink to 300 percent on coated and 260 percent on uncoated packaging stock, below the 300 percent of the uncoated reference profile.

@@ -12,7 +12,7 @@ evidence:
     run: "brand-identity-and-print-261223"
     source: "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"
     evidence_uri: "_evidence/brand-identity-and-print-261223/sources/c-decree-37-2026-goods-labels.txt"
-    quote: "4. Các nội dung sau được phép ghi bằng các ngôn ngữ khác có gốc chữ\ncái La tinh:"
+    quote: "4. Các nội dung sau được phép ghi bằng các ngôn ngữ khác có gốc chữ\ncái La tinh:\na) Tên quốc tế hoặc tên khoa học trong trường hợp không có tên tiếng Việt;\nb) Tên quốc tế hoặc tên khoa học kèm công thức hóa học, công thức cấu\ntạo của hóa chất, dược chất, tá dược, thành phần của thuốc;\nc) Tên quốc tế hoặc tên khoa học của thành phần, thành phần định lượng\ncủa hàng hóa trong trường hợp không dịch được ra tiếng Việt hoặc dịch được\nra tiếng Việt nhưng không có nghĩa;\nd) Tên và địa chỉ doanh nghiệp nước ngoài;"
 link_types:
   - link_type: "supported-by"
     target_id: "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"

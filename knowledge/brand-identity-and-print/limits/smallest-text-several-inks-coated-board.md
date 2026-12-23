@@ -13,8 +13,6 @@ link_types:
     target_id: "min-text-gwg-offset"
   - link_type: "limit-from"
     target_id: "gwg-white-or-several-inks"
-  - link_type: "limit-from"
-    target_id: "fta-type-folding-carton"
 ---
 
 ## Notes

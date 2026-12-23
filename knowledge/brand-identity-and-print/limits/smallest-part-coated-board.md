@@ -11,8 +11,6 @@ applies_to: "coated-board"
 link_types:
   - link_type: "limit-from"
     target_id: "carton-line-positive-gpi"
-  - link_type: "limit-from"
-    target_id: "fta-rule-folding-carton"
 ---
 
 ## Notes

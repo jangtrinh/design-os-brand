@@ -45,19 +45,32 @@ def test_a_number_that_nobody_published_stops_the_check():
 def test_no_safe_size_for_text_in_several_inks_on_corrugated_board():
     with pytest.raises(limits.LimitError):
         limits.pick("smallest-text-several-inks", "corrugated-board")
-    assert limits.pick("smallest-text-white", "corrugated-board")["value"] == 14
+    assert limits.pick("smallest-text-white", "corrugated-board", {"process": "offset"})["value"] == 8
+    assert limits.pick("smallest-text-white", "corrugated-board", {"process": "flexo"})["value"] == 14
 
 
-@pytest.mark.parametrize("name, offset, flexo", [("smallest-text-several-inks", 8, 14), ("smallest-gap", 0.2286, 0.5292),
-                                                 ("smallest-part-several-inks", 0.3528, 0.5292)])
-def test_flexo_asks_for_more_than_offset(name, offset, flexo):
-    assert limits.pick(name, "coated-board", {"process": "offset"})["value"] == offset
-    assert limits.pick(name, "coated-board", {"process": "flexo"})["value"] == flexo
+@pytest.mark.parametrize("name, material, offset, flexo", [
+    ("smallest-text-several-inks", "coated-board", 8, 14), ("smallest-gap", "coated-board", 0.2286, 0.5291),
+    ("smallest-part-several-inks", "coated-board", 0.3527, 0.5291), ("smallest-text", "coated-board", 4, 6),
+    ("smallest-text", "adhesive-label", 3, 6), ("smallest-part", "corrugated-board", 0.1763, 0.3527),
+    ("smallest-gap", "corrugated-board", 0.2645, 1.5875), ("smallest-text", "corrugated-board", 6, 12)])
+def test_flexo_asks_for_more_than_offset(name, material, offset, flexo):
+    assert limits.pick(name, material, {"process": "offset"})["value"] == offset
+    assert limits.pick(name, material, {"process": "flexo"})["value"] == flexo
+
+
+@pytest.mark.parametrize("name, material, points", [
+    ("smallest-part-several-inks", "coated-board", 1), ("smallest-gap-several-inks", "coated-board", 1.5),
+    ("smallest-part", "adhesive-label", 0.5), ("smallest-gap", "adhesive-label", 0.75)])
+def test_exact_points_pass(name, material, points):
+    """Art drawn to the exact point size must not fail because the limit was rounded up."""
+    assert 0 <= points * 25.4 / 72 - limits.pick(name, material)["value"] < 0.0001
 
 
 def test_the_strictest_number_wins_when_less_is_stricter():
     assert limits.pick("total-ink", "coated-board", {"process": "gravure"})["value"] == 280
     assert limits.pick("total-ink", "corrugated-board", {"process": "gravure"})["value"] == 310
+    assert limits.pick("total-ink", "corrugated-board")["value"] == 320
 
 
 def test_exact_inches_pass():
@@ -75,3 +88,10 @@ def test_the_code_holds_no_limit_of_its_own():
     for path in (ROOT / "src/design_os_brand").glob("*.py"):
         for name in re.findall(r'(?:limit|limits\.pick)\("([a-z-]+)"', path.read_text(encoding="utf-8")):
             assert any(k == name or k.startswith(name + "-") for k in known), f"{path.name}: {name}"
+
+
+def test_a_printed_surface_without_a_process_stops_the_check():
+    with pytest.raises(limits.LimitError, match="does not say how it is printed"):
+        limits.pick("smallest-gap", "coated-board", {"id": "box", "material": "coated-board"})
+    own = {"id": "box", "printer_limits": [{"limit": "smallest-gap", "value": 0.4, "evidence": "printer's sheet"}]}
+    assert limits.pick("smallest-gap", "coated-board", own)["value"] == 0.4

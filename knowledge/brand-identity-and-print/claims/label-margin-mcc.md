@@ -12,7 +12,7 @@ evidence:
     run: "brand-identity-and-print-261223"
     source: "www-mcclabel-com-wp-content-uploads-2023-06-mcc-artwork"
     evidence_uri: "_evidence/brand-identity-and-print-261223/sources/b-mcc-artwork.txt"
-    quote: "elements 1.8mm away from the custom"
+    quote: "Please keep all text and graphic"
 link_types:
   - link_type: "supported-by"
     target_id: "www-mcclabel-com-wp-content-uploads-2023-06-mcc-artwork"

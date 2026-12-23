@@ -3,7 +3,7 @@ id: "vn-self-declaration-15-2018"
 title: "Processed prepackaged food must be self-declared by the producer or trader under Decree 15"
 object_type: "claim"
 status: "active"
-statement: "Processed prepackaged food must be self-declared by the producer or trader under Decree 15/2018, which stays in force while its replacement is suspended. Goods only for export or in-house use are exempt."
+statement: "Processed prepackaged food must be self-declared by the producer or trader under Decree 15/2018, which stays in force while its replacement is suspended. Goods only for export, or for internal production and not sold on the domestic market, are exempt."
 claim_type: "FACT"
 confidence: "HIGH"
 atom_ids: ["c-157", "c-158", "r-222"]
@@ -34,7 +34,7 @@ link_types:
 
 ## Statement
 
-Processed prepackaged food must be self-declared by the producer or trader under Decree 15/2018, which stays in force while its replacement is suspended. Goods only for export or in-house use are exempt.
+Processed prepackaged food must be self-declared by the producer or trader under Decree 15/2018, which stays in force while its replacement is suspended. Goods only for export, or for internal production and not sold on the domestic market, are exempt.
 
 ## Evidence
 

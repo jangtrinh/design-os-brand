@@ -144,9 +144,9 @@ The label is part of the design from the first sketch, because the required text
 <!-- ease:claim id=vn-food-group-contents -->
 - Annex I requires drinks other than wine and spirits to show quantity, manufacture date, expiry date, ingredients or measured ingredients, warnings, and use and storage instructions.
 <!-- ease:claim id=vn-beverage-group-contents -->
-- Processed prepackaged food must be self-declared by the producer or trader under Decree 15/2018, which stays in force while its replacement is suspended. Goods only for export or in-house use are exempt.
+- Processed prepackaged food must be self-declared by the producer or trader under Decree 15/2018, which stays in force while its replacement is suspended. Goods only for export, or for internal production and not sold on the domestic market, are exempt.
 <!-- ease:claim id=vn-self-declaration-15-2018 -->
-- Health supplements, medical and special-diet food, and food for children up to 36 months must be registered instead of self-declared.
+- Health supplements, medical and special-diet food, and nutritional products for children up to 36 months must be registered instead of self-declared.
 <!-- ease:claim id=vn-registration-instead -->
 
 ### How it must look
@@ -156,7 +156,7 @@ The label is part of the design from the first sketch, because the required text
 <!-- ease:claim id=vn-position-no-main-panel -->
 - Mandatory contents must be in Vietnamese. On goods made and sold in Vietnam, text in another language must not be larger than the Vietnamese text.
 <!-- ease:claim id=vn-language-vietnamese -->
-- Imported goods keep their original label and need an extra label with the mandatory contents in Vietnamese.
+- Imported goods whose original label does not show all mandatory contents in Vietnamese keep that label and need an extra label with those contents in Vietnamese.
 <!-- ease:claim id=vn-language-imported -->
 - A short list may stay in another Latin-script language, such as a scientific name with no Vietnamese form, and the name and address of a foreign company.
 <!-- ease:claim id=vn-language-latin-exceptions -->
