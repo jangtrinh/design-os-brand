@@ -5,11 +5,10 @@ from shapely.affinity import affine_transform
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from design_os_brand import dieline, limits, record as rec, svg, typeface
+from design_os_brand import dieline, fineprint, label, limits, record as rec, svg, typeface
 from design_os_brand.compose import hex_of
 from design_os_brand.mark import visible_by_colour
 
-PT = 72 / 25.4
 SLACK = 0.02
 SAME = 0.004
 
@@ -19,6 +18,7 @@ class Art:
     box: object
     drawing: object
     background: object
+    grounds: list
     content: dict
     loose: list
 
@@ -31,12 +31,12 @@ def load(folder, surface):
     for shape in drawing.shapes:
         top = shape.groups[0] if shape.groups else ""
         if top == "background":
-            background.append(shape.area)
+            background.append(shape)
         elif top.removeprefix("panel-") in box.panels and top.startswith("panel-"):
             content.setdefault(top.removeprefix("panel-"), []).append(shape)
         else:
             loose.append(shape)
-    return Art(box, drawing, unary_union(background) if background else Polygon(), content, loose)
+    return Art(box, drawing, unary_union([s.area for s in background]) if background else Polygon(), background, content, loose)
 
 
 def check(folder):
@@ -62,11 +62,14 @@ def _surface(folder, data, surface):
     known = {hex_of(c["srgb"]) for c in data["colours"]}
     for colour in sorted({s.fill for s in art.drawing.shapes} - known):
         found.append({"kind": "colour", "colour": colour, "advice": "this colour is not in the brand record"})
-    found += _safe(art, limit("safe-from-cut"), limit("safe-from-fold"))
+    found += _safe(art, limit)
     found += _bleed(art, limit("bleed"))
-    found += _glue(art, limit("glue-ink-overlap"))
-    found += _text(folder, data, art, limit("smallest-text"))
+    if "glue" in art.box.panels:
+        found += _glue(art, limit("glue-ink-overlap"))
+    found += _text(folder, data, art)
     marks = _marks(folder, data, art)
+    found += fineprint.check(data, surface, art, marks)
+    found += label.check(folder, data, surface, art)
     row["mark_width_mm"] = min((m["width"] for m in marks), default=None)
     if not marks:
         found.append({"kind": "no-mark", "advice": "no panel carries the mark"})
@@ -79,14 +82,15 @@ def _surface(folder, data, surface):
     return row, found
 
 
-def _safe(art, from_cut, from_fold):
+def _safe(art, limit_of):
     """Content must stay inside its panel and away from its edges. One finding per panel and edge kind."""
     for name, shapes in art.content.items():
         panel, ink = art.box.panels[name], unary_union([s.area for s in shapes])
-        for edge, lines, limit in (("cut", art.box.cuts, from_cut), ("fold", art.box.folds, from_fold)):
+        for edge, lines in (("cut", art.box.cuts), ("fold", art.box.folds)):
             own = panel.boundary.intersection(lines.buffer(SLACK))
             if own.is_empty:
                 continue
+            limit = limit_of(f"safe-from-{edge}")
             crossing = ink.difference(panel).intersection(own.buffer(limit + 200, cap_style="flat"))
             gap = ink.distance(own)
             if not ink.within(panel.buffer(SLACK)) and gap < SLACK:
@@ -103,7 +107,7 @@ def _solid(area):
 
 
 def _bleed(art, bleed):
-    """Wherever the background touches a panel, it must also cover the strip outside that panel's cut edges."""
+    """Where the background covers a panel, it must also run past that panel's cut edges."""
     for name, panel in art.box.panels.items():
         inside = _solid(art.background.intersection(panel))
         if name == "glue" or inside.area < 0.5 * panel.area:
@@ -124,9 +128,17 @@ def _glue(art, onto):
     if over.area > SLACK:
         yield {"kind": "glue", "panel": "glue", "measured_mm2": round(over.area, 1), "limit_mm": onto,
                "advice": "keep ink off the glue flap, or the box will not hold"}
+    for name, panel in art.box.panels.items():
+        seam = panel.intersection(glue)
+        if name == "glue" or seam.length < 1 or not _solid(art.background.intersection(panel)).buffer(SLACK).covers(seam):
+            continue
+        short = seam.buffer(onto, cap_style="flat").intersection(glue).difference(art.background.buffer(SLACK))
+        if short.area > SLACK * seam.length:
+            yield {"kind": "glue-seam", "panel": name, "limit_mm": onto,
+                   "advice": f"the background must run {onto:g} mm onto the glue flap, or a white line shows at the seam"}
 
 
-def _text(folder, data, art, smallest):
+def _text(folder, data, art):
     fonts = {f["role"]: f["file"] for f in data["type"]}
     for name, shapes in art.content.items():
         for shape in shapes:
@@ -140,9 +152,6 @@ def _text(folder, data, art, smallest):
             if abs(right - left - wide) > SLACK or abs(bottom - top - high) > SLACK:
                 yield {"kind": "text-changed", "panel": name, "text": note["text"],
                        "advice": "the outlines do not match these words; compose the artwork again"}
-            elif size * PT < smallest:
-                yield {"kind": "text-size", "panel": name, "text": note["text"], "measured_pt": round(size * PT, 2),
-                       "limit_pt": smallest, "advice": "too small to print clearly on this material"}
 
 
 def _normal(colours):
@@ -164,5 +173,5 @@ def _marks(folder, data, art):
             drawn, width = _normal(visible_by_colour(group))
             same = len(drawn) == len(master) and all(
                 min(one.symmetric_difference(other).area / one.area for other in drawn) < SAME for one in master)
-            found.append({"panel": name, "width": width, "same": same})
+            found.append({"panel": name, "width": width, "same": same, "shapes": group})
     return found

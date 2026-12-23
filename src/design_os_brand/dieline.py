@@ -11,7 +11,10 @@ from shapely import set_precision
 from shapely.geometry import LineString
 from shapely.ops import polygonize, unary_union
 
-STYLES = ("tuck-box", "tuck-123-bottom", "crash-lock-box")
+BOXES = ("tuck-box", "tuck-123-bottom", "crash-lock-box")
+FLAT = "flat-label"
+STYLES = (*BOXES, FLAT)
+MARGIN = 10
 BODY = ("left", "front", "right", "back")
 GRID = 0.01
 # Origami adds a small allowance for the thickness of the board, so a panel is a little wider than the box.
@@ -46,9 +49,10 @@ def generator():
 
 
 def generate(style, size):
-    """Return the dieline SVG for one box."""
-    if style not in STYLES:
-        raise DielineError(f"panel names for {style} are not known yet; use one of {', '.join(STYLES)}")
+    """Return the dieline SVG for one box or one flat label."""
+    _known(style, size)
+    if style == FLAT:
+        return _flat(size["width"], size["height"])
     tool = generator()
     if not tool:
         raise DielineError("design-os-origami was not found; install it or set DESIGN_OS_ORIGAMI to its folder")
@@ -61,6 +65,22 @@ def generate(style, size):
         if done.returncode or len(made) != 1:
             raise DielineError(f"origami did not make one dieline: {(done.stderr or done.stdout).strip()[-300:]}")
         return made[0].read_text(encoding="utf-8")
+
+
+def _known(style, size):
+    if style not in STYLES:
+        raise DielineError(f"panel names for {style} are not known yet; use one of {', '.join(STYLES)}")
+    if style in BOXES and "depth" not in size:
+        raise DielineError(f"{style} needs a depth in size_mm")
+
+
+def _flat(width, height):
+    left, top, right, bottom = MARGIN, MARGIN, MARGIN + width, MARGIN + height
+    corners = [(left, top), (right, top), (right, bottom), (left, bottom), (left, top)]
+    lines = "".join(f'<line x1="{a:g}" y1="{b:g}" x2="{c:g}" y2="{d:g}"/>' for (a, b), (c, d) in zip(corners, corners[1:]))
+    page = f"{width + 2 * MARGIN:g} {height + 2 * MARGIN:g}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {page}" fill="none" stroke="#000000" stroke-width="0.2">'
+            f'<g id="CUT">{lines}</g></svg>\n')
 
 
 def _lines(root, group):
@@ -76,12 +96,11 @@ def _lines(root, group):
 
 
 def read(path, style, size):
-    if style not in STYLES:
-        raise DielineError(f"panel names for {style} are not known yet; use one of {', '.join(STYLES)}")
+    _known(style, size)
     root = ElementTree.fromstring(Path(path).read_text(encoding="utf-8"))
     cuts, folds, glue = (_lines(root, name) for name in ("CUT", "CREASE", "GLUE"))
     faces = list(polygonize(unary_union([cuts, folds])))
-    panels = _name(faces, glue, size)
+    panels = _label(faces, size) if style == FLAT else _name(faces, glue, size)
     box = tuple(float(v) for v in root.get("viewBox").split())
     return Dieline(box, panels, unary_union(faces), cuts, folds)
 
@@ -93,6 +112,12 @@ def _size(face):
 
 def _near(value, wanted):
     return -0.1 <= value - wanted <= ALLOWANCE_MM
+
+
+def _label(faces, size):
+    if len(faces) != 1 or [round(v, 1) for v in _size(faces[0])] != [round(size["width"], 1), round(size["height"], 1)]:
+        raise DielineError("the label in the file does not match the size in the record")
+    return {"front": faces[0]}
 
 
 def _name(faces, glue, size):

@@ -89,6 +89,19 @@ class Press:
         return level / 255 * 100, a - 128, b - 128
 
 
+def inks(data, surface):
+    """How many inks print each colour on this surface. None when nobody can know yet."""
+    known = profiles.by_hash(surface["press"]["profile_sha256"]) if "press" in surface else None
+    press = Press(known["path"]) if known else None
+
+    def count(colour):
+        if "spot" in colour:
+            return 1
+        mix = colour.get("cmyk") or (press.ink(colour["srgb"]) if press else None)
+        return None if mix is None else sum(1 for v in mix if v > 0)
+    return {colour["role"]: count(colour) for colour in data["colours"]}
+
+
 def _measure(colour, press):
     ink = colour.get("cmyk") or press.ink(colour["srgb"])
     printed = press.lab(ink)

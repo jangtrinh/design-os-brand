@@ -10,7 +10,7 @@ FIELDS = {
     "mark": ({"panel", "kind", "x", "y", "width"}, {"recolour"}),
     "drawing": ({"panel", "kind", "x", "y", "width", "file"}, {"recolour"}),
     "text": ({"panel", "kind", "x", "y", "size_mm", "font", "colour", "lines"},
-             {"align", "leading", "spacing", "weight", "label"}),
+             {"align", "leading", "spacing", "weight", "label", "lang"}),
 }
 
 
@@ -33,7 +33,9 @@ def flood_area(box, names, bleed, on_glue):
     """The chosen panels, out past every cut edge by the bleed, and a little way onto the glue flap."""
     chosen = unary_union([box.panels[name] for name in names])
     outside = chosen.buffer(bleed, join_style="mitre").difference(box.blank)
-    onto = chosen.buffer(on_glue, join_style="mitre").intersection(box.panels["glue"]) if "glue" not in names else None
+    onto = None
+    if "glue" in box.panels and "glue" not in names:
+        onto = chosen.buffer(on_glue, join_style="mitre").intersection(box.panels["glue"])
     return unary_union([part for part in (chosen, outside, onto) if part is not None])
 
 
@@ -70,7 +72,7 @@ class _Page:
         for name in flood["panels"]:
             self.panel(name)
         bleed = limits.pick("bleed", self.surface["material"], self.surface)["value"]
-        onto = limits.pick("glue-ink-overlap", self.surface["material"], self.surface)["value"]
+        onto = limits.pick("glue-ink-overlap", self.surface["material"], self.surface)["value"] if "glue" in self.box.panels else 0
         return f'<path d="{path_of(flood_area(self.box, flood["panels"], bleed, onto))}" fill="{self.colour(flood["colour"])}"/>'
 
     def item(self, item):
@@ -108,10 +110,10 @@ class _Page:
                                     item.get("spacing", 0), item.get("weight"))
             place = f'translate({x - line.width * shift:.4f} {y + number * item["size_mm"] * item.get("leading", 1.4):.4f})'
             about = {"text": words, "size-mm": item["size_mm"], "font": item["font"], "spacing": item.get("spacing", 0),
-                     "weight": item.get("weight", "")}
+                     "weight": item.get("weight", ""), "label": item.get("label", ""), "lang": item.get("lang", "vi")}
             notes = " ".join(f"data-{key}={quoteattr(str(value))}" for key, value in about.items())
             parts.append(f'<path d="{line.d}" transform="{place}" fill="{self.colour(item["colour"])}" {notes}/>')
-        return f'<g id="{self.ident("label" if item.get("label") else "text")}">' + "".join(parts) + "</g>"
+        return f'<g id="{self.ident("text")}">' + "".join(parts) + "</g>"
 
 
 def _commands(contours):

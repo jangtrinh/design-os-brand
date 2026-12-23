@@ -162,12 +162,12 @@
             "additionalProperties": false,
             "required": ["generator", "style", "size_mm", "svg"],
             "properties": {
-              "generator": { "const": "design-os-origami" },
+              "generator": { "enum": ["design-os-origami", "design-os-brand"] },
               "style": { "$ref": "#/$defs/id" },
               "size_mm": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["width", "depth", "height"],
+                "required": ["width", "height"],
                 "properties": {
                   "width": { "type": "number", "exclusiveMinimum": 0 },
                   "depth": { "type": "number", "exclusiveMinimum": 0 },
@@ -175,6 +175,19 @@
                 }
               },
               "svg": { "$ref": "#/$defs/path" }
+            }
+          },
+          "label": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["market", "goods", "net_amount", "net_unit", "nutrition"],
+            "properties": {
+              "market": { "const": "VN" },
+              "goods": { "enum": ["food", "drink"] },
+              "net_amount": { "type": "number", "exclusiveMinimum": 0 },
+              "net_unit": { "enum": ["g", "ml"] },
+              "nutrition": { "enum": ["shown", "exempt"] },
+              "nutrition_reason": { "$ref": "#/$defs/text" }
             }
           },
           "layout": { "$ref": "#/$defs/path" },

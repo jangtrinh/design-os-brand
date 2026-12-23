@@ -1,0 +1,104 @@
+"""Check a Vietnamese food or drink label: what must be there, how large, and in which language. Not legal advice."""
+import re
+
+from design_os_brand import limits, record as rec, typeface
+
+CORE = {"product-name": "goods name", "responsible": "name and address of the responsible party", "origin": "origin"}
+GOODS = {"net-quantity": "net quantity", "made-on": "manufacture date", "best-before": "expiry or best-before date",
+         "ingredients": "ingredients", "warnings": "warnings", "storage": "use and storage instructions"}
+FIELDS = {**CORE, **GOODS, "nutrition": "nutrition values"}
+STEPS = ((50, "50"), (200, "200"), (1000, "1000"), (float("inf"), "more"))
+AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b", re.I)
+DATE = re.compile(r"\d{1,4}\s*[./\- ]\s*\d{1,2}\s*[./\- ]\s*\d{1,4}")
+GOOD_DATE = re.compile(r"(0[1-9]|[12]\d|3[01])\s*[./\- ]\s*(0[1-9]|1[0-2])\s*[./\- ]\s*(\d{4}|\d{2})")
+VAGUE = re.compile(r"\b(khoảng|tối thiểu|xấp xỉ|about|minimum|approx\w*)\b", re.I)
+
+
+def check(folder, data, surface, art):
+    facts = surface.get("label")
+    if not facts:
+        return []
+    fonts = {f["role"]: rec.inside(folder, f["file"]) for f in data["type"]}
+    lines = [{**s.data, "panel": panel, "height": _height(fonts[s.data["font"]], s.data)}
+             for panel, shapes in art.content.items() for s in shapes if s.data.get("label")]
+    own = {}
+    for line in lines:
+        if line["lang"] == "vi":
+            own.setdefault(line["label"], []).append(line)
+    found = [*_present(facts, own, lines), *_sizes(own, lines), *_dates(own)]
+    if "net-quantity" in own:
+        found += _quantity(facts, own["net-quantity"], fonts)
+    return found
+
+
+def _height(font, note):
+    """Height of a capital letter in millimetres, so that two different fonts can be compared."""
+    weight = float(note["weight"]) if note["weight"] else None
+    return -typeface.outline(font, "H", float(note["size-mm"]), weight=weight).bounds[1]
+
+
+def _present(facts, own, lines):
+    wanted = {**CORE, **GOODS, **({"nutrition": FIELDS["nutrition"]} if facts["nutrition"] == "shown" else {})}
+    for name in sorted({line["label"] for line in lines} - set(FIELDS)):
+        yield {"kind": "label-unknown", "field": name, "advice": f"use one of {', '.join(FIELDS)}"}
+    for name, words in wanted.items():
+        if name not in own:
+            yield {"kind": "label-missing", "field": name, "advice": f"the {words} must be shown in Vietnamese"}
+    if facts["nutrition"] == "exempt" and not facts.get("nutrition_reason"):
+        yield {"kind": "label-missing", "field": "nutrition", "advice": "say in nutrition_reason why this product is exempt"}
+
+
+def _sizes(own, lines):
+    names = own.get("product-name", [])
+    if names:
+        tallest = max(line["height"] for line in names)
+        for field, rows in own.items():
+            if field != "product-name" and max(r["height"] for r in rows) >= tallest:
+                yield {"kind": "label-name-size", "field": field, "panel": names[0]["panel"],
+                       "advice": "the goods name must be the largest of all required contents"}
+    for line in lines:
+        same = [r["height"] for r in own.get(line["label"], [])]
+        if line["lang"] != "vi" and same and line["height"] > max(same) + 0.005:
+            yield {"kind": "label-language-size", "field": line["label"], "panel": line["panel"],
+                   "advice": "text in another language must not be larger than the Vietnamese text"}
+    small = limits.pick("small-pack-letter-height")["value"]
+    for line in lines:
+        if line["height"] < small - 0.005:
+            yield {"kind": "label-letter-height", "field": line["label"], "panel": line["panel"],
+                   "measured_mm": round(line["height"], 2), "limit_mm": small,
+                   "advice": "below the height that only a small pack may use"}
+
+
+def _dates(own):
+    for field in ("made-on", "best-before"):
+        for line in own.get(field, []):
+            for written in DATE.findall(line["text"]):
+                if not GOOD_DATE.fullmatch(written.strip()):
+                    yield {"kind": "label-date", "field": field, "text": written, "advice": "write day, month, year"}
+
+
+def _quantity(facts, lines, fonts):
+    text = " ".join(line["text"] for line in lines)
+    if VAGUE.search(text):
+        yield {"kind": "label-quantity-words", "text": text, "advice": "a net quantity may not say about or minimum"}
+    written = [(m, line) for line in lines for m in AMOUNT.finditer(line["text"])]
+    right = [(m, line) for m, line in written if _base(m) == (facts["net_amount"], facts["net_unit"])]
+    if not right:
+        yield {"kind": "label-quantity", "text": text,
+               "advice": f"the label must state {facts['net_amount']:g} {facts['net_unit']}, as in the record"}
+        return
+    step = next(name for top, name in STEPS if facts["net_amount"] <= top)
+    least = limits.pick(f"net-quantity-height-{step}")["value"]
+    match, line = right[0]
+    weight = float(line["weight"]) if line["weight"] else None
+    height = min(bounds[3] - bounds[1] for bounds in (
+        typeface.outline(fonts[line["font"]], letter, float(line["size-mm"]), weight=weight).bounds
+        for letter in match.group(0) if letter.isalnum()))
+    if height < least - 0.005:
+        yield {"kind": "label-quantity-height", "panel": line["panel"], "text": match.group(0), "measured_mm": round(height, 2),
+               "limit_mm": least, "advice": "every letter and digit of the net quantity must reach this height"}
+
+
+def _base(match):
+    amount, unit = float(match.group(1).replace(",", ".")), match.group(2).lower()
+    return (amount * 1000, {"kg": "g", "l": "ml"}[unit]) if unit in ("kg", "l") else (amount, unit)
