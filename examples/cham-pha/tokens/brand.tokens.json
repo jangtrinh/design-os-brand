@@ -93,6 +93,15 @@
       "back": {
         "$value": "{colour.paper}"
       }
+    },
+    "paper-on-chilli": {
+      "$description": "For text",
+      "front": {
+        "$value": "{colour.paper}"
+      },
+      "back": {
+        "$value": "{colour.chilli}"
+      }
     }
   },
   "font": {

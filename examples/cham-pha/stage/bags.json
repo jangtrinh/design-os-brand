@@ -1,0 +1,10 @@
+{
+ "size": [2400, 1800],
+ "table": "#f4ece2",
+ "reach": 700,
+ "camera": {"look": [13, 9, 0], "turn": 4, "tilt": 62, "away": 630, "lens": 85, "sharp": 16},
+ "items": [
+  {"label": "pouch", "maker": "stage/bag.py", "geometry": "tui/pouch-geometry.json", "thick": 9, "at": [-42, 6, 0], "turn": 7},
+  {"label": "sachet", "maker": "stage/bag.py", "geometry": "tui/sachet-geometry.json", "thick": 4.5, "at": [76, -28, 0], "turn": -11, "seed": 9}
+ ]
+}

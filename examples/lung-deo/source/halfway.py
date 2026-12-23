@@ -741,7 +741,7 @@ def layout(panels, move, size):
 
 
 def room_around(shapes, panels, wide=MARK_WIDE):
-    """The free ground around each mark, to the nearest edge or other colour, and what the record asks for. The tool does not measure this."""
+    """The free ground around each mark, to the nearest edge or other colour, and what the record asks for."""
     share = json.loads((HERE / "brand.json").read_text(encoding="utf-8"))["mark"]["clear_space"]["share_of_height"]
     tall, (right, low), (x, y) = wide * MARK_SHAPE, MARK_AT["front"], MARK_AT["top"]
     marks = {"low-front": [low_front(right - wide, low), low_front(right, low + tall)], "top": [(-H - x, y), (-H - x - wide, y + tall)]}

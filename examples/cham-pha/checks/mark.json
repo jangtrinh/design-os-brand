@@ -2,7 +2,7 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "738bf5ec57cf73f3a07fc37efe481999c91efc2946678e505a9b79df729f7218",
+  "sections_sha256": "64ecab7a9b2ef7e11e1a6f9886ad65f373039658ecf81314a68af924057e06b0",
   "files": [
     {
       "path": "mark/master.svg",
@@ -40,6 +40,251 @@
               "min-line-gwg-flexo",
               "gwg-white-or-several-inks",
               "min-line-reversed-label-amherst"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "slab24-card",
+        "material": "coated-board",
+        "mark_width_mm": 68,
+        "form": "master",
+        "thinnest_part_mm": 1.19,
+        "narrowest_gap_mm": 0.858,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "slab24-film",
+        "material": "adhesive-label",
+        "mark_width_mm": 30,
+        "form": "master",
+        "thinnest_part_mm": 0.525,
+        "narrowest_gap_mm": 0.378,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "slab36-card",
+        "material": "coated-board",
+        "mark_width_mm": 68,
+        "form": "master",
+        "thinnest_part_mm": 1.19,
+        "narrowest_gap_mm": 0.858,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "slab36-film",
+        "material": "adhesive-label",
+        "mark_width_mm": 30,
+        "form": "master",
+        "thinnest_part_mm": 0.525,
+        "narrowest_gap_mm": 0.378,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "bowl-enamel",
+        "material": "adhesive-label",
+        "mark_width_mm": 36,
+        "form": "master",
+        "thinnest_part_mm": 0.63,
+        "narrowest_gap_mm": 0.454,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "pouch",
+        "material": "adhesive-label",
+        "mark_width_mm": 50,
+        "form": "master",
+        "thinnest_part_mm": 0.875,
+        "narrowest_gap_mm": 0.631,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "sachet",
+        "material": "adhesive-label",
+        "mark_width_mm": 32,
+        "form": "master",
+        "thinnest_part_mm": 0.56,
+        "narrowest_gap_mm": 0.404,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "picks",
+        "material": "adhesive-label",
+        "mark_width_mm": 60,
+        "form": "master",
+        "thinnest_part_mm": 1.05,
+        "narrowest_gap_mm": 0.757,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "tray-transfer",
+        "material": "adhesive-label",
+        "mark_width_mm": 50,
+        "form": "master",
+        "thinnest_part_mm": 0.875,
+        "narrowest_gap_mm": 0.631,
+        "limits": {
+          "part": {
+            "id": "smallest-part-adhesive-label",
+            "value": 0.1,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-adhesive-label",
+            "value": 0.25,
+            "basis": "printer-practice",
+            "evidence": [
+              "min-line-reversed-label-mcc"
             ]
           }
         },

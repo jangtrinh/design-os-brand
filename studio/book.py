@@ -3,12 +3,14 @@
 
     python studio/book.py BRAND OUT.pdf
 
-It reads the brand record and BRAND/board/board.json, the file of the brand page, with four more keys:
+It reads the brand record and BRAND/board/board.json, the file of the brand page, with more keys:
 
     objects   [{"scene": a scene with a kept picture, "name": ..., "line": one sentence, "crop": optional}]
     screens   pictures in the brand folder: the avatar, the cover, then the posts
-    front     the drawing of the first page, written like "pattern"
+    front     the first page: a drawing, written like "pattern", or {"scene": ..., "crop": optional}
     open      what nobody has tested yet, one plain sentence each
+    leave     optional, print files that are not part of this range, such as an older pack: their surface ids
+    white     optional, {"ground": a colour role, "line": ...}: the mark all in white on that colour
 
 A picture that no longer shows the print files stops the book.
 """
@@ -19,18 +21,18 @@ from pathlib import Path
 
 from PIL import Image
 
-from page import LETTERS, Page, hex_of, on_white, rec
-
+import flats
 from board import kept, plan_of
+from page import LETTERS, Page, hex_of, on_white, rec
 
 W, H, SIDE, PHOTO = 2400, 1800, 130, 1500
 WORDS = {
-    "vi": {"who": "Cho ai", "proof": "Bằng chứng", "never": "Không làm", "free": "Khoảng trống quanh logo: {0}% chiều cao của nó",
+    "vi": {"who": "Cho ai", "proof": "Bằng chứng", "never": "Không làm", "seed": "Cảm hứng", "free": "Khoảng trống quanh logo bằng {0}% chiều cao logo",
            "least": "Trên màn hình không nhỏ hơn {0} px chiều ngang", "ratio": "chữ {0} trên {1}, tương phản {2}", "flat": "File in",
-           "draft": "bản nháp", "final": "bản đã duyệt", "none": "chưa có file in", "open": "Còn phải thử", "avoid": "Tránh"},
-    "en": {"who": "For", "proof": "Proof", "never": "Never", "free": "Free space round the mark: {0}% of its height",
+           "draft": "bản nháp", "final": "bản đã duyệt", "none": "chưa có file in", "folded": "gấp xong {0}", "cut": "Nét hồng: cắt.", "fold": "Nét xanh đứt: gấp.", "open": "Còn phải thử", "avoid": "Tránh"},
+    "en": {"who": "For", "proof": "Proof", "never": "Never", "seed": "Where it comes from", "free": "Free space round the mark: {0}% of its height",
            "least": "On a screen no narrower than {0} px", "ratio": "{0} text on {1}, contrast {2}", "flat": "Print files",
-           "draft": "draft", "final": "approved", "none": "no print file yet", "open": "Still to be tested", "avoid": "Avoid"},
+           "draft": "draft", "final": "approved", "none": "no print file yet", "folded": "{0} when folded", "cut": "Pink: cut.", "fold": "Blue dashes: fold.", "open": "Still to be tested", "avoid": "Avoid"},
 }
 
 
@@ -57,8 +59,11 @@ class Book:
 
     def cover(self):
         page, front = self.page(), self.plan["front"]
-        page.part(front["file"], front["crop"], 0, 0, W, 960)
-        page.mark(SIDE, 1090, 1500, 580)
+        if "scene" in front:
+            page.photo(kept(self.brand, front["scene"]), 0, 0, W, 960, front.get("crop"))
+        else:
+            page.part(front["file"], front["crop"], 0, 0, W, 960)
+        page.mark(SIDE - 60, 1060, 1500, 640, shown=False)
 
     def why(self):
         page, base = self.page(), self.data["foundation"]
@@ -76,19 +81,28 @@ class Book:
 
     def mark(self):
         page, mark, words = self.page(), self.data["mark"], self.words
-        _, high = page.mark(SIDE, SIDE, 1300, 900)
-        y = SIDE + high + 80
+        forms, hero = mark.get("forms", []), self.data["taste"]["heroes"][0]
+        x, room = 1560, W - 1560 - SIDE
+        _, high = page.mark(SIDE, SIDE, 1300 if forms else W - 2 * SIDE, 900)
+        y, top = SIDE + high + 80, SIDE if forms else SIDE + high + 70
         page.say(SIDE, y, words["free"].format(f"{mark['clear_space']['share_of_height'] * 100:g}"), 36)
         page.say(SIDE, y + 56, words["least"].format(mark["min_width_px"]), 36)
-        x, room = 1560, W - 1560 - SIDE
-        hero = self.data["taste"]["heroes"][0]
-        page.held(hero["file"], x, SIDE, room, 560)
-        page.tell(x, SIDE + 640, hero["why"], 36, room, 50)
-        forms = mark.get("forms", [])
-        for n, form in enumerate(forms):
-            wide = (W - 2 * SIDE - 80 * (len(forms) - 1)) / len(forms)
-            page.held(form["file"], SIDE + n * (wide + 80), 1220, min(wide, 620), 260)
-            page.tell(SIDE + n * (wide + 80), 1550, form["use"], 32, wide, 46)
+        tall = 520 if forms else H - SIDE - 170 - top
+        page.held(hero["file"], x, top, room, tall)
+        page.say(x, top + tall + 80, words["seed"], 36, page.bold)
+        page.tell(x, top + tall + 136, hero["why"], 36, room, 50)
+        shown = [(form["file"], form["use"], None) for form in forms]
+        if "white" in self.plan:
+            shown.append((mark["master"], self.plan["white"]["line"], hex_of(page.known[self.plan["white"]["ground"]]["srgb"])))
+        wide = (W - 2 * SIDE - 80 * (len(shown) - 1)) / max(1, len(shown))
+        for n, (file, line, ground) in enumerate(shown):
+            x = SIDE + n * (wide + 80)
+            if ground:
+                page.field(x, 1190, min(wide, 720), 320, ground)
+                page.held(file, x + 60, 1230, min(wide, 720) - 120, 240, white=True)
+            else:
+                page.held(file, x, 1220, min(wide, 620), 260)
+            page.tell(x, 1580, line, 32, wide, 46)
 
     def inks(self):
         page, roles = self.page(), self.plan["inks"]
@@ -118,7 +132,11 @@ class Book:
         page.say(SIDE, 250 + size * 0.72, sample, size, page.bold, white)
         for y, words, font in ((1180, LETTERS[page.language][0], page.bold), (1350, LETTERS[page.language][1], page.text)):
             page.say(SIDE, y, words, page.fitted(words, 100, font, W - 2 * SIDE), font, white)
-        page.say(SIDE, H - SIDE, page.families(), 40, ink=white)
+        x = SIDE
+        for name, use in page.families(full=True):
+            page.say(x, H - 190, name, 44, page.bold, white)
+            page.say(x, H - SIDE, use, 36, ink=white)
+            x += max(page.width(name, 44, page.bold), page.width(use, 36, page.text)) + 120
 
     def rules(self):
         page, pattern, rows = self.page(), self.plan["pattern"], [rule["statement"] for rule in self.data["rules"]]
@@ -155,28 +173,9 @@ class Book:
         page.photo(shots[1], SIDE + high + 50, y, high * 1640 / 624, high)
 
     def flats(self, most=6):
-        rows = [s for s in self.data["surfaces"] if "artwork" in s and "dieline" in s]
+        rows = [s for s in self.data["surfaces"] if "artwork" in s and "dieline" in s and s["id"] not in self.plan.get("leave", [])]
         for first in range(0, len(rows), most):
-            self._flats(rows[first:first + most], first == 0)
-
-    def short(self, surface):
-        """The object up to its first comma, or to its second when another object starts the same."""
-        parts = [part.strip() for part in surface["object"].split(",")]
-        same = sum(one["object"].split(",")[0].strip() == parts[0] for one in self.data["surfaces"])
-        return ", ".join(parts[:2] if same > 1 else parts[:1])
-
-    def _flats(self, rows, titled):
-        page, across, down = self.page(), 3, 2
-        if titled:
-            page.say(SIDE, 190, self.words["flat"], 76, page.bold)
-        wide, high = (W - 2 * SIDE - 80 * (across - 1)) / across, (H - 280 - 70) / down
-        for n, surface in enumerate(rows):
-            x, y, size = SIDE + n % across * (wide + 80), 270 + n // across * high, surface["dieline"]["size_mm"]
-            page.held(surface["artwork"], x, y, wide, high - 200)
-            below = page.tell(x, y + high - 145, self.short(surface), 32, wide, 42)
-            state = next((name for name, end in (("final", ""), ("draft", "-draft")) if (self.brand / f"print/{surface['id']}{end}.pdf").is_file()), "none")
-            mm = " × ".join(f"{size[k]:g}".replace(".", "," if page.language == "vi" else ".") for k in ("width", "depth", "height") if k in size)
-            page.say(x, below, f"{mm} mm, {self.words[state]}", 32, ink=page.soft)
+            flats.draw(self.page(on_white(Page(self.brand, 1, 1).ink, 0.09)), (W, H, SIDE), self.words, rows[first:first + most], first == 0)
 
     def still_open(self):
         page, y = self.page(), 470
@@ -189,6 +188,8 @@ class Book:
         for one in self.plan["objects"]:
             self.item(one)
         self.screens(), self.flats(), self.still_open()
+        for n, page in enumerate(self.pages[1:], 2):
+            page.say(W - SIDE - page.width(str(n), 28, page.text), H - 60, str(n), 28, ink="#ffffff" if n == 5 else page.soft)
         return self.pages
 
 

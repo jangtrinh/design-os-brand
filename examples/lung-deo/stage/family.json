@@ -6,6 +6,7 @@
  "items": [
   {"pack": "levels/poses.json", "pose": "nhấc nửa chừng", "at": [-154, 100, 0], "filling": "bud"},
   {"pack": "climb/poses.json", "pose": "Lưng đèo", "at": [41, 178, 0]},
+  {"pack": "box/shut.json", "at": [-300, 150, 0], "turn": 0},
   {"label": "refill-bag", "maker": "stage/refill.py", "at": [166, 207, 0], "turns": 5, "grams": 30},
   {"pack": "halfway/poses.json", "pose": "Mở hết", "at": [-196, -58, 0]},
   {"label": "sachet-bag", "maker": "stage/sachet.py", "at": [7, -8, 0], "turn": 6, "lean": 10},

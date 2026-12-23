@@ -1,20 +1,23 @@
 """One page that shows a brand: words as outlines of its own fonts, its drawings, its pictures. The brand page and the book are made of it."""
 import base64
 import io
+import re
 import sys
 from pathlib import Path
 
 from PIL import Image
+from shapely import line_merge
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
-from design_os_brand import record as rec, typeface  # noqa: E402
+from design_os_brand import dieline, record as rec, typeface  # noqa: E402
 
-LETTERS = {"vi": ("ĂÂĐÊÔƠƯ ăâđêôơư 0123456789", "Ngạ nguyễn khuỷu trở về ngõ nhỏ"),
+LETTERS = {"vi": ("ĂÂĐÊÔƠƯ ăâđêôơư 0123456789", "Chỗ nghỉ giữa ngõ, gió vẫn thổi nhẹ"),
            "en": ("ABCDEFGHJKM abcdefghjkm 0123456789", "Quick wizards jump over the lazy fox")}
-MIX = {"vi": ("Mực pha riêng", "Giấy để trắng", " và "), "en": ("Its own mixed ink", "Bare paper", " and ")}
+MIX = {"vi": ("Mực pha riêng, gần với {0}", "Giấy để trắng", " và "), "en": ("Its own mixed ink, near {0}", "Bare paper", " and ")}
+USES = {"vi": {"display": "chữ lớn", "text": "chữ đọc", "label": "chữ nhỏ trên bao bì"}, "en": {"display": "large words", "text": "running words", "label": "small words on packs"}}
 
 
 def hex_of(srgb):
@@ -77,7 +80,7 @@ class Page:
 
     def _broken(self, words, size, room, font):
         out = [""]
-        for word in words.split():
+        for word in words.split(" "):
             longer = f"{out[-1]} {word}".strip()
             if self.width(longer, size, font or self.text) <= room or not out[-1]:
                 out[-1] = longer
@@ -104,11 +107,13 @@ class Page:
         found = file.read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0]
         return [float(v) for v in found.replace(",", " ").split()]
 
-    def drawing(self, name, x, y, wide, tall, view=None):
-        """A drawing of the brand, or a part of it. The file goes in whole, so nothing is drawn again."""
+    def drawing(self, name, x, y, wide, tall, view=None, white=False):
+        """A drawing of the brand, or a part of it. The file goes in whole, so nothing is drawn again. `white` prints it all in white."""
         file = rec.inside(self.brand, name)
         left, top, w, h = self.box(file)
-        body, view = base64.b64encode(file.read_bytes()).decode(), view or (left, top, w, h)
+        words = file.read_text(encoding="utf-8")
+        words = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', 'fill="#ffffff"', words) if white else words
+        body, view = base64.b64encode(words.encode()).decode(), view or (left, top, w, h)
         self.out.append(f'<svg x="{x:.2f}" y="{y:.2f}" width="{wide:.2f}" height="{tall:.2f}" viewBox="{" ".join(f"{v:.3f}" for v in view)}">'
                         f'<image x="{left}" y="{top}" width="{w}" height="{h}" href="data:image/svg+xml;base64,{body}"/></svg>')
 
@@ -117,12 +122,24 @@ class Page:
         left, top, w = crop
         self.drawing(name, x, y, wide, tall, (left, top, w, w * tall / wide))
 
-    def held(self, name, x, y, wide, tall):
+    def held(self, name, x, y, wide, tall, white=False):
         """The whole drawing, as large as it fits, in the middle of the room."""
         _, _, w, h = self.box(rec.inside(self.brand, name))
         k = min(wide / w, tall / h)
-        self.drawing(name, x + (wide - w * k) / 2, y + (tall - h * k) / 2, w * k, h * k)
+        self.drawing(name, x + (wide - w * k) / 2, y + (tall - h * k) / 2, w * k, h * k, white=white)
         return w * k, h * k
+
+    def forme(self, form, x, y, wide, tall):
+        """The cutting form over a drawing that is held in the same room: cuts drawn through, folds and tear lines dashed."""
+        read = dieline.read(rec.inside(self.brand, form["svg"]), form["style"], form["size_mm"])
+        left, top, w, h = read.view_box
+        k = min(wide / w, tall / h)
+        rows = []
+        for lines, ink, dash in ((read.creases, "#0077c8", f' stroke-dasharray="{7 / k:.3f} {5 / k:.3f}"'), (read.cuts, "#e6007e", "")):
+            path = "".join("M" + "L".join(f"{p:.3f} {q:.3f}" for p, q in line.coords) for line in getattr(line_merge(lines), "geoms", [line_merge(lines)]) if not line.is_empty)
+            rows.append(f'<path d="{path}" fill="none" stroke="{ink}" stroke-width="{2 / k:.3f}"{dash}/>')
+        self.out.append(f'<svg x="{x + (wide - w * k) / 2:.2f}" y="{y + (tall - h * k) / 2:.2f}" width="{w * k:.2f}" height="{h * k:.2f}" viewBox="{left} {top} {w} {h}">{"".join(rows)}</svg>')
+        return read
 
     def photo(self, file, x, y, wide, tall, crop=None):
         """`crop` is left, top and width as shares of the picture's width. Without it the whole picture is shown."""
@@ -139,21 +156,26 @@ class Page:
         self.out.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{wide:.1f}" height="{tall:.1f}" preserveAspectRatio="none" '
                         f'href="data:image/jpeg;base64,{base64.b64encode(room.getvalue()).decode()}"/>')
 
-    def mark(self, x, y, wide, tall):
-        """The mark in the free space that belongs to it."""
+    def mark(self, x, y, wide, tall, shown=True):
+        """The mark in the free space that belongs to it. `shown` draws the edge of that space."""
         name, share = self.data["mark"]["master"], self.data["mark"]["clear_space"]["share_of_height"]
         _, _, w, h = self.box(rec.inside(self.brand, name))
         free = share * h
         k = min(wide / (w + 2 * free), tall / (h + 2 * free))
-        self.frame(x, y, (w + 2 * free) * k, (h + 2 * free) * k)
+        if shown:
+            self.frame(x, y, (w + 2 * free) * k, (h + 2 * free) * k)
         self.drawing(name, x + free * k, y + free * k, w * k, h * k)
         return (w + 2 * free) * k, (h + 2 * free) * k
 
     def mix(self, role):
         one, (own, bare, _) = self.known[role], MIX[self.language]
-        return own if "spot" in one else bare if not any(one["cmyk"]) else " ".join(f"{a}{v:g}" for a, v in zip("CMYK", one["cmyk"]) if v)
+        parts = " ".join(f"{a}{v:g}" for a, v in zip("CMYK", one["cmyk"]) if v)
+        return own.format(parts) if "spot" in one else parts or bare
 
-    def families(self):
+    def families(self, full=False):
+        """The names of the letters. `full` keeps the weight and says what each is for."""
+        if full:
+            return [(face["family"], USES[self.language][face["role"]]) for face in self.data["type"]]
         names = dict.fromkeys(face["family"].replace(" Bold", "").replace(" Medium", "") for face in self.data["type"])
         return MIX[self.language][2].join(names)
 

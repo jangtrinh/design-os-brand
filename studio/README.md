@@ -46,7 +46,9 @@ The same file, with a page for each object, one for the screen set, and a last p
 python studio/book.py BRAND book.pdf
 ```
 
-It takes the kept picture of each scene and stops when one no longer shows the print files. `--help` lists the extra keys.
+It takes the kept picture of each scene and stops when one no longer shows the print files. The flat print files are shown with their cut lines
+in pink and their fold and tear lines in dashed blue. `--help` lists the extra keys, for example `white`: a dark colour of the brand on which the
+mark is shown all in white.
 
 ## A scene
 

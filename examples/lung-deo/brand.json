@@ -35,7 +35,7 @@
       {
         "id": "duong-deo",
         "file": "refs/duong-deo.svg",
-        "why": "Dốc xanh, đường trắng bẻ khúc hai lần rồi mất hút trên cao. Ai đi đèo cũng nhớ",
+        "why": "Dốc xanh, đường trắng ngoằn ngoèo rồi mất hút trên cao. Ai đi đèo cũng nhớ",
         "source": "Tự vẽ"
       }
     ],
@@ -506,19 +506,19 @@
   "rules": [
     {
       "id": "road-keeps-winding",
-      "statement": "Con đường luôn trắng, uốn khúc và liền một nét. Trong logo, nó hẹp dần khi lên cao",
+      "statement": "Con đường in luôn trắng và uốn khúc. Trong logo, nó hẹp dần khi lên cao",
       "basis": "proposed",
       "owner": "Jang"
     },
     {
       "id": "rows-follow-the-hill",
-      "statement": "Luống chè chạy theo sườn đồi, cách đều nhau, và chỉ đứt ở chỗ con đường cắt qua",
+      "statement": "Luống chè ôm theo sườn đồi và nhường chỗ cho con đường",
       "basis": "proposed",
       "owner": "Jang"
     },
     {
       "id": "one-number",
-      "statement": "Số trên mặt trước chỉ là khối lượng, không có số nào khác",
+      "statement": "Số trên mặt trước chỉ nói khối lượng trà, không có số nào khác",
       "basis": "proposed",
       "owner": "Jang"
     }

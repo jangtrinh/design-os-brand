@@ -2,7 +2,7 @@
   "check": "colour",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "598e38d802c64bfff2e22cf887ee0b02045b20b086d88cb5ae7b342c27a220c8",
+  "sections_sha256": "5acbf37ad467e0ee9d37294b78811d128296aba51220d9d48dbc81ded9da18c3",
   "files": [],
   "result": {
     "ok": true,
@@ -105,6 +105,890 @@
             ]
           }
         }
+      },
+      {
+        "surface": "slab24-card",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "offset, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "slab24-film",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "gravure, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "slab36-card",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "offset, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "slab36-film",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "gravure, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "bowl-enamel",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "digital, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "pouch",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "gravure, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "sachet",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "gravure, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "picks",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "digital, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "tray-transfer",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Cham Pha Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen cối",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Cham Pha Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "digital, điều kiện in chưa chốt với nhà in",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
       }
     ],
     "pairs": [
@@ -123,6 +1007,19 @@
       },
       {
         "pair": "chilli on paper",
+        "use": "text",
+        "contrast": 4.81,
+        "limit": {
+          "id": "contrast-text",
+          "value": 4.5,
+          "basis": "standard",
+          "evidence": [
+            "wcag-text-contrast-min"
+          ]
+        }
+      },
+      {
+        "pair": "paper on chilli",
         "use": "text",
         "contrast": 4.81,
         "limit": {

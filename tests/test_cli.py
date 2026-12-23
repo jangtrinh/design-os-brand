@@ -72,7 +72,8 @@ def test_a_record_with_a_missing_value_stops_every_command(jar, command, capsys)
 def test_no_final_print_file_without_the_owner(jar, capsys):
     assert run(jar, "print") == 2 and "approval" in capsys.readouterr().err
     assert run(jar, "print", "--draft") == 0
-    assert [p.name for p in (jar / "print").glob("*.pdf")] == [f"{surface_of(jar)['id']}-draft.pdf"]
+    every = json.loads((jar / "brand.json").read_text(encoding="utf-8"))["surfaces"]
+    assert sorted(p.name for p in (jar / "print").glob("*.pdf")) == sorted(f"{one['id']}-draft.pdf" for one in every)
 
 
 def test_status_names_the_next_command(jar, capsys):

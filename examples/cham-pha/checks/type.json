@@ -2,7 +2,7 @@
   "check": "type",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "d19ca811556a9cb4f0c73e6655ca7fa709628fd5bf33482aa8b351d39b350a9c",
+  "sections_sha256": "bc7216e03e16d0bdd4bffc61df66655e9fd9c6ca5a8930cc45b77d8cab55d03a",
   "files": [
     {
       "path": "fonts/BricolageGrotesque-Bold.ttf",

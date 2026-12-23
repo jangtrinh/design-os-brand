@@ -1,0 +1,217 @@
+{
+ "scenes": [
+  {
+   "panels": [
+    "front",
+    "back"
+   ],
+   "file": "tui/sachet-print.svg",
+   "x": 0.0,
+   "y": -2.011,
+   "width": 173.613
+  }
+ ],
+ "items": [
+  {
+   "panel": "front",
+   "kind": "mark",
+   "x": 12.303,
+   "y": 13.631,
+   "width": 32
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 7.303,
+   "y": 35.448,
+   "size_mm": 9.7,
+   "font": "display",
+   "colour": "stone",
+   "lines": [
+    "Muối ớt giã"
+   ],
+   "label": "product-name"
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 49.303,
+   "y": 47.848,
+   "size_mm": 9.6,
+   "font": "display",
+   "colour": "stone",
+   "lines": [
+    "8 g"
+   ],
+   "label": "net-quantity"
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 24.768,
+   "y": 49.429,
+   "size_mm": 9.5,
+   "font": "display",
+   "colour": "paper",
+   "lines": [
+    "36%"
+   ],
+   "align": "middle"
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 24.318,
+   "y": 55.961,
+   "size_mm": 7.1,
+   "font": "display",
+   "colour": "paper",
+   "lines": [
+    "ớt"
+   ],
+   "align": "middle"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 23.091,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Thành phần: muối 50%, ớt 36%,",
+    "đường 8%, tỏi 6%"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "ingredients"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 28.241,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Bảo quản: nơi khô mát,",
+    "đậy kín sau khi mở"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "storage"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 33.391,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Cảnh báo: rất mặn và cay, có tỏi"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "warnings"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 36.141,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Ngày sản xuất: in trên mép hàn"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "made-on"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 38.891,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Hạn sử dụng: 12 tháng",
+    "kể từ ngày sản xuất"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "best-before"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 44.041,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Bếp Chấm Phá (tên giả định)",
+    "2 đường Ví Dụ, phường Mẫu,",
+    "Việt Nam"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "responsible"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 51.591,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Sản xuất tại Việt Nam"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "origin"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 54.341,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Trong 100 g (số liệu giả định):",
+    "150 kcal, chất đạm 4 g,",
+    "carbohydrat 26 g, đường 11 g,",
+    "chất béo 5 g, natri 19 700 mg"
+   ],
+   "leading": 1.2,
+   "align": "middle",
+   "label": "nutrition"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 39.25,
+   "y": 64.291,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Mẫu thử, không phải hàng bán"
+   ],
+   "leading": 1.2,
+   "align": "middle"
+  }
+ ]
+}

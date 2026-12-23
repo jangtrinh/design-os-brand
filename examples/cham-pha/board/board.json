@@ -1,0 +1,84 @@
+{
+ "scene": "stage/family.json",
+ "crop": [
+  0,
+  0.06,
+  1
+ ],
+ "pattern": {
+  "file": "screen/post-1.svg",
+  "crop": [
+   0,
+   60,
+   108
+  ]
+ },
+ "sample": "Muối ớt",
+ "inks": [
+  "chilli",
+  "stone",
+  "paper"
+ ],
+ "front": {
+  "file": "screen/cover.svg",
+  "crop": [
+   79,
+   6,
+   85
+  ]
+ },
+ "leave": [
+  "jar-label"
+ ],
+ "objects": [
+  {
+   "scene": "stage/family.json",
+   "name": "Cả bếp",
+   "line": "Món nào cũng ghép từ nhiều mảnh. Lấy ra từng mảnh mà dùng."
+  },
+  {
+   "scene": "stage/hero.json",
+   "name": "Bẻ Mảnh 24%",
+   "line": "Tám mảnh, mỗi mảnh 15 g: mảnh nhỏ thì khay sâu hơn. Bẻ một mảnh, bóc màng, chấm."
+  },
+  {
+   "scene": "stage/hero36.json",
+   "name": "Bẻ Mảnh 36%",
+   "line": "Nhiều ớt hơn thì thêm một mảnh đỏ. Đếm là biết."
+  },
+  {
+   "scene": "stage/coi.json",
+   "name": "Cối Chấm",
+   "line": "Cối thủy tinh vát cạnh. Lật nắp đỏ lại là có đĩa chấm."
+  },
+  {
+   "scene": "stage/bags.json",
+   "name": "Túi và Gói",
+   "line": "Túi 120 g đổ đầy cối, gói 8 g mang theo. Xé ở góc đỏ."
+  },
+  {
+   "scene": "stage/picks.json",
+   "name": "Que Mảnh",
+   "line": "Tám que tre liền một tấm. Bẻ que ra, xiên trái cây."
+  },
+  {
+   "scene": "stage/mam.json",
+   "name": "Mâm Ghép",
+   "line": "Năm đĩa khít thành một mâm. Mỗi người nhấc một đĩa về chỗ mình."
+  }
+ ],
+ "screens": [
+  "screen/avatar.png",
+  "screen/cover.png",
+  "screen/post-1.png",
+  "screen/post-2.png",
+  "screen/post-3.png"
+ ],
+ "open": [
+  "Chưa món nào được làm thật. Mọi ảnh là ảnh dựng từ file in và bản vẽ.",
+  "Khay tám mảnh có bẻ gọn mà màng vẫn kín không: rủi ro lớn nhất, phải làm khuôn thử.",
+  "Lực xé, độ kín của túi và hạn dùng cần thử với màng thật. Giới hạn in đang mượn của nhãn dán.",
+  "Men đỏ chạm thức ăn phải qua kiểm nghiệm. Kính, gốm và tre theo số của xưởng.",
+  "Số dinh dưỡng và công thức 36% là số giả định. Nắp cối không kín hơi, muối để lâu có thể vón."
+ ]
+}

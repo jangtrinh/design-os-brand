@@ -43,7 +43,7 @@ python3 build.py --spec examples/EXAMPLE.json --output-dir NEW_FOLDER
 ```
 
 <!-- examples:start -->
-- [Chấm Phá](examples/cham-pha.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks
+- [Chấm Phá](examples/cham-pha.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks; drawn, 409.1 x 91.74 mm, offset on coated-board, 2 spot inks; drawn, 202.17 x 166.58 mm, gravure on adhesive-label, 2 spot inks; drawn, 409.1 x 91.74 mm, offset on coated-board, 2 spot inks; drawn, 202.17 x 166.58 mm, gravure on adhesive-label, 2 spot inks; drawn, 47.49 x 23.46 mm, digital on adhesive-label, 2 spot inks; drawn, 263.81 x 140.07 mm, gravure on adhesive-label, 2 spot inks; drawn, 173.61 x 90.13 mm, gravure on adhesive-label, 2 spot inks; drawn, 147.46 x 162.93 mm, digital on adhesive-label, 2 spot inks; drawn, 58 x 23.68 mm, digital on adhesive-label, 2 spot inks
 - [Lưng Đèo](examples/lung-deo.json): tuck-box, 78 x 48 x 120 mm, offset on coated-board; drawn, 295.5 x 475.7 mm, offset on coated-board; drawn, 675.33 x 206.96 mm, offset on coated-board; drawn, 501.6 x 316.36 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board; drawn, 164 x 108 mm, offset on coated-board; drawn, 60.46 x 57 mm, offset on coated-board, 1 spot ink; drawn, 390 x 190 mm, offset on coated-board; drawn, 236 x 217 mm, offset on coated-board, 1 spot ink
 <!-- examples:end -->
 

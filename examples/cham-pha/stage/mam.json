@@ -1,0 +1,7 @@
+{
+ "size": [2400, 1800],
+ "table": "#f4ece2",
+ "reach": 900,
+ "camera": {"look": [6, -10, 8], "turn": 8, "tilt": 47, "away": 960, "lens": 85, "sharp": 16},
+ "items": [{"label": "tray-transfer", "maker": "stage/mam.py", "geometry": "mam/geometry.json"}]
+}

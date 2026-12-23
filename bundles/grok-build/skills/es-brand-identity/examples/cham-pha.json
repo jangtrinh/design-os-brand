@@ -2,12 +2,12 @@
  "drawings": "examples/cham-pha",
  "record": {
   "format": "design-os-brand/1",
-  "identity": {"name": "Chấm Phá", "languages": ["vi"], "category": "Gia vị đóng gói", "offer": "Muối ớt giã, hũ thuỷ tinh 120 g", "owners": ["Jang"]},
+  "identity": {"name": "Chấm Phá", "languages": ["vi"], "category": "Gia vị đóng gói", "offer": "Muối ớt giã, 120 g chia tám mảnh 15 g", "owners": ["Jang"]},
   "approvals": [],
   "foundation": {
    "audience": "Người hay mua trái cây, hải sản về ăn cùng bạn bè tại nhà",
    "promise": "Muối ớt giã còn thấy hạt, không phải bột đỏ",
-   "proof": ["Hạt to nhỏ lẫn nhau nhìn thấy qua hũ", "Phần trăm ớt ghi ngay trên nhãn"],
+   "proof": ["Hạt to nhỏ lẫn nhau nhìn thấy ngay qua bao bì", "Phần trăm ớt ghi ngay mặt trước"],
    "character": ["mạnh", "gọn", "vui"],
    "refuses": ["Vẽ ngọn lửa để nói cay", "Gọi là gia truyền khi không có bằng chứng", "Giấu tỉ lệ ớt"]
   },
@@ -26,17 +26,29 @@
   ],
   "pairs": [
    {"front": "stone", "back": "paper", "use": "text"},
-   {"front": "chilli", "back": "paper", "use": "text"}
+   {"front": "chilli", "back": "paper", "use": "text"},
+   {"front": "paper", "back": "chilli", "use": "text"}
   ],
   "type": [
    {"role": "display", "family": "Bricolage Grotesque Bold", "file": "fonts/BricolageGrotesque-Bold.ttf", "licence": "OFL-1.1", "languages": ["vi"], "outlined_only": true},
    {"role": "label", "family": "Bricolage Grotesque", "file": "fonts/BricolageGrotesque-Regular.ttf", "licence": "OFL-1.1", "languages": ["vi"], "outlined_only": true}
   ],
   "surfaces": [
-   {"id": "jar-label", "object": "Nhãn hũ muối ớt 120 g", "material": "adhesive-label", "process": "flexo", "mark_width_mm": 49, "press": {"condition": "flexo, 2 mực pha", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "flat-label", "size_mm": {"width": 150, "height": 50}, "svg": "label/dieline.svg", "around_mm": 54}, "label": {"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown"}, "layout": "label/layout.json", "artwork": "label/artwork.svg"}
+   {"id": "jar-label", "object": "Nhãn hũ muối ớt 120 g", "material": "adhesive-label", "process": "flexo", "mark_width_mm": 49, "press": {"condition": "flexo, 2 mực pha", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "flat-label", "size_mm": {"width": 150, "height": 50}, "svg": "label/dieline.svg", "around_mm": 54}, "label": {"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown"}, "layout": "label/layout.json", "artwork": "label/artwork.svg"},
+   {"press": {"condition": "offset, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "slab24-card", "object": "Thẻ treo của Bẻ mảnh 24%, hai mặt", "material": "coated-board", "process": "offset", "mark_width_mm": 68, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 409.1, "height": 91.74}, "svg": "bemanh24/slab24-card-dieline.svg"}, "layout": "bemanh24/slab24-card-layout.json", "artwork": "bemanh24/slab24-card-artwork.svg", "label": {"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown", "units": {"count": 8, "each": 15}}},
+   {"press": {"condition": "gravure, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "slab24-film", "object": "Màng in dán trên tám khay, 24% ớt", "material": "adhesive-label", "process": "gravure", "mark_width_mm": 30, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 202.17, "height": 166.58}, "svg": "bemanh24/slab24-film-dieline.svg"}, "layout": "bemanh24/slab24-film-layout.json", "artwork": "bemanh24/slab24-film-artwork.svg"},
+   {"press": {"condition": "offset, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "slab36-card", "object": "Thẻ treo của Bẻ mảnh 36%, hai mặt", "material": "coated-board", "process": "offset", "mark_width_mm": 68, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 409.1, "height": 91.74}, "svg": "bemanh36/slab36-card-dieline.svg"}, "layout": "bemanh36/slab36-card-layout.json", "artwork": "bemanh36/slab36-card-artwork.svg", "label": {"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown", "units": {"count": 8, "each": 15}}},
+   {"press": {"condition": "gravure, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "slab36-film", "object": "Màng in dán trên tám khay, 36% ớt", "material": "adhesive-label", "process": "gravure", "mark_width_mm": 30, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 202.17, "height": 166.58}, "svg": "bemanh36/slab36-film-dieline.svg"}, "layout": "bemanh36/slab36-film-layout.json", "artwork": "bemanh36/slab36-film-artwork.svg"},
+   {"press": {"condition": "digital, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "bowl-enamel", "object": "Đề can nung: tên trên mảng men trắng của cối thủy tinh", "material": "adhesive-label", "process": "digital", "mark_width_mm": 36, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 47.49, "height": 23.46}, "svg": "coi/bowl-enamel-dieline.svg"}, "layout": "coi/bowl-enamel-layout.json", "artwork": "coi/bowl-enamel-artwork.svg"},
+   {"press": {"condition": "gravure, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "pouch", "object": "Màng túi đổ đầy 120 g, hai mặt", "material": "adhesive-label", "process": "gravure", "mark_width_mm": 50, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 263.81, "height": 140.07}, "svg": "tui/pouch-dieline.svg"}, "layout": "tui/pouch-layout.json", "artwork": "tui/pouch-artwork.svg", "label": {"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown"}},
+   {"press": {"condition": "gravure, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "sachet", "object": "Màng gói mảnh 8 g, hai mặt", "material": "adhesive-label", "process": "gravure", "mark_width_mm": 32, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 173.61, "height": 90.13}, "svg": "tui/sachet-dieline.svg"}, "layout": "tui/sachet-layout.json", "artwork": "tui/sachet-artwork.svg", "label": {"market": "VN", "goods": "food", "net_amount": 8, "net_unit": "g", "nutrition": "shown"}},
+   {"press": {"condition": "digital, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "picks", "object": "Thẻ que tre, in mực trắng một mặt (giới hạn mượn của nhãn dán; tre chưa có số)", "material": "adhesive-label", "process": "digital", "mark_width_mm": 60, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 147.46, "height": 162.93}, "svg": "que/picks-dieline.svg"}, "layout": "que/picks-layout.json", "artwork": "que/picks-artwork.svg"},
+   {"press": {"condition": "digital, điều kiện in chưa chốt với nhà in", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "id": "tray-transfer", "object": "Đề can nung: tên trên một mảnh mâm (giới hạn mượn của nhãn dán; gốm chưa có số)", "material": "adhesive-label", "process": "digital", "mark_width_mm": 50, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 58.0, "height": 23.68}, "svg": "mam/tray-transfer-dieline.svg"}, "layout": "mam/tray-transfer-layout.json", "artwork": "mam/tray-transfer-artwork.svg"}
   ],
   "rules": [
-   {"id": "marks-are-flakes", "statement": "Các dấu của tên luôn là mảnh ớt màu đỏ, không thay bằng dấu của phông chữ", "basis": "proposed", "owner": "Jang"}
+   {"id": "marks-are-flakes", "statement": "Các dấu của tên luôn là mảnh ớt màu đỏ, không thay bằng dấu của phông chữ", "basis": "proposed", "owner": "Jang"},
+   {"id": "count-the-red", "statement": "Trên khay, túi và gói, mỗi mảnh đỏ lớn là 12% ớt, kể cả góc xé", "basis": "proposed", "owner": "Jang"},
+   {"id": "one-red-on-the-table", "statement": "Trên bàn ăn, mỗi bộ chỉ có một món đỏ: nắp cối, một đĩa của mâm", "basis": "proposed", "owner": "Jang"}
   ]
  },
  "layouts": {
@@ -50,7 +62,8 @@
    "items": [
     {"panel": "front", "kind": "mark", "x": 50.5, "y": 5.2, "width": 49},
     {"panel": "front", "kind": "text", "x": 75, "y": 32.2, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["Muối ớt giã"], "align": "middle", "label": "product-name"},
-    {"panel": "front", "kind": "text", "x": 75, "y": 39.6, "size_mm": 5.4, "font": "display", "colour": "chilli", "lines": ["120 g"], "align": "middle", "label": "net-quantity"},
+    {"panel": "front", "kind": "text", "x": 80, "y": 39.2, "size_mm": 5.4, "font": "display", "colour": "chilli", "lines": ["120 g"], "align": "start", "label": "net-quantity"},
+    {"panel": "front", "kind": "text", "x": 74.6, "y": 39.2, "size_mm": 5.4, "font": "display", "colour": "chilli", "lines": ["24% ớt"], "align": "end"},
     {"panel": "front", "kind": "text", "x": 4, "y": 7, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Chấm trái cây, hải sản, thịt nướng."], "leading": 1.36},
     {"panel": "front", "kind": "text", "x": 4, "y": 10.94, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Ngày sản xuất: in trên nắp"], "leading": 1.36, "label": "made-on"},
     {"panel": "front", "kind": "text", "x": 4, "y": 14.88, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Hạn sử dụng: 12 tháng kể từ ngày sản xuất"], "leading": 1.36, "label": "best-before"},
@@ -62,6 +75,135 @@
     {"panel": "front", "kind": "text", "x": 104.5, "y": 17.88, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Cảnh báo: rất mặn và cay, có tỏi"], "leading": 1.36, "label": "warnings"},
     {"panel": "front", "kind": "text", "x": 104.5, "y": 21.82, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Trong 100 g (số liệu giả định): năng lượng", "134 kcal, chất đạm 3 g, carbohydrat 23 g,", "đường tổng số 11 g, chất béo 4 g,", "natri 24 400 mg"], "leading": 1.36, "label": "nutrition"}
    ]
-  }
+  },
+  "bemanh24/slab24-card-layout.json": {
+   "floods": [
+    {"panels": ["card-front", "card-back"], "colour": "paper"}
+   ],
+   "items": [
+    {"panel": "card-front", "kind": "mark", "x": 27.632, "y": 35.687, "width": 68},
+    {"panel": "card-front", "kind": "text", "x": 101.232, "y": 52.448, "size_mm": 14.6, "font": "display", "colour": "stone", "lines": ["Muối ớt giã"], "label": "product-name"},
+    {"panel": "card-front", "kind": "text", "x": 27.632, "y": 76.448, "size_mm": 12.2, "font": "display", "colour": "stone", "lines": ["8 mảnh × 15 g = 120 g"], "label": "net-quantity"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 36.648, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Thành phần: muối 62%, ớt 24%,", "đường 8%, tỏi 6%"], "leading": 1.35, "label": "ingredients"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 44.668, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Bảo quản: nơi khô mát, mảnh đã bóc", "thì dùng hết trong một lần"], "leading": 1.35, "label": "storage"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 52.688, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Cảnh báo: rất mặn và cay, có tỏi"], "leading": 1.35, "label": "warnings"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 57.198, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Ngày sản xuất: in trên thẻ"], "leading": 1.35, "label": "made-on"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 61.708, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Hạn sử dụng: 12 tháng kể từ ngày sản xuất"], "leading": 1.35, "label": "best-before"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 36.648, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Bếp Chấm Phá (tên giả định)", "2 đường Ví Dụ, phường Mẫu, Việt Nam"], "leading": 1.35, "label": "responsible"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 44.668, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.35, "label": "origin"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 49.178, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Trong 100 g (số liệu giả định): năng lượng", "134 kcal, chất đạm 3 g, carbohydrat 23 g,", "đường tổng số 11 g, chất béo 4 g,", "natri 24 400 mg"], "leading": 1.35, "label": "nutrition"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 64.218, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Mẫu thử của design-os-brand, không phải hàng bán"], "leading": 1.35}
+   ]
+  },
+  "bemanh24/slab24-film-layout.json": {
+   "scenes": [
+    {"panels": ["film-1", "film-2", "film-3", "film-4", "film-5", "film-6", "film-7", "film-8", "job-tag"], "file": "bemanh24/slab24-film-print.svg", "x": -117.67, "y": -97.89, "width": 202.168}
+   ],
+   "items": [
+    {"panel": "film-1", "kind": "text", "x": 71.72, "y": 13.279, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["1"], "align": "middle"},
+    {"panel": "film-2", "kind": "text", "x": 10.232, "y": 9.085, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["2"], "align": "middle"},
+    {"panel": "film-3", "kind": "text", "x": 50.89, "y": 10.786, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["3"], "align": "middle"},
+    {"panel": "film-4", "kind": "text", "x": 30.079, "y": 77.072, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["4"], "align": "middle"},
+    {"panel": "film-5", "kind": "text", "x": 64.138, "y": 10.921, "size_mm": 7, "font": "display", "colour": "paper", "lines": ["5"], "align": "middle"},
+    {"panel": "film-6", "kind": "text", "x": 78.728, "y": 32.009, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["6"], "align": "middle"},
+    {"panel": "film-7", "kind": "text", "x": 7.383, "y": 9.865, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["7"], "align": "middle"},
+    {"panel": "film-8", "kind": "text", "x": 48.028, "y": 56.902, "size_mm": 7, "font": "display", "colour": "paper", "lines": ["8"], "align": "middle"},
+    {"panel": "film-8", "kind": "text", "x": 27.46, "y": 27.149, "size_mm": 14.4, "font": "display", "colour": "paper", "lines": ["24%"], "align": "middle"},
+    {"panel": "film-8", "kind": "text", "x": 27.46, "y": 37.029, "size_mm": 10.6992, "font": "display", "colour": "paper", "lines": ["ớt"], "align": "middle"},
+    {"panel": "job-tag", "kind": "mark", "x": 4.0, "y": 4.297, "width": 30},
+    {"panel": "job-tag", "kind": "text", "x": 36.0, "y": 11.5, "size_mm": 4.2, "font": "display", "colour": "stone", "lines": ["24%"]}
+   ]
+  },
+  "bemanh36/slab36-card-layout.json": {
+   "floods": [
+    {"panels": ["card-front", "card-back"], "colour": "paper"}
+   ],
+   "items": [
+    {"panel": "card-front", "kind": "mark", "x": 27.632, "y": 35.687, "width": 68},
+    {"panel": "card-front", "kind": "text", "x": 101.232, "y": 52.448, "size_mm": 14.6, "font": "display", "colour": "stone", "lines": ["Muối ớt giã"], "label": "product-name"},
+    {"panel": "card-front", "kind": "text", "x": 27.632, "y": 76.448, "size_mm": 12.2, "font": "display", "colour": "stone", "lines": ["8 mảnh × 15 g = 120 g"], "label": "net-quantity"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 36.648, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Thành phần: muối 50%, ớt 36%,", "đường 8%, tỏi 6%"], "leading": 1.35, "label": "ingredients"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 44.668, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Bảo quản: nơi khô mát, mảnh đã bóc", "thì dùng hết trong một lần"], "leading": 1.35, "label": "storage"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 52.688, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Cảnh báo: rất mặn và cay, có tỏi"], "leading": 1.35, "label": "warnings"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 57.198, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Ngày sản xuất: in trên thẻ"], "leading": 1.35, "label": "made-on"},
+    {"panel": "card-back", "kind": "text", "x": 27.916, "y": 61.708, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Hạn sử dụng: 12 tháng kể từ ngày sản xuất"], "leading": 1.35, "label": "best-before"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 36.648, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Bếp Chấm Phá (tên giả định)", "2 đường Ví Dụ, phường Mẫu, Việt Nam"], "leading": 1.35, "label": "responsible"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 44.668, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.35, "label": "origin"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 49.178, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Trong 100 g (số liệu giả định): năng lượng", "150 kcal, chất đạm 4 g, carbohydrat 26 g,", "đường tổng số 11 g, chất béo 5 g,", "natri 19 700 mg"], "leading": 1.35, "label": "nutrition"},
+    {"panel": "card-back", "kind": "text", "x": 111.916, "y": 64.218, "size_mm": 2.6, "font": "label", "colour": "stone", "lines": ["Mẫu thử của design-os-brand, không phải hàng bán"], "leading": 1.35}
+   ]
+  },
+  "bemanh36/slab36-film-layout.json": {
+   "scenes": [
+    {"panels": ["film-1", "film-2", "film-3", "film-4", "film-5", "film-6", "film-7", "film-8", "job-tag"], "file": "bemanh36/slab36-film-print.svg", "x": -117.67, "y": -97.89, "width": 202.168}
+   ],
+   "items": [
+    {"panel": "film-1", "kind": "text", "x": 71.72, "y": 13.279, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["1"], "align": "middle"},
+    {"panel": "film-2", "kind": "text", "x": 10.232, "y": 9.085, "size_mm": 7, "font": "display", "colour": "paper", "lines": ["2"], "align": "middle"},
+    {"panel": "film-3", "kind": "text", "x": 50.89, "y": 10.786, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["3"], "align": "middle"},
+    {"panel": "film-4", "kind": "text", "x": 30.079, "y": 77.072, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["4"], "align": "middle"},
+    {"panel": "film-5", "kind": "text", "x": 64.138, "y": 10.921, "size_mm": 7, "font": "display", "colour": "paper", "lines": ["5"], "align": "middle"},
+    {"panel": "film-6", "kind": "text", "x": 78.728, "y": 32.009, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["6"], "align": "middle"},
+    {"panel": "film-7", "kind": "text", "x": 7.383, "y": 9.865, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["7"], "align": "middle"},
+    {"panel": "film-8", "kind": "text", "x": 48.028, "y": 56.902, "size_mm": 7, "font": "display", "colour": "paper", "lines": ["8"], "align": "middle"},
+    {"panel": "film-8", "kind": "text", "x": 27.46, "y": 27.149, "size_mm": 14.4, "font": "display", "colour": "paper", "lines": ["36%"], "align": "middle"},
+    {"panel": "film-8", "kind": "text", "x": 27.46, "y": 37.029, "size_mm": 10.6992, "font": "display", "colour": "paper", "lines": ["ớt"], "align": "middle"},
+    {"panel": "job-tag", "kind": "mark", "x": 4.0, "y": 4.297, "width": 30},
+    {"panel": "job-tag", "kind": "text", "x": 36.0, "y": 11.5, "size_mm": 4.2, "font": "display", "colour": "stone", "lines": ["36%"]}
+   ]
+  },
+  "coi/bowl-enamel-layout.json": {"floods": [{"panels": ["patch"], "colour": "paper"}], "items": [{"panel": "patch", "kind": "mark", "x": 5.74, "y": 6.836, "width": 36}]},
+  "tui/pouch-layout.json": {
+   "scenes": [
+    {"panels": ["front", "back"], "file": "tui/pouch-print.svg", "x": 0.0, "y": -2.011, "width": 263.813}
+   ],
+   "items": [
+    {"panel": "front", "kind": "mark", "x": 24.523, "y": 20.019, "width": 50},
+    {"panel": "front", "kind": "text", "x": 24.523, "y": 47.108, "size_mm": 8.3, "font": "display", "colour": "stone", "lines": ["Muối ớt giã"], "label": "product-name"},
+    {"panel": "front", "kind": "text", "x": 71.874, "y": 47.108, "size_mm": 8.2, "font": "display", "colour": "stone", "lines": ["120 g"], "label": "net-quantity"},
+    {"panel": "front", "kind": "text", "x": 21.758, "y": 69.131, "size_mm": 8.1, "font": "display", "colour": "paper", "lines": ["24%"], "align": "middle"},
+    {"panel": "front", "kind": "text", "x": 21.758, "y": 75.111, "size_mm": 6.5, "font": "display", "colour": "paper", "lines": ["ớt"], "align": "middle"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 33.0, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Thành phần: muối 62%, ớt 24%,", "đường 8%, tỏi 6%"], "leading": 1.3, "align": "middle", "label": "ingredients"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 41.8, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Bảo quản: nơi khô mát,", "đậy kín sau khi mở"], "leading": 1.3, "align": "middle", "label": "storage"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 50.6, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Cảnh báo: rất mặn và cay, có tỏi"], "leading": 1.3, "align": "middle", "label": "warnings"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 55.5, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Ngày sản xuất: in trên mép hàn"], "leading": 1.3, "align": "middle", "label": "made-on"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 60.4, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Hạn sử dụng: 12 tháng", "kể từ ngày sản xuất"], "leading": 1.3, "align": "middle", "label": "best-before"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 69.2, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Bếp Chấm Phá (tên giả định)", "2 đường Ví Dụ, phường Mẫu,", "Việt Nam"], "leading": 1.3, "align": "middle", "label": "responsible"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 81.9, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.3, "align": "middle", "label": "origin"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 86.8, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Trong 100 g (số liệu giả định):", "134 kcal, chất đạm 3 g,", "carbohydrat 23 g, đường 11 g,", "chất béo 4 g, natri 24 400 mg"], "leading": 1.3, "align": "middle", "label": "nutrition"},
+    {"panel": "back", "kind": "text", "x": 60.892, "y": 103.4, "size_mm": 3.0, "font": "label", "colour": "stone", "lines": ["Mẫu thử, không phải hàng bán"], "leading": 1.3, "align": "middle"}
+   ]
+  },
+  "tui/sachet-layout.json": {
+   "scenes": [
+    {"panels": ["front", "back"], "file": "tui/sachet-print.svg", "x": 0.0, "y": -2.011, "width": 173.613}
+   ],
+   "items": [
+    {"panel": "front", "kind": "mark", "x": 12.303, "y": 13.631, "width": 32},
+    {"panel": "front", "kind": "text", "x": 7.303, "y": 35.448, "size_mm": 9.7, "font": "display", "colour": "stone", "lines": ["Muối ớt giã"], "label": "product-name"},
+    {"panel": "front", "kind": "text", "x": 49.303, "y": 47.848, "size_mm": 9.6, "font": "display", "colour": "stone", "lines": ["8 g"], "label": "net-quantity"},
+    {"panel": "front", "kind": "text", "x": 24.768, "y": 49.429, "size_mm": 9.5, "font": "display", "colour": "paper", "lines": ["36%"], "align": "middle"},
+    {"panel": "front", "kind": "text", "x": 24.318, "y": 55.961, "size_mm": 7.1, "font": "display", "colour": "paper", "lines": ["ớt"], "align": "middle"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 23.091, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Thành phần: muối 50%, ớt 36%,", "đường 8%, tỏi 6%"], "leading": 1.2, "align": "middle", "label": "ingredients"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 28.241, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Bảo quản: nơi khô mát,", "đậy kín sau khi mở"], "leading": 1.2, "align": "middle", "label": "storage"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 33.391, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Cảnh báo: rất mặn và cay, có tỏi"], "leading": 1.2, "align": "middle", "label": "warnings"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 36.141, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Ngày sản xuất: in trên mép hàn"], "leading": 1.2, "align": "middle", "label": "made-on"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 38.891, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Hạn sử dụng: 12 tháng", "kể từ ngày sản xuất"], "leading": 1.2, "align": "middle", "label": "best-before"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 44.041, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Bếp Chấm Phá (tên giả định)", "2 đường Ví Dụ, phường Mẫu,", "Việt Nam"], "leading": 1.2, "align": "middle", "label": "responsible"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 51.591, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.2, "align": "middle", "label": "origin"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 54.341, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Trong 100 g (số liệu giả định):", "150 kcal, chất đạm 4 g,", "carbohydrat 26 g, đường 11 g,", "chất béo 5 g, natri 19 700 mg"], "leading": 1.2, "align": "middle", "label": "nutrition"},
+    {"panel": "back", "kind": "text", "x": 39.25, "y": 64.291, "size_mm": 2.0, "font": "label", "colour": "stone", "lines": ["Mẫu thử, không phải hàng bán"], "leading": 1.2, "align": "middle"}
+   ]
+  },
+  "que/picks-layout.json": {
+   "scenes": [
+    {"panels": ["card"], "file": "que/picks-print.svg", "x": 0.0, "y": 0.0, "width": 147.461}
+   ],
+   "items": [
+    {"panel": "card", "kind": "mark", "x": 25.645, "y": 24.283, "width": 60},
+    {"panel": "card", "kind": "text", "x": 25.645, "y": 54.389, "size_mm": 10.4, "font": "display", "colour": "stone", "lines": ["8 que tre"]}
+   ]
+  },
+  "mam/tray-transfer-layout.json": {"items": [{"panel": "transfer", "kind": "mark", "x": 4.0, "y": 4.001, "width": 50}]}
  }
 }

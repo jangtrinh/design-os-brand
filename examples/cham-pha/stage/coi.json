@@ -1,0 +1,7 @@
+{
+ "size": [2400, 1800],
+ "table": "#f4ece2",
+ "reach": 620,
+ "camera": {"look": [54, -8, 22], "turn": 6, "tilt": 30, "away": 590, "lens": 85, "sharp": 14},
+ "items": [{"label": "bowl-enamel", "maker": "stage/coi.py", "geometry": "coi/geometry.json"}]
+}

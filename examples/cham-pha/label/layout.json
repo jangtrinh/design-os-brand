@@ -43,16 +43,29 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 75,
-   "y": 39.6,
+   "x": 80,
+   "y": 39.2,
    "size_mm": 5.4,
    "font": "display",
    "colour": "chilli",
    "lines": [
     "120 g"
    ],
-   "align": "middle",
+   "align": "start",
    "label": "net-quantity"
+  },
+  {
+   "panel": "front",
+   "kind": "text",
+   "x": 74.6,
+   "y": 39.2,
+   "size_mm": 5.4,
+   "font": "display",
+   "colour": "chilli",
+   "lines": [
+    "24% ớt"
+   ],
+   "align": "end"
   },
   {
    "panel": "front",

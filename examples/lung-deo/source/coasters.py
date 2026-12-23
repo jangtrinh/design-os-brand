@@ -102,7 +102,7 @@ def picture():
 
 def lettering():
     items = []
-    words(items, "stop", HALF, HALF + 2.6, 7.6, "display", "paper", ["lưng đèo"], align="middle")
+    words(items, "stop", HALF, HALF + 2.6, 7.6, "display", "paper", ["Nghỉ chân"], align="middle")
     for kind in NAMES:
         items.append({"panel": f"{kind}-back", "kind": "mark", "x": (SIDE - MARK) / 2, "y": 27, "width": MARK})
         words(items, f"{kind}-back", HALF, 62, 3.4, "label", "pine", ["Xoay tấm lót,", "ghép cạnh nào cũng liền."], align="middle", leading=1.4)

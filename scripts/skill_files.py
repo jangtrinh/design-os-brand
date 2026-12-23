@@ -21,6 +21,7 @@ sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "studio")]
 
 import board  # noqa: E402
+import flats  # noqa: E402
 import gallery  # noqa: E402
 from design_os_brand import assemble, compose, contract, record as rec  # noqa: E402
 
@@ -90,14 +91,17 @@ def _shown(folder, data, place):
     name, pictures = data["identity"]["name"], sorted(gallery.current(folder), key=crowd, reverse=True)
     sheets = [s for s in data["surfaces"] if (folder / f"proof/{s['id']}.svg").is_file()]
     press = list(dict.fromkeys(f"{s['process']} on {s['material']}" for s in data["surfaces"]))
-    links = ", ".join(f"[{s['object']}]({place}/proof/{s['id']}.svg)" for s in sheets)
+    links = ", ".join(f"[{flats.short(data, s)}]({place}/proof/{s['id']}.svg)" for s in sheets)
     rows = [f"**{name}** ({'; '.join(press)}). [Record]({place}/brand.json). Proof sheets: {links}.", ""]
-    page = board.current(folder) if (folder / "board/board.json").is_file() else None
+    plan = board.plan_of(folder) if (folder / "board/board.json").is_file() else {}
+    called = {one["scene"]: one["name"] for one in plan.get("objects", [])}
+    said = lambda shot: called.get(shot.relative_to(folder).with_suffix(".json").as_posix(), "from its print file")
+    page = board.current(folder) if plan else None
     if page:
         rows += [f'<img src="{page.relative_to(ROOT).as_posix()}" width="100%" alt="{name} on one page: the range, the mark, inks, letters, pattern and rules">', ""]
     if pictures:
         sizes = ['width="100%"' if n == 0 and crowd(shot) > 3 and not page else 'height="190"' for n, shot in enumerate(pictures)]
-        return rows + ["<p>", *(f'<img src="{shot.relative_to(ROOT).as_posix()}" {size} alt="{name}, folded in the picture studio from its print file">'
+        return rows + ["<p>", *(f'<img src="{shot.relative_to(ROOT).as_posix()}" {size} alt="{name}, picture from the studio: {said(shot)}">'
                                 for shot, size in zip(pictures, sizes)), "</p>", "", *_posts(folder, name)]
     return rows + [f"![{name}: flat artwork on its dieline, the folded pack and the measured numbers]({place}/proof/{s['id']}.svg)\n" for s in sheets[:1]]
 

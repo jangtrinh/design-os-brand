@@ -1,0 +1,34 @@
+{
+ "scenes": [
+  {
+   "panels": [
+    "card"
+   ],
+   "file": "que/picks-print.svg",
+   "x": 0.0,
+   "y": 0.0,
+   "width": 147.461
+  }
+ ],
+ "items": [
+  {
+   "panel": "card",
+   "kind": "mark",
+   "x": 25.645,
+   "y": 24.283,
+   "width": 60
+  },
+  {
+   "panel": "card",
+   "kind": "text",
+   "x": 25.645,
+   "y": 54.389,
+   "size_mm": 10.4,
+   "font": "display",
+   "colour": "stone",
+   "lines": [
+    "8 que tre"
+   ]
+  }
+ ]
+}

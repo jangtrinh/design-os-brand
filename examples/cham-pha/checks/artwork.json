@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "658acb4aa5f784849e6a3865819addb01f09bee08ba3529d5f06d02812bb7d94",
+  "sections_sha256": "49ab257c16be22ccc5d01a330693ac2f63a9e87f929d82d51f127debdc46f6db",
   "files": [
     {
       "path": "mark/master.svg",
@@ -22,7 +22,79 @@
     },
     {
       "path": "label/artwork.svg",
-      "sha256": "f23fd4ea9e476d3ce5edae02d7cf96da17e0fd63f7d9f596a2091f3ec4e9d742"
+      "sha256": "3dbf089e81417e9fde023b51e26e40df83406291a61fdc247c73dfd567a4906a"
+    },
+    {
+      "path": "bemanh24/slab24-card-dieline.svg",
+      "sha256": "93a4330114f5a95903aed916cee16ba5e4dc494ee02c46b5bce3a9a9b2a0a078"
+    },
+    {
+      "path": "bemanh24/slab24-card-artwork.svg",
+      "sha256": "7077847d110089fd39674e31767077b03522c2247864a4447c1cce143698e5a4"
+    },
+    {
+      "path": "bemanh24/slab24-film-dieline.svg",
+      "sha256": "a02b07d0e03e9a9737b4f6d721d1b134fd927bd909fdd8e0261a9ba56ed8b2d8"
+    },
+    {
+      "path": "bemanh24/slab24-film-artwork.svg",
+      "sha256": "672cd2f38dde0c9bcd01c2673218a5ca1b538b46fb1d148f713fae7722698b53"
+    },
+    {
+      "path": "bemanh36/slab36-card-dieline.svg",
+      "sha256": "93a4330114f5a95903aed916cee16ba5e4dc494ee02c46b5bce3a9a9b2a0a078"
+    },
+    {
+      "path": "bemanh36/slab36-card-artwork.svg",
+      "sha256": "b7c7b7913a9c5843c213eb59fa890ac96a868039e4496d08db67ad510987f991"
+    },
+    {
+      "path": "bemanh36/slab36-film-dieline.svg",
+      "sha256": "a02b07d0e03e9a9737b4f6d721d1b134fd927bd909fdd8e0261a9ba56ed8b2d8"
+    },
+    {
+      "path": "bemanh36/slab36-film-artwork.svg",
+      "sha256": "11316700002fc8d17fba0cb3ada46bdd4004faccc4ca9f78b34784e82b6fd7a2"
+    },
+    {
+      "path": "coi/bowl-enamel-dieline.svg",
+      "sha256": "83c45b0f56e391828cd1ccce3f37444627b4691812eccf240aaad7db101ade8a"
+    },
+    {
+      "path": "coi/bowl-enamel-artwork.svg",
+      "sha256": "fa56d6e472ac2abbe20283fd0f740f88e247a7d479626e8d890d8f73ef7a08f5"
+    },
+    {
+      "path": "tui/pouch-dieline.svg",
+      "sha256": "e5751ef0136f4c4799fdc924db873442b4a7361cfd82d7e642bc7b314215ba17"
+    },
+    {
+      "path": "tui/pouch-artwork.svg",
+      "sha256": "49e1e1156ca213023c309454668e88689c44313684c3f140b29972f307beecaf"
+    },
+    {
+      "path": "tui/sachet-dieline.svg",
+      "sha256": "3130c2fb07a6f27ed1727abc664df316a316f204f867f77901b33ffc6665ea40"
+    },
+    {
+      "path": "tui/sachet-artwork.svg",
+      "sha256": "1599abc4a96a452510a05e7e7379655ec4990a0ac259f4b7e312c4acab52ab61"
+    },
+    {
+      "path": "que/picks-dieline.svg",
+      "sha256": "27479852a1111f4632681f68b1afbbe198a83e090863a158e8f0fc734efa7401"
+    },
+    {
+      "path": "que/picks-artwork.svg",
+      "sha256": "dc273488c8a3344c5b6b79c817bd49673c06d6f6fb3bce95fb09abdcc989e0fa"
+    },
+    {
+      "path": "mam/tray-transfer-dieline.svg",
+      "sha256": "dd58c923230f6e54949a8f64843a77befff417ba937de5271b3ada16b99d6582"
+    },
+    {
+      "path": "mam/tray-transfer-artwork.svg",
+      "sha256": "ec83767c3795becf356b8356e8973196d177ae61858493a422cd319f5c2b53b7"
     }
   ],
   "result": {
@@ -41,6 +113,142 @@
         },
         "bleed_mm": 2.0,
         "mark_width_mm": 49.000099500000005
+      },
+      {
+        "surface": "slab24-card",
+        "panels": [
+          "card-back",
+          "card-front"
+        ],
+        "closest": {
+          "text_pt": 7.37,
+          "text_limit_pt": 4.0,
+          "contrast": 15.09,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 3.175,
+        "mark_width_mm": 67.9999914
+      },
+      {
+        "surface": "slab24-film",
+        "panels": [
+          "film-1",
+          "film-2",
+          "film-3",
+          "film-4",
+          "film-5",
+          "film-6",
+          "film-7",
+          "film-8",
+          "job-tag"
+        ],
+        "closest": {
+          "text_pt": 19.84,
+          "text_limit_pt": 6.0,
+          "contrast": 4.81,
+          "contrast_limit": 3.0
+        },
+        "bleed_mm": 2.0,
+        "mark_width_mm": 29.9998809
+      },
+      {
+        "surface": "slab36-card",
+        "panels": [
+          "card-back",
+          "card-front"
+        ],
+        "closest": {
+          "text_pt": 7.37,
+          "text_limit_pt": 4.0,
+          "contrast": 15.09,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 3.175,
+        "mark_width_mm": 67.9999914
+      },
+      {
+        "surface": "slab36-film",
+        "panels": [
+          "film-1",
+          "film-2",
+          "film-3",
+          "film-4",
+          "film-5",
+          "film-6",
+          "film-7",
+          "film-8",
+          "job-tag"
+        ],
+        "closest": {
+          "text_pt": 19.84,
+          "text_limit_pt": 6.0,
+          "contrast": 4.81,
+          "contrast_limit": 3.0
+        },
+        "bleed_mm": 2.0,
+        "mark_width_mm": 29.9998809
+      },
+      {
+        "surface": "bowl-enamel",
+        "panels": [
+          "patch"
+        ],
+        "closest": null,
+        "bleed_mm": 2.0,
+        "mark_width_mm": 36.0000531
+      },
+      {
+        "surface": "pouch",
+        "panels": [
+          "back",
+          "front"
+        ],
+        "closest": {
+          "text_pt": 8.5,
+          "text_limit_pt": 3.0,
+          "contrast": 4.81,
+          "contrast_limit": 3.0
+        },
+        "bleed_mm": 2.0,
+        "mark_width_mm": 50.00012819999999
+      },
+      {
+        "surface": "sachet",
+        "panels": [
+          "back",
+          "front"
+        ],
+        "closest": {
+          "text_pt": 5.67,
+          "text_limit_pt": 3.0,
+          "contrast": 4.81,
+          "contrast_limit": 3.0
+        },
+        "bleed_mm": 2.0,
+        "mark_width_mm": 31.9999383
+      },
+      {
+        "surface": "picks",
+        "panels": [
+          "card"
+        ],
+        "closest": {
+          "text_pt": 29.48,
+          "text_limit_pt": 3.0,
+          "contrast": 15.09,
+          "contrast_limit": 3.0
+        },
+        "bleed_mm": 2.0,
+        "mark_width_mm": 60.00008849999999
+      },
+      {
+        "surface": "tray-transfer",
+        "panels": [
+          "transfer"
+        ],
+        "closest": null,
+        "bleed_mm": 2.0,
+        "mark_width_mm": 50.00012819999999
       }
     ],
     "findings": []

@@ -14,8 +14,9 @@ BRAND = ROOT / "examples/lung-deo"
 def studio(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "studio"))
     import book
+    import flats
     import page
-    return book, page
+    return book, page, flats
 
 
 def test_words_are_broken_evenly_and_leave_no_single_word_behind(studio):
@@ -52,3 +53,66 @@ def test_the_book_has_a_page_for_each_object_and_stops_at_an_old_picture(studio,
     scene.write_text(scene.read_text(encoding="utf-8") + "\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="take it again"):
         book.Book(folder).build()
+
+
+def test_a_box_gives_its_flat_size_and_its_folded_size(studio):
+    words = studio[0].WORDS["en"]
+    said = lambda size, flat: studio[2].measured(words, size, flat).replace("\u00a0", " ")
+    assert said({"width": 78, "depth": 48, "height": 120}, (10, 10, 287.9, 266.4)) == "278 × 256 mm, 78 × 48 × 120 mm when folded"
+    assert said({"width": 150, "height": 50}, (10, 10, 160, 60)) == "150 × 50 mm"
+
+
+def test_a_size_is_never_broken_over_two_lines(studio):
+    sheet = studio[1].Page(BRAND, 2400, 1800)
+    size = studio[2].measured(studio[0].WORDS["en"], {"width": 78, "depth": 48, "height": 120}, (0, 0, 268, 246))
+    lines = sheet.lines(size + ", draft", 32, 400)
+    assert len(lines) > 1 and all(line.count("×") in (0, 1, 2) for line in lines) and any("78\u00a0×\u00a048\u00a0×\u00a0120\u00a0mm" in line for line in lines)
+
+
+def test_the_print_files_show_where_to_cut_and_where_to_fold(studio):
+    sheet = studio[1].Page(BRAND, 2400, 1800)
+    surface = next(s for s in sheet.data["surfaces"] if s["id"] == "tea-box")
+    sheet.forme(surface["dieline"], 0, 0, 600, 600)
+    cut, fold = (sheet.out[-1].split(f'stroke="{ink}"')[0].split('<path d="')[-1] for ink in ("#e6007e", "#0077c8"))
+    assert cut.count("M") >= 1 and fold.count("M") >= 4 and "stroke-dasharray" in sheet.out[-1]
+
+
+def test_a_mark_in_white_keeps_no_other_colour(studio):
+    import base64
+    sheet = studio[1].Page(BRAND, 2400, 1800)
+    sheet.held("mark/master.svg", 0, 0, 600, 300, white=True)
+    drawn = base64.b64decode(sheet.out[-1].split("base64,")[1].split('"')[0]).decode()
+    assert set(part.split('"')[0] for part in drawn.split('fill="')[1:]) == {"#ffffff"}
+
+
+def said_by(module, monkeypatch):
+    told, say = [], module.Page.say
+    monkeypatch.setattr(module.Page, "say", lambda self, x, y, words, *rest, **more: (told.append(words), say(self, x, y, words, *rest, **more))[1])
+    return told
+
+
+def test_the_first_page_can_be_a_picture_and_an_older_pack_can_stay_out(studio, monkeypatch):
+    book, page, flats = studio
+    made, told = book.Book(BRAND), said_by(page, monkeypatch)
+    ids = [s["id"] for s in made.data["surfaces"] if "artwork" in s and "dieline" in s]
+    made.plan = {**made.plan, "leave": ids[1:]}
+    made.flats()
+    names = [flats.short(made.data, s) for s in made.data["surfaces"]]
+    assert len(made.pages) == 1 and [name for name in names if name in told] == names[:1]
+    made.plan["front"] = {"scene": made.plan["objects"][0]["scene"]}
+    made.cover()
+    assert "data:image/jpeg" in "".join(made.pages[-1].out)
+
+
+def test_only_the_lines_on_the_page_are_named(studio, monkeypatch):
+    book, page, _ = studio
+    for brand, keep, folds in ((BRAND, "tea-box", True), (BRAND.parent / "cham-pha", "jar-label", False)):
+        made, told = book.Book(brand), said_by(page, monkeypatch)
+        made.plan = {**made.plan, "leave": [s["id"] for s in made.data["surfaces"] if s["id"] != keep]}
+        made.flats()
+        assert any(made.words["cut"] in line for line in told) and any(made.words["fold"] in line for line in told) == folds
+
+
+def test_a_mixed_ink_names_the_nearest_process_colour(studio):
+    salt = studio[1].Page(BRAND.parent / "cham-pha", 2400, 1800)
+    assert "C5 M93 Y95" in salt.mix("chilli")

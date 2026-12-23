@@ -13,23 +13,39 @@ its own dieline and wears the artwork that goes to the printer. Each proof sheet
 that came closest to their limit.
 
 <!-- examples:start -->
-**Chấm Phá** (flexo on adhesive-label). [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg).
+**Chấm Phá** (flexo on adhesive-label; offset on coated-board; gravure on adhesive-label; digital on adhesive-label). [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg), [Thẻ treo của Bẻ mảnh 24%](examples/cham-pha/proof/slab24-card.svg), [Màng in dán trên tám khay, 24% ớt](examples/cham-pha/proof/slab24-film.svg), [Thẻ treo của Bẻ mảnh 36%](examples/cham-pha/proof/slab36-card.svg), [Màng in dán trên tám khay, 36% ớt](examples/cham-pha/proof/slab36-film.svg), [Đề can nung: tên trên mảng men trắng của cối thủy tinh](examples/cham-pha/proof/bowl-enamel.svg), [Màng túi đổ đầy 120 g](examples/cham-pha/proof/pouch.svg), [Màng gói mảnh 8 g](examples/cham-pha/proof/sachet.svg), [Thẻ que tre](examples/cham-pha/proof/picks.svg), [Đề can nung: tên trên một mảnh mâm](examples/cham-pha/proof/tray-transfer.svg).
 
-![Chấm Phá: flat artwork on its dieline, the folded pack and the measured numbers](examples/cham-pha/proof/jar-label.svg)
+<img src="examples/cham-pha/board/board.jpg" width="100%" alt="Chấm Phá on one page: the range, the mark, inks, letters, pattern and rules">
 
-**Lưng Đèo** (offset on coated-board). [Record](examples/lung-deo/brand.json). Proof sheets: [Hộp giấy cho 50 g trà](examples/lung-deo/proof/tea-box.svg), [Hộp Lái lên đèo cho 50 g trà](examples/lung-deo/proof/climb-box.svg), [Hộp Nửa đường cho 50 g trà, hai nửa mở ra thành con đèo](examples/lung-deo/proof/halfway-box.svg), [Hộp mười lăm tầng cho 45 g trà: nắp và thân](examples/lung-deo/proof/levels-box.svg), [Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng, bìa 230 g/m²](examples/lung-deo/proof/levels-strip.svg), [Mặt sau của dải mười lăm bậc, in cùng tờ bìa](examples/lung-deo/proof/levels-strip-back.svg), [Túi ngoài của gói trà Thả dây 3 g, giấy ghép màng, gấp cạnh trái; giới hạn in tạm theo bìa tráng](examples/lung-deo/proof/sachet-bag.svg), [Thẻ treo miệng ly của gói trà Thả dây, dây trà quấn qua năm khe](examples/lung-deo/proof/sachet-tag.svg), [Bốn tấm lót ly Nối đường, 90 × 90 mm, tờ in tráng bồi lên bìa dày 1,5 mm; nửa trái là mặt trước, nửa phải là mặt sau](examples/lung-deo/proof/coasters.svg), [Túi trà Đi tiếp 50 g, giấy ghép màng, đáy phẳng, tờ phẳng chưa gấp; giới hạn in tạm theo bìa tráng](examples/lung-deo/proof/refill-bag.svg).
+<p>
+<img src="examples/cham-pha/stage/family.jpg" height="190" alt="Chấm Phá, picture from the studio: Cả bếp">
+<img src="examples/cham-pha/stage/bags.jpg" height="190" alt="Chấm Phá, picture from the studio: Túi và Gói">
+<img src="examples/cham-pha/stage/hero.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 24%">
+<img src="examples/cham-pha/stage/hero36.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 36%">
+<img src="examples/cham-pha/stage/coi.jpg" height="190" alt="Chấm Phá, picture from the studio: Cối Chấm">
+<img src="examples/cham-pha/stage/mam.jpg" height="190" alt="Chấm Phá, picture from the studio: Mâm Ghép">
+<img src="examples/cham-pha/stage/picks.jpg" height="190" alt="Chấm Phá, picture from the studio: Que Mảnh">
+</p>
+
+<p>
+<img src="examples/cham-pha/screen/post-1.png" width="32%" alt="Chấm Phá, post 1 of 3">
+<img src="examples/cham-pha/screen/post-2.png" width="32%" alt="Chấm Phá, post 2 of 3">
+<img src="examples/cham-pha/screen/post-3.png" width="32%" alt="Chấm Phá, post 3 of 3">
+</p>
+
+**Lưng Đèo** (offset on coated-board). [Record](examples/lung-deo/brand.json). Proof sheets: [Hộp giấy cho 50 g trà](examples/lung-deo/proof/tea-box.svg), [Hộp Lái lên đèo cho 50 g trà](examples/lung-deo/proof/climb-box.svg), [Hộp Nửa đường cho 50 g trà](examples/lung-deo/proof/halfway-box.svg), [Hộp mười lăm tầng cho 45 g trà: nắp và thân](examples/lung-deo/proof/levels-box.svg), [Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng](examples/lung-deo/proof/levels-strip.svg), [Mặt sau của dải mười lăm bậc](examples/lung-deo/proof/levels-strip-back.svg), [Túi ngoài của gói trà Thả dây 3 g](examples/lung-deo/proof/sachet-bag.svg), [Thẻ treo miệng ly của gói trà Thả dây](examples/lung-deo/proof/sachet-tag.svg), [Bốn tấm lót ly Nối đường](examples/lung-deo/proof/coasters.svg), [Túi trà Đi tiếp 50 g](examples/lung-deo/proof/refill-bag.svg).
 
 <img src="examples/lung-deo/board/board.jpg" width="100%" alt="Lưng Đèo on one page: the range, the mark, inks, letters, pattern and rules">
 
 <p>
-<img src="examples/lung-deo/stage/family.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/climb.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/coasters.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/halfway.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/levels.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/refill.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/sachet.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
-<img src="examples/lung-deo/stage/tea.jpg" height="190" alt="Lưng Đèo, folded in the picture studio from its print file">
+<img src="examples/lung-deo/stage/family.jpg" height="190" alt="Lưng Đèo, picture from the studio: Cả nhà">
+<img src="examples/lung-deo/stage/climb.jpg" height="190" alt="Lưng Đèo, picture from the studio: Lái lên đèo">
+<img src="examples/lung-deo/stage/coasters.jpg" height="190" alt="Lưng Đèo, picture from the studio: Nối đường">
+<img src="examples/lung-deo/stage/halfway.jpg" height="190" alt="Lưng Đèo, picture from the studio: Nửa đường">
+<img src="examples/lung-deo/stage/levels.jpg" height="190" alt="Lưng Đèo, picture from the studio: Mười lăm tầng">
+<img src="examples/lung-deo/stage/refill.jpg" height="190" alt="Lưng Đèo, picture from the studio: Đi tiếp">
+<img src="examples/lung-deo/stage/sachet.jpg" height="190" alt="Lưng Đèo, picture from the studio: Thả dây">
+<img src="examples/lung-deo/stage/tea.jpg" height="190" alt="Lưng Đèo, picture from the studio: Hộp mỗi ngày">
 </p>
 
 <p>

@@ -18,13 +18,14 @@
   "pine",
   "leaf",
   "bud",
+  "black",
   "paper"
  ],
  "objects": [
   {
    "scene": "stage/family.json",
    "name": "Cả nhà",
-   "line": "Bảy món, một con đường. Đường luôn trắng, luôn uốn, và chạy từ món này sang món kia."
+   "line": "Bảy món, một con đường. Món nào cũng có dốc xanh và đường trắng uốn khúc."
   },
   {
    "scene": "stage/climb.json",
@@ -71,10 +72,12 @@
  ],
  "open": [
   "Chưa có hộp thật nào được cắt, gấp hay in. Mọi ảnh là ảnh dựng từ file in.",
+  "Núm trượt qua ba khúc cua, dải mười lăm bậc và bản lề hai nửa mới tính trên máy, chưa thử bằng bìa thật.",
   "Túi trà và túi thêm in trên giấy ghép màng. Giới hạn in đang mượn của bìa tráng, xưởng phải xác nhận.",
   "Độ kín, mối hàn và hạn dùng của túi cần thử thật.",
-  "Số pha trà của trà xanh và trà ô long là số tạm, chờ người làm trà xác nhận.",
-  "Tên và logo mới tra trên mạng, chưa tra ở Cục Sở hữu trí tuệ."
+  "Số pha trà là số tạm, chờ người làm trà xác nhận.",
+  "Tên và logo mới tra trên mạng, chưa tra ở Cục Sở hữu trí tuệ.",
+  "Chưa có mã vạch: cần mã của doanh nghiệp thật."
  ],
  "front": {
   "file": "screen/cover.svg",
@@ -83,5 +86,9 @@
    28.4,
    85
   ]
+ },
+ "white": {
+  "ground": "pine",
+  "line": "Trên nền xanh thông: logo để trắng hết, con đường lộ màu nền"
  }
 }
