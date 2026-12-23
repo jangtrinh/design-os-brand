@@ -38,6 +38,16 @@ python studio/board.py BRAND family.png
 
 The front page drops this one too when the range, a colour or a rule changes.
 
+## The brand book
+
+The same file, with a page for each object, one for the screen set, and a last page that says what nobody has tested yet:
+
+```bash
+python studio/book.py BRAND book.pdf
+```
+
+It takes the kept picture of each scene and stops when one no longer shows the print files. `--help` lists the extra keys.
+
 ## A scene
 
 Sizes are millimetres, angles are degrees.

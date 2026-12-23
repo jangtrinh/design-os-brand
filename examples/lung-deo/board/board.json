@@ -1,7 +1,87 @@
 {
  "scene": "stage/family.json",
- "crop": [0, 0.0625, 1],
- "pattern": {"file": "coasters/artwork.svg", "crop": [13, 16, 84]},
+ "crop": [
+  0,
+  0.0625,
+  1
+ ],
+ "pattern": {
+  "file": "coasters/artwork.svg",
+  "crop": [
+   13,
+   16,
+   84
+  ]
+ },
  "sample": "Trà xanh",
- "inks": ["pine", "leaf", "bud", "paper"]
+ "inks": [
+  "pine",
+  "leaf",
+  "bud",
+  "paper"
+ ],
+ "objects": [
+  {
+   "scene": "stage/family.json",
+   "name": "Cả nhà",
+   "line": "Bảy món, một con đường. Đường luôn trắng, luôn uốn, và chạy từ món này sang món kia."
+  },
+  {
+   "scene": "stage/climb.json",
+   "name": "Lái lên đèo",
+   "line": "Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+  },
+  {
+   "scene": "stage/halfway.json",
+   "name": "Nửa đường",
+   "line": "Hộp cho hai người. Mở đôi ra là một con đèo, mỗi bên 25 g."
+  },
+  {
+   "scene": "stage/levels.json",
+   "name": "Mười lăm tầng",
+   "line": "Nhấc nắp, mười lăm gói trà mở thành dốc bậc. Mỗi ngày xuống một bậc."
+  },
+  {
+   "scene": "stage/tea.json",
+   "name": "Hộp mỗi ngày",
+   "line": "Chân hộp là đồi chè nhìn ngang, nắp hộp là đồi chè nhìn từ trên."
+  },
+  {
+   "scene": "stage/sachet.json",
+   "name": "Thả dây",
+   "line": "Dây trà chính là con đường. Quấn vào thẻ, treo lên miệng ly."
+  },
+  {
+   "scene": "stage/refill.json",
+   "name": "Đi tiếp",
+   "line": "Túi trà thêm. Gập miệng túi thấp dần, con đường vẫn liền."
+  },
+  {
+   "scene": "stage/coasters.json",
+   "name": "Nối đường",
+   "line": "Bốn tấm lót ly. Xoay kiểu nào đường cũng nối được."
+  }
+ ],
+ "screens": [
+  "screen/avatar.png",
+  "screen/cover.png",
+  "screen/post-1.png",
+  "screen/post-2.png",
+  "screen/post-3.png"
+ ],
+ "open": [
+  "Chưa có hộp thật nào được cắt, gấp hay in. Mọi ảnh là ảnh dựng từ file in.",
+  "Túi trà và túi thêm in trên giấy ghép màng. Giới hạn in đang mượn của bìa tráng, xưởng phải xác nhận.",
+  "Độ kín, mối hàn và hạn dùng của túi cần thử thật.",
+  "Số pha trà của trà xanh và trà ô long là số tạm, chờ người làm trà xác nhận.",
+  "Tên và logo mới tra trên mạng, chưa tra ở Cục Sở hữu trí tuệ."
+ ],
+ "front": {
+  "file": "screen/cover.svg",
+  "crop": [
+   79,
+   28.4,
+   85
+  ]
+ }
 }

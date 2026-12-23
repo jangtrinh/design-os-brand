@@ -61,9 +61,9 @@
    {"id": "refill-bag", "object": "Túi trà Đi tiếp 50 g, giấy ghép màng, đáy phẳng, tờ phẳng chưa gấp; giới hạn in tạm theo bìa tráng", "material": "coated-board", "process": "offset", "mark_width_mm": 38, "press": {"condition": "Tạm theo bìa tráng, offset 4 màu và 1 mực pha; chưa xác nhận cho giấy ghép màng", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 236.0, "height": 217.0}, "svg": "refill/dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"}, "layout": "refill/layout.json", "artwork": "refill/artwork.svg", "poses": "refill/poses.json", "mark_form": "one-ink"}
   ],
   "rules": [
-   {"id": "road-keeps-winding", "statement": "Con đường trong logo và trên hộp luôn uốn khúc và hẹp dần khi lên cao", "basis": "proposed", "owner": "Jang"},
+   {"id": "road-keeps-winding", "statement": "Con đường luôn trắng, uốn khúc và liền một nét. Trong logo, nó hẹp dần khi lên cao", "basis": "proposed", "owner": "Jang"},
    {"id": "rows-follow-the-hill", "statement": "Luống chè chạy theo sườn đồi, cách đều nhau, và chỉ đứt ở chỗ con đường cắt qua", "basis": "proposed", "owner": "Jang"},
-   {"id": "one-number", "statement": "Mặt trước chỉ có một con số, là khối lượng tịnh", "basis": "proposed", "owner": "Jang"}
+   {"id": "one-number", "statement": "Số trên mặt trước chỉ là khối lượng, không có số nào khác", "basis": "proposed", "owner": "Jang"}
   ]
  },
  "layouts": {

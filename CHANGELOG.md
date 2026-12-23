@@ -25,6 +25,8 @@
 - `print` checks only the pack it prints. `validate` on ten packs takes a third of the time.
 - The bleed check no longer stops on a panel that has a fold on every side.
 - The tests can be split: `pytest --part 2/4` runs the second of four shares.
+- `studio/book.py` makes the brand book as one PDF from the same record: why, mark, inks, letters, rules, every object, the screen set, the flat
+  print files and what nobody has tested yet.
 
 Known gaps:
 

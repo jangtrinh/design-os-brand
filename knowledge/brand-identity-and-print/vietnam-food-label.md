@@ -162,6 +162,8 @@ The label is part of the design from the first sketch, because the required text
 <!-- ease:claim id=vn-language-imported -->
 - A short list may stay in another Latin-script language, such as a scientific name with no Vietnamese form, and the name and address of a foreign company.
 <!-- ease:claim id=vn-language-latin-exceptions -->
+- A commercial package that holds several units of the goods must state the quantity of each unit and the total quantity of all units.
+<!-- ease:claim id=vn-qn-several-units -->
 - Mandatory letters and numbers must be in a colour that contrasts with the label background; the decree gives no contrast ratio.
 <!-- ease:claim id=vn-contrast-no-ratio -->
 - Manufacture and expiry dates are written day, month, year with two digits each (year may be four), one date on one line; another order needs a Vietnamese note.
@@ -184,8 +186,6 @@ Derived: the net quantity has its own heights, by amount.
 <!-- ease:claim id=vn-qn-height-over-1kg -->
 - Net quantity height for goods sold by length, area or count: at least 2 mm.
 <!-- ease:claim id=vn-qn-height-length-count -->
-- A pack that holds several units must state the quantity of each unit and the total quantity of all units.
-<!-- ease:claim id=vn-qn-several-units -->
 - The nominal quantity must be easy to see and read under normal retail display.
 <!-- ease:claim id=vn-qn-position-visible -->
 - Under the metrology circular, a liquid prepackaged good states its quantity in volume units.

@@ -5603,7 +5603,7 @@
   {
     "id": "vn-qn-several-units",
     "path": "claims/vn-qn-several-units.md",
-    "sha256": "624e8e189b71731f1dedb9a75e8e863ef14a272ea54f8d7fe261d7d1e9ad2657",
+    "sha256": "0a6369f0e146422b28a3af70c54bddeaecb7509ba7bff4252d954dbe523e9cda",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -11812,7 +11812,7 @@
   {
     "id": "vietnam-food-label",
     "path": "vietnam-food-label.md",
-    "sha256": "3c80415be4aea16f9b301fcebf9e7316eafe36f38585814d889caac91872acdb",
+    "sha256": "b78fe868fc2541cabc82985d4bef55e50dee363421e7b1a34f5d198884c8397f",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,

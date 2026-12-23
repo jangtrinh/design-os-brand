@@ -1,14 +1,14 @@
 ---
 id: "vn-qn-several-units"
-title: "A pack of several units must state the quantity of each unit and the total"
+title: "A commercial package of several units must state the quantity of each unit and the total"
 object_type: "claim"
 status: "active"
-statement: "A pack that holds several units of the goods must state the quantity of each unit and the total quantity of all units."
+statement: "A commercial package that holds several units of the goods must state the quantity of each unit and the total quantity of all units."
 claim_type: "FACT"
 confidence: "HIGH"
-atom_ids: ["r-217a"]
+atom_ids: ["r-217b"]
 evidence:
-  - atom: "r-217a"
+  - atom: "r-217b"
     run: "brand-identity-and-print-261223"
     source: "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"
     evidence_uri: "_evidence/brand-identity-and-print-261223/sources/c-decree-37-2026-goods-labels.txt"
@@ -22,7 +22,7 @@ link_types:
 
 ## Statement
 
-A pack that holds several units of the goods must state the quantity of each unit and the total quantity of all units.
+A commercial package that holds several units of the goods must state the quantity of each unit and the total quantity of all units.
 
 ## Evidence
 

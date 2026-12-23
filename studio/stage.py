@@ -249,7 +249,8 @@ def main(ready, picture, samples=192):
     for device in gpu.devices:
         device.use = device.type == "METAL"
     scene.cycles.device, scene.cycles.samples, scene.cycles.use_denoising = "GPU", int(samples), True
-    scene.cycles.max_bounces, scene.cycles.transmission_bounces, scene.cycles.transparent_max_bounces = 16, 16, 16
+    for kind in ("max_bounces", "transmission_bounces", "transparent_max_bounces", "glossy_bounces"):     # few glossy ones leave black marks in thick glass
+        setattr(scene.cycles, kind, 16)
     scene.render.resolution_x, scene.render.resolution_y = plan.get("size", (2400, 1500))
     scene.view_settings.view_transform = "Khronos PBR Neutral"
     scene.render.filepath = str(Path(picture).resolve())

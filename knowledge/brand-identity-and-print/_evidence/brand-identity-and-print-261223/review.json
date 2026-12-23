@@ -1,11 +1,11 @@
 {
   "reviewer_runtime": "antigravity",
   "verdict": "pass",
-  "note": "Fifth review by gemini-4-neon-medium. The captured Graphic Packaging guide was not shown to the reviewer, so five winning values that rest on it were not checked by a second runtime.",
-  "reviewed_at": "2026-12-23T16:43:26+00:00",
-  "ledger_sha256": "c8aa67aea1d0bb348824695a0a583adfc943d86a87c0e761e362d59fa20980a9",
+  "note": "Sixth review by gemini-4-neon-medium, of the one claim added since the fifth review. It failed the first wording (commercial package lost, wrong article named, wrong section) and passed the corrected one. The fifth review covers the rest: the captured Graphic Packaging guide was not shown to the reviewer, so five winning values that rest on it were not checked by a second runtime.",
+  "reviewed_at": "2026-12-23T19:45:13+00:00",
+  "ledger_sha256": "0b87e9764a8bbb3e03a625de5c0e9f2a5cb82f707451824fe26b02fcb100cb77",
   "captures_sha256": "2024f55673b429629b27305344f99ccb720b91687a205a6b9d13dda70d40eae3",
-  "claims_sha256": "81a10726ccfa6539779cb4ba0d3fe3ea0d8188f325185431f69b2f12ff1d6f21",
+  "claims_sha256": "4f6667697475f700f3a8608d91cd8967f5acda036d7e2e1b3a98477b4fb75c07",
   "confirm_version_na": false,
   "confirm_execution_na": false,
   "sources": [
@@ -177,7 +177,7 @@
       "path": "_evidence/brand-identity-and-print-261223/sources/c-decree-37-2026-goods-labels.txt",
       "status": "ok",
       "quotes_found": 0,
-      "quotes_total": 24,
+      "quotes_total": 26,
       "missing_atoms": [
         "c-125",
         "c-126",
@@ -202,7 +202,9 @@
         "r-213",
         "r-214",
         "r-215",
-        "r-216"
+        "r-216",
+        "r-217a",
+        "r-217b"
       ]
     },
     {

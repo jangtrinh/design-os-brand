@@ -506,7 +506,7 @@
   "rules": [
     {
       "id": "road-keeps-winding",
-      "statement": "Con đường trong logo và trên hộp luôn uốn khúc và hẹp dần khi lên cao",
+      "statement": "Con đường luôn trắng, uốn khúc và liền một nét. Trong logo, nó hẹp dần khi lên cao",
       "basis": "proposed",
       "owner": "Jang"
     },
@@ -518,7 +518,7 @@
     },
     {
       "id": "one-number",
-      "statement": "Mặt trước chỉ có một con số, là khối lượng tịnh",
+      "statement": "Số trên mặt trước chỉ là khối lượng, không có số nào khác",
       "basis": "proposed",
       "owner": "Jang"
     }
