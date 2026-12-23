@@ -4,11 +4,11 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (checks, compose, dieline, gates, limits, mark, pictures, printfile, profiles, proof, record as rec, svg,
+from design_os_brand import (checks, compose, dieline, fold, gates, limits, mark, pictures, poses, printfile, profiles, proof, record as rec, svg,
                              tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
-          pictures.LookError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
+          fold.FoldError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
 def _line(finding):

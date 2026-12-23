@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from design_os_brand import artwork, dieline, fold, poses, proof, record as rec
+from design_os_brand import artwork, cli, dieline, fold, pictures, poses, printfile, proof, record as rec, validation
 from shipped import BOX, copy
 
 WIDE, DEEP, HIGH = 40, 20, 30
@@ -182,3 +182,20 @@ def test_the_artwork_check_and_the_proof_use_the_positions(tmp_path):
     assert rec.problems(data) == []
     assert "glue-misses" in {f["kind"] for f in artwork.check(brand)["findings"]}
     assert "p1-art-sleeve" in proof.build(stage.folder, "sleeve")
+
+
+def test_a_broken_positions_file_is_a_message_and_not_a_crash(tmp_path, capsys):
+    brand = copy(BOX, tmp_path)
+    put(brand)
+    data = rec.load(brand)
+    data["surfaces"][0]["poses"] = "box/poses.json"
+    rec.save(brand, data)
+    for text, words in (("{", "not valid JSON"), (json.dumps({"poses": [{**SHUT, "packs": [{**SLEEVE, "root": "lid"}]}]}), "has no panel lid")):
+        (brand / "box/poses.json").write_text(text, encoding="utf-8")
+        assert cli.main(["-C", str(brand), "artwork"]) != 0
+        assert words in capsys.readouterr().err
+        assert any(words in line for line in validation._check("artwork")(brand))
+
+
+def test_every_line_ink_of_the_print_file_is_known_to_look():
+    assert pictures.LINE_INKS == {title for title, *_ in printfile.LINES.values()} and "Perforation" in pictures.LINE_INKS

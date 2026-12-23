@@ -7,11 +7,12 @@ Offline. It changes nothing in the brand folder.
 import tempfile
 from pathlib import Path
 
-from design_os_brand import checks, compose, dieline, gates, limits, mark, printfile, proof, record as rec, svg, tokens, typeface
+from design_os_brand import (checks, compose, dieline, fold, gates, limits, mark, poses, printfile, proof, record as rec, svg, tokens,
+                             typeface)
 
 NEEDED = ("mark", "colours", "pairs", "type", "surfaces")
-UNREADABLE = (compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError, printfile.PrintError, rec.RecordError,
-              svg.SvgError, tokens.TokenError, typeface.FontError)
+UNREADABLE = (compose.LayoutError, dieline.DielineError, fold.FoldError, limits.LimitError, mark.MarkError, poses.PoseError, printfile.PrintError,
+              rec.RecordError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
 def _record(folder):

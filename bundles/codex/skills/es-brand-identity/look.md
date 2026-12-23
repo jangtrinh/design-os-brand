@@ -18,7 +18,7 @@ One failed item gives exit code 1.
 | L2 | The print file, drawn by Poppler, and the artwork, drawn by librsvg, differ on 0.1 square mm or less, in the same inks |
 | L3 | The cut size in the print file is the size of the dieline |
 | L4 | The print file has no live fonts; all text is outlines |
-| L5 | The print file has no spot ink that the record does not name, apart from the cut and fold lines |
+| L5 | The print file has no spot ink that the record does not name, apart from the cut, fold and tear lines |
 
 ## Judged by an eye
 
@@ -34,6 +34,7 @@ Open the pictures at full size. Write one sentence for each item, and say who lo
 | L11 Every corner | The pattern stops, jumps or repeats badly at a fold, at the seam or at the top, or a panel looks forgotten |
 | L12 The mark when small | A gap closes, a mark on a letter is lost, or the shape becomes something else at its smallest screen size |
 | L13 The letters | A Vietnamese mark touches a letter or the line above, a word breaks badly, or the text is crowded |
+| L14 The movement | For a drawn pack: a stranger who sees the positions cannot say what a hand does first, or no sample was cut from the real board and the hand-over does not say so |
 
 Two people looking at the same sheet can disagree. Write both views down and let the owner decide, except for L6, where one is enough.
 

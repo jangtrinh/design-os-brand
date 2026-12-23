@@ -34,7 +34,13 @@ Words, drawings and the mark can stand at any angle: `turn` takes degrees, clock
 
 The tool makes three folding boxes and a flat label by itself: `tuck-box`, `tuck-123-bottom`, `crash-lock-box` and `flat-label`.
 Any other form can be drawn by hand: save its cut lines, creases, pleats and glue areas as layers, put one named point in each panel,
-and use the style `drawn`. All artwork checks work on it. The proof sheet does not fold it, so make a paper model and show a photo.
+and use the style `drawn`. All artwork checks work on it. Then list the positions it opens through in the file named by `poses`: shut,
+half open, open, and seen from behind. The tool folds each one on the lines you drew, so the picture is the blank and not a wish.
+
+Before you draw a form with a moving part, write down how it is glued, filled, opened and shut again, and what holds each part at each
+moment. A picture of an idea often hides these four faults: a part that cannot pass the hole it must go through, a wall that shows its
+unprinted side, a strip that would hang straight under its own weight, and two sheets in one place. Compute the movement in small steps,
+then cut a sample from the real board. The folding check does not know friction, stiffness or damp.
 
 ## 3. The mark
 

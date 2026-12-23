@@ -83,12 +83,17 @@ Statement: form, pattern and second use were researched, at least two forms were
 Keep it (API): follow [concepts.md](concepts.md), parts 1 and 2, before drawing.
 Rejected when: L8 fails.
 
-## 17. Colours belong to one family
+## 17. A drawn pack closes on its own lines
+Statement: a form that opens in a new way is folded from its dieline in every position, and nothing cuts through anything.
+Keep it (API): give the surface a `poses` file; put each glue joint in `glued`; run `design-os-brand artwork`.
+Rejected when: `artwork` finds `fold-crossing` or `glue-misses`, or L14 fails.
+
+## 18. Colours belong to one family
 Statement: a colour from outside the picture's own family has a reason a stranger can see.
 Keep it (API): take colours from one picture; look at the folded views.
 Rejected when: L9 fails.
 
-## 18. The pack works in a hand and on a shelf
+## 19. The pack works in a hand and on a shelf
 Statement: the front says who, what and how much; the pattern survives every corner; the marks on the letters stay clear.
 Keep it (API): judge the folded views and the print file on the look sheet.
 Rejected when: L10, L11, L12 or L13 fails.

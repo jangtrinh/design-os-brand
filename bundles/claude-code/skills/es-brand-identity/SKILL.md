@@ -57,7 +57,7 @@ python3 look.py BRAND --out FOLDER
 ```
 
 [validate.py](validate.py) prints `<check>: <what to fix>` for each problem, or `ok`. [look.py](look.py) measures L1 to L5.
-Open the sheet and judge L6 to L13 yourself, with fresh viewers for L6 and L7. An exit code of 0 is not a finished look.
+Open the sheet and judge L6 to L14 yourself, with fresh viewers for L6 and L7. An exit code of 0 is not a finished look.
 
 ## 4. Hand over
 
@@ -66,7 +66,7 @@ Use these words, and fill in every line:
 ```text
 OUTPUT: <brand folder, proof sheet, print file>
 VALIDATE: <exit code, and `ok` or the lines>
-LOOK: <exit code, sheet path, one sentence for each of L6 to L13 and who looked> or NOT RUN: <reason>
+LOOK: <exit code, sheet path, one sentence for each of L6 to L14 and who looked> or NOT RUN: <reason>
 GATES: <opened by whom> / <still waiting>
 NOT VERIFIED: the printer's own proof; the file is not PDF/X; name, mark and label checks are screening, not legal advice
 OPEN: <values nobody has decided, limits the printer must confirm>
@@ -83,6 +83,7 @@ Change the source, never the result: the record, the layout or the drawing. Then
 | `mark` finds a narrow gap | Open the gap in the drawing, or make the mark larger on that surface |
 | `colour` says the profile is not on this machine | Install the printer's profile, or name its folder in `DESIGN_OS_BRAND_PROFILES`. It is not a pass until then |
 | `artwork-current` or `proof-current` | Run the command it names. Do not edit the file |
+| `artwork` finds `glue-misses` or `fold-crossing` | The blank is wrong, not the picture. Correct the panel width or the angle in the dieline |
 | `artwork` finds `text-inks` | Give that text a colour made of one ink |
 | `approvals` says changed | Show the owner what changed and ask again |
 | A viewer sees something crude in the mark | Drop the idea and start from another one |

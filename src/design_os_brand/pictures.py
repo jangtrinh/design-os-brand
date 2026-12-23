@@ -20,6 +20,7 @@ NEEDS = ("rsvg-convert", "pdftoppm", "pdffonts", "pdfinfo")
 STRONG, WEAK, PATCH = 48, 3, 5
 ALLOWED_MM2 = 0.1
 LINE_ROOM_MM = 0.5
+LINE_INKS = {title for title, *_ in printfile.LINES.values()}
 FILL = re.compile(r'fill="(#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3}))"')
 INK = "#1c211e"
 TURNS = (("As it is", lambda p: p), ("Mirrored", ImageOps.mirror), ("Upside down", lambda p: p.rotate(180)),
@@ -73,7 +74,7 @@ def _apart(one, two, box):
     red, green, blue = ImageChops.difference(one, two).split()
     gap, scale = ImageChops.lighter(ImageChops.lighter(red, green), blue), one.width / box.view_box[2]
     pen = ImageDraw.Draw(gap)
-    for lines in (box.cuts, box.folds):
+    for lines in (box.cuts, box.creases):
         for part in getattr(lines, "geoms", [lines]):
             if not part.is_empty:
                 pen.line([(x * scale, y * scale) for x, y in part.coords], fill=0, width=round(LINE_ROOM_MM * scale) + 2)
@@ -100,7 +101,7 @@ def _measure(folder, data, surface, art, page, room):
     trim = _points(_run("pdfinfo", "-box", file), "TrimBox")
     size = [(trim[2] - trim[0]) / 72 * 25.4, (trim[3] - trim[1]) / 72 * 25.4]
     fonts = _run("pdffonts", file).strip().splitlines()[2:]
-    named = {c["spot"] for c in data["colours"] if "spot" in c} | {"Dieline", "Crease"}
+    named = {c["spot"] for c in data["colours"] if "spot" in c} | LINE_INKS
     plates = {bytes(re.sub(rb"#([0-9A-Fa-f]{2})", lambda m: bytes([int(m[1], 16)]), p)).decode("utf-8")
               for p in re.findall(rb"/Separation\s*/([^\s/\[\]]+)", file.read_bytes())}
     empty = [n for n, p in (("proof sheet", page), ("print file", printed)) if not _drawn(p)]

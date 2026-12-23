@@ -25,7 +25,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | colours | role, name, sRGB components, optional ink mix or spot ink |
 | pairs | which colour stands on which, and for what use |
 | type | family, font file, licence, languages proved |
-| surfaces | each real object: material, process, mark width, mark form, press profile, dieline, layout, artwork, label facts, the printer's own limits |
+| surfaces | each real object: material, process, mark width, mark form, press profile, dieline, layout, artwork, positions, label facts, the printer's own limits |
 | rules | statement, basis (`decided`, `measured`, `source`, `proposed`), owner, evidence |
 | approvals | gate, who, when, their words, SHA-256 of each approved file |
 
@@ -50,7 +50,13 @@ Contrast in print and the largest colour shift are borrowed from neighbouring st
 ## Dieline, layout, artwork
 
 A folding box comes from design-os-origami. A flat label is a rectangle; `around_mm` is the width of the jar it wraps, for the picture only.
-A form drawn by hand is an SVG with the layers CUT, CREASE, PLEAT, GLUE and NAMES. NAMES holds one point inside each panel.
+A form drawn by hand is an SVG with the layers CUT, CREASE, PLEAT, PERF, GLUE and NAMES. NAMES holds one point inside each panel. A closed
+cut whose name starts with `hole-` is an opening. PERF is a row of small cuts that is folded first and torn later. Glue flaps are called
+`glue` or `glue-...`. Pieces cut from the same board lie in one file as separate blanks.
+
+`poses` on a surface names a file with the positions the pack opens through. Each position says where one panel stands and how far each
+other panel is folded. The rest follows from the lines of the dieline, so a wrong blank cannot look right. `artwork` folds every position
+and reports panels that cut through each other and glue flaps that miss their wall. The proof sheet shows the same positions with the print on them.
 
 A layout has three parts. `floods` fill panels with a colour. `scenes` are pictures that run over several panels, and round the pack with
 `wraps`. `items` are the mark, drawings and text on one panel. Text becomes outlines, with its words, size and font kept as notes for the checks.
@@ -66,7 +72,7 @@ and dates. It is screening, not legal advice. Imported goods need another label.
 
 ## Print file
 
-The PDF has exact inks, spot inks by name, black text that overprints when small, a trim box, a bleed box, and the cut and fold lines on
+The PDF has exact inks, spot inks by name, black text that overprints when small, a trim box, a bleed box, and the cut, fold and tear lines on
 their own spot inks. It is not a PDF/X file. A final file needs the packaging gate. `--draft` writes one before that, and says so in its
 name and title.
 
@@ -102,6 +108,7 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | PK-01 | The dieline is made or drawn as named panels; its size and file are in the record |
 | PK-02 | Artwork outside the bleed, inside a glue area or across the safe margin fails, with the panel named |
 | PK-03 | The proof sheet shows the flat artwork on the dieline and the folded pack from the same file |
+| PK-05 | A drawn pack is folded from its own dieline in every position; one panel of the wrong width is found |
 | PK-04 | A print file that lost one shape, or shows it in another ink, fails L2 |
 | QA-01 | Every number used by a check links to a claim in `knowledge/`; a test fails when one does not |
 | QA-02 | `validate` and `look` run offline; each check has one deliberately broken input |

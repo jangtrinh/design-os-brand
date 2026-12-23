@@ -30,7 +30,7 @@ numbers that came closest to their limit.
 | Check the mark | `mark` | Every thin part and narrow gap in millimetres, for the material, the process and the number of inks |
 | Check colour | `colour` | Ink mix, colour shift (CIEDE2000), total ink and contrast, through a named press profile |
 | Check type | `type` | Every letter of each language, read from the font file |
-| Make the pack | `box`, `compose`, `artwork` | A real dieline, artwork built from a layout, and checks for bleed, folds, glue, small text and the food label |
+| Make the pack | `box`, `compose`, `artwork` | A real dieline, artwork built from a layout, a form of your own folded on its own lines, and checks for bleed, folds, glue, small text and the food label |
 | Show the owner | `proof`, `approve` | One sheet to judge, and an approval tied to the exact files |
 | Send to print | `print` | A PDF in exact inks, with cut and fold lines on their own spot inks |
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |
@@ -98,7 +98,8 @@ There is also a local MCP server. It works inside one folder and cannot record a
 - The PDF is not a PDF/X file. You still need the printer's own contract proof.
 - A colour with no press profile on your machine reads `not verified`. It is never a pass.
 - Name, mark and label checks are screening, not legal advice. The label check covers food and drink made and sold in Vietnam.
-- The proof sheet folds three boxes and wraps a flat label round a jar. A form you drew yourself is checked, but shown flat.
+- The folding check treats board as a flat sheet with a small allowance for its thickness. It finds a blank that cannot close. It does not
+  know friction, stiff folds or damp board, so cut a sample before you order a tool.
 - Two kinds of limit have no exact source yet: contrast in print and the largest colour shift. They are borrowed from other standards.
 - Many limits come from a printer's own guide in another country. Yours may be stricter. Ask.
 
