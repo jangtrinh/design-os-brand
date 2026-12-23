@@ -35,6 +35,9 @@
 - The tea example shows the tea: dry leaf from the bag beside a poured cup, and a real mesh bag in the glass.
 - The stranger's test of the goods has a pass rule: the right kind of goods is the first guess of three in four, and nobody names bait, medicine,
   pet food or hardware for something to eat.
+- Six sheets show how the three moving tea boxes are glued: the flat blank with its parts named, each step, the free play, and a list to tick on
+  the first white sample. The numbers come from the dielines. A drawing with its own title gets the whole page of the book.
+- The tea tag is 44 × 43 mm, near the size of a usual tag, and still lets the bag down 14 mm.
 
 Known gaps:
 

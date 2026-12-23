@@ -49,7 +49,7 @@ def test_the_book_has_a_page_for_each_object_and_stops_at_an_old_picture(studio,
     plan = json.loads((folder / "board/board.json").read_text(encoding="utf-8"))
     flats = -(-len(json.loads((folder / "brand.json").read_text(encoding="utf-8"))["surfaces"]) // 6)
     pages = book.Book(folder).build()
-    assert len(pages) == 6 + len(plan["objects"]) + 1 + flats + 1
+    assert len(pages) == 6 + len(plan["objects"]) + 1 + flats + len(plan["drawings"]) + 1
     drawn = subprocess.run(["rsvg-convert", "--unlimited", "-w", "60"], input=pages[-1].svg().encode(), capture_output=True, check=True).stdout
     assert drawn.startswith(b"\x89PNG")
     scene = folder / plan["objects"][-1]["scene"]
@@ -132,6 +132,7 @@ def test_the_screen_page_keeps_its_margins(studio):
 def test_the_maker_gets_a_page_for_each_measured_drawing(studio):
     made = studio[0].Book(BRAND)
     made.plan["drawings"] = [{"file": "mark/master.svg", "name": f"Piece {n}", "size": f"{n} mm"} for n in range(3)]
+    made.plan["drawings"][1]["titled"] = True
     said, say = [], studio[1].Page.say
     studio[1].Page.say = lambda self, x, y, words, *rest, **more: (said.append(words), say(self, x, y, words, *rest, **more))
     try:
@@ -139,6 +140,7 @@ def test_the_maker_gets_a_page_for_each_measured_drawing(studio):
     finally:
         studio[1].Page.say = say
     assert len(made.pages) == 3 and said.count(made.words["units"]) == 3 and {"Piece 0", "Piece 2", "2 mm"} <= set(said)
+    assert not {"Piece 1", "1 mm"} & set(said), "the drawing has its own title"
 
 
 def test_equal_pieces_are_measured_one_by_one(studio):

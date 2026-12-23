@@ -15,10 +15,10 @@ import ware  # noqa: E402
 
 WIDE, HIGH, RIM, FAT = 82, 108, 7, 4.6              # envelope; the flat rim; how far each side stands out in the middle
 BOARD = 0.5
-SLOT, DROP, IN = 10.0, 43.0, 35.75                  # as in source/sachet.py: slot of the card, top of the bag under the rim, and in from it
-HELD = {"right low": (23.84, 17.5), "right high": (22.81, 24), "left low": (-22.18, 28), "left high": (-21.31, 33.5), "pass": (9, 40)}
-CORD = 1.05                                        # two plies of cotton twisted together
-TALL = 39.0                                        # the wet bag settles: its point is just under the tea
+SLOT, DROP, IN = 10.0, 35.0, 35.75                  # as in source/sachet.py: slot of the card, top of the bag under the rim, and in from it
+HELD = {"right high": (17.6, 23), "right low": (17.6, 18.5), "left high": (-17.6, 16), "left low": (-17.6, 11.5), "pass": (8, 12)}
+CORD = 1.0                                         # two plies of cotton twisted together
+TALL = 49.0                                        # as in source/sachet.py; one bend let go leaves its point just out of the tea
 ANGLES = (-150, -28, 88)
 
 
@@ -273,19 +273,19 @@ def in_glass(item, plan):
         mid = tuple((u + v) / 2 + w for u, v, w in zip(p, q, (0, -0.15, -0.35)))
         lay(name, tuple(u - past * v for u, v in zip(at(a, 0), d)), p, tuple(u + 1.2 * v for u, v in zip(p, d)), mid, tuple(u - 1.2 * v for u, v in zip(q, d)), q,
             tuple(u + past * v for u, v in zip(at(b, 0), d)))
-    span("string 1", "right high", "left low", front)
-    span("string 2", "left high", "pass", front)
-    span("string behind 1", "right low", "right high", behind)
-    span("string behind 2", "left low", "left high", behind)
+    span("string 1", "right low", "left high", front)
+    span("string 2", "left low", "pass", front)
+    span("string behind 1", "right high", "right low", behind)
+    span("string behind 2", "left high", "left low", behind)
     top = (middle - IN, 0.0, ware.HIGH - DROP)
     knee = (middle - 2.4, front - 0.3, ware.HIGH + 1.1)
-    start = at("right low", front)
+    start = at("right high", front)
 
     def slack(t, sag, sway):
         p = [u + (v - u) * t for u, v in zip(knee, top)]
         return (p[0] + sag, p[1] - sway, p[2] - sag * 0.6)
     wet_line = (knee[2] - ware.WATER) / (knee[2] - top[2])                    # where the thread meets the tea, it bends
-    lay("string free", at("right low", 0), start, *(tuple(u + (v - u) * t for u, v in zip(start, knee)) for t in (0.35, 0.75)), knee,
+    lay("string free", at("right high", 0), start, *(tuple(u + (v - u) * t for u, v in zip(start, knee)) for t in (0.35, 0.75)), knee,
         slack(0.07, -1.4, 0.2), slack(0.3, -3.6, 1.2), slack(0.56, -3.0, 1.8), slack(wet_line, 0.0, 1.0), slack((wet_line + 1) / 2, -0.4, 0.2), top)
     tea_bag(top, plan)
 

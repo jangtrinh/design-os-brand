@@ -42,7 +42,9 @@ def draw(page, room, words, rows, titled, across=3, down=2):
 def drawing(page, room, words, row):
     """One measured drawing, as large as the page lets it be. Its numbers count, not its size on the page."""
     full, tall, side = room
-    page.say(side, 190, row["name"], 76, page.bold)
-    page.say(side + page.width(row["name"], 76, page.bold) + 60, 190, row["size"], 36)
-    page.held(row["file"], side, 250, full - 2 * side, tall - 250 - 150)
-    page.say(side, tall - 60, words["units"], 32, ink=page.soft)
+    top = 40 if row.get("titled") else 170
+    if not row.get("titled"):
+        page.say(side, 120, row["name"], 52, page.bold)
+        page.say(side + page.width(row["name"], 52, page.bold) + 50, 120, row["size"], 34)
+    page.held(row["file"], side, top, full - 2 * side, tall - top - 100)
+    page.say(side, tall - 45, words["units"], 32, ink=page.soft)

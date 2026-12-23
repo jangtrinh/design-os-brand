@@ -435,8 +435,8 @@
         "generator": "design-os-brand",
         "style": "drawn",
         "size_mm": {
-          "width": 60.46,
-          "height": 57.0
+          "width": 44.0,
+          "height": 43.0
         },
         "svg": "sachet/tag-dieline.svg"
       },

@@ -27,7 +27,11 @@
    "name": "Cả nhà",
    "line": "Bảy món, một con đường. Món nào cũng có dốc xanh và đường trắng uốn khúc."
   },
-    {"scene": "stage/tra.json", "name": "Trong túi", "line": "Trà xanh khô từ túi Đi tiếp, bên một chén vừa pha."},
+  {
+   "scene": "stage/tra.json",
+   "name": "Trong túi",
+   "line": "Trà xanh khô từ túi Đi tiếp, bên một chén vừa pha."
+  },
   {
    "scene": "stage/climb.json",
    "name": "Lái lên đèo",
@@ -91,5 +95,43 @@
  "white": {
   "ground": "pine",
   "line": "Trên nền xanh thông: logo để trắng hết, con đường lộ màu nền"
- }
+ },
+ "drawings": [
+  {
+   "file": "climb/assembly-1.svg",
+   "name": "Ráp hộp Lái lên đèo, tờ 1/2",
+   "size": "84 × 50 × 128 mm, bìa 0,5 mm",
+   "titled": true
+  },
+  {
+   "file": "climb/assembly-2.svg",
+   "name": "Ráp hộp Lái lên đèo, tờ 2/2",
+   "size": "84 × 50 × 128 mm, bìa 0,5 mm",
+   "titled": true
+  },
+  {
+   "file": "halfway/assembly-1.svg",
+   "name": "Ráp hộp Nửa đường, tờ 1/2",
+   "size": "78 × 54 × 120 mm, bìa 0,5 mm",
+   "titled": true
+  },
+  {
+   "file": "halfway/assembly-2.svg",
+   "name": "Ráp hộp Nửa đường, tờ 2/2",
+   "size": "78 × 54 × 120 mm, bìa 0,5 mm",
+   "titled": true
+  },
+  {
+   "file": "levels/assembly-1.svg",
+   "name": "Ráp hộp Mười lăm tầng, tờ 1/2",
+   "size": "100 × 73,2 × 123,8 mm, bìa 0,5 và 0,3 mm",
+   "titled": true
+  },
+  {
+   "file": "levels/assembly-2.svg",
+   "name": "Ráp hộp Mười lăm tầng, tờ 2/2",
+   "size": "100 × 73,2 × 123,8 mm, bìa 0,5 và 0,3 mm",
+   "titled": true
+  }
+ ]
 }

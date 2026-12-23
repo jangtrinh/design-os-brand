@@ -173,7 +173,10 @@ def leaf_tone(base, seed):
     def tone(u, lip, fold, fine):
         c = mix(base, black, max(0.0, -fold) * 1.8)
         dust = max(0.0, nz(u * 9, lip * 4, seed + 21.0) + 0.6 * nz(u * 31, lip * 11, seed + 4.0))
-        return mix(c, edge, max(0.0, fold - 0.1) * 1.5 + max(0.0, fine - 0.3) * 0.6 + dust * 0.25)
+        c = mix(c, edge, max(0.0, fold - 0.1) * 1.5 + max(0.0, fine - 0.3) * 0.6 + dust * 0.25)
+        tip = max(0.0, abs(u - 0.5) * 2 - 0.82) * 5 * max(0.0, nz(seed * 0.7, u > 0.5, 3.0) * 2.5)      # some ends dried pale
+        worn = max(0.0, fold - 0.28) * max(0.0, nz(u * 17, lip * 9, seed + 8.0)) * 6                    # ridges rubbed pale
+        return mix(c, lin("#a3a468"), min(0.85, tip + worn))
     return tone
 
 
@@ -221,7 +224,7 @@ def stalk_piece(m, rng, seed):
 
 
 def dry_materials(studio):
-    made = studio.material("dry leaf", rough=0.43, coat=0.06, grain=0.8, grain_mm=0.22)
+    made = studio.material("dry leaf", rough=0.7, grain=1.5, grain_mm=0.3)
     nodes, links = made.node_tree.nodes, made.node_tree.links
     tone = nodes.new("ShaderNodeAttribute")
     tone.attribute_name = "tone"
@@ -229,6 +232,13 @@ def dry_materials(studio):
     for node in nodes:
         if node.type == "BUMP":
             node.inputs["Distance"].default_value = 0.2 * MM
+    where, patchy, spread = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeTexNoise"), nodes.new("ShaderNodeMapRange")
+    patchy.inputs["Scale"].default_value = 1 / (0.9 * MM)                           # dry skin: the highlight breaks into small patches
+    spread.inputs["From Min"].default_value, spread.inputs["From Max"].default_value = 0.35, 0.65
+    spread.inputs["To Min"].default_value, spread.inputs["To Max"].default_value = 0.5, 0.95
+    links.new(where.outputs["Object"], patchy.inputs["Vector"])
+    links.new(patchy.outputs["Fac"], spread.inputs["Value"])
+    links.new(spread.outputs["Result"], nodes["Principled BSDF"].inputs["Roughness"])
     return [made]
 
 

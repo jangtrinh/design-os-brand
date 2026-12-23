@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "4c8a68f258ffab331aff99bbd900a1a4603c6a6df98b820cece6646414f4dfcc",
+  "sections_sha256": "2a2ec04c0d49cf2af03dea5dcc015cb2083831b0a634bf12c971ca56b8033a88",
   "files": [
     {
       "path": "mark/master.svg",
@@ -98,15 +98,15 @@
     },
     {
       "path": "sachet/tag-dieline.svg",
-      "sha256": "1a8fbd72c88cea67f78e1445a1a4506a6e5e612475e5472bd0b59b8e3ae0b8e2"
+      "sha256": "439b3b0c98ab6b4907886cf4571100214471b09fdcf306d93fd9553186025b99"
     },
     {
       "path": "sachet/tag-artwork.svg",
-      "sha256": "4d2d0554d9332eb1d9ea201ad8168942048228ebdbb6a66d5751fb61a777f21a"
+      "sha256": "6097c5960aed189ae2d25d4250b98ce6d03970f2f1204ade9d40788ae01c6b3a"
     },
     {
       "path": "sachet/tag-poses.json",
-      "sha256": "77148a20ce315bda8d1afe0aefbe6177adb963092e74535a9309914ae49546aa"
+      "sha256": "66dcd1b50476c5e196a97161eb7f76e0288507b762112946a09e4656cb378155"
     },
     {
       "path": "coasters/dieline.svg",

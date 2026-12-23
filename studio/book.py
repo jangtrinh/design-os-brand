@@ -11,6 +11,7 @@ It reads the brand record and BRAND/board/board.json, the file of the brand page
     open      what nobody has tested yet, one plain sentence each
     leave     optional, print files that are not part of this range, such as an older pack: their surface ids
     drawings  optional, what a maker needs beside the print files: [{"file": a measured drawing, "name": ..., "size": ...}]
+              "titled": true when the drawing carries its own title, so the page does not say it twice
     together  optional, words that never part at the end of a line: ["range of motion"]
     white     optional, {"ground": a colour role, "line": ...}: the mark all in white on that colour
 

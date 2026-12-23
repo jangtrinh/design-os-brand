@@ -15,14 +15,14 @@
    "file": "sachet/tag-picture.svg",
    "x": -10.0,
    "y": -10.0,
-   "width": 80.46
+   "width": 64.0
   }
  ],
  "items": [
   {
    "panel": "card",
    "kind": "mark",
-   "x": 18.5,
+   "x": 9.5,
    "y": 3.2,
    "width": 25
   }
