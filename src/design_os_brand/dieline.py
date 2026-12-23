@@ -8,12 +8,13 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from shapely import set_precision
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 from shapely.ops import polygonize, unary_union
 
 BOXES = ("tuck-box", "tuck-123-bottom", "crash-lock-box")
 FLAT = "flat-label"
-STYLES = (*BOXES, FLAT)
+DRAWN = "drawn"
+STYLES = (*BOXES, FLAT, DRAWN)
 MARGIN = 10
 BODY = ("left", "front", "right", "back")
 GRID = 0.01
@@ -53,6 +54,8 @@ def generate(style, size):
     _known(style, size)
     if style == FLAT:
         return _flat(size["width"], size["height"])
+    if style == DRAWN:
+        raise DielineError("this form is drawn by hand: save its CUT, CREASE, PLEAT, GLUE and NAMES layers in the file the record names")
     tool = generator()
     if not tool:
         raise DielineError("design-os-origami was not found; install it or set DESIGN_OS_ORIGAMI to its folder")
@@ -100,7 +103,11 @@ def read(path, style, size):
     root = ElementTree.fromstring(Path(path).read_text(encoding="utf-8"))
     cuts, folds, glue = (_lines(root, name) for name in ("CUT", "CREASE", "GLUE"))
     faces = list(polygonize(unary_union([cuts, folds])))
-    panels = _label(faces, size) if style == FLAT else _name(faces, glue, size)
+    if style == DRAWN:
+        panels = _by_points(faces, root, size)
+        folds = unary_union([folds, _lines(root, "PLEAT")])  # a pleat is folded like a crease, but a picture may run over it
+    else:
+        panels = _label(faces, size) if style == FLAT else _name(faces, glue, size)
     box = tuple(float(v) for v in root.get("viewBox").split())
     return Dieline(box, panels, unary_union(faces), cuts, folds)
 
@@ -118,6 +125,26 @@ def _label(faces, size):
     if len(faces) != 1 or [round(v, 1) for v in _size(faces[0])] != [round(size["width"], 1), round(size["height"], 1)]:
         raise DielineError("the label in the file does not match the size in the record")
     return {"front": faces[0]}
+
+
+def _by_points(faces, root, size):
+    """A hand-drawn form names its panels with one circle inside each: <circle id="front" cx="40" cy="60"/> in the NAMES layer."""
+    points = [(node.get("id"), Point(float(node.get("cx")), float(node.get("cy")))) for group in root.iter("{http://www.w3.org/2000/svg}g")
+              if group.get("id") == "NAMES" for node in group]
+    panels = {}
+    for face in faces:
+        names = [name for name, point in points if face.contains(point)]
+        if len(names) != 1:
+            here = face.representative_point()
+            raise DielineError(f"the panel at {here.x:.0f}, {here.y:.0f} mm needs exactly one name; it has {len(names)}")
+        if names[0] in panels:
+            raise DielineError(f"two panels are called {names[0]}")
+        panels[names[0]] = face
+    if len(points) != len(panels) or not panels:
+        raise DielineError("a name lies outside every closed panel; close the cut lines or move the name")
+    if [round(v, 1) for v in _size(unary_union(faces))] != [round(size["width"], 1), round(size["height"], 1)]:
+        raise DielineError("the drawn form does not match the size in the record")
+    return panels
 
 
 def _name(faces, glue, size):

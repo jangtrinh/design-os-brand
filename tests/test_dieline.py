@@ -58,3 +58,38 @@ def test_generator_runs_and_the_result_reads_back(tmp_path):
     text = dieline.generate("tuck-box", {"width": 60, "depth": 30, "height": 90})
     (tmp_path / "box.svg").write_text(text, encoding="utf-8")
     assert "front" in dieline.read(tmp_path / "box.svg", "tuck-box", {"width": 60, "depth": 30, "height": 90}).panels
+
+
+def _leaf(names, closed=True):
+    """A small folded card: two panels, one crease, and pleats across the second."""
+    sides = [(0, 0, 60, 0), (60, 0, 60, 30), (60, 30, 0, 30)] + ([(0, 30, 0, 0)] if closed else [])
+    line = lambda group, rows: f'<g id="{group}">' + "".join(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}"/>' for a, b, c, d in rows) + "</g>"
+    marks = "".join(f'<circle id="{name}" cx="{x}" cy="15"/>' for name, x in names)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30">{line("CUT", sides)}{line("CREASE", [(20, 0, 20, 30)])}'
+            f'{line("PLEAT", [(35, 0, 35, 30), (50, 0, 50, 30)])}<g id="NAMES">{marks}</g></svg>')
+
+
+def test_a_hand_drawn_form_has_named_panels_and_pleats_do_not_split_them(tmp_path):
+    (tmp_path / "d.svg").write_text(_leaf([("spine", 10), ("leaf", 40)]))
+    form = dieline.read(tmp_path / "d.svg", "drawn", {"width": 60, "height": 30})
+    assert {n: p.area for n, p in form.panels.items()} == {"spine": 600, "leaf": 1200}
+    assert round(form.folds.length) == 90
+
+
+@pytest.mark.parametrize("names, closed, size, words", [
+    ([("spine", 10)], True, 60, "exactly one name; it has 0"),
+    ([("a", 10), ("a", 40)], True, 60, "two panels are called a"),
+    ([("a", 10), ("b", 40), ("c", 45)], True, 60, "it has 2"),
+    ([("a", 10), ("b", 40), ("c", 90)], True, 60, "outside every closed panel"),
+    ([("a", 10), ("b", 40)], True, 61, "does not match the size"),
+    ([("a", 10), ("b", 40)], False, 60, "outside every closed panel"),
+])
+def test_a_hand_drawn_form_is_refused_with_the_reason(tmp_path, names, closed, size, words):
+    (tmp_path / "d.svg").write_text(_leaf(names, closed))
+    with pytest.raises(dieline.DielineError, match=words):
+        dieline.read(tmp_path / "d.svg", "drawn", {"width": size, "height": 30})
+
+
+def test_a_hand_drawn_form_cannot_be_generated():
+    with pytest.raises(dieline.DielineError, match="drawn by hand"):
+        dieline.generate("drawn", {"width": 60, "height": 30})
