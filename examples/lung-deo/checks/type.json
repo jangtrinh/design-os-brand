@@ -1,0 +1,64 @@
+{
+  "check": "type",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "425e00007b1c202120b43995c894ee7613086ffce8d08bf1e69ff22de86b9482",
+  "files": [
+    {
+      "path": "fonts/NationalPark-Bold.ttf",
+      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53"
+    },
+    {
+      "path": "fonts/NationalPark-Regular.ttf",
+      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58"
+    },
+    {
+      "path": "fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "faces": [
+      {
+        "role": "display",
+        "family": "National Park Bold",
+        "letters_checked": 217,
+        "tallest": "Ẩ",
+        "lowest": "ạ",
+        "line_height_needed": 1.445,
+        "cut_if_typed_on_windows": [
+          "Ấ",
+          "Ầ",
+          "Ẩ",
+          "Ẫ",
+          "Ế",
+          "Ề",
+          "Ể",
+          "Ễ",
+          "Ố",
+          "Ồ",
+          "Ổ",
+          "Ỗ"
+        ]
+      },
+      {
+        "role": "text",
+        "family": "National Park",
+        "letters_checked": 217,
+        "tallest": "Ẩ",
+        "lowest": "g",
+        "line_height_needed": 1.409
+      },
+      {
+        "role": "label",
+        "family": "Be Vietnam Pro Medium",
+        "letters_checked": 217,
+        "tallest": "Ẳ",
+        "lowest": "Ạ",
+        "line_height_needed": 1.441
+      }
+    ],
+    "findings": []
+  }
+}

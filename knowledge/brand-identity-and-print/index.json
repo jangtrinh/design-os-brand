@@ -107,7 +107,7 @@
   {
     "id": "barcode-bars-follow-web-direction",
     "path": "claims/barcode-bars-follow-web-direction.md",
-    "sha256": "add8df414ac5bd82dd1bdad66623338a9652fdd9d6061f7eb9ac1d8105097fba",
+    "sha256": "360bdf9f01e59aa7ed91fd67a0dc0094c8c18305c342639ada13d1a9b2c039f5",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -365,6 +365,130 @@
     "links_in_count": 3
   },
   {
+    "id": "carton-copy-distance-gpi",
+    "path": "claims/carton-copy-distance-gpi.md",
+    "sha256": "d6002a5183f6dfdbbc3689a0c51809ee3cd14ce831f918d39ece838c7efc160f",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-graphicpkg-com-documents-2023-06-10290-pdf"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "folding-carton-artwork"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-cut-coated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-cut-corrugated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-cut-uncoated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-fold-coated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-fold-corrugated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-fold-uncoated-board"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 7
+  },
+  {
+    "id": "carton-line-positive-gpi",
+    "path": "claims/carton-line-positive-gpi.md",
+    "sha256": "36de827f0b2ddeae70e9c40959c3248d883f576f0dbe4c59549f92d5b8da0746",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-graphicpkg-com-documents-2023-06-10290-pdf"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "mark-at-small-size"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-coated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-uncoated-board"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "carton-line-reversed-gpi",
+    "path": "claims/carton-line-reversed-gpi.md",
+    "sha256": "c026c850c224b81ae5e5d56fb0d4fd7fab2b889b20f1cf71ba9d710487f31f58",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-graphicpkg-com-documents-2023-06-10290-pdf"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "mark-at-small-size"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-coated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-uncoated-board"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
     "id": "carton-safe-margin-3mm",
     "path": "claims/carton-safe-margin-3mm.md",
     "sha256": "a54392a485513609956ce00b2ea246e32813987ce23c068dedb4f463a5a75447",
@@ -471,7 +595,7 @@
   {
     "id": "carton-safe-margin-quad",
     "path": "claims/carton-safe-margin-quad.md",
-    "sha256": "0096ca2f90a38a48ba0e1888320ea6b4430a7ab773f6f1467c2c5205a998432e",
+    "sha256": "e9c6330650c8fa9a46cb56accb80d8d49c6b335bb28c0da980e0ece497cca161",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -583,6 +707,38 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "corrugated-gap-ecoenclose",
+    "path": "claims/corrugated-gap-ecoenclose.md",
+    "sha256": "993c8b6b1e449b0849399cba6a7062e8b4b6462f9d282e01fc9a339b3df31b5e",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ecoenclose-com-custom-printed-box-art-specs-requirements"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "mark-at-small-size"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-corrugated-board"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
   },
   {
     "id": "corrugated-line-positive-ecoenclose",
@@ -1223,7 +1379,7 @@
   {
     "id": "fta-print-tables-are-starting-points",
     "path": "claims/fta-print-tables-are-starting-points.md",
-    "sha256": "c0928e7e4f601ae22a729ea6703682eb164dbfbd5a37cd201d019b26de9e815f",
+    "sha256": "6443fadb2e721b76fae9dea5ef89caa19e882338ab96b7a444119400c6a326e6",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -1537,16 +1693,64 @@
       },
       {
         "link_type": "limit-from",
+        "source_id": "smallest-gap-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-several-inks-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-several-inks-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-several-inks-uncoated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-uncoated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-several-inks-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-several-inks-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-several-inks-uncoated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-text-several-inks-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
         "source_id": "smallest-text-several-inks-coated-board"
       },
       {
         "link_type": "limit-from",
+        "source_id": "smallest-text-several-inks-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
         "source_id": "smallest-text-several-inks-uncoated-board"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-text-several-inks-uncoated-board-flexo"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 3
+    "links_in_count": 15
   },
   {
     "id": "image-resolution-final-size",
@@ -1777,6 +1981,38 @@
     "links_in_count": 2
   },
   {
+    "id": "label-margin-mcc",
+    "path": "claims/label-margin-mcc.md",
+    "sha256": "b466499b5b9de7b709bd88d4f35f85a4f41a68ebe50ffe4c5cca41bf57362fbd",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-mcclabel-com-wp-content-uploads-2023-06-mcc-artwork"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "folding-carton-artwork"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "safe-from-cut-adhesive-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
     "id": "min-line-gwg-flexo",
     "path": "claims/min-line-gwg-flexo.md",
     "sha256": "065e040b5b6e16dcc0900e9e2b0bf4f053d727895989c115962202c58c0beb1f",
@@ -1798,11 +2034,47 @@
       {
         "link_type": "cites",
         "source_id": "mark-at-small-size"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-several-inks-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-several-inks-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-several-inks-uncoated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-gap-uncoated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-several-inks-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-several-inks-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-several-inks-uncoated-board-flexo"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 10
   },
   {
     "id": "min-line-gwg-offset",
@@ -1891,7 +2163,7 @@
   {
     "id": "min-line-reversed-corrugated-ecoenclose",
     "path": "claims/min-line-reversed-corrugated-ecoenclose.md",
-    "sha256": "6726af776f669023793ef203d7d46c2f15eb8c101067c2ef6f2dd762c477d224",
+    "sha256": "0431a62952c4075a57a8214dde2602342e74c0dcea900ae67f8dd2b199099dc8",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -1910,15 +2182,11 @@
       {
         "link_type": "cites",
         "source_id": "mark-at-small-size"
-      },
-      {
-        "link_type": "limit-from",
-        "source_id": "smallest-gap-corrugated-board"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 2
+    "links_in_count": 1
   },
   {
     "id": "min-line-reversed-immij",
@@ -2059,7 +2327,7 @@
   {
     "id": "min-line-reversed-quad",
     "path": "claims/min-line-reversed-quad.md",
-    "sha256": "c71a27614a2ecb4d32cda2936adc346dfb734a1039a8d24ff9f6dd9c926b5700",
+    "sha256": "37c36e3099f2033cb25ed0a347757ae1af1eb4ab9be78bfe8527d9e7fdcadac1",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -2118,11 +2386,23 @@
       {
         "link_type": "cites",
         "source_id": "mark-at-small-size"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-text-several-inks-adhesive-label-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-text-several-inks-coated-board-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-text-several-inks-uncoated-board-flexo"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 4
   },
   {
     "id": "min-text-gwg-offset",
@@ -2219,7 +2499,7 @@
   {
     "id": "min-text-reversed-corrugated-ecoenclose",
     "path": "claims/min-text-reversed-corrugated-ecoenclose.md",
-    "sha256": "a10b2db756b1ec68534f688364da2146996f7daf37c5d05990831ad3e947bd88",
+    "sha256": "86d3678ecccd5f63ecc60f44055e62e59350c03374f9f98edf392f3b7c5115eb",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -2245,7 +2525,7 @@
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-text-several-inks-corrugated-board"
+        "source_id": "smallest-text-white-corrugated-board"
       }
     ],
     "source_count": 1,
@@ -2455,7 +2735,7 @@
   {
     "id": "print-condition-fogra51-52-current",
     "path": "claims/print-condition-fogra51-52-current.md",
-    "sha256": "d9efb547dc1e3bad2e04b21f166f50ed8c203c10f05e72dd0838189d2ab77375",
+    "sha256": "c506d3639a683f41d3f1749f648356d0288a413705a8370a55a4b6071f7f5639",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -2981,6 +3261,34 @@
     "links_in_count": 1
   },
   {
+    "id": "sticker-margin-flyeralarm",
+    "path": "claims/sticker-margin-flyeralarm.md",
+    "sha256": "7b0fb03ed367c38f6fdddb8491e26d5b7f1068641df519e587b23bc084a20f24",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-flyeralarm-com-sheets-en-aufkl-etkb-qxs-fp-pdf"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "folding-carton-artwork"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "style-dictionary-hex-string-values",
     "path": "claims/style-dictionary-hex-string-values.md",
     "sha256": "d681ed92d49c61630afee406b6c6d8c41749e2e2f4fda1314f9b6717cdfa43b0",
@@ -3031,7 +3339,7 @@
   {
     "id": "tac-gpi-cartons",
     "path": "claims/tac-gpi-cartons.md",
-    "sha256": "a7bccdb62462bcf5716dfee8fb57386dd992cbe920efab3ee7e27a8907743f5b",
+    "sha256": "30a94474325077ab05e404249255b2d6fb1c2aa597cbd86c3e53a26fea733245",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -3087,6 +3395,38 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "tac-gwg-packaging-gravure",
+    "path": "claims/tac-gwg-packaging-gravure.md",
+    "sha256": "7b5c0cb82939b00877173a4f49be4ee09728dbbc54480725d009676321b2956a",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "gwg-org-wp-content-uploads-2026-09-gwg-packaging"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "colour-from-screen-to-press"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "total-ink-gravure"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
   },
   {
     "id": "tac-gwg-packaging-offset",
@@ -3355,7 +3695,7 @@
   {
     "id": "tm-first-to-file",
     "path": "claims/tm-first-to-file.md",
-    "sha256": "26f7894a0fab9e78b5c9e9a2414bd4d2a68929861000ae37a7ea0c556cf26a7b",
+    "sha256": "ddc769b2f119d950fa47616f1a9521f2bfeb5d8e469f5ba925147bf4d43e0ae9",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -3451,7 +3791,7 @@
   {
     "id": "tm-generic-name-refused",
     "path": "claims/tm-generic-name-refused.md",
-    "sha256": "b1ecd7b7b29adc7dad048fe4a8bd492bf606acaaa7a0bec45a246582adbd00cf",
+    "sha256": "37535284838b01a2081b7ac27576ce5b79279df8c42d224c2ff4b040944b4cd5",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -3513,6 +3853,38 @@
     "links_in_count": 1
   },
   {
+    "id": "tm-nice-29-milk-drinks",
+    "path": "claims/tm-nice-29-milk-drinks.md",
+    "sha256": "7a73e36365e320c2c2aa60b87c9ab0ef3a57355a75cc68eee83698059dbdacf6",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "nclpub-wipo-int-enfr-3"
+      },
+      {
+        "link_type": "about",
+        "target_id": "nice-classification"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "name-and-mark-screening"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "tm-nice-30-coffee-tea",
     "path": "claims/tm-nice-30-coffee-tea.md",
     "sha256": "327cc4b48cf2778f694ea74314c944782a00b03b4df997e330b796113e9a17f3",
@@ -3547,7 +3919,7 @@
   {
     "id": "tm-nice-32-drinks",
     "path": "claims/tm-nice-32-drinks.md",
-    "sha256": "3965dc45e5e6d6b569017c28366d0faf6661ca6208bcc90a070ed71ffe70a3ca",
+    "sha256": "c4b9811b5a43907d31d2037aa8110ab87442ade6b9d628555d8a06c1dd7e3627",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -3611,7 +3983,7 @@
   {
     "id": "tm-priority-six-months",
     "path": "claims/tm-priority-six-months.md",
-    "sha256": "cbf1457ba6fab9aef052ad904ee8b1767246190ff3ac83805dc5feec70e243a8",
+    "sha256": "5e34ba53db6f53b6219ba2e614766a550b22a3a67a27f338b439fc0a3d577532",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -3624,6 +3996,10 @@
       {
         "link_type": "supported-by",
         "target_id": "www-euipo-europa-eu-en-trade-marks-before-applying"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "datafiles-chinhphu-vn-cpp-files-vbpq-2026-10-160-vbhn-vpqh"
       }
     ],
     "links_in": [
@@ -3632,7 +4008,7 @@
         "source_id": "name-and-mark-screening"
       }
     ],
-    "source_count": 1,
+    "source_count": 2,
     "evidence_age_days": 0,
     "links_in_count": 1
   },
@@ -3711,7 +4087,7 @@
   {
     "id": "tm-unregistered-used-marks",
     "path": "claims/tm-unregistered-used-marks.md",
-    "sha256": "09ba78c449145bc73ef142a9edfad2f462294037df1844782bf1a56cab15e42e",
+    "sha256": "a507c9a417f3e33ecc9c19ffa02a931ae246ab56b8aee2698db85ff316c4dd54",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -3991,7 +4367,7 @@
   {
     "id": "vn-beverage-group-contents",
     "path": "claims/vn-beverage-group-contents.md",
-    "sha256": "3632497a76d72f02895421c78cc2587242b265bb9d3e65088bf999d89141ae69",
+    "sha256": "c05e213b01cd3e68fa87953fa65045b2fba71d1981551ff8ed4f182bdc9625a0",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4088,6 +4464,50 @@
     "id": "vn-contrast-no-ratio",
     "path": "claims/vn-contrast-no-ratio.md",
     "sha256": "d23ffbf40dd04c773d2f3c88797976add3f318cce94fec64f520029ad354354c",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"
+      },
+      {
+        "link_type": "about",
+        "target_id": "decree-37-2026-nd-cp"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "contrast-and-colour-vision"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "print-contrast-large-text"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "print-contrast-text"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
+  },
+  {
+    "id": "vn-date-as-period",
+    "path": "claims/vn-date-as-period.md",
+    "sha256": "73e810d7e0bf0b981dea04de2d163513177546ba93fdc1084ead5644a1a32507",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4313,9 +4733,73 @@
     "links_in_count": 1
   },
   {
+    "id": "vn-language-imported",
+    "path": "claims/vn-language-imported.md",
+    "sha256": "6ceef3e92bfaeac7b73e1667819dfc65b9b7563aba6362ef80468ba62294732e",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"
+      },
+      {
+        "link_type": "about",
+        "target_id": "decree-37-2026-nd-cp"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "vn-language-latin-exceptions",
+    "path": "claims/vn-language-latin-exceptions.md",
+    "sha256": "3a12c09b2e06c779f1fd4d1dbc71ae3bbcb99f5398f58d16e75871bc76318026",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "congbaocdn-chinhphu-vn-180507251028987904-2026-2-10-37signed"
+      },
+      {
+        "link_type": "about",
+        "target_id": "decree-37-2026-nd-cp"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "vn-language-vietnamese",
     "path": "claims/vn-language-vietnamese.md",
-    "sha256": "ed0194c2663d9e5035ce8056dbd6bac64bd870df53b58d89dc94ff3e2fa0898e",
+    "sha256": "61314019d97a3b823533732a4e62f69283069b69668857f49e46d5c5e025fb99",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4419,7 +4903,7 @@
   {
     "id": "vn-mandatory-core",
     "path": "claims/vn-mandatory-core.md",
-    "sha256": "3078d7cd80629add2212b6143e8661f718336d4343bd5d6e55de030adb00713e",
+    "sha256": "0df988af7930a72af66ebfe8f97282817f98382b3dfbf29217d59b0a543701e1",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4515,7 +4999,71 @@
   {
     "id": "vn-nutrition-five",
     "path": "claims/vn-nutrition-five.md",
-    "sha256": "6b93f182870e27ef3ee41a1d2ef0724fe496121a1747d94bbd1a86539c14897e",
+    "sha256": "ee5196db8b630f8b8b5b989e293fab4afec27e5a050b300f661d8960d9f0adbd",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "datafiles-chinhphu-vn-cpp-files-vbpq-2026-7-30-byt-signed"
+      },
+      {
+        "link_type": "about",
+        "target_id": "circular-30-2026-tt-byt"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "vn-nutrition-fried",
+    "path": "claims/vn-nutrition-fried.md",
+    "sha256": "5b1a1f18f91957c79fea3d3ee0cc3fcc30d903a3cd89bc03f4c325f27b41a4c5",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "datafiles-chinhphu-vn-cpp-files-vbpq-2026-7-30-byt-signed"
+      },
+      {
+        "link_type": "about",
+        "target_id": "circular-30-2026-tt-byt"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "vn-nutrition-outside-list",
+    "path": "claims/vn-nutrition-outside-list.md",
+    "sha256": "3b7bbffda7a5221cba399bf8ed1cda53b8ab067f6b30bc0bfae7a10fb8fbd298",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4612,6 +5160,38 @@
     "id": "vn-nutrition-transition-cutoff",
     "path": "claims/vn-nutrition-transition-cutoff.md",
     "sha256": "aaa868c4ebb6afbfcdbf2e649f5db56bdbe91108a0742f880fe4d6af80d151f7",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "datafiles-chinhphu-vn-cpp-files-vbpq-2026-7-30-byt-signed"
+      },
+      {
+        "link_type": "about",
+        "target_id": "circular-30-2026-tt-byt"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "vn-nutrition-voluntary",
+    "path": "claims/vn-nutrition-voluntary.md",
+    "sha256": "9e1b6a9e69ce9117df01845304ca1a0b83524593bab304675bee42a324420e67",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4813,6 +5393,42 @@
     "links_in_count": 2
   },
   {
+    "id": "vn-qn-height-length-count",
+    "path": "claims/vn-qn-height-length-count.md",
+    "sha256": "4da5c81646c5e2c0eeea45c3e4a251d35c24edd1dc170d4148b93147a941de04",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "tcvn-gov-vn-wp-content-uploads-2026-02-van-ban-hop-nhat"
+      },
+      {
+        "link_type": "about",
+        "target_id": "circular-21-2014-tt-bkhcn"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "net-quantity-height-count"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
     "id": "vn-qn-height-over-1kg",
     "path": "claims/vn-qn-height-over-1kg.md",
     "sha256": "3ceb1be6032a1945caea1a080c29a4ac33338576c06ce7ed6eee1a4b40506c2b",
@@ -4949,9 +5565,41 @@
     "links_in_count": 1
   },
   {
+    "id": "vn-registration-instead",
+    "path": "claims/vn-registration-instead.md",
+    "sha256": "7e0f5af3192e7d2de4ffaa92e921902899c69f5b415cbffee40e0c63e423bfdd",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "datafiles-chinhphu-vn-cpp-files-vbpq-2018-02-15-signed-pdf"
+      },
+      {
+        "link_type": "about",
+        "target_id": "decree-15-2018-nd-cp"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "vietnam-food-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "vn-self-declaration-15-2018",
     "path": "claims/vn-self-declaration-15-2018.md",
-    "sha256": "d2ba8aab2c78f0e9f842baca5a0675ee6ce6bb76d53ce9e378602bc5cf695df3",
+    "sha256": "8363301dfc8573b407e8fdb6c1b640c7d807f26a3612f36a8b1de7bf8e2dba84",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -4987,7 +5635,7 @@
   {
     "id": "vn-small-pack-threshold-0-9mm",
     "path": "claims/vn-small-pack-threshold-0-9mm.md",
-    "sha256": "c64f1d36fef3a04ebdd03b7bfe05664dc59e9db862ef08b68d92bf724cf6f89a",
+    "sha256": "1e327503fa15b244ddcd6aee91355d508609515d93d6e17d7f7bd354c02ebc82",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -5090,11 +5738,15 @@
       {
         "link_type": "limit-from",
         "source_id": "contrast-large-text"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "print-contrast-large-text"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 2
+    "links_in_count": 3
   },
   {
     "id": "wcag-logo-exemption",
@@ -5238,11 +5890,15 @@
       {
         "link_type": "limit-from",
         "source_id": "contrast-text"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "print-contrast-text"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 3
+    "links_in_count": 4
   },
   {
     "id": "wcag-use-of-colour",
@@ -5279,7 +5935,7 @@
   {
     "id": "colour-from-screen-to-press",
     "path": "colour-from-screen-to-press.md",
-    "sha256": "f62d742c202d23e879493a8459aab4996d5b6982f3fe2fa11d3c0765319ac60f",
+    "sha256": "c318509e1e88ac1cd57a05fd5c14020c6a6b9bafd1313d08ebd84ff95ac3e1ca",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -5338,6 +5994,10 @@
       {
         "link_type": "cites",
         "target_id": "tac-gwg-packaging-offset"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "tac-gwg-packaging-gravure"
       },
       {
         "link_type": "cites",
@@ -5404,7 +6064,7 @@
   {
     "id": "contrast-and-colour-vision",
     "path": "contrast-and-colour-vision.md",
-    "sha256": "158b263e4f6b280df5464939c2a029f2d6aca83b1e6ad5ef584b4773e3ecf412",
+    "sha256": "d714da181bd50974663fb5957e252e294e685499e616925d04af9e8d7fe6950d",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -5446,6 +6106,10 @@
       },
       {
         "link_type": "cites",
+        "target_id": "vn-contrast-no-ratio"
+      },
+      {
+        "link_type": "cites",
         "target_id": "wcag-no-rounding"
       },
       {
@@ -5458,7 +6122,7 @@
       }
     ],
     "links_in": [],
-    "source_count": 6,
+    "source_count": 7,
     "evidence_age_days": 0,
     "links_in_count": 0
   },
@@ -5488,7 +6152,7 @@
   {
     "id": "circular-21-2014-tt-bkhcn",
     "path": "entities/circular-21-2014-tt-bkhcn.md",
-    "sha256": "82ab9877ab4147ed41e9f3ffb6fd9d80b07b66eaee67172ac929ac823df14482",
+    "sha256": "023323cd3a3546a8ec78ec68108e3d481799e899f77832964438be7913b6be2d",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "standard",
     "superseded_by": null,
@@ -5517,6 +6181,10 @@
       },
       {
         "link_type": "about",
+        "source_id": "vn-qn-height-length-count"
+      },
+      {
+        "link_type": "about",
         "source_id": "vn-qn-height-over-1kg"
       },
       {
@@ -5534,7 +6202,7 @@
     ],
     "source_count": 0,
     "evidence_age_days": null,
-    "links_in_count": 8
+    "links_in_count": 9
   },
   {
     "id": "circular-29-2023-tt-byt",
@@ -5591,6 +6259,14 @@
       },
       {
         "link_type": "about",
+        "source_id": "vn-nutrition-fried"
+      },
+      {
+        "link_type": "about",
+        "source_id": "vn-nutrition-outside-list"
+      },
+      {
+        "link_type": "about",
         "source_id": "vn-nutrition-sweetened-not-exempt"
       },
       {
@@ -5600,11 +6276,15 @@
       {
         "link_type": "about",
         "source_id": "vn-nutrition-transition-cutoff"
+      },
+      {
+        "link_type": "about",
+        "source_id": "vn-nutrition-voluntary"
       }
     ],
     "source_count": 0,
     "evidence_age_days": null,
-    "links_in_count": 7
+    "links_in_count": 10
   },
   {
     "id": "decree-111-2021-nd-cp",
@@ -5653,12 +6333,16 @@
       },
       {
         "link_type": "about",
+        "source_id": "vn-registration-instead"
+      },
+      {
+        "link_type": "about",
         "source_id": "vn-self-declaration-15-2018"
       }
     ],
     "source_count": 0,
     "evidence_age_days": null,
-    "links_in_count": 2
+    "links_in_count": 3
   },
   {
     "id": "decree-37-2026-nd-cp",
@@ -5688,6 +6372,10 @@
       },
       {
         "link_type": "about",
+        "source_id": "vn-date-as-period"
+      },
+      {
+        "link_type": "about",
         "source_id": "vn-date-format"
       },
       {
@@ -5701,6 +6389,14 @@
       {
         "link_type": "about",
         "source_id": "vn-highlighted-ingredient-needs-quantity"
+      },
+      {
+        "link_type": "about",
+        "source_id": "vn-language-imported"
+      },
+      {
+        "link_type": "about",
+        "source_id": "vn-language-latin-exceptions"
       },
       {
         "link_type": "about",
@@ -5733,7 +6429,7 @@
     ],
     "source_count": 0,
     "evidence_age_days": null,
-    "links_in_count": 14
+    "links_in_count": 17
   },
   {
     "id": "decree-43-2017-nd-cp",
@@ -6082,6 +6778,10 @@
       },
       {
         "link_type": "about",
+        "source_id": "tm-nice-29-milk-drinks"
+      },
+      {
+        "link_type": "about",
         "source_id": "tm-nice-30-coffee-tea"
       },
       {
@@ -6095,7 +6795,7 @@
     ],
     "source_count": 0,
     "evidence_age_days": null,
-    "links_in_count": 4
+    "links_in_count": 5
   },
   {
     "id": "opentype-os2",
@@ -6306,7 +7006,7 @@
   {
     "id": "folding-carton-artwork",
     "path": "folding-carton-artwork.md",
-    "sha256": "b6316146514da1dc4830905a0ff17519b3ea7584ecd7d877607c56f54afc43ff",
+    "sha256": "ed26289a31fed60856072717bf230460b138220addd41e76ebdf9f961e4d42a9",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -6340,6 +7040,10 @@
       },
       {
         "link_type": "cites",
+        "target_id": "carton-copy-distance-gpi"
+      },
+      {
+        "link_type": "cites",
         "target_id": "carton-safe-margin-quad"
       },
       {
@@ -6353,6 +7057,14 @@
       {
         "link_type": "cites",
         "target_id": "label-margin-amherst"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "label-margin-mcc"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "sticker-margin-flyeralarm"
       },
       {
         "link_type": "cites",
@@ -6412,7 +7124,7 @@
       }
     ],
     "links_in": [],
-    "source_count": 11,
+    "source_count": 12,
     "evidence_age_days": 0,
     "links_in_count": 0
   },
@@ -6442,7 +7154,7 @@
   {
     "id": "bleed-coated-board",
     "path": "limits/bleed-coated-board.md",
-    "sha256": "b7b3bac9a849539c750a838737ddda6ab3a900b856c6f0b864b83159bd478b57",
+    "sha256": "d0f68b99e44e6342c53a8ccd53b2d16dc5bb64fe5d45d9726d975c0a5a7f575e",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6492,7 +7204,7 @@
   {
     "id": "bleed-uncoated-board",
     "path": "limits/bleed-uncoated-board.md",
-    "sha256": "6576b1fd33d6571f3980a1846dd5f7d4306451d8871b471d474b7c29b15601cc",
+    "sha256": "d92e2ac6cc10241b93b4fad163379495790b67e922ccec21b6dfa53941bada39",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6519,7 +7231,7 @@
   {
     "id": "colour-difference",
     "path": "limits/colour-difference.md",
-    "sha256": "397a9a40d8ae64393adf637bf1f8e34dafe61a0c8e5a37be6d4913c029e44bf6",
+    "sha256": "1a4c65c8eae80b0b7ac57d622d370bf3fc835b76d735d5869d34628d752a93a9",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6542,7 +7254,7 @@
   {
     "id": "contrast-graphic",
     "path": "limits/contrast-graphic.md",
-    "sha256": "68c624a31e4b501f41c7c2c0d66937c52e5787b09b415e46eb854d5475edda43",
+    "sha256": "19003eda2f84f7373a1f42b9c8850e861dd26be387daf6cdc388acdb336fbba5",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6565,7 +7277,7 @@
   {
     "id": "contrast-large-text",
     "path": "limits/contrast-large-text.md",
-    "sha256": "c38b4f67aab78c43dcf0da8a5ca2fb45610e867ce818cd99ea5369b3fe06396b",
+    "sha256": "d3087cdedc1a3cb5dfc56548fce72c3a691106cca5b3903a77511b3d6d82af7f",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6588,7 +7300,7 @@
   {
     "id": "contrast-text",
     "path": "limits/contrast-text.md",
-    "sha256": "1757aa7e0043127aa8861beaf6a89ba54930ce130d820d4bb864333b63fe27b5",
+    "sha256": "284955d1f5049a5e942ba192d586c9bf4b5e7e8d89059fe651c83aa704bfb904",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6611,7 +7323,7 @@
   {
     "id": "glue-ink-overlap-coated-board",
     "path": "limits/glue-ink-overlap-coated-board.md",
-    "sha256": "79c8c7661e9942e359a754c4b7d9ec17059e2c45271c9f9a04cb12aab8fa0a4e",
+    "sha256": "98ab032836b1e419744ff7bcf14039bf8da8454ceb749c8eb1f7bf92770c94d2",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6634,7 +7346,7 @@
   {
     "id": "glue-ink-overlap-corrugated-board",
     "path": "limits/glue-ink-overlap-corrugated-board.md",
-    "sha256": "12374998bc5cc5548d981cbd05671fc51825e2757949482fa6c8bcf1516a8245",
+    "sha256": "c87a9a8666f173dfa9d1efcf88b58eae2ec553d767f3745303fb65e6e2ea88ed",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6657,7 +7369,7 @@
   {
     "id": "glue-ink-overlap-uncoated-board",
     "path": "limits/glue-ink-overlap-uncoated-board.md",
-    "sha256": "3d00c5c804490314824f9e2d9fa12592f4dafafaa9cd2ed52cdf4f3ac8c86a09",
+    "sha256": "53045ee77a7e41e38c9109638f6460aae2ba7c8af17671c933a36366b0b99589",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6747,6 +7459,29 @@
     "links_in_count": 0
   },
   {
+    "id": "net-quantity-height-count",
+    "path": "limits/net-quantity-height-count.md",
+    "sha256": "ea5a03414c25fca86957954866c0259b3ad3640687d69f270e2820cdf10e9c0a",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "vn-qn-height-length-count"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "net-quantity-height-more",
     "path": "limits/net-quantity-height-more.md",
     "sha256": "886b81326af303c2125aedebeddf6adb6f19ebb2116b7815ea077c3b7c6e33c8",
@@ -6770,9 +7505,9 @@
     "links_in_count": 0
   },
   {
-    "id": "safe-from-cut-adhesive-label",
-    "path": "limits/safe-from-cut-adhesive-label.md",
-    "sha256": "a41f637bca00c1cdf114d19f7a39f09c703a2410fffca4dbf62c27d3c02c9f86",
+    "id": "print-contrast-large-text",
+    "path": "limits/print-contrast-large-text.md",
+    "sha256": "2b72c37a813fc92e68c80396b3d38f013cc1b675d1b2e5945fe87784e28919a2",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6782,6 +7517,64 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-large-text-contrast"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "vn-contrast-no-ratio"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "print-contrast-text",
+    "path": "limits/print-contrast-text.md",
+    "sha256": "51ca60d3c62d2bfd231a49c44c72eadb39cbd83caeed7200897ec34bf246c88c",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-text-contrast-min"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "vn-contrast-no-ratio"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "safe-from-cut-adhesive-label",
+    "path": "limits/safe-from-cut-adhesive-label.md",
+    "sha256": "2fad56f1c9b3e72d4f7f7e3b13f19d40c6d8525a4c7ce4cf433d85068c233053",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "label-margin-mcc"
+      },
       {
         "link_type": "limit-from",
         "target_id": "label-margin-amherst"
@@ -6795,7 +7588,7 @@
   {
     "id": "safe-from-cut-coated-board",
     "path": "limits/safe-from-cut-coated-board.md",
-    "sha256": "44e315436ef6e4837e6af60e92f65094b57fdc2e69bd22746d3162a022ce212c",
+    "sha256": "def85555e4f2fb603938b17ee85e5996d6b14e6f587cd4a32fbd04169cb1f53d",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6805,6 +7598,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-copy-distance-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "carton-safe-margin-3mm"
@@ -6818,7 +7615,7 @@
   {
     "id": "safe-from-cut-corrugated-board",
     "path": "limits/safe-from-cut-corrugated-board.md",
-    "sha256": "dc81e73813aa6780260dafc9e6f2f97f04e5b29fac640d1007c4092e65885d06",
+    "sha256": "6bc5c9dabcc282419ddce8c74eb31db7340cc82aa42af0172bb4f74e4e48dbf8",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6828,6 +7625,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-copy-distance-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "corrugated-margin-boxgenie"
@@ -6841,7 +7642,7 @@
   {
     "id": "safe-from-cut-uncoated-board",
     "path": "limits/safe-from-cut-uncoated-board.md",
-    "sha256": "f95f92681d29fab21c3dd9c655a9ab2ce5162045422468badc7d9a3737554dc7",
+    "sha256": "4bb92c189101b1a0caf851d1d25155f951d1c6bfcb593a46d1dc5fb4cc5f91ca",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6851,6 +7652,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-copy-distance-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "carton-safe-margin-3mm"
@@ -6864,7 +7669,7 @@
   {
     "id": "safe-from-fold-coated-board",
     "path": "limits/safe-from-fold-coated-board.md",
-    "sha256": "cc96b3f48283d3fa803b9bc169f75288d036d9ccd19f945515a1a325d8f22ae1",
+    "sha256": "0e5971b70d0d92381759abc50a48399adbfa57ff3a551dc2d5f9bf50cf93d293",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6874,6 +7679,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-copy-distance-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "carton-safe-margin-3mm"
@@ -6887,7 +7696,7 @@
   {
     "id": "safe-from-fold-corrugated-board",
     "path": "limits/safe-from-fold-corrugated-board.md",
-    "sha256": "db9335267fe05aed9d5ede4ebb651922d8cc52cd046402f0ea99e1138bfc5238",
+    "sha256": "2ea7ad1c46a9b042a34569b688a7751b3924335ab49509baa22cc3bb4d4feab6",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6897,6 +7706,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-copy-distance-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "corrugated-margin-boxgenie"
@@ -6910,7 +7723,7 @@
   {
     "id": "safe-from-fold-uncoated-board",
     "path": "limits/safe-from-fold-uncoated-board.md",
-    "sha256": "f965ba8c5b94f3aa337cd76325b42d3182454cea257dfae4de88ac592614c612",
+    "sha256": "c9485c4c111d319061fe9071fd33b8f0ae41171149af2e1fe338a81b14002403",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6920,6 +7733,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-copy-distance-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "carton-safe-margin-3mm"
@@ -6933,7 +7750,7 @@
   {
     "id": "small-pack-letter-height",
     "path": "limits/small-pack-letter-height.md",
-    "sha256": "2ebdb741ded22ef736adc5a3b13645c93e3ffabf141a119b8b48dd9dd2a24444",
+    "sha256": "fcda68cc1b208ca9dfd7f0f94346c8b1616d37a67f1cc747cd51a9a4a4ab56bb",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6954,9 +7771,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-gap-adhesive-label-flexo",
+    "path": "limits/smallest-gap-adhesive-label-flexo.md",
+    "sha256": "0621ad52797ed425ca0618ed893203086185e235a4a523b37e83ecf9cd2c9743",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-gap-adhesive-label",
     "path": "limits/smallest-gap-adhesive-label.md",
-    "sha256": "e8eb8dee60a894d19dad44acf06ec40da5c665e3b676205c29dc4f4df71a7ef5",
+    "sha256": "71813f1227a669157cc529221ee8ff7ab6db1c616d4f06a413a0b1b4f43bedbd",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6981,9 +7825,9 @@
     "links_in_count": 0
   },
   {
-    "id": "smallest-gap-coated-board",
-    "path": "limits/smallest-gap-coated-board.md",
-    "sha256": "340dce4650b93f749f53d20ea3c5b77a09ebcb91311d0bc24d3a29362f1f6571",
+    "id": "smallest-gap-coated-board-flexo",
+    "path": "limits/smallest-gap-coated-board-flexo.md",
+    "sha256": "684d4a95bb3383ea0a7137210d7a041cadf44f83a9e21d22ae1b5e91b76f0ca6",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -6993,6 +7837,37 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "smallest-gap-coated-board",
+    "path": "limits/smallest-gap-coated-board.md",
+    "sha256": "756d3d69e82ae60c607b141d86c74a99c43cca1d97e8d71a29f70b385ed1785f",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-line-reversed-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "fta-rule-folding-carton"
@@ -7010,7 +7885,7 @@
   {
     "id": "smallest-gap-corrugated-board",
     "path": "limits/smallest-gap-corrugated-board.md",
-    "sha256": "f540c33e585fd26f32b2dd4153429b094d85e1072c15283d54a03c5e9e9501a8",
+    "sha256": "94526dd01a64de86b3b19d76f12e4008c28960a068d05f9976b80b8b51c8f7b5",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7022,7 +7897,34 @@
     "links_out": [
       {
         "link_type": "limit-from",
-        "target_id": "min-line-reversed-corrugated-ecoenclose"
+        "target_id": "corrugated-gap-ecoenclose"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "smallest-gap-several-inks-adhesive-label-flexo",
+    "path": "limits/smallest-gap-several-inks-adhesive-label-flexo.md",
+    "sha256": "a61ea8de79adeb8a67e7de51a4bc4d481c7e1419395e1a8e1f9bc54eaebc11a0",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
       }
     ],
     "links_in": [],
@@ -7054,9 +7956,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-gap-several-inks-coated-board-flexo",
+    "path": "limits/smallest-gap-several-inks-coated-board-flexo.md",
+    "sha256": "8ca489dbe69b8afabe748805f47736e2d47ab94a0aa07e4838603a0657fbd14b",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-gap-several-inks-coated-board",
     "path": "limits/smallest-gap-several-inks-coated-board.md",
-    "sha256": "042040fc776445c6304a181e95cdba6966d97d9ee0d2c30bbbcc87381fcaa93c",
+    "sha256": "dd10854e248dc32d7f8e3d8ed55d5a3766369e5b5cd3bde6cc35c22addc66f25",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7079,7 +8008,7 @@
   {
     "id": "smallest-gap-several-inks-corrugated-board",
     "path": "limits/smallest-gap-several-inks-corrugated-board.md",
-    "sha256": "700a2154f4640b8662d53d259c9504210512f3a00303be4dda18a8f537df053e",
+    "sha256": "b1ee53d217703a1ea42ba852694a5ccf1472f5853adff768213fd04d9473f9f3",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7100,9 +8029,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-gap-several-inks-uncoated-board-flexo",
+    "path": "limits/smallest-gap-several-inks-uncoated-board-flexo.md",
+    "sha256": "f8bccc4e9005aa6e3b327bd7369e374c09c204e94a85f9e79fc4a346ee72a840",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-gap-several-inks-uncoated-board",
     "path": "limits/smallest-gap-several-inks-uncoated-board.md",
-    "sha256": "5ae3581e2b70d3eb08f45afca8ad97dbd03a1149fdef9f2191b4915f7c07105a",
+    "sha256": "396512ede988ebaa0499e417070e9af63d91601a586387e9d16e53059722c2cd",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7123,9 +8079,9 @@
     "links_in_count": 0
   },
   {
-    "id": "smallest-gap-uncoated-board",
-    "path": "limits/smallest-gap-uncoated-board.md",
-    "sha256": "315050e2c7be56cd6cde3a082cf72a5ad2839339324575e58483663daa14f869",
+    "id": "smallest-gap-uncoated-board-flexo",
+    "path": "limits/smallest-gap-uncoated-board-flexo.md",
+    "sha256": "822f82ffa9a9d81a847aa963a2bbc5b43453db10cf4a75d2c3e2685ec0e255a8",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7135,6 +8091,37 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "smallest-gap-uncoated-board",
+    "path": "limits/smallest-gap-uncoated-board.md",
+    "sha256": "09c06cbea98f939eb2512c9b543cfdd20392575e9ac0ae655bd531b40f28baca",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-line-reversed-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "fta-rule-folding-carton"
@@ -7152,7 +8139,7 @@
   {
     "id": "smallest-part-adhesive-label",
     "path": "limits/smallest-part-adhesive-label.md",
-    "sha256": "9f3e852c1f9a5a05b8a56457887028e8f7f4d078ecf9a681241a255926dbb6b9",
+    "sha256": "feb21bee54bb56b8f1ee990c58f0e69c43a054af779c8a1657bacca720505787",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7179,7 +8166,7 @@
   {
     "id": "smallest-part-coated-board",
     "path": "limits/smallest-part-coated-board.md",
-    "sha256": "44db40b6af8a355953b38f18bcedce9284fddafa6563dd892c1238c3f4faa272",
+    "sha256": "000be6c4882522db2c5cc471f36646671cfe0a1c8525b24e21a1bfb17ed1bfa7",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7189,6 +8176,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-line-positive-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "fta-rule-folding-carton"
@@ -7202,7 +8193,7 @@
   {
     "id": "smallest-part-corrugated-board",
     "path": "limits/smallest-part-corrugated-board.md",
-    "sha256": "c036ecf9ddf2e78837295f33dae01b41567433853daede816695707a45827b9b",
+    "sha256": "d032154d3b14c4f007b0263fff8890bc7c976906f80f03dffb3f64df8350b345",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7215,6 +8206,33 @@
       {
         "link_type": "limit-from",
         "target_id": "corrugated-line-positive-ecoenclose"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "smallest-part-several-inks-adhesive-label-flexo",
+    "path": "limits/smallest-part-several-inks-adhesive-label-flexo.md",
+    "sha256": "dc7b83755f11f5e183f8c9a0fe318a547b3013bfac7f1b8a87d291469232d32e",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
       }
     ],
     "links_in": [],
@@ -7246,9 +8264,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-part-several-inks-coated-board-flexo",
+    "path": "limits/smallest-part-several-inks-coated-board-flexo.md",
+    "sha256": "71847af6a79d3997acf50ed8e46709a083f05c013d21f468ca2720d66c8fa903",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-part-several-inks-coated-board",
     "path": "limits/smallest-part-several-inks-coated-board.md",
-    "sha256": "6ccf44b0d79d9e7bd52ee199e2e0f032b70bef2dced2f2ece5351f19515448f7",
+    "sha256": "da2171db2e614bff5d42c2571accb9baa8261f3deb42ed6799d5673b69fba00e",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7271,7 +8316,7 @@
   {
     "id": "smallest-part-several-inks-corrugated-board",
     "path": "limits/smallest-part-several-inks-corrugated-board.md",
-    "sha256": "37ad49582523f5f6857b19b11174841debee0d6a4ea7bf6862483b077a82f69a",
+    "sha256": "7967fbe87653cf533fe0c3b88b53987e5f68b0ebbd2f403e5ffb457c7d58a475",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7292,9 +8337,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-part-several-inks-uncoated-board-flexo",
+    "path": "limits/smallest-part-several-inks-uncoated-board-flexo.md",
+    "sha256": "da0b56ea78fcf36237f0455fdb98fd9d0844e070437159d50860180af09d0fc8",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-part-several-inks-uncoated-board",
     "path": "limits/smallest-part-several-inks-uncoated-board.md",
-    "sha256": "008740148a50a02256f3604f98f80201ab563b896e1544e2caf2aab3b981758e",
+    "sha256": "bc6169df8034dd3385761152ddee7224a465b46270f8730b0bb76fcf70e3cfab",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7317,7 +8389,7 @@
   {
     "id": "smallest-part-uncoated-board",
     "path": "limits/smallest-part-uncoated-board.md",
-    "sha256": "ecaaed1f28a90004d5e127c65164af99db9d8fcefc3852f0e018591f4efac7a5",
+    "sha256": "9368e0c9f5778ba90caa730b911c18b7ba3e8a174fe55870518d23c1228eb7f7",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7327,6 +8399,10 @@
     "description": null,
     "status": "active",
     "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "carton-line-positive-gpi"
+      },
       {
         "link_type": "limit-from",
         "target_id": "fta-rule-folding-carton"
@@ -7340,7 +8416,7 @@
   {
     "id": "smallest-text-adhesive-label",
     "path": "limits/smallest-text-adhesive-label.md",
-    "sha256": "f1dd6637f3b3952a4d63172e7b667d535f3bc0c5e054b4d16b3d86fce060c6c1",
+    "sha256": "f3fec958cef8f4b295b176974260251110c83a1ccc6a65d39b60838783df1790",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7363,7 +8439,7 @@
   {
     "id": "smallest-text-coated-board",
     "path": "limits/smallest-text-coated-board.md",
-    "sha256": "ee4e9bc24e70275c9cf692f0cc154823a9752b149db38c8604703b19add396e1",
+    "sha256": "695a2bbaeb773707b538d0cebd4940e25684b24e3d4e02efa4f4ac2723b39db6",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7407,9 +8483,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-text-several-inks-adhesive-label-flexo",
+    "path": "limits/smallest-text-several-inks-adhesive-label-flexo.md",
+    "sha256": "ba5971c59de43bb3738d5e5532fc379bbbdd10861b4d4b33fb2ce50b0baf4ff6",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-text-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-text-several-inks-adhesive-label",
     "path": "limits/smallest-text-several-inks-adhesive-label.md",
-    "sha256": "091f46fe8798341ca5f6e16c1c687d7b0055588cd4836221273e49a8a55d3dd5",
+    "sha256": "e0d908c133bb7c9f5d35c7f6580f867cd931058932dde31e491cde6cf13bf4b1",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7430,9 +8533,36 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-text-several-inks-coated-board-flexo",
+    "path": "limits/smallest-text-several-inks-coated-board-flexo.md",
+    "sha256": "ceba6b49857366234ac765792c7e8dfc70b630122571c091d574fff536ac543a",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-text-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-text-several-inks-coated-board",
     "path": "limits/smallest-text-several-inks-coated-board.md",
-    "sha256": "d48ca20234bf682cf155cc80182425cefb03d8a44feb31c84639dfc77d3a06d2",
+    "sha256": "8d1ef53456e1019ed476e118072da72b902802763e74d18b77303acf8da8ec33",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7461,9 +8591,9 @@
     "links_in_count": 0
   },
   {
-    "id": "smallest-text-several-inks-corrugated-board",
-    "path": "limits/smallest-text-several-inks-corrugated-board.md",
-    "sha256": "8f1d6ce519b490e0388103e3530230838cf748fa4dae378c09a07b8f1779b718",
+    "id": "smallest-text-several-inks-uncoated-board-flexo",
+    "path": "limits/smallest-text-several-inks-uncoated-board-flexo.md",
+    "sha256": "17773793dcfbdfb14da35b962c3cc779e717f529b054aa065c86b474109b75b9",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7475,7 +8605,11 @@
     "links_out": [
       {
         "link_type": "limit-from",
-        "target_id": "min-text-reversed-corrugated-ecoenclose"
+        "target_id": "min-text-gwg-flexo"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "gwg-white-or-several-inks"
       }
     ],
     "links_in": [],
@@ -7486,7 +8620,7 @@
   {
     "id": "smallest-text-several-inks-uncoated-board",
     "path": "limits/smallest-text-several-inks-uncoated-board.md",
-    "sha256": "4cb340aceefae343f7b4eb1924f0a5cc50c7d5ac66edd25a2eba592c734343d0",
+    "sha256": "0ad63a54d32cbb97349b046479c346eafbd4dd22e56351ef9040408ea5d12ff9",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7517,7 +8651,7 @@
   {
     "id": "smallest-text-uncoated-board",
     "path": "limits/smallest-text-uncoated-board.md",
-    "sha256": "298d4e3ce8944d54f6003fa722ffc9889a152e5af19772aa34f996945753b572",
+    "sha256": "099c3f4a0a49ec57d009eb248503bbc82ddf80cf3015781351770e24c738ea50",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7530,6 +8664,29 @@
       {
         "link_type": "limit-from",
         "target_id": "fta-type-folding-carton"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "smallest-text-white-corrugated-board",
+    "path": "limits/smallest-text-white-corrugated-board.md",
+    "sha256": "5a4b90754e67bbcc04756883fc3b4f7954f1a3097e38d41b6d5d7b362e9117a2",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-text-reversed-corrugated-ecoenclose"
       }
     ],
     "links_in": [],
@@ -7588,6 +8745,29 @@
     "links_in_count": 0
   },
   {
+    "id": "total-ink-gravure",
+    "path": "limits/total-ink-gravure.md",
+    "sha256": "e3eb202bee62d6e6adbb73060c861ed3f67f9d3500c6b61726c747bcd2158349",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "tac-gwg-packaging-gravure"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "total-ink-uncoated-board",
     "path": "limits/total-ink-uncoated-board.md",
     "sha256": "77db6a4a096198adceca1d9aefabbc6e5bba65f2e9a6ff7034f617c4c2ad1aa7",
@@ -7617,7 +8797,7 @@
   {
     "id": "total-ink",
     "path": "limits/total-ink.md",
-    "sha256": "52615e1d8d34a9628608766262c6a3ec591a4dcb48cc2c99cc0bb69d36d6afb4",
+    "sha256": "55b628c32606e485cb72fcfa3647da02100712dd8b5a9e33456be99135566038",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7640,7 +8820,7 @@
   {
     "id": "mark-at-small-size",
     "path": "mark-at-small-size.md",
-    "sha256": "e2f8186ad189f34a90bcb7c2bab0019a03f1a3a82795731a6106ad690c59eea1",
+    "sha256": "1b7fcfa8f9a8a8bba454877054afe262a1159ad1a2d8eb717d068b799b48bf7b",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -7686,6 +8866,14 @@
       },
       {
         "link_type": "cites",
+        "target_id": "carton-line-positive-gpi"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carton-line-reversed-gpi"
+      },
+      {
+        "link_type": "cites",
         "target_id": "min-line-reversed-quad"
       },
       {
@@ -7723,6 +8911,10 @@
       {
         "link_type": "cites",
         "target_id": "corrugated-line-positive-ecoenclose"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "corrugated-gap-ecoenclose"
       },
       {
         "link_type": "cites",
@@ -7802,14 +8994,14 @@
       }
     ],
     "links_in": [],
-    "source_count": 13,
+    "source_count": 14,
     "evidence_age_days": 0,
     "links_in_count": 0
   },
   {
     "id": "name-and-mark-screening",
     "path": "name-and-mark-screening.md",
-    "sha256": "ecd6afe6011082e475569f984c37555b91e0562c1625749aab16ac04832a2c59",
+    "sha256": "a97e225651b492ed82a31d0fc0957c908704f0663d55ffcb0d3fbec86ba41039",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -7840,6 +9032,10 @@
       {
         "link_type": "cites",
         "target_id": "tm-nice-32-drinks"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "tm-nice-29-milk-drinks"
       },
       {
         "link_type": "cites",
@@ -8070,6 +9266,10 @@
       },
       {
         "link_type": "supported-by",
+        "source_id": "vn-date-as-period"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "vn-date-format"
       },
       {
@@ -8091,6 +9291,14 @@
       {
         "link_type": "supported-by",
         "source_id": "vn-highlighted-ingredient-needs-quantity"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "vn-language-imported"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "vn-language-latin-exceptions"
       },
       {
         "link_type": "supported-by",
@@ -8123,7 +9331,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 15
+    "links_in_count": 18
   },
   {
     "id": "congbaocdn-chinhphu-vn-180507251028987904-2026-4-22-469344",
@@ -8210,12 +9418,16 @@
     "links_in": [
       {
         "link_type": "supported-by",
+        "source_id": "vn-registration-instead"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "vn-self-declaration-15-2018"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 2
   },
   {
     "id": "datafiles-chinhphu-vn-cpp-files-vbpq-2021-12-111-signed-pdf",
@@ -8276,6 +9488,10 @@
       },
       {
         "link_type": "supported-by",
+        "source_id": "tm-priority-six-months"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "tm-published-immediately"
       },
       {
@@ -8285,7 +9501,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 7
+    "links_in_count": 8
   },
   {
     "id": "datafiles-chinhphu-vn-cpp-files-vbpq-2026-7-30-byt-signed",
@@ -8319,6 +9535,14 @@
       },
       {
         "link_type": "supported-by",
+        "source_id": "vn-nutrition-fried"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "vn-nutrition-outside-list"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "vn-nutrition-sweetened-not-exempt"
       },
       {
@@ -8328,11 +9552,15 @@
       {
         "link_type": "supported-by",
         "source_id": "vn-nutrition-transition-cutoff"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "vn-nutrition-voluntary"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 7
+    "links_in_count": 10
   },
   {
     "id": "eci-org-doku-php-2",
@@ -8478,12 +9706,16 @@
       },
       {
         "link_type": "supported-by",
+        "source_id": "tac-gwg-packaging-gravure"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "tac-gwg-packaging-offset"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 10
+    "links_in_count": 11
   },
   {
     "id": "hajim-rochester-edu-ece-sites-gsharma-ciede2000",
@@ -8674,12 +9906,16 @@
     "links_in": [
       {
         "link_type": "supported-by",
+        "source_id": "tm-nice-29-milk-drinks"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "tm-nice-32-drinks"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 2
   },
   {
     "id": "nclpub-wipo-int-enfr",
@@ -9289,6 +10525,10 @@
       },
       {
         "link_type": "supported-by",
+        "source_id": "vn-qn-height-length-count"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "vn-qn-height-over-1kg"
       },
       {
@@ -9306,7 +10546,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 7
+    "links_in_count": 8
   },
   {
     "id": "vietnamesetypography-com-alphabet",
@@ -9490,6 +10730,10 @@
     "links_in": [
       {
         "link_type": "supported-by",
+        "source_id": "corrugated-gap-ecoenclose"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "corrugated-line-positive-ecoenclose"
       },
       {
@@ -9507,7 +10751,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 4
+    "links_in_count": 5
   },
   {
     "id": "www-euipo-europa-eu-en-trade-marks-before-applying",
@@ -9727,11 +10971,15 @@
       {
         "link_type": "supported-by",
         "source_id": "foil-negative-flyeralarm"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "sticker-margin-flyeralarm"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 2
+    "links_in_count": 3
   },
   {
     "id": "www-graphicpkg-com-documents-2023-06-10290-pdf",
@@ -9754,6 +11002,18 @@
       {
         "link_type": "supported-by",
         "source_id": "black-four-colour-risk"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carton-copy-distance-gpi"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carton-line-positive-gpi"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carton-line-reversed-gpi"
       },
       {
         "link_type": "supported-by",
@@ -9790,7 +11050,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 10
+    "links_in_count": 13
   },
   {
     "id": "www-gs1au-org-resources-how-to-guides-creating-and-printing",
@@ -9920,6 +11180,10 @@
       },
       {
         "link_type": "supported-by",
+        "source_id": "label-margin-mcc"
+      },
+      {
+        "link_type": "supported-by",
         "source_id": "min-line-reversed-label-mcc"
       },
       {
@@ -9937,7 +11201,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 5
+    "links_in_count": 6
   },
   {
     "id": "www-printing-org-library-standards-specifications-for-print",
@@ -10247,7 +11511,7 @@
   {
     "id": "vietnam-food-label",
     "path": "vietnam-food-label.md",
-    "sha256": "6fd6d423e6fcb75d2d4796fcc4f9efa1c36c06eacd870ca67f4907bb85b67056",
+    "sha256": "46f1b8373009657b0c68575ebc35572ee301400e96fb2398052c55cfcd5825b2",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -10293,6 +11557,10 @@
       },
       {
         "link_type": "cites",
+        "target_id": "vn-registration-instead"
+      },
+      {
+        "link_type": "cites",
         "target_id": "vn-name-largest-text"
       },
       {
@@ -10305,11 +11573,23 @@
       },
       {
         "link_type": "cites",
+        "target_id": "vn-language-imported"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-language-latin-exceptions"
+      },
+      {
+        "link_type": "cites",
         "target_id": "vn-contrast-no-ratio"
       },
       {
         "link_type": "cites",
         "target_id": "vn-date-format"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-date-as-period"
       },
       {
         "link_type": "cites",
@@ -10330,6 +11610,10 @@
       {
         "link_type": "cites",
         "target_id": "vn-qn-height-over-1kg"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-qn-height-length-count"
       },
       {
         "link_type": "cites",
@@ -10361,6 +11645,14 @@
       },
       {
         "link_type": "cites",
+        "target_id": "vn-nutrition-fried"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-nutrition-outside-list"
+      },
+      {
+        "link_type": "cites",
         "target_id": "vn-nutrition-tea-coffee-exempt"
       },
       {
@@ -10386,6 +11678,10 @@
       {
         "link_type": "cites",
         "target_id": "vn-nutrition-sweetened-not-exempt"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-nutrition-voluntary"
       },
       {
         "link_type": "about",

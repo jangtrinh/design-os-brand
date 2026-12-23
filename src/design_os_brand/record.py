@@ -132,6 +132,9 @@ def _disagreements(data):
         for side in ("front", "back"):
             if pair[side] not in roles:
                 found.append(f"/pairs/{index}/{side}: no colour has the role '{pair[side]}'")
+    for index, surface in enumerate(data.get("surfaces", [])):
+        if surface["material"] != "screen" and "process" not in surface:
+            found.append(f"/surfaces/{index}/process: say how it is printed; the limits of offset and flexo differ")
     if data.get("type"):
         covered = {language for face in data["type"] for language in face["languages"]}
         for language in data["identity"]["languages"]:

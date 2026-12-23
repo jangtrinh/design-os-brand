@@ -211,6 +211,7 @@
       "id": "tea-box",
       "object": "Hộp giấy cho 50 g trà",
       "material": "coated-board",
+      "process": "offset",
       "mark_width_mm": 56,
       "press": {
         "condition": "ISO coated, offset 4 màu",

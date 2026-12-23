@@ -1,0 +1,234 @@
+{
+  "$description": "Lưng Đèo",
+  "colour": {
+    "$type": "color",
+    "cap": {
+      "$description": "Đỏ mũ cột",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.2588,
+          0.2196
+        ],
+        "alpha": 1,
+        "hex": "#e84238"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            0,
+            88,
+            82,
+            0
+          ]
+        }
+      }
+    },
+    "pine": {
+      "$description": "Xanh thông",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1373,
+          0.3176,
+          0.2588
+        ],
+        "alpha": 1,
+        "hex": "#235142"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            90,
+            45,
+            75,
+            45
+          ]
+        }
+      }
+    },
+    "leaf": {
+      "$description": "Xanh lá chè",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3294,
+          0.6431,
+          0.298
+        ],
+        "alpha": 1,
+        "hex": "#54a44c"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            72,
+            10,
+            90,
+            0
+          ]
+        }
+      }
+    },
+    "bud": {
+      "$description": "Xanh búp non",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7137,
+          0.8118,
+          0.2941
+        ],
+        "alpha": 1,
+        "hex": "#b6cf4b"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            38,
+            0,
+            85,
+            0
+          ]
+        }
+      }
+    },
+    "black": {
+      "$description": "Đen một mực",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1686,
+          0.1647,
+          0.1608
+        ],
+        "alpha": 1,
+        "hex": "#2b2a29"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            0,
+            0,
+            0,
+            100
+          ]
+        }
+      }
+    },
+    "paper": {
+      "$description": "Trắng giấy",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "pair": {
+    "$type": "color",
+    "pine-on-paper": {
+      "$description": "For text",
+      "front": {
+        "$value": "{colour.pine}"
+      },
+      "back": {
+        "$value": "{colour.paper}"
+      }
+    },
+    "black-on-paper": {
+      "$description": "For text",
+      "front": {
+        "$value": "{colour.black}"
+      },
+      "back": {
+        "$value": "{colour.paper}"
+      }
+    },
+    "paper-on-pine": {
+      "$description": "For text",
+      "front": {
+        "$value": "{colour.paper}"
+      },
+      "back": {
+        "$value": "{colour.pine}"
+      }
+    },
+    "cap-on-paper": {
+      "$description": "For large text",
+      "front": {
+        "$value": "{colour.cap}"
+      },
+      "back": {
+        "$value": "{colour.paper}"
+      }
+    },
+    "paper-on-cap": {
+      "$description": "For graphic",
+      "front": {
+        "$value": "{colour.paper}"
+      },
+      "back": {
+        "$value": "{colour.cap}"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "National Park Bold"
+      },
+      "text": {
+        "$type": "fontFamily",
+        "$value": "National Park"
+      },
+      "label": {
+        "$type": "fontFamily",
+        "$value": "Be Vietnam Pro Medium"
+      }
+    },
+    "line-height": {
+      "display": {
+        "$type": "number",
+        "$value": 1.45,
+        "$description": "The least that keeps the tallest and lowest letters of two lines apart"
+      },
+      "text": {
+        "$type": "number",
+        "$value": 1.45,
+        "$description": "The least that keeps the tallest and lowest letters of two lines apart"
+      },
+      "label": {
+        "$type": "number",
+        "$value": 1.45,
+        "$description": "The least that keeps the tallest and lowest letters of two lines apart"
+      }
+    }
+  },
+  "mark": {
+    "min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
+    }
+  }
+}

@@ -55,19 +55,55 @@ def check(data, surface, art, marks):
     return found
 
 
-def _text(shape, art, inks, limit):
+def _smallest(fill, inks, limit):
+    """The lowest text size for this fill, or None where no source gives a safe size."""
+    if inks.one(fill):
+        return limit("smallest-text")
+    for name in (("smallest-text-white",) if inks.none(fill) else ()) + ("smallest-text-several-inks",):
+        try:
+            return limit(name)
+        except limits.LimitError:
+            continue
+    return None
+
+
+def _read(shape, art, inks, limit):
+    """Size and contrast of one line of text, each beside the number it must reach."""
     size, under = float(shape.data["size-mm"]) * PT, ground(art, shape.area)
     fine = inks.one(shape.fill)
-    smallest = limit("smallest-text" if fine else "smallest-text-several-inks")
-    if size < smallest - 0.005:
-        yield {"kind": "text-size", "measured_pt": round(size, 2), "limit_pt": smallest,
-               "advice": "too small to print clearly" if fine else "too small for white text or a mix of inks; enlarge it or use one ink"}
     front, back = (inks.values.get(fill, [int(fill[i:i + 2], 16) / 255 for i in (1, 3, 5)]) for fill in (shape.fill, under))
-    least = limit("contrast-large-text" if size >= LARGE_PT else "contrast-text")
-    real = colour.contrast(front, back)
-    if real < least:
-        yield {"kind": "contrast", "measured": int(real * 100) / 100, "limit": least,
-               "advice": f"{shape.fill} on {under} is hard to read"}
+    return {"size": size, "smallest": _smallest(shape.fill, inks, limit), "fine": fine,
+            "contrast": colour.contrast(front, back), "under": under,
+            "least": limit("print-contrast-large-text" if size >= LARGE_PT else "print-contrast-text")}
+
+
+def closest(data, surface, art):
+    """The text nearest to its limit, for the proof sheet. None when there is no text."""
+    from design_os_brand.compose import hex_of
+    inks = Inks(data, surface, hex_of)
+    rows = [_read(s, art, inks, lambda name: limits.pick(name, surface["material"], surface)["value"])
+            for shapes in art.content.values() for s in shapes if "text" in s.data]
+    if not rows:
+        return None
+    sized = [r for r in rows if r["smallest"]]
+    if not sized:
+        return None
+    size, tone = min(sized, key=lambda r: r["size"] / r["smallest"]), min(rows, key=lambda r: r["contrast"] / r["least"])
+    return {"text_pt": round(size["size"], 2), "text_limit_pt": size["smallest"],
+            "contrast": int(tone["contrast"] * 100) / 100, "contrast_limit": tone["least"]}
+
+
+def _text(shape, art, inks, limit):
+    row = _read(shape, art, inks, limit)
+    if row["smallest"] is None:
+        yield {"kind": "text-inks", "advice": "no source gives a safe size for text built from several inks here; print it in one ink"}
+    elif row["size"] < row["smallest"] - 0.005:
+        yield {"kind": "text-size", "measured_pt": round(row["size"], 2), "limit_pt": row["smallest"],
+               "advice": "too small to print clearly" if row["fine"] else
+               "too small for white text or a mix of inks; enlarge it or use one ink"}
+    if row["contrast"] < row["least"]:
+        yield {"kind": "contrast", "measured": int(row["contrast"] * 100) / 100, "limit": row["least"],
+               "advice": f"{shape.fill} on {row['under']} is hard to read"}
 
 
 def _mark(mark, art, inks, limit):

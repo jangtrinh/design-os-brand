@@ -18,7 +18,7 @@ link_types:
     target_id: "www-quad-com-wp-content-uploads-2023-10-quad-packaging"
   - link_type: "contradicts"
     target_id: "carton-safe-margin-3mm"
-resolution: "Both are printers' own practice for folding cartons. The larger distance is the safe default."
+resolution: "Both are printers' own practice for folding cartons. The larger distance, 1/8 inch from a third printer, is the safe default."
 ---
 
 ## Statement

@@ -16,7 +16,7 @@ PAIRS = [((50, 2.6772, -79.7751), (50, 0, -82.7485), 2.0425), ((50, 3.1571, -77.
 
 @pytest.fixture(autouse=True)
 def fixed_limits(monkeypatch):
-    rows = {k: {"id": k, "value": str(v), "basis": "standard", "claims": ["test"]} for k, v in LIMITS.items()}
+    rows = {k: {"id": k, "value": str(v), "compare": "at-least", "basis": "standard", "claims": ["test"]} for k, v in LIMITS.items()}
     monkeypatch.setattr(limits, "table", lambda: rows)
 
 

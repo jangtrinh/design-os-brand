@@ -1,6 +1,6 @@
 ---
-id: "smallest-text-several-inks-corrugated-board"
-title: "Smallest white text or text from several inks, corrugated board"
+id: "smallest-text-white-corrugated-board"
+title: "Smallest white text, corrugated board, one ink"
 object_type: "limit"
 status: "active"
 value: "14"

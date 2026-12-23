@@ -1,5 +1,5 @@
 """Write the file a printer opens: the checked artwork in exact inks, with the dieline on its own spot inks above it."""
-from design_os_brand import artwork, colour, limits, pdf, profiles, record as rec
+from design_os_brand import artwork, colour, gates, limits, pdf, profiles, record as rec
 from design_os_brand.compose import find_surface, hex_of
 from design_os_brand.fineprint import PT
 
@@ -30,7 +30,8 @@ def _rows(lines):
     return [pair for part in parts if not part.is_empty for pair in zip(part.coords, part.coords[1:])]
 
 
-def write(folder, surface_id):
+def write(folder, surface_id, draft=False):
+    """A final file needs an approved packaging gate. A draft may be written before that and says so in its name and title."""
     data = rec.load(folder)
     surface = find_surface(data, surface_id)
     if "dieline" not in surface or "artwork" not in surface:
@@ -38,6 +39,9 @@ def write(folder, surface_id):
     left = [f for f in artwork.check(folder)["findings"] if f["surface"] == surface_id]
     if left:
         raise PrintError(f"{len(left)} finding(s) on {surface_id} must be fixed first; run `check artwork`")
+    state = next(row for row in gates.status(folder) if row["gate"] == "packaging")
+    if not draft and state["state"] != "approved":
+        raise PrintError(f"packaging is {state['state']} ({state['why']}); get the owner's approval, or use --draft")
     builds, art = _builds(data, surface), artwork.load(folder, surface)
     page = pdf.Page(*art.box.view_box[2:])
     page.layer("Artwork")
@@ -56,5 +60,5 @@ def write(folder, surface_id):
     out = limits.pick("bleed", surface["material"], surface)["value"]
     bleed = (trim[0] - out, trim[1] - out, trim[2] + out, trim[3] + out)
     condition = surface["press"]["condition"] if "press" in surface else "not chosen"
-    return pdf.save(rec.inside(folder, f"print/{surface_id}.pdf"), page, trim, bleed,
-                    f"{data['identity']['name']}: {surface['object']}", f"Press condition: {condition}. Not a PDF/X file.")
+    return pdf.save(rec.inside(folder, f"print/{surface_id}{'-draft' if draft else ''}.pdf"), page, trim, bleed,
+                    f"{'DRAFT, not approved. ' if draft else ''}{data['identity']['name']}: {surface['object']}", f"Press condition: {condition}. Not a PDF/X file.")

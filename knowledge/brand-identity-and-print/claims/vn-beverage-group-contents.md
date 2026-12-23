@@ -1,9 +1,9 @@
 ---
 id: "vn-beverage-group-contents"
-title: "Annex I requires non-alcoholic drinks to show quantity, manufacture date, expiry date, ing"
+title: "Annex I requires drinks other than wine and spirits to show quantity, manufacture date, ex"
 object_type: "claim"
 status: "active"
-statement: "Annex I requires non-alcoholic drinks to show quantity, manufacture date, expiry date, ingredients, warnings, and use and storage instructions."
+statement: "Annex I requires drinks other than wine and spirits to show quantity, manufacture date, expiry date, ingredients or measured ingredients, warnings, and use and storage instructions."
 claim_type: "FACT"
 confidence: "HIGH"
 atom_ids: ["c-161"]
@@ -22,7 +22,7 @@ link_types:
 
 ## Statement
 
-Annex I requires non-alcoholic drinks to show quantity, manufacture date, expiry date, ingredients, warnings, and use and storage instructions.
+Annex I requires drinks other than wine and spirits to show quantity, manufacture date, expiry date, ingredients or measured ingredients, warnings, and use and storage instructions.
 
 ## Evidence
 

@@ -10,8 +10,8 @@ CHECKS = {"foundation": [], "taste": [], "mark": ["mark"], "system": ["colour", 
 SECTIONS = {"foundation": ["identity", "foundation"], "taste": ["taste"], "mark": ["mark", "surfaces"],
             "system": ["colours", "pairs", "type", "surfaces"], "packaging": ["surfaces"], "release": ["rules"]}
 CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "surfaces"],
-                  "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours"],
-                  "tokens": ["identity", "colours", "type"]}
+                  "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours", "type"],
+                  "tokens": ["identity", "mark", "colours", "pairs", "type"]}
 # A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
 AT_MARK = ("id", "object", "material", "mark_width_mm", "printer_limits")
 AT_SYSTEM = ("id", "material", "press", "printer_limits")

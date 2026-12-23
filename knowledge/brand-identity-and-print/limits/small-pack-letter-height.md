@@ -1,11 +1,11 @@
 ---
 id: "small-pack-letter-height"
-title: "Letter height that defines a small pack"
+title: "Letter height that decides whether a pack counts as small"
 object_type: "limit"
 status: "active"
 value: "0.9"
 unit: "mm"
-compare: "at-least"
+compare: "equal"
 basis: "regulation"
 applies_to: "any"
 link_types:

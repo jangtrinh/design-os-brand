@@ -9,11 +9,7 @@
   "resolved": [],
   "required_claim_ids": [],
   "minimum_independent_sources": 2,
-  "last_weighted_delta": 0.08108108108108109,
+  "last_weighted_delta": 0.14,
   "researcher_runtime": "claude-code",
-  "consecutive_low_delta_rounds": 0,
-  "version_applicability": "not_applicable",
-  "version_reason": "A knowledge pack about brand and print practice. It has no target library version and no code of its own.",
-  "execution_applicability": "not_applicable",
-  "execution_reason": "A knowledge pack about brand and print practice. It has no target library version and no code of its own."
+  "consecutive_low_delta_rounds": 0
 }

@@ -6,7 +6,7 @@ status: "active"
 value: "8"
 unit: "pt"
 compare: "at-least"
-basis: "standard"
+basis: "printer-practice"
 applies_to: "coated-board"
 link_types:
   - link_type: "limit-from"

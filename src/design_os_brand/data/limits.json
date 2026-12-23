@@ -22,7 +22,7 @@
   {
    "id": "bleed-coated-board",
    "title": "Ink past the cut edge, coated board",
-   "value": "3.2",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -67,7 +67,7 @@
   {
    "id": "bleed-uncoated-board",
    "title": "Ink past the cut edge, uncoated board",
-   "value": "3.2",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -93,11 +93,11 @@
   },
   {
    "id": "colour-difference",
-   "title": "Largest change from screen to print",
+   "title": "Largest change from screen to print, borrowed from the contract proof rule",
    "value": "5",
    "unit": "delta-e-2000",
    "compare": "at-most",
-   "basis": "standard",
+   "basis": "owner-decision",
    "applies_to": "any",
    "claims": [
     "proof-tolerance-fogra-mediawedge"
@@ -111,12 +111,12 @@
   },
   {
    "id": "contrast-graphic",
-   "title": "Lowest contrast for graphics",
+   "title": "Lowest contrast for graphics, on screen",
    "value": "3",
    "unit": "ratio",
    "compare": "at-least",
    "basis": "standard",
-   "applies_to": "any",
+   "applies_to": "screen",
    "claims": [
     "wcag-non-text-contrast"
    ],
@@ -129,12 +129,12 @@
   },
   {
    "id": "contrast-large-text",
-   "title": "Lowest contrast for large text",
+   "title": "Lowest contrast for large text, on screen",
    "value": "3",
    "unit": "ratio",
    "compare": "at-least",
    "basis": "standard",
-   "applies_to": "any",
+   "applies_to": "screen",
    "claims": [
     "wcag-large-text-contrast"
    ],
@@ -151,12 +151,12 @@
   },
   {
    "id": "contrast-text",
-   "title": "Lowest contrast for text",
+   "title": "Lowest contrast for text, on screen",
    "value": "4.5",
    "unit": "ratio",
    "compare": "at-least",
    "basis": "standard",
-   "applies_to": "any",
+   "applies_to": "screen",
    "claims": [
     "wcag-text-contrast-min"
    ],
@@ -170,9 +170,9 @@
   {
    "id": "glue-ink-overlap-coated-board",
    "title": "Ink onto the glue flap, coated board",
-   "value": "3.2",
+   "value": "3.175",
    "unit": "mm",
-   "compare": "equal",
+   "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
@@ -194,7 +194,7 @@
    "title": "Ink onto the glue flap, corrugated board",
    "value": "6.35",
    "unit": "mm",
-   "compare": "equal",
+   "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "corrugated-board",
    "claims": [
@@ -214,9 +214,9 @@
   {
    "id": "glue-ink-overlap-uncoated-board",
    "title": "Ink onto the glue flap, uncoated board",
-   "value": "3.2",
+   "value": "3.175",
    "unit": "mm",
-   "compare": "equal",
+   "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
@@ -288,6 +288,24 @@
    ]
   },
   {
+   "id": "net-quantity-height-count",
+   "title": "Height of the net quantity sold by length, area or count",
+   "value": "2",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "regulation",
+   "applies_to": "any",
+   "claims": [
+    "vn-qn-height-length-count"
+   ],
+   "sources": [
+    {
+     "publisher": "Ministry of Science and Technology of Vietnam",
+     "url": "https://tcvn.gov.vn/wp-content/uploads/2026/02/Van-ban-hop-nhat-Thong-tu-Quy-dinh-ve-do-luong-doi-voi-luong-cua-hang-dong-goi-san.pdf"
+    }
+   ]
+  },
+  {
    "id": "net-quantity-height-more",
    "title": "Net quantity height above 1 kg or 1 litre",
    "value": "6",
@@ -306,17 +324,72 @@
    ]
   },
   {
+   "id": "print-contrast-large-text",
+   "title": "Lowest contrast for large printed text, borrowed from the screen rule",
+   "value": "3",
+   "unit": "ratio",
+   "compare": "at-least",
+   "basis": "owner-decision",
+   "applies_to": "any",
+   "claims": [
+    "wcag-large-text-contrast",
+    "vn-contrast-no-ratio"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/20/contrast-minimum.html"
+    },
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/large-scale.html"
+    },
+    {
+     "publisher": "Government of Vietnam",
+     "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/10/37signed-1770718448911444649723.pdf"
+    }
+   ]
+  },
+  {
+   "id": "print-contrast-text",
+   "title": "Lowest contrast for printed text, borrowed from the screen rule",
+   "value": "4.5",
+   "unit": "ratio",
+   "compare": "at-least",
+   "basis": "owner-decision",
+   "applies_to": "any",
+   "claims": [
+    "wcag-text-contrast-min",
+    "vn-contrast-no-ratio"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/20/contrast-minimum.html"
+    },
+    {
+     "publisher": "Government of Vietnam",
+     "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/10/37signed-1770718448911444649723.pdf"
+    }
+   ]
+  },
+  {
    "id": "safe-from-cut-adhesive-label",
    "title": "Distance from a cut, adhesive label",
-   "value": "1.6",
+   "value": "1.8",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "adhesive-label",
    "claims": [
+    "label-margin-mcc",
     "label-margin-amherst"
    ],
    "sources": [
+    {
+     "publisher": "Multi-Color Corporation",
+     "url": "https://www.mcclabel.com/wp-content/uploads/2023/06/MCC_Artwork_Guidelines.pdf"
+    },
     {
      "publisher": "Amherst Label (Inovar Packaging)",
      "url": "https://inovarpackaging.com/wp-content/uploads/2024/07/AL-ART-SPECIFICATIONS-2024-1.pdf"
@@ -326,15 +399,20 @@
   {
    "id": "safe-from-cut-coated-board",
    "title": "Distance from a cut, coated board",
-   "value": "3",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
+    "carton-copy-distance-gpi",
     "carton-safe-margin-3mm"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Immij",
      "url": "https://www.immij.com/wp-content/uploads/2026/05/immij-artwork-preparation-guide-for-packaging-14052026-V2.pdf"
@@ -344,15 +422,20 @@
   {
    "id": "safe-from-cut-corrugated-board",
    "title": "Distance from a cut, corrugated board",
-   "value": "3.2",
+   "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "corrugated-board",
    "claims": [
+    "carton-copy-distance-gpi",
     "corrugated-margin-boxgenie"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Box Genie",
      "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
@@ -362,15 +445,20 @@
   {
    "id": "safe-from-cut-uncoated-board",
    "title": "Distance from a cut, uncoated board",
-   "value": "3",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
+    "carton-copy-distance-gpi",
     "carton-safe-margin-3mm"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Immij",
      "url": "https://www.immij.com/wp-content/uploads/2026/05/immij-artwork-preparation-guide-for-packaging-14052026-V2.pdf"
@@ -380,15 +468,20 @@
   {
    "id": "safe-from-fold-coated-board",
    "title": "Distance from a fold, coated board",
-   "value": "3",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
+    "carton-copy-distance-gpi",
     "carton-safe-margin-3mm"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Immij",
      "url": "https://www.immij.com/wp-content/uploads/2026/05/immij-artwork-preparation-guide-for-packaging-14052026-V2.pdf"
@@ -398,15 +491,20 @@
   {
    "id": "safe-from-fold-corrugated-board",
    "title": "Distance from a fold, corrugated board",
-   "value": "3.2",
+   "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "corrugated-board",
    "claims": [
+    "carton-copy-distance-gpi",
     "corrugated-margin-boxgenie"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Box Genie",
      "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
@@ -416,15 +514,20 @@
   {
    "id": "safe-from-fold-uncoated-board",
    "title": "Distance from a fold, uncoated board",
-   "value": "3",
+   "value": "3.175",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
+    "carton-copy-distance-gpi",
     "carton-safe-margin-3mm"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Immij",
      "url": "https://www.immij.com/wp-content/uploads/2026/05/immij-artwork-preparation-guide-for-packaging-14052026-V2.pdf"
@@ -433,10 +536,10 @@
   },
   {
    "id": "small-pack-letter-height",
-   "title": "Letter height that defines a small pack",
+   "title": "Letter height that decides whether a pack counts as small",
    "value": "0.9",
    "unit": "mm",
-   "compare": "at-least",
+   "compare": "equal",
    "basis": "regulation",
    "applies_to": "any",
    "claims": [
@@ -450,9 +553,28 @@
    ]
   },
   {
+   "id": "smallest-gap-adhesive-label-flexo",
+   "title": "Narrowest gap, adhesive label, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-gap-adhesive-label",
    "title": "Narrowest gap, adhesive label",
-   "value": "0.27",
+   "value": "0.2646",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -473,18 +595,42 @@
    ]
   },
   {
-   "id": "smallest-gap-coated-board",
-   "title": "Narrowest gap, coated board",
-   "value": "0.2",
+   "id": "smallest-gap-coated-board-flexo",
+   "title": "Narrowest gap, coated board, flexo",
+   "value": "0.5292",
    "unit": "mm",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
+   "id": "smallest-gap-coated-board",
+   "title": "Narrowest gap, coated board",
+   "value": "0.2286",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "coated-board",
+   "claims": [
+    "carton-line-reversed-gpi",
     "fta-rule-folding-carton",
     "min-line-reversed-quad"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Flexographic Technical Association",
      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
@@ -498,18 +644,37 @@
   {
    "id": "smallest-gap-corrugated-board",
    "title": "Narrowest gap, corrugated board",
-   "value": "0.71",
+   "value": "1.5875",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "corrugated-board",
    "claims": [
-    "min-line-reversed-corrugated-ecoenclose"
+    "corrugated-gap-ecoenclose"
    ],
    "sources": [
     {
      "publisher": "EcoEnclose",
      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
+    }
+   ]
+  },
+  {
+   "id": "smallest-gap-several-inks-adhesive-label-flexo",
+   "title": "Narrowest gap in several inks, adhesive label, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
     }
    ]
   },
@@ -532,9 +697,28 @@
    ]
   },
   {
+   "id": "smallest-gap-several-inks-coated-board-flexo",
+   "title": "Narrowest gap in several inks, coated board, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "coated-board",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-gap-several-inks-coated-board",
    "title": "Narrowest gap in several inks, coated board",
-   "value": "0.53",
+   "value": "0.5292",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -552,7 +736,7 @@
   {
    "id": "smallest-gap-several-inks-corrugated-board",
    "title": "Narrowest gap in several inks, corrugated board",
-   "value": "3.2",
+   "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -568,9 +752,28 @@
    ]
   },
   {
+   "id": "smallest-gap-several-inks-uncoated-board-flexo",
+   "title": "Narrowest gap in several inks, uncoated board, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "uncoated-board",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-gap-several-inks-uncoated-board",
    "title": "Narrowest gap in several inks, uncoated board",
-   "value": "0.53",
+   "value": "0.5292",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -586,18 +789,42 @@
    ]
   },
   {
-   "id": "smallest-gap-uncoated-board",
-   "title": "Narrowest gap, uncoated board",
-   "value": "0.2",
+   "id": "smallest-gap-uncoated-board-flexo",
+   "title": "Narrowest gap, uncoated board, flexo",
+   "value": "0.5292",
    "unit": "mm",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
+   "id": "smallest-gap-uncoated-board",
+   "title": "Narrowest gap, uncoated board",
+   "value": "0.2286",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "uncoated-board",
+   "claims": [
+    "carton-line-reversed-gpi",
     "fta-rule-folding-carton",
     "min-line-reversed-quad"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Flexographic Technical Association",
      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
@@ -611,7 +838,7 @@
   {
    "id": "smallest-part-adhesive-label",
    "title": "Thinnest part, adhesive label",
-   "value": "0.18",
+   "value": "0.1764",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -634,15 +861,20 @@
   {
    "id": "smallest-part-coated-board",
    "title": "Thinnest part, coated board",
-   "value": "0.15",
+   "value": "0.1524",
    "unit": "mm",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
+    "carton-line-positive-gpi",
     "fta-rule-folding-carton"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Flexographic Technical Association",
      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
@@ -652,7 +884,7 @@
   {
    "id": "smallest-part-corrugated-board",
    "title": "Thinnest part, corrugated board",
-   "value": "0.35",
+   "value": "0.3528",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -664,6 +896,25 @@
     {
      "publisher": "EcoEnclose",
      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
+    }
+   ]
+  },
+  {
+   "id": "smallest-part-several-inks-adhesive-label-flexo",
+   "title": "Thinnest part in several inks, adhesive label, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
     }
    ]
   },
@@ -686,9 +937,28 @@
    ]
   },
   {
+   "id": "smallest-part-several-inks-coated-board-flexo",
+   "title": "Thinnest part in several inks, coated board, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "coated-board",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-part-several-inks-coated-board",
    "title": "Thinnest part built from several inks, coated board",
-   "value": "0.35",
+   "value": "0.3528",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -706,7 +976,7 @@
   {
    "id": "smallest-part-several-inks-corrugated-board",
    "title": "Thinnest part built from several inks, corrugated board",
-   "value": "3.2",
+   "value": "6.35",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -722,9 +992,28 @@
    ]
   },
   {
+   "id": "smallest-part-several-inks-uncoated-board-flexo",
+   "title": "Thinnest part in several inks, uncoated board, flexo",
+   "value": "0.5292",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "uncoated-board",
+   "claims": [
+    "min-line-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-part-several-inks-uncoated-board",
    "title": "Thinnest part built from several inks, uncoated board",
-   "value": "0.35",
+   "value": "0.3528",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
@@ -742,15 +1031,20 @@
   {
    "id": "smallest-part-uncoated-board",
    "title": "Thinnest part, uncoated board",
-   "value": "0.15",
+   "value": "0.1524",
    "unit": "mm",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
+    "carton-line-positive-gpi",
     "fta-rule-folding-carton"
    ],
    "sources": [
+    {
+     "publisher": "Graphic Packaging International",
+     "url": "https://www.graphicpkg.com/documents/2023/06/10290.pdf"
+    },
     {
      "publisher": "Flexographic Technical Association",
      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
@@ -763,7 +1057,7 @@
    "value": "6",
    "unit": "pt",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "adhesive-label",
    "claims": [
     "fta-type-narrow-web"
@@ -781,7 +1075,7 @@
    "value": "6",
    "unit": "pt",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
     "fta-type-folding-carton"
@@ -812,12 +1106,31 @@
    ]
   },
   {
+   "id": "smallest-text-several-inks-adhesive-label-flexo",
+   "title": "Smallest white or several-ink text, adhesive label, flexo",
+   "value": "14",
+   "unit": "pt",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "min-text-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-text-several-inks-adhesive-label",
    "title": "Smallest white text or text from several inks, adhesive label",
    "value": "8",
    "unit": "pt",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "adhesive-label",
    "claims": [
     "fta-type-narrow-web"
@@ -830,12 +1143,31 @@
    ]
   },
   {
+   "id": "smallest-text-several-inks-coated-board-flexo",
+   "title": "Smallest white or several-ink text, coated board, flexo",
+   "value": "14",
+   "unit": "pt",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "coated-board",
+   "claims": [
+    "min-text-gwg-flexo",
+    "gwg-white-or-several-inks"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-text-several-inks-coated-board",
    "title": "Smallest white text or text from several inks, coated board",
    "value": "8",
    "unit": "pt",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "coated-board",
    "claims": [
     "min-text-gwg-offset",
@@ -854,20 +1186,21 @@
    ]
   },
   {
-   "id": "smallest-text-several-inks-corrugated-board",
-   "title": "Smallest white text or text from several inks, corrugated board",
+   "id": "smallest-text-several-inks-uncoated-board-flexo",
+   "title": "Smallest white or several-ink text, uncoated board, flexo",
    "value": "14",
    "unit": "pt",
    "compare": "at-least",
    "basis": "printer-practice",
-   "applies_to": "corrugated-board",
+   "applies_to": "uncoated-board",
    "claims": [
-    "min-text-reversed-corrugated-ecoenclose"
+    "min-text-gwg-flexo",
+    "gwg-white-or-several-inks"
    ],
    "sources": [
     {
-     "publisher": "EcoEnclose",
-     "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
     }
    ]
   },
@@ -877,7 +1210,7 @@
    "value": "8",
    "unit": "pt",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
     "min-text-gwg-offset",
@@ -901,7 +1234,7 @@
    "value": "6",
    "unit": "pt",
    "compare": "at-least",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "uncoated-board",
    "claims": [
     "fta-type-folding-carton"
@@ -910,6 +1243,24 @@
     {
      "publisher": "Flexographic Technical Association",
      "url": "https://www.flexography.org/wp-content/uploads/2022/09/FIRST-7-Design-Guide-v2.pdf"
+    }
+   ]
+  },
+  {
+   "id": "smallest-text-white-corrugated-board",
+   "title": "Smallest white text, corrugated board, one ink",
+   "value": "14",
+   "unit": "pt",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "corrugated-board",
+   "claims": [
+    "min-text-reversed-corrugated-ecoenclose"
+   ],
+   "sources": [
+    {
+     "publisher": "EcoEnclose",
+     "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
     }
    ]
   },
@@ -955,6 +1306,24 @@
    ]
   },
   {
+   "id": "total-ink-gravure",
+   "title": "Most ink in one place, gravure",
+   "value": "310",
+   "unit": "percent",
+   "compare": "at-most",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "tac-gwg-packaging-gravure"
+   ],
+   "sources": [
+    {
+     "publisher": "Ghent Workgroup",
+     "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    }
+   ]
+  },
+  {
    "id": "total-ink-uncoated-board",
    "title": "Most ink in one place, uncoated board",
    "value": "260",
@@ -983,7 +1352,7 @@
    "value": "320",
    "unit": "percent",
    "compare": "at-most",
-   "basis": "standard",
+   "basis": "printer-practice",
    "applies_to": "any",
    "claims": [
     "tac-gwg-packaging-offset"

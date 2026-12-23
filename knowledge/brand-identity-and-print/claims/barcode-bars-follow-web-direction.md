@@ -1,9 +1,9 @@
 ---
 id: "barcode-bars-follow-web-direction"
-title: "Graphic Packaging requires barcode bars to run vertically through web offset and flexo pre"
+title: "Graphic Packaging requires barcode bars to run along the direction the board travels throu"
 object_type: "claim"
 status: "active"
-statement: "Graphic Packaging requires barcode bars to run vertically through web offset and flexo presses, in the grain or web direction shown on the die drawing."
+statement: "Graphic Packaging requires barcode bars to run along the direction the board travels through web offset and flexo presses. That direction is drawn on the dieline and may not be upright on the finished box."
 claim_type: "FACT"
 confidence: "MEDIUM"
 atom_ids: ["b-113"]
@@ -20,7 +20,7 @@ link_types:
 
 ## Statement
 
-Graphic Packaging requires barcode bars to run vertically through web offset and flexo presses, in the grain or web direction shown on the die drawing.
+Graphic Packaging requires barcode bars to run along the direction the board travels through web offset and flexo presses. That direction is drawn on the dieline and may not be upright on the finished box.
 
 ## Evidence
 

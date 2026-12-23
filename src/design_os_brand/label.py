@@ -1,4 +1,7 @@
-"""Check a Vietnamese food or drink label: what must be there, how large, and in which language. Not legal advice."""
+"""Check a Vietnamese food or drink label: what must be there, how large, and in which language.
+
+It covers goods made and sold in Vietnam. Imported goods need an extra label with other rules. Not legal advice.
+"""
 import re
 
 from design_os_brand import limits, record as rec, typeface
@@ -66,7 +69,7 @@ def _sizes(own, lines):
         if line["height"] < small - 0.005:
             yield {"kind": "label-letter-height", "field": line["label"], "panel": line["panel"],
                    "measured_mm": round(line["height"], 2), "limit_mm": small,
-                   "advice": "below the height that only a small pack may use"}
+                   "advice": "a pack that needs smaller letters counts as small; enlarge them, or move the other contents to a leaflet or e-label"}
 
 
 def _dates(own):

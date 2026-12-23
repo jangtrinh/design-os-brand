@@ -33,6 +33,8 @@ source_attribution:
     sha256: "7bf90007fb5d16e71d76f5d01afe7832eccedff6df54ac4b68bce1ce883225b9"
   - uri: "_evidence/brand-identity-and-print-261223/sources/a-wcag3-text-contrast-minimum.txt"
     sha256: "ff59c173d287e268d1ad691c3b7ae1879e0ca78c48b6b58f8b75931d7b1db311"
+  - uri: "_evidence/brand-identity-and-print-261223/sources/c-decree-37-2026-goods-labels.txt"
+    sha256: "f04379af58f30b7f87425675deb88871445121452ea657e7a7e5a46478aba414"
 link_types:
   - link_type: "cites"
     target_id: "wcag-text-contrast-min"
@@ -49,6 +51,8 @@ link_types:
   - link_type: "cites"
     target_id: "apca-not-a-requirement"
   - link_type: "cites"
+    target_id: "vn-contrast-no-ratio"
+  - link_type: "cites"
     target_id: "wcag-no-rounding"
   - link_type: "cites"
     target_id: "cvd-simulation-method-and-limits"
@@ -62,7 +66,7 @@ link_types:
 A palette is approved as pairs, not as single colours. Each pair gets a use, and each use has a lowest contrast.
 
 ## When to Use / When NOT
-- Use it for every pair of text and background, on screen and on a pack.
+- Use it for every pair of text and background on screen. On a pack it is a borrowed guide, not a standard.
 - Do not use it to judge the mark itself. The mark has its own checks for size and shape.
 
 ## Core Knowledge Content
@@ -86,8 +90,9 @@ Red-green colour vision deficiency affects about 8% of men (about 1 in 12) and u
 APCA is not a current requirement, although its authors call it the candidate contrast method for WCAG 3. Use it as a second opinion, never as the pass mark.
 <!-- ease:claim id=apca-not-a-requirement -->
 
-### Vietnamese labels
-Decision: the label decree gives no number, so the tool applies the 4.5:1 limit there too, as the closest published figure.
+### Printed text
+Mandatory letters and numbers must be in a colour that contrasts with the label background; the decree gives no contrast ratio. Decision: the tool borrows the screen ratios for printed text, because no source gives a ratio for ink on board. The number is advice for print, and the owner may set another.
+<!-- ease:claim id=vn-contrast-no-ratio -->
 
 ## Failure Modes (Mandatory)
 - Contrast ratios are thresholds and must not be rounded up: 4.499:1 fails 4.5:1 and 2.999:1 fails 3:1.

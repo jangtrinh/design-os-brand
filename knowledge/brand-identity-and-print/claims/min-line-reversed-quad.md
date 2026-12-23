@@ -18,7 +18,7 @@ link_types:
     target_id: "www-quad-com-wp-content-uploads-2023-10-quad-packaging"
   - link_type: "contradicts"
     target_id: "min-line-reversed-immij"
-resolution: "Both are printers' own practice. The flexo association's 0.20 mm is stricter than either and is used until the printer gives a number."
+resolution: "Both are printers' own practice. A third printer's 0.23 mm for web offset is stricter than either and is used until the printer gives a number."
 ---
 
 ## Statement

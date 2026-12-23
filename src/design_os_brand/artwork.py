@@ -74,6 +74,7 @@ def _surface(folder, data, surface):
     marks = _marks(folder, data, art)
     found += fineprint.check(data, surface, art, marks)
     found += label.check(folder, data, surface, art)
+    row["closest"], row["bleed_mm"] = fineprint.closest(data, surface, art), limit("bleed")
     row["mark_width_mm"] = min((m["width"] for m in marks), default=None)
     if not marks:
         found.append({"kind": "no-mark", "advice": "no panel carries the mark"})

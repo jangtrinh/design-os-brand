@@ -13,13 +13,14 @@ def table():
 
 
 def pick(name, material="any", surface=None):
-    """The number for one check. A printer's own number on the surface comes first and is named as such."""
+    """The strictest number that fits the material and the printing process. A printer's own number comes first and is named as such."""
     for own in (surface or {}).get("printer_limits", []):
         if own["limit"] == name:
             return {"id": name, "value": own["value"], "basis": "printer", "evidence": own["evidence"]}
-    known = table()
-    for ident in (f"{name}-{material}", name):
-        if ident in known:
-            row = known[ident]
-            return {"id": ident, "value": float(row["value"]), "basis": row["basis"], "evidence": row["claims"]}
-    raise LimitError(f"no sourced number for {name} on {material}; ask the printer and add it to printer_limits")
+    process, known = (surface or {}).get("process", "any"), table()
+    names = (f"{name}-{material}-{process}", f"{name}-{process}", f"{name}-{material}", name)
+    rows = [known[n] for n in names if n in known]
+    if not rows:
+        raise LimitError(f"no sourced number for {name} on {material}; ask the printer and add it to printer_limits")
+    row = (min if rows[0]["compare"] == "at-most" else max)(rows, key=lambda r: float(r["value"]))
+    return {"id": row["id"], "value": float(row["value"]), "basis": row["basis"], "evidence": row["claims"]}

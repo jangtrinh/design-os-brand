@@ -21,6 +21,8 @@ source_attribution:
     sha256: "9901b1aaa4142fb793742de02ad13a0ad67c8ba08df312b80d406fc3ced39add"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-fta-first-7-tables.txt"
     sha256: "c59ce7f2b0246c285fc58203e0c91406648cea7f939646ee0243d07ba8a6dfeb"
+  - uri: "_evidence/brand-identity-and-print-261223/sources/b-graphicpkg-guide.txt"
+    sha256: "9ef6df92ce5bbab8b361e1789b18df9bfa9f42637bb6eb777d757c8223a24759"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-gs1au-barcodes.txt"
     sha256: "7080270b1e5203cccb2b504f6f5e52725fe5cbc71b868adee442482906c71622"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-gwg-packaging-2015.txt"
@@ -55,6 +57,10 @@ link_types:
   - link_type: "cites"
     target_id: "quad-line-positive"
   - link_type: "cites"
+    target_id: "carton-line-positive-gpi"
+  - link_type: "cites"
+    target_id: "carton-line-reversed-gpi"
+  - link_type: "cites"
     target_id: "min-line-reversed-quad"
   - link_type: "cites"
     target_id: "min-line-reversed-multicolour-quad"
@@ -74,6 +80,8 @@ link_types:
     target_id: "min-text-label-mcc"
   - link_type: "cites"
     target_id: "corrugated-line-positive-ecoenclose"
+  - link_type: "cites"
+    target_id: "corrugated-gap-ecoenclose"
   - link_type: "cites"
     target_id: "min-line-reversed-corrugated-ecoenclose"
   - link_type: "cites"
@@ -128,9 +136,9 @@ A mark fails in print at its thinnest line or its narrowest gap, not at its over
 Plates never line up exactly. A line made from one ink stays sharp, while a line made from two or more inks gets a coloured edge. A white line cut out of a solid has the same problem from the other side.
 The Ghent Workgroup text and line rules apply to elements that are white, or built from more than one ink.
 <!-- ease:claim id=gwg-white-or-several-inks -->
-The GWG 2015 packaging offset variant has two minimum line width warning thresholds, A=0.15 and B=0.3 (points). The captured text does not say when A or B applies. The tool uses the larger one.
+The GWG 2015 packaging offset variant has two minimum line width warning thresholds, A=0.15 and B=0.3 (points). The captured text does not say when A or B applies. Decision: the tool uses the larger one.
 <!-- ease:claim id=min-line-gwg-offset -->
-The GWG 2015 packaging offset variant has two minimum text size warning thresholds, A=5.0 and B=8.0 (points). The larger one is used here too.
+The GWG 2015 packaging offset variant has two minimum text size warning thresholds, A=5.0 and B=8.0 (points). Decision: the larger one is used here too.
 <!-- ease:claim id=min-text-gwg-offset -->
 
 ### Folding cartons
@@ -144,6 +152,10 @@ The GWG 2015 packaging offset variant has two minimum text size warning threshol
 <!-- ease:claim id=min-line-reversed-immij -->
 - Quad accepts positive lines of 0.125 pt in one ink, but asks for 1 pt when two or more inks build the line.
 <!-- ease:claim id=quad-line-positive -->
+- Graphic Packaging International accepts one-colour lines from .006 inch (0.15 mm) on offset cartons.
+<!-- ease:claim id=carton-line-positive-gpi -->
+- Graphic Packaging International asks for one-colour reversed lines of at least .007 inch (0.18 mm) on sheetfed offset cartons and .009 inch (0.23 mm) on web offset cartons.
+<!-- ease:claim id=carton-line-reversed-gpi -->
 - Quad asks for single-colour reversed lines of at least 0.5 pt (0.18 mm), against 0.1 mm at Immij for the same case.
 <!-- ease:claim id=min-line-reversed-quad -->
 - Quad asks for reversed lines of at least 1.5 pt when two or more colours are involved.
@@ -168,20 +180,25 @@ The GWG 2015 packaging offset variant has two minimum text size warning threshol
 ### Corrugated board
 - EcoEnclose asks for positive strokes of at least 1 pt on flexo shipping boxes.
 <!-- ease:claim id=corrugated-line-positive-ecoenclose -->
+- EcoEnclose asks for spaces of at least 1/16 inch (1.59 mm) on flexo shipping boxes, or ink fills them in.
+<!-- ease:claim id=corrugated-gap-ecoenclose -->
 - EcoEnclose asks for 1 pt positive and 2 pt reversed strokes on flexo shipping boxes.
 <!-- ease:claim id=min-line-reversed-corrugated-ecoenclose -->
-- EcoEnclose asks for 12 pt positive and 14 pt reversed text on flexo shipping boxes.
+- EcoEnclose asks for at least 12 pt Helvetica, and 14 pt when reversed, on one-colour flexo shipping boxes.
 <!-- ease:claim id=min-text-reversed-corrugated-ecoenclose -->
 - Box Genie asks for at least 6 pt positive and 8 pt reversed text.
 <!-- ease:claim id=min-text-reversed-boxgenie -->
 - Box Genie asks for 0.5 pt positive and 0.75 pt reversed lines on its digitally printed boxes.
 <!-- ease:claim id=min-line-reversed-boxgenie -->
 
-### Flexo in general
+Decision: text built from several inks has no safe size on corrugated board, because two inks can move a quarter inch apart. The tool asks for one ink instead.
+
+### Flexo on cartons and labels
 The GWG 2015 packaging flexo variant has two minimum line width warning thresholds, A=0.3 and B=1.5 (points).
 <!-- ease:claim id=min-line-gwg-flexo -->
 The GWG 2015 packaging flexo variant has two minimum text size warning thresholds, A=5.0 and B=14.0 (points).
 <!-- ease:claim id=min-text-gwg-flexo -->
+Decision: these stricter numbers apply only when the record says the press is flexo. Offset keeps its own.
 
 ### Foil and raised finishes
 - Flyeralarm asks for a gap of at least 1 pt (0.35 mm) between hot-foil elements, with lines of at least 1 pt.
@@ -204,10 +221,10 @@ A contract proof must register any two colours within 0.05 mm.
 <!-- ease:claim id=registration-proof-fogra -->
 
 ### What the tool does with this
-Decision: it takes the strictest number known for a material and says where it came from. A printer's own number in the brand record replaces it.
+Decision: for each material and printing process it takes the strictest number a carton, label or box printer publishes for that process, and says where it came from. A printer's own number in the brand record replaces it. Inches and points are converted without rounding, so art drawn to exactly 1/8 inch passes.
 
 ## Failure Modes (Mandatory)
-- Smallest type and rule widths depend on the press, so a general table must be replaced by the printer's own press test.
+- The flexo association's tables are guidelines, not standards: smallest type and rule widths depend on the press, so the printer's own press test replaces them.
 <!-- ease:claim id=fta-print-tables-are-starting-points -->
 - Reversed type can fill in and lose detail because of ink volume and impression, so it needs a larger size than positive type.
 <!-- ease:claim id=min-text-reversed-fills-in -->

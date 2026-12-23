@@ -1,7 +1,7 @@
 import pytest
 
 from boxes import BODY, box, fixed_limits, kinds, lay  # noqa: F401
-from design_os_brand import artwork, record as rec
+from design_os_brand import artwork, limits, record as rec
 
 MARK = {"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30}
 
@@ -55,3 +55,11 @@ def test_thin_parts_and_gaps_follow_the_ink(box):
     found = {f["kind"]: f for f in artwork.check(box)["findings"]}
     assert found["thin-part"]["limit_mm"] == 0.4 and found["thin-part"]["measured_mm"] == pytest.approx(0.15, abs=0.01)
     assert found["narrow-gap"]["limit_mm"] == 0.5 and found["narrow-gap"]["places"] == 2
+
+
+def test_text_in_several_inks_without_a_sourced_size_asks_for_one_ink(box, monkeypatch):
+    rows = {k: v for k, v in limits.table().items() if k != "smallest-text-several-inks"}
+    monkeypatch.setattr(limits, "table", lambda: rows)
+    recolour(box, "ink", cmyk=[60, 20, 50, 60])
+    finding, = [f for f in lay(box, items=[MARK, words(8)])["findings"] if f["kind"] == "text-inks"]
+    assert "one ink" in finding["advice"]

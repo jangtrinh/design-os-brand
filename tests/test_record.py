@@ -33,6 +33,8 @@ def test_complete_record_passes(brand):
     (lambda d: d["colours"][1].update(srgb=[255, 0, 0]), "/colours/1/srgb/0"),
     (lambda d: d["colours"][0].update(hex="#112233"), "/colours/0/hex"),
     (lambda d: d["surfaces"][0].update(material="paper"), "/surfaces/0/material"),
+    (lambda d: d["surfaces"][0].pop("process"), "/surfaces/0/process"),
+    (lambda d: d["surfaces"][0].update(process="riso"), "/surfaces/0/process"),
     (lambda d: d["mark"].update(master="/etc/hosts"), "/mark/master"),
     (lambda d: d["mark"].update(master="../secret.svg"), "/mark/master"),
     (lambda d: d["mark"].update(min_width_px=True), "/mark/min_width_px"),

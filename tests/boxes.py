@@ -10,7 +10,7 @@ from design_os_brand import artwork, compose, limits, record as rec
 
 LIMITS = {"bleed": 3, "safe-from-cut": 3, "safe-from-fold": 2, "glue-ink-overlap": 2, "smallest-text": 5,
           "smallest-text-several-inks": 8, "smallest-part": 0.1, "smallest-gap": 0.2, "smallest-part-several-inks": 0.4,
-          "smallest-gap-several-inks": 0.5, "contrast-text": 4.5, "contrast-large-text": 3, "small-pack-letter-height": 0.9,
+          "smallest-gap-several-inks": 0.5, "contrast-text": 4.5, "print-contrast-text": 4.5, "print-contrast-large-text": 3, "small-pack-letter-height": 0.9,
           "net-quantity-height-50": 2, "net-quantity-height-200": 3}
 MASTER = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect width="60" height="50" fill="#1a3326"/>'
           '<circle cx="85" cy="25" r="15" fill="#dd9933"/></svg>')
@@ -19,7 +19,7 @@ BODY = ["left", "front", "right", "back"]
 
 @pytest.fixture(autouse=True)
 def fixed_limits(monkeypatch):
-    rows = {k: {"id": k, "value": str(v), "basis": "standard", "claims": ["test"]} for k, v in LIMITS.items()}
+    rows = {k: {"id": k, "value": str(v), "compare": "at-least", "basis": "standard", "claims": ["test"]} for k, v in LIMITS.items()}
     monkeypatch.setattr(limits, "table", lambda: rows)
 
 

@@ -17,7 +17,7 @@ LARGE = {**SMALL, "y": 80, "size_mm": 6}
 @pytest.fixture
 def made(box):
     assert lay(box, items=[MARK, SMALL, LARGE])["ok"]
-    return printfile.write(box, "tea-box")
+    return printfile.write(box, "tea-box", draft=True)
 
 
 def parts(path):
@@ -52,8 +52,8 @@ def test_trim_and_bleed_boxes(made):
 def test_nothing_leaves_with_an_open_finding(box):
     lay(box, items=[{**MARK, "width": 20}])
     with pytest.raises(printfile.PrintError, match="1 finding"):
-        printfile.write(box, "tea-box")
-    assert not (box / "print/tea-box.pdf").exists()
+        printfile.write(box, "tea-box", draft=True)
+    assert not (box / "print/tea-box-draft.pdf").exists()
 
 
 def test_no_ink_mix_no_file(box):
@@ -62,12 +62,12 @@ def test_no_ink_mix_no_file(box):
     rec.save(box, data)
     lay(box, items=[MARK, LARGE])
     with pytest.raises(printfile.PrintError, match="no ink mix for ink"):
-        printfile.write(box, "tea-box")
+        printfile.write(box, "tea-box", draft=True)
 
 
 def test_the_same_input_gives_the_same_bytes(box, made):
     first = made.read_bytes()
-    assert printfile.write(box, "tea-box").read_bytes() == first
+    assert printfile.write(box, "tea-box", draft=True).read_bytes() == first
 
 
 def test_the_page_looks_like_the_artwork(box, made, tmp_path, has_rsvg):
@@ -80,3 +80,9 @@ def test_the_page_looks_like_the_artwork(box, made, tmp_path, has_rsvg):
     two = Image.open(tmp_path / "svg.png").convert("L").resize(one.size).point(lambda v: 255 if v < 80 else 0)
     different = sum(ImageChops.difference(one, two).histogram()[128:])
     assert sum(two.histogram()[128:]) > 1000 and different < 0.1 * sum(two.histogram()[128:])
+
+
+def test_a_final_file_needs_the_packaging_approval(box):
+    assert lay(box, items=[MARK, LARGE])["ok"]
+    with pytest.raises(printfile.PrintError, match="packaging is blocked"):
+        printfile.write(box, "tea-box")

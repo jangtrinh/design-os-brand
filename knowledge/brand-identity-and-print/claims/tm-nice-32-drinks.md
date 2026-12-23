@@ -1,9 +1,9 @@
 ---
 id: "tm-nice-32-drinks"
-title: "Nice class 32 covers non-alcoholic drinks, but coffee- or tea-based drinks fall in class 3"
+title: "Nice class 32 covers beer and non-alcoholic drinks, but coffee- or tea-based drinks fall i"
 object_type: "claim"
 status: "active"
-statement: "Nice class 32 covers non-alcoholic drinks, but coffee- or tea-based drinks fall in class 30."
+statement: "Nice class 32 covers beer and non-alcoholic drinks, but coffee- or tea-based drinks fall in class 30."
 claim_type: "FACT"
 confidence: "HIGH"
 atom_ids: ["c-175"]
@@ -22,7 +22,7 @@ link_types:
 
 ## Statement
 
-Nice class 32 covers non-alcoholic drinks, but coffee- or tea-based drinks fall in class 30.
+Nice class 32 covers beer and non-alcoholic drinks, but coffee- or tea-based drinks fall in class 30.
 
 ## Evidence
 

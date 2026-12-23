@@ -8,7 +8,7 @@ LIMITS = {"smallest-part-coated-board": 0.2, "smallest-gap-coated-board": 0.3,
 
 @pytest.fixture(autouse=True)
 def fixed_limits(monkeypatch):
-    rows = {k: {"id": k, "value": str(v), "basis": "standard", "claims": ["test"]} for k, v in LIMITS.items()}
+    rows = {k: {"id": k, "value": str(v), "compare": "at-least", "basis": "standard", "claims": ["test"]} for k, v in LIMITS.items()}
     monkeypatch.setattr(limits, "table", lambda: rows)
 
 

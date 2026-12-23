@@ -6,7 +6,7 @@ status: "active"
 value: "320"
 unit: "percent"
 compare: "at-most"
-basis: "standard"
+basis: "printer-practice"
 applies_to: "any"
 link_types:
   - link_type: "limit-from"

@@ -21,6 +21,8 @@ source_attribution:
     sha256: "15bb9883718e99e01fc4e908eb639d9b20b7afd9441d8a39b40b282497c211f3"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-fefco-code.txt"
     sha256: "a26346544655bd9c62627b0fefc48001618ca7810c1e8a679ba822a1bb759d8d"
+  - uri: "_evidence/brand-identity-and-print-261223/sources/b-flyeralarm-foil.txt"
+    sha256: "15df739ec4f1a1fe4fa12c3f238a71514249a06fcad29096298d73f194363459"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-graphicpkg-guide.txt"
     sha256: "9ef6df92ce5bbab8b361e1789b18df9bfa9f42637bb6eb777d757c8223a24759"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-gwg-packaging-2015.txt"
@@ -49,6 +51,8 @@ link_types:
   - link_type: "cites"
     target_id: "carton-safe-margin-3mm"
   - link_type: "cites"
+    target_id: "carton-copy-distance-gpi"
+  - link_type: "cites"
     target_id: "carton-safe-margin-quad"
   - link_type: "cites"
     target_id: "carton-safe-margin-complex-gpi"
@@ -56,6 +60,10 @@ link_types:
     target_id: "corrugated-margin-boxgenie"
   - link_type: "cites"
     target_id: "label-margin-amherst"
+  - link_type: "cites"
+    target_id: "label-margin-mcc"
+  - link_type: "cites"
+    target_id: "sticker-margin-flyeralarm"
   - link_type: "cites"
     target_id: "glue-area-free-of-print"
   - link_type: "cites"
@@ -109,6 +117,8 @@ A box is printed flat, cut, folded and glued. Each step moves by a millimetre or
 ### Distance from cuts and folds
 - Keep text at least 3 mm from cuts and creases.
 <!-- ease:claim id=carton-safe-margin-3mm -->
+- Graphic Packaging International keeps vital copy 1/8 inch (3.18 mm) from knives, scores and creases on offset cartons, and 1/4 inch (6.35 mm) on fluted board.
+<!-- ease:claim id=carton-copy-distance-gpi -->
 - Quad asks for copy at least 1/16 inch (1.6 mm) from trim and folds.
 <!-- ease:claim id=carton-safe-margin-quad -->
 - On designs that flow across flaps or complex folds, hold type and detail 1/4 inch (6.35 mm) from knives and scores.
@@ -117,11 +127,15 @@ A box is printed flat, cut, folded and glued. Each step moves by a millimetre or
 <!-- ease:claim id=corrugated-margin-boxgenie -->
 - Amherst Label asks for type and images to stay 1/16 inch (1.6 mm) from any die edge.
 <!-- ease:claim id=label-margin-amherst -->
+- Multi-Color asks for text and graphics to stay 1.8 mm away from the cut edge of a label.
+<!-- ease:claim id=label-margin-mcc -->
+- Flyeralarm asks for a safety distance of 4 mm on its foil stickers, more than twice what label printers ask. Decision: the tool uses the label printers' number, and a sticker shop's own number goes in the brand record.
+<!-- ease:claim id=sticker-margin-flyeralarm -->
 
 ### Glue
 Glue areas defined on the dieline are kept free of ink and coating, and graphics stay outside them.
 <!-- ease:claim id=glue-area-free-of-print -->
-Ink is still bled onto glue flap edges: printers ask for bleed on glue flaps, from 0.125 inch (3.2 mm) to 0.25 inch. So a background stops a little way onto the glue flap: far enough to hide a small shift, and no further.
+Ink is still bled onto glue flap edges: printers ask for bleed on glue flaps, from 0.125 inch (3.2 mm) to 0.25 inch. Decision: a background runs onto the glue flap by that distance, enough to hide a small shift, and stops there. The rest of the flap stays bare for the glue. Ask the printer where the glue starts; if it starts closer to the fold, their number wins.
 <!-- ease:claim id=glue-area-bleed-onto-flap -->
 
 ### The file
@@ -135,7 +149,7 @@ Ink is still bled onto glue flap edges: printers ask for bleed on glue flaps, fr
 <!-- ease:claim id=iso-19593-1-2026-replaces-2018 -->
 - Images need about 300 ppi at final size; GWG packaging offset errors at or below 239 ppi and warns up to 299 ppi.
 <!-- ease:claim id=image-resolution-final-size -->
-- Graphic Packaging requires barcode bars to run vertically through web offset and flexo presses, in the grain or web direction shown on the die drawing.
+- Graphic Packaging requires barcode bars to run along the direction the board travels through web offset and flexo presses. That direction is drawn on the dieline and may not be upright on the finished box.
 <!-- ease:claim id=barcode-bars-follow-web-direction -->
 - Corrugated box styles are identified by FEFCO code numbers.
 <!-- ease:claim id=fefco-code-for-corrugated -->

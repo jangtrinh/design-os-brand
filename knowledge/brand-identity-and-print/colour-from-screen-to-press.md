@@ -71,6 +71,8 @@ link_types:
   - link_type: "cites"
     target_id: "tac-gwg-packaging-offset"
   - link_type: "cites"
+    target_id: "tac-gwg-packaging-gravure"
+  - link_type: "cites"
     target_id: "tac-gpi-cartons"
   - link_type: "cites"
     target_id: "tac-quad-packaging-uncoated"
@@ -111,7 +113,7 @@ A screen colour has no fixed ink mix. The mix depends on the press, the paper an
 
 ## Core Knowledge Content
 ### Choose the press profile
-- FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) is the wood-free uncoated condition for ISO 12647-2:2013 offset.
+- FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) the condition for wood-free uncoated white paper with optical brighteners, both for ISO 12647-2:2013 offset.
 <!-- ease:claim id=print-condition-fogra51-52-current -->
 - ECI lists ISO Coated v2 (the FOGRA39 profile) under old versions, to be used only for processing older files.
 <!-- ease:claim id=print-condition-fogra39-replaced -->
@@ -141,7 +143,9 @@ Sharma publishes a plain-text file of CIELAB pairs with expected CIEDE2000 value
 <!-- ease:claim id=tac-gracol2013 -->
 - The GWG 2015 packaging offset variant warns when CMYK coverage averaged over a 15 mm square exceeds 320 percent.
 <!-- ease:claim id=tac-gwg-packaging-offset -->
-- Graphic Packaging International limits total ink on its cartons to 280 percent, and to 200 percent for heatset offset.
+- The GWG 2015 packaging gravure variant warns when CMYK coverage averaged over a 15 mm square exceeds 310 percent.
+<!-- ease:claim id=tac-gwg-packaging-gravure -->
+- Graphic Packaging International limits total ink on its cartons to 280 percent, to 200 percent for heatset offset and to 250 percent on Maravac board.
 <!-- ease:claim id=tac-gpi-cartons -->
 - Quad limits total ink to 300 percent on coated and 260 percent on uncoated packaging stock, below the 300 percent of the uncoated reference profile.
 <!-- ease:claim id=tac-quad-packaging-uncoated -->
@@ -169,7 +173,7 @@ The GWG packaging variants warn when text with black of 85 percent or more has a
 <!-- ease:claim id=proof-spot-tolerance-gpi -->
 
 ### What the tool does with this
-Decision: it reports a colour when the predicted print is further from the screen colour than the worst single patch a certified proof may have. Such a colour needs a nearer choice or a spot ink.
+Decision: no source sets how far a brand colour may move from screen to print. The tool borrows 5, the most a certified proof may miss on one patch, as a point where a person must look. It is not a proof tolerance and not a press tolerance. A colour past it needs a nearer choice, a spot ink, or the owner's word that the change is fine.
 
 ## Failure Modes (Mandatory)
 - A formula-only RGB to CMYK conversion is only approximate because it knows nothing about the ink colours, dot gain or the RGB space.

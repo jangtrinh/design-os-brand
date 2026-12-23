@@ -6,7 +6,7 @@ status: "active"
 value: "6"
 unit: "pt"
 compare: "at-least"
-basis: "standard"
+basis: "printer-practice"
 applies_to: "adhesive-label"
 link_types:
   - link_type: "limit-from"

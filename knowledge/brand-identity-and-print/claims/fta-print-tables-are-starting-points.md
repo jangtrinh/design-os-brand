@@ -1,18 +1,23 @@
 ---
 id: "fta-print-tables-are-starting-points"
-title: "Smallest type and rule widths depend on the press, so a general table must be replaced by "
+title: "The flexo association's tables are guidelines, not standards: smallest type and rule width"
 object_type: "claim"
 status: "active"
-statement: "Smallest type and rule widths depend on the press, so a general table must be replaced by the printer's own press test."
+statement: "The flexo association's tables are guidelines, not standards: smallest type and rule widths depend on the press, so the printer's own press test replaces them."
 claim_type: "FAILURE_MODE"
 confidence: "MEDIUM"
-atom_ids: ["d-189"]
+atom_ids: ["d-189", "r-200"]
 evidence:
   - atom: "d-189"
     run: "brand-identity-and-print-261223"
     source: "www-flexography-org-wp-content-uploads-2022-09-first-7"
     evidence_uri: "_evidence/brand-identity-and-print-261223/sources/b-fta-first-7-tables.txt"
     quote: "Minimum rule width is print system dependent; determine minimum rule width with press fingerprint"
+  - atom: "r-200"
+    run: "brand-identity-and-print-261223"
+    source: "www-flexography-org-wp-content-uploads-2022-09-first-7"
+    evidence_uri: "_evidence/brand-identity-and-print-261223/sources/b-fta-first-7-design-guide.txt"
+    quote: "FIRST is a set of specifications, not standards."
 link_types:
   - link_type: "supported-by"
     target_id: "www-flexography-org-wp-content-uploads-2022-09-first-7"
@@ -20,7 +25,7 @@ link_types:
 
 ## Statement
 
-Smallest type and rule widths depend on the press, so a general table must be replaced by the printer's own press test.
+The flexo association's tables are guidelines, not standards: smallest type and rule widths depend on the press, so the printer's own press test replaces them.
 
 ## Evidence
 

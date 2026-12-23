@@ -1,0 +1,57 @@
+{
+  "check": "artwork",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "75f57a93da98f6ba2b3d2d65d014d175af8b999881e23fccf92d9519dcdc6540",
+  "files": [
+    {
+      "path": "mark/master.svg",
+      "sha256": "7e3b33b3756ad9da50b8fa56fb200ed391652f8dc5847e0e73bdb67694f57cf8"
+    },
+    {
+      "path": "fonts/NationalPark-Bold.ttf",
+      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53"
+    },
+    {
+      "path": "fonts/NationalPark-Regular.ttf",
+      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58"
+    },
+    {
+      "path": "fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
+    },
+    {
+      "path": "box/dieline.svg",
+      "sha256": "e1082c41f1aff77b357371bfd0e1c550aac77083ee6c0d5852026313fa64a8cc"
+    },
+    {
+      "path": "box/artwork.svg",
+      "sha256": "a6272d220cab354bce57bfc0aacd1295c5e39c98e876ba77777811c69e684926"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "surfaces": [
+      {
+        "surface": "tea-box",
+        "panels": [
+          "back",
+          "base",
+          "front",
+          "left",
+          "lid",
+          "right"
+        ],
+        "closest": {
+          "text_pt": 8.5,
+          "text_limit_pt": 8.0,
+          "contrast": 3.98,
+          "contrast_limit": 3.0
+        },
+        "bleed_mm": 3.2,
+        "mark_width_mm": 55.99991410320001
+      }
+    ],
+    "findings": []
+  }
+}

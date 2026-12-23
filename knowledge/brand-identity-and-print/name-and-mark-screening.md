@@ -47,6 +47,8 @@ link_types:
   - link_type: "cites"
     target_id: "tm-nice-32-drinks"
   - link_type: "cites"
+    target_id: "tm-nice-29-milk-drinks"
+  - link_type: "cites"
     target_id: "tm-nice-43-cafe"
   - link_type: "cites"
     target_id: "tm-vienna-figurative"
@@ -87,18 +89,20 @@ Early screening removes names that are clearly taken or clearly refusable, while
 
 ## Core Knowledge Content
 ### What the Vietnamese office refuses
-- Customary signs and common names of goods or services in any language cannot be distinctive.
+- Customary signs, common names of goods in any language, and usual shapes of goods or packaging cannot be distinctive when they were regularly used and widely recognised before the filing date.
 <!-- ease:claim id=tm-generic-name-refused -->
 - Signs identical or confusingly similar to the national flag, emblem or anthem of Vietnam or other countries cannot be trademarks.
 <!-- ease:claim id=tm-flags-emblems-refused -->
-- Among conflicting applications for similar marks on similar goods, registration goes to the earliest priority or filing date.
+- Among conflicting applications that meet every condition, registration goes to the earliest priority or filing date. With the same date, the applicants must agree on one, or all are refused.
 <!-- ease:claim id=tm-first-to-file -->
 
 ### Which classes
 - Nice class 30 covers coffee, tea, cocoa and substitutes, including drinks with a coffee or tea base.
 <!-- ease:claim id=tm-nice-30-coffee-tea -->
-- Nice class 32 covers non-alcoholic drinks, but coffee- or tea-based drinks fall in class 30.
+- Nice class 32 covers beer and non-alcoholic drinks, but coffee- or tea-based drinks fall in class 30.
 <!-- ease:claim id=tm-nice-32-drinks -->
+- Drinks that are mostly milk, and plant milks, fall in Nice class 29, so a milk tea or oat milk brand must search there too.
+<!-- ease:claim id=tm-nice-29-milk-drinks -->
 - Nice class 43 covers café services and other provision of food and drink.
 <!-- ease:claim id=tm-nice-43-cafe -->
 - Offices code the picture elements of marks with the Vienna Classification, which is what supports searching for earlier similar logos.
@@ -123,9 +127,9 @@ Derived: these two come from the United States office. They are useful questions
 ## Failure Modes (Mandatory)
 - A sign that describes time, place, method, kind, quantity, quality, ingredients, use or value of the goods lacks distinctiveness unless it acquired it through use before filing.
 <!-- ease:claim id=tm-descriptive-refused -->
-- A mark already widely used by someone else blocks a later similar one even if it was never registered.
+- A mark that someone else already used and that is widely recognised, for the same or similar goods and before the filing date, blocks a later similar one even if it was never registered.
 <!-- ease:claim id=tm-unregistered-used-marks -->
-- An application filed up to 6 months later can claim an earlier first-filing date, so a clean search today can be overtaken.
+- An application for the same mark and goods, filed up to 6 months after a first filing in a treaty country, can claim that earlier date, so a clean search today can be overtaken.
 <!-- ease:claim id=tm-priority-six-months -->
 - The WIPO Global Brand Database leaves out marks filed directly with some Madrid member offices.
 <!-- ease:claim id=tm-gbd-coverage-gaps -->

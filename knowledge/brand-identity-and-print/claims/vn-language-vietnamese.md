@@ -1,9 +1,9 @@
 ---
 id: "vn-language-vietnamese"
-title: "Mandatory contents must be in Vietnamese, and text in another language must not be larger "
+title: "Mandatory contents must be in Vietnamese. On goods made and sold in Vietnam, text in anoth"
 object_type: "claim"
 status: "active"
-statement: "Mandatory contents must be in Vietnamese, and text in another language must not be larger than the Vietnamese text."
+statement: "Mandatory contents must be in Vietnamese. On goods made and sold in Vietnam, text in another language must not be larger than the Vietnamese text."
 claim_type: "FACT"
 confidence: "HIGH"
 atom_ids: ["c-134"]
@@ -22,7 +22,7 @@ link_types:
 
 ## Statement
 
-Mandatory contents must be in Vietnamese, and text in another language must not be larger than the Vietnamese text.
+Mandatory contents must be in Vietnamese. On goods made and sold in Vietnam, text in another language must not be larger than the Vietnamese text.
 
 ## Evidence
 

@@ -1,8 +1,8 @@
 """Show the closed box from the same artwork file that is printed flat. Nothing is redrawn."""
-from math import cos, radians, sin
+from math import cos, pi, radians, sin
 
 TURN, TILT = 32, 22
-SHADE = {"front": 0, "back": 0, "left": 0.16, "right": 0.16, "top": 0.05}
+SHADE = {"front": 0, "back": 0, "left": 0.1, "right": 0.1, "top": 0.04}
 VIEWS = {"front": ("front", "right"), "back": ("back", "left")}
 
 
@@ -55,6 +55,23 @@ def view(box, size, side, art="art", prefix="face"):
         points += edge
     xs, ys = [p[0] for p in points], [p[1] for p in points]
     return "".join(parts), (min(xs), min(ys), max(xs), max(ys))
+
+
+def around(box, across, art="art", prefix="face", strips=48):
+    """The front of a flat label on a round pack, drawn as narrow upright strips of the same artwork."""
+    left, top, right, bottom = box.panels["front"].bounds
+    middle, half = (left + right) / 2, across / 2
+    parts, reach = [], min((right - left) / 2, half * pi / 2)
+    for n in range(strips):
+        a, b = (-reach + 2 * reach * k / strips for k in (n, n + 1))
+        u, v = half * sin(a / half), half * sin(b / half)
+        squeeze, dark = (v - u) / (b - a), 0.3 * (1 - cos((a + b) / across))
+        ident = f"{prefix}-strip-{n}"
+        parts.append(f'<clipPath id="{ident}"><rect x="{u:.3f}" y="0" width="{v - u + 0.05:.3f}" height="{bottom - top:.3f}"/></clipPath>'
+                     f'<g clip-path="url(#{ident})"><use href="#{art}" transform="matrix({squeeze:.6f} 0 0 1 '
+                     f'{u - (middle + a) * squeeze:.4f} {-top:.4f})"/><rect x="{u:.3f}" y="0" width="{v - u + 0.05:.3f}" '
+                     f'height="{bottom - top:.3f}" fill="#000000" fill-opacity="{dark:.3f}"/></g>')
+    return "".join(parts), (-half, 0, half, bottom - top)
 
 
 def _points(edge):
