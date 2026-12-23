@@ -1,0 +1,36 @@
+---
+id: "print-condition-fogra51-52-current"
+title: "FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) is t"
+object_type: "claim"
+status: "active"
+statement: "FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) is the wood-free uncoated condition for ISO 12647-2:2013 offset."
+claim_type: "FACT"
+confidence: "HIGH"
+atom_ids: ["b-046", "b-047"]
+evidence:
+  - atom: "b-046"
+    run: "brand-identity-and-print-261223"
+    source: "eci-org-doku-php"
+    evidence_uri: "_evidence/brand-identity-and-print-261223/sources/b-eci-offset.txt"
+    quote: "FOGRA51 – PSO Coated v3 – Premium coated paper (ISO 12647-2:2013 PC 1)"
+  - atom: "b-047"
+    run: "brand-identity-and-print-261223"
+    source: "fogra-org-en-downloads-work-tools-characterisation-data"
+    evidence_uri: "_evidence/brand-identity-and-print-261223/sources/b-fogra-chardata.txt"
+    quote: "PS 5 (uncoated stock with OBA)"
+link_types:
+  - link_type: "supported-by"
+    target_id: "eci-org-doku-php"
+  - link_type: "supported-by"
+    target_id: "fogra-org-en-downloads-work-tools-characterisation-data"
+  - link_type: "about"
+    target_id: "fogra51-fogra52"
+---
+
+## Statement
+
+FOGRA51 (PSO Coated v3) is the premium coated condition and FOGRA52 (PSO Uncoated v3) is the wood-free uncoated condition for ISO 12647-2:2013 offset.
+
+## Evidence
+
+Quotes and captures are recorded in the evidence list of the frontmatter, one entry per ledger atom.
