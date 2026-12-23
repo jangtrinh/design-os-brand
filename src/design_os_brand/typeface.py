@@ -81,8 +81,10 @@ def _face(folder, data, face):
         row.update(tallest=tallest, lowest=lowest, line_height_needed=round(
             (drawn[tallest][3] - drawn[lowest][1]) / font["head"].unitsPerEm, 3))
         cut = [c for c, b in drawn.items() if b[3] > font["OS/2"].usWinAscent]
-        if cut:
-            found.append({"kind": "clipped", "letters": cut, "advice": "Windows may cut these marks; outline the text"})
+        if cut and face.get("outlined_only"):
+            row["cut_if_typed_on_windows"] = cut
+        elif cut:
+            found.append({"kind": "clipped", "letters": cut, "advice": "Windows may cut these marks; set `outlined_only` if this font is never typed, only drawn as outlines"})
     return row, found + _rights(font, face)
 
 
@@ -118,7 +120,7 @@ def outline(path, text, size, spacing=0.0, weight=None):
     hb.shape(shaper, buffer)
     glyphs, order = font.getGlyphSet(location=place or None), font.getGlyphOrder()
     scale, x = size / font["head"].unitsPerEm, 0.0
-    shapes, box = SVGPathPen(None, ntos=lambda v: f"{v:.4f}".rstrip("0").rstrip(".")), BoundsPen(glyphs)
+    shapes, box = SVGPathPen(glyphs, ntos=lambda v: f"{v:.4f}".rstrip("0").rstrip(".")), BoundsPen(glyphs)
     for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
         move = (scale, 0, 0, -scale, x + position.x_offset * scale, -position.y_offset * scale)
         for pen in (shapes, box):

@@ -2,6 +2,7 @@
 import json
 from xml.sax.saxutils import quoteattr
 
+from shapely.affinity import affine_transform
 from shapely.ops import unary_union
 
 from design_os_brand import dieline, limits, record as rec, svg, typeface
@@ -12,6 +13,10 @@ FIELDS = {
     "text": ({"panel", "kind", "x", "y", "size_mm", "font", "colour", "lines"},
              {"align", "leading", "spacing", "weight", "label", "lang"}),
 }
+
+
+PARTS = {"floods", "scenes", "items"}
+SCENE = ({"panels", "file", "x", "y", "width"}, {"recolour", "wraps"})
 
 
 class LayoutError(Exception):
@@ -35,14 +40,15 @@ def flood_area(box, names, bleed, on_glue):
     outside = chosen.buffer(bleed, join_style="mitre").difference(box.blank)
     onto = None
     if "glue" in box.panels and "glue" not in names:
-        onto = chosen.buffer(on_glue, join_style="mitre").intersection(box.panels["glue"])
+        beside = [p for n, p in box.panels.items() if n in names and p.intersection(box.panels["glue"]).length > 1]
+        onto = unary_union(beside).buffer(on_glue).intersection(box.panels["glue"]) if beside else None
     return unary_union([part for part in (chosen, outside, onto) if part is not None])
 
 
 def path_of(area):
-    parts = [area] if area.geom_type == "Polygon" else [g for g in area.geoms if g.geom_type == "Polygon"]
+    parts = [area] if area.geom_type == "Polygon" else [g for g in getattr(area, "geoms", []) if g.geom_type == "Polygon"]
     return "".join("M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in ring.coords[:-1]) + "Z"
-                   for part in parts for ring in (part.exterior, *part.interiors))
+                   for part in parts if not part.is_empty for ring in (part.exterior, *part.interiors))
 
 
 class _Page:
@@ -68,31 +74,62 @@ class _Page:
         self.count[kind] = self.count.get(kind, 0) + 1
         return f"{kind}-{self.count[kind]}"
 
-    def flood(self, flood):
-        for name in flood["panels"]:
+    def source(self, file, width):
+        shapes = svg.read(rec.inside(self.folder, file)).shapes
+        if not shapes:
+            raise LayoutError(f"{file} draws nothing")
+        bounds = unary_union([s.area for s in shapes]).bounds
+        return shapes, width / (bounds[2] - bounds[0]), bounds
+
+    def swap(self, item):
+        return {self.colour(a): self.colour(b) for a, b in item.get("recolour", {}).items()}
+
+    def reach(self, names):
+        """Everything that may be printed for these panels: the panels, their bleed, and a strip of the glue flap."""
+        for name in names:
             self.panel(name)
         bleed = limits.pick("bleed", self.surface["material"], self.surface)["value"]
         onto = limits.pick("glue-ink-overlap", self.surface["material"], self.surface)["value"] if "glue" in self.box.panels else 0
-        return f'<path d="{path_of(flood_area(self.box, flood["panels"], bleed, onto))}" fill="{self.colour(flood["colour"])}"/>'
+        return flood_area(self.box, names, bleed, onto)
+
+    def flood(self, flood):
+        return f'<path d="{path_of(self.reach(flood["panels"]))}" fill="{self.colour(flood["colour"])}"/>'
+
+    def scene(self, scene):
+        """A picture that runs behind several panels. x and y start at the top left corner of the first panel named."""
+        _fields("scene", scene, *SCENE)
+        left, top = self.panel(scene["panels"][0]).bounds[:2]
+        clip = self.reach(scene["panels"])
+        shapes, scale, low = self.source(scene["file"], scene["width"])
+        move = (scale, left + scene["x"] - low[0] * scale, top + scene["y"] - low[1] * scale)
+        swap = self.swap(scene)
+        note = ' data-wraps="yes"' if scene.get("wraps") else ""
+        # a picture that wraps continues past both ends, so the bleed and the glue strip carry on with it
+        turns = (-1, 1, 0) if scene.get("wraps") else (0,)
+        parts = [self.clipped(shape, (move[0], move[1] + turn * scene["width"], move[2]), clip, swap, note)
+                 for turn in turns for shape in shapes]
+        return f'<g id="{self.ident("scene")}">{"".join(parts)}</g>'
+
+    @staticmethod
+    def clipped(shape, move, clip, swap, note):
+        area = affine_transform(shape.area, [move[0], 0, 0, move[0], move[1], move[2]])
+        whole = clip.buffer(1e-6).covers(area)
+        path = _commands(shape.contours, move) if whole else path_of(area.intersection(clip))
+        rule = ' fill-rule="evenodd"' if whole and shape.even_odd else ""
+        return f'<path d="{path}" fill="{swap.get(shape.fill, shape.fill)}"{rule}{note}/>' if path else ""
 
     def item(self, item):
-        needed, optional = FIELDS.get(item.get("kind"), (None, None))
-        if needed is None:
+        if item.get("kind") not in FIELDS:
             raise LayoutError(f"kind must be one of {', '.join(FIELDS)}")
-        for name in sorted(set(item) - needed - optional):
-            raise LayoutError(f"{item['kind']} has an unknown field {name}")
-        for name in sorted(needed - set(item)):
-            raise LayoutError(f"{item['kind']} needs {name}")
+        _fields(item["kind"], item, *FIELDS[item["kind"]])
         left, top = self.panel(item["panel"]).bounds[:2]
         x, y = left + item["x"], top + item["y"]
         return self.text(item, x, y) if item["kind"] == "text" else self.picture(item, x, y)
 
     def picture(self, item, x, y):
         file = self.data["mark"]["master"] if item["kind"] == "mark" else item["file"]
-        shapes = svg.read(rec.inside(self.folder, file)).shapes
-        low_x, low_y, high_x, _ = unary_union([s.area for s in shapes]).bounds
-        scale = item["width"] / (high_x - low_x)
-        swap = {self.colour(a): self.colour(b) for a, b in item.get("recolour", {}).items()}
+        shapes, scale, (low_x, low_y, *_) = self.source(file, item["width"])
+        swap = self.swap(item)
         inner = "".join(f'<path d="{_commands(s.contours)}" fill="{swap.get(s.fill, s.fill)}"'
                         f'{" fill-rule=" + quoteattr("evenodd") if s.even_odd else ""}/>' for s in shapes)
         return (f'<g id="{self.ident(item["kind"])}" transform="translate({x - low_x * scale:.4f} {y - low_y * scale:.4f}) '
@@ -116,11 +153,20 @@ class _Page:
         return f'<g id="{self.ident("text")}">' + "".join(parts) + "</g>"
 
 
-def _commands(contours):
+def _fields(kind, item, needed, optional):
+    for name in sorted(set(item) - needed - optional):
+        raise LayoutError(f"{kind} has an unknown field {name}")
+    for name in sorted(needed - set(item)):
+        raise LayoutError(f"{kind} needs {name}")
+
+
+def _commands(contours, move=(1, 0, 0)):
+    scale, right, down = move
     out = []
     for contour in contours:
         for name, *points in contour:
-            out.append({"m": "M", "l": "L", "c": "C"}[name] + " ".join(f"{px:.4f} {py:.4f}" for px, py in points))
+            out.append({"m": "M", "l": "L", "c": "C"}[name] + " ".join(
+                f"{px * scale + right:.4f} {py * scale + down:.4f}" for px, py in points))
         out.append("Z")
     return "".join(out)
 
@@ -132,15 +178,15 @@ def build(folder, surface_id):
         if part not in surface:
             raise LayoutError(f"surface {surface_id} has no {part}")
     plan = json.loads(rec.inside(folder, surface["layout"]).read_text(encoding="utf-8"))
-    if set(plan) - {"floods", "items"}:
-        raise LayoutError(f"unknown part in the layout: {', '.join(sorted(set(plan) - {'floods', 'items'}))}")
+    if set(plan) - PARTS:
+        raise LayoutError(f"unknown part in the layout: {', '.join(sorted(set(plan) - PARTS))}")
     page = _Page(folder, data, surface)
-    floods = "".join(page.flood(flood) for flood in plan.get("floods", []))
+    behind = "".join([page.flood(flood) for flood in plan.get("floods", [])] + [page.scene(s) for s in plan.get("scenes", [])])
     panels = {}
     for item in plan.get("items", []):
         panels.setdefault(item.get("panel"), []).append(page.item(item))
     width, height = page.box.view_box[2:]
-    body = f'<g id="background">{floods}</g>' + "".join(
+    body = f'<g id="background">{behind}</g>' + "".join(
         f'<g id="panel-{name}">{"".join(parts)}</g>' for name, parts in panels.items())
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}mm" '
             f'height="{height:g}mm">{body}</svg>\n')

@@ -1,0 +1,256 @@
+{
+  "format": "design-os-brand/1",
+  "identity": {
+    "name": "Lưng Đèo",
+    "languages": [
+      "vi"
+    ],
+    "category": "Trà đóng gói",
+    "offer": "Trà xanh búp, hộp giấy 50 g",
+    "owners": [
+      "Jang"
+    ]
+  },
+  "approvals": [],
+  "foundation": {
+    "audience": "Người đi làm muốn pha một ấm trà ngon mà không cần học cách pha",
+    "promise": "Trà vùng cao pha dễ, vị đậm, không gắt",
+    "proof": [
+      "Một loại lá: một tôm hai lá",
+      "Cách pha ba con số in ngay trên hộp"
+    ],
+    "character": [
+      "thẳng",
+      "sáng",
+      "vững"
+    ],
+    "refuses": [
+      "Nói trà chữa bệnh",
+      "Ghi tên vùng trà có chỉ dẫn địa lý khi chưa được phép",
+      "Hoa văn trang trí không mang nghĩa"
+    ]
+  },
+  "taste": {
+    "heroes": [
+      {
+        "id": "cot-cay-so",
+        "file": "refs/cot-cay-so.svg",
+        "why": "Cột cây số: mũ đỏ, thân trắng, tên nơi đến và một con số. Ai đi đèo cũng nhớ",
+        "source": "Tự vẽ"
+      }
+    ],
+    "lane": {
+      "name": "Biển báo bên đường đèo",
+      "why": "Hình phẳng, chữ tròn đầu, ít mực; đọc được từ xa trên kệ"
+    },
+    "vetoes": [
+      "Lá trà ôm giọt nước",
+      "Chữ thư pháp",
+      "Nền kem và chữ có chân mảnh"
+    ]
+  },
+  "mark": {
+    "kind": "combination",
+    "master": "mark/master.svg",
+    "clear_space": {
+      "share_of_height": 0.25
+    },
+    "min_width_px": 96
+  },
+  "colours": [
+    {
+      "role": "cap",
+      "name": "Đỏ mũ cột",
+      "srgb": [
+        0.9098,
+        0.2588,
+        0.2196
+      ],
+      "cmyk": [
+        0,
+        88,
+        82,
+        0
+      ]
+    },
+    {
+      "role": "pine",
+      "name": "Xanh thông",
+      "srgb": [
+        0.1373,
+        0.3176,
+        0.2588
+      ],
+      "cmyk": [
+        90,
+        45,
+        75,
+        45
+      ]
+    },
+    {
+      "role": "leaf",
+      "name": "Xanh lá chè",
+      "srgb": [
+        0.3294,
+        0.6431,
+        0.298
+      ],
+      "cmyk": [
+        72,
+        10,
+        90,
+        0
+      ]
+    },
+    {
+      "role": "bud",
+      "name": "Xanh búp non",
+      "srgb": [
+        0.7137,
+        0.8118,
+        0.2941
+      ],
+      "cmyk": [
+        38,
+        0,
+        85,
+        0
+      ]
+    },
+    {
+      "role": "black",
+      "name": "Đen một mực",
+      "srgb": [
+        0.1686,
+        0.1647,
+        0.1608
+      ],
+      "cmyk": [
+        0,
+        0,
+        0,
+        100
+      ]
+    },
+    {
+      "role": "paper",
+      "name": "Trắng giấy",
+      "srgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmyk": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "front": "pine",
+      "back": "paper",
+      "use": "text"
+    },
+    {
+      "front": "black",
+      "back": "paper",
+      "use": "text"
+    },
+    {
+      "front": "paper",
+      "back": "pine",
+      "use": "text"
+    },
+    {
+      "front": "cap",
+      "back": "paper",
+      "use": "large-text"
+    },
+    {
+      "front": "paper",
+      "back": "cap",
+      "use": "graphic"
+    }
+  ],
+  "type": [
+    {
+      "role": "display",
+      "family": "National Park Bold",
+      "file": "fonts/NationalPark-Bold.ttf",
+      "licence": "OFL-1.1",
+      "languages": [
+        "vi"
+      ],
+      "outlined_only": true
+    },
+    {
+      "role": "text",
+      "family": "National Park",
+      "file": "fonts/NationalPark-Regular.ttf",
+      "licence": "OFL-1.1",
+      "languages": [
+        "vi"
+      ]
+    },
+    {
+      "role": "label",
+      "family": "Be Vietnam Pro Medium",
+      "file": "fonts/BeVietnamPro-Medium.ttf",
+      "licence": "OFL-1.1",
+      "languages": [
+        "vi"
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "tea-box",
+      "object": "Hộp giấy cho 50 g trà",
+      "material": "coated-board",
+      "mark_width_mm": 56,
+      "press": {
+        "condition": "ISO coated, offset 4 màu",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "dieline": {
+        "generator": "design-os-origami",
+        "style": "tuck-box",
+        "size_mm": {
+          "width": 78,
+          "depth": 48,
+          "height": 120
+        },
+        "svg": "box/dieline.svg"
+      },
+      "label": {
+        "market": "VN",
+        "goods": "food",
+        "net_amount": 50,
+        "net_unit": "g",
+        "nutrition": "exempt",
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"
+      },
+      "layout": "box/layout.json",
+      "artwork": "box/artwork.svg"
+    }
+  ],
+  "rules": [
+    {
+      "id": "road-keeps-winding",
+      "statement": "Con đường trong logo và trên hộp luôn hẹp dần khi lên cao",
+      "basis": "proposed",
+      "owner": "Jang"
+    },
+    {
+      "id": "one-number",
+      "statement": "Mặt trước chỉ có một con số, là khối lượng tịnh",
+      "basis": "proposed",
+      "owner": "Jang"
+    }
+  ]
+}

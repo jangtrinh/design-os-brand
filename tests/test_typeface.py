@@ -88,3 +88,16 @@ def test_outline_refuses_a_missing_letter(brand):
 def test_outline_joins_split_accents_first(brand):
     path = fontmaker.make(brand / "fonts/body.ttf")
     assert typeface.outline(path, "Tra\u0300", 10).width == pytest.approx(15)
+
+
+def test_a_letter_joined_from_two_parts_is_drawn_whole(tmp_path):
+    font = fontmaker.make(tmp_path / "joined.ttf", joined=True)
+    line = typeface.outline(font, "è", 10)
+    assert line.d.count("M") == 2 and line.bounds[1] == pytest.approx(-9.4, abs=0.01)
+
+
+def test_a_font_that_is_only_drawn_may_be_taller_than_its_windows_box(brand, edit):
+    assert [f["kind"] for f in check(brand, win_ascent=1000)["findings"]] == ["clipped"]
+    edit(brand, lambda data: data["type"][0].update(outlined_only=True))
+    result = typeface.check(brand)
+    assert result["ok"] and "Ẫ" in result["faces"][0]["cut_if_typed_on_windows"]

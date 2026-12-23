@@ -25,8 +25,11 @@ class Inks:
 
 def ground(art, area, below=()):
     """The colour under a shape: the last drawn background shape that holds its middle, or bare board."""
-    point = area.representative_point()
-    for shape in reversed([*art.grounds, *below]):
+    return under([*art.grounds, *below], area.representative_point())
+
+
+def under(grounds, point):
+    for shape in reversed(grounds):
         if shape.area.contains(point):
             return shape.fill
     return BARE

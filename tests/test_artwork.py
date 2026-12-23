@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from boxes import BODY, MASTER, box, fixed_limits, kinds, lay, redraw  # noqa: F401
+from boxes import BODY, MASTER, WASH, box, fixed_limits, kinds, lay, redraw  # noqa: F401
 from design_os_brand import artwork, compose, record as rec
 
 
@@ -20,7 +20,7 @@ def test_flood_reaches_past_the_cut_and_only_a_little_onto_the_glue(box):
 
 
 def test_missing_bleed_names_the_panel(box):
-    lay(box)
+    assert lay(box, floods=WASH)["ok"]
     redraw(box, '<g id="background">', '<g id="background" transform="translate(1.5 0)">')
     result = artwork.check(box)
     assert "bleed" in kinds(result) and any(f["panel"] == "lid" for f in result["findings"] if f["kind"] == "bleed")
@@ -39,7 +39,7 @@ def test_text_too_close_to_the_cut(box):
 
 
 def test_ink_on_the_glue_flap(box):
-    result = lay(box, floods=[{"panels": BODY + ["glue"], "colour": "paper"}])
+    result = lay(box, floods=[{"panels": BODY + ["glue"], "colour": "wash"}])
     assert "glue" in kinds(result)
 
 
@@ -115,15 +115,34 @@ def test_unknown_words_in_a_layout_are_refused(box):
         lay(box, items=[{"panel": "front", "kind": "text", "x": 1, "y": 1, "font": "body", "colour": "ink", "lines": ["a"]}])
 
 
-def test_background_that_stops_at_the_seam(box):
-    lay(box)
-    art = artwork.load(box, rec.load(box)["surfaces"][0])
-    left = art.box.panels["left"].bounds[0]
-    redraw(box, "</g><g id=\"panel-front\"", "</g><g id=\"panel-front\"")
-    trimmed = art.background.difference(art.box.panels["glue"])
-    old = (box / "box/artwork.svg").read_text(encoding="utf-8")
+def replace_background(folder, area):
+    old = (folder / "box/artwork.svg").read_text(encoding="utf-8")
     start = old.index('<path d="', old.index('id="background"')) + 9
-    text = old[:start] + compose.path_of(trimmed) + old[old.index('"', start):]
-    (box / "box/artwork.svg").write_text(text, encoding="utf-8")
+    (folder / "box/artwork.svg").write_text(old[:start] + compose.path_of(area) + old[old.index('"', start):], encoding="utf-8")
+
+
+def test_ink_that_stops_at_the_seam(box):
+    lay(box, floods=WASH)
+    art = artwork.load(box, rec.load(box)["surfaces"][0])
+    replace_background(box, art.background.difference(art.box.panels["glue"]))
     finding, = artwork.check(box)["findings"]
-    assert finding["kind"] == "glue-seam" and finding["panel"] == "left" and left > 0
+    assert finding["kind"] == "glue-seam" and finding["panel"] == "left"
+
+
+def test_ink_that_stops_at_the_cut_over_white_that_goes_on(box):
+    """White board under the ink used to count as bleed, so an ink edge exactly on the cut line passed."""
+    lay(box, floods=[{"panels": BODY, "colour": "paper"}, {"panels": BODY, "colour": "wash"}])
+    art = artwork.load(box, rec.load(box)["surfaces"][0])
+    text = (box / "box/artwork.svg").read_text(encoding="utf-8")
+    inside = art.background.difference(art.box.panels["glue"]).intersection(art.box.blank)
+    start = text.index('<path d="', text.index('fill="#ffffff"')) + 9
+    (box / "box/artwork.svg").write_text(text[:start] + compose.path_of(inside) + text[text.index('"', start):], encoding="utf-8")
+    found = {(f["kind"], f["panel"]) for f in artwork.check(box)["findings"]}
+    assert ("bleed", "back") in found and ("glue-seam", "left") in found
+
+
+def test_bleed_one_third_too_short(box):
+    lay(box, floods=WASH)
+    art = artwork.load(box, rec.load(box)["surfaces"][0])
+    replace_background(box, art.background.intersection(art.box.blank.buffer(2, join_style="mitre")))
+    assert "bleed" in kinds(artwork.check(box))

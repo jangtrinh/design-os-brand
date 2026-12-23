@@ -2,8 +2,9 @@
 from dataclasses import dataclass
 
 from shapely.affinity import affine_transform
-from shapely.geometry import Polygon
-from shapely.ops import unary_union
+from shapely.geometry import Point, Polygon, box
+from shapely.ops import linemerge, unary_union
+from shapely.prepared import prep
 
 from design_os_brand import dieline, fineprint, label, limits, record as rec, svg, typeface
 from design_os_brand.compose import hex_of
@@ -11,6 +12,8 @@ from design_os_brand.mark import visible_by_colour
 
 SLACK = 0.02
 SAME = 0.004
+STEP = 0.2
+JOIN = 1.0
 
 
 @dataclass
@@ -63,9 +66,10 @@ def _surface(folder, data, surface):
     for colour in sorted({s.fill for s in art.drawing.shapes} - known):
         found.append({"kind": "colour", "colour": colour, "advice": "this colour is not in the brand record"})
     found += _safe(art, limit)
-    found += _bleed(art, limit("bleed"))
+    printed = _printed(art, fineprint.Inks(data, surface, hex_of))
+    found += _bleed(art, printed, limit("bleed"))
     if "glue" in art.box.panels:
-        found += _glue(art, limit("glue-ink-overlap"))
+        found += [*_glue(art, printed, limit("glue-ink-overlap")), *_wrap(art)]
     found += _text(folder, data, art)
     marks = _marks(folder, data, art)
     found += fineprint.check(data, surface, art, marks)
@@ -106,36 +110,97 @@ def _solid(area):
     return unary_union([p for p in parts if p.geom_type in ("Polygon", "MultiPolygon")])
 
 
-def _bleed(art, bleed):
-    """Where the background covers a panel, it must also run past that panel's cut edges."""
+def _printed(art, inks):
+    """Two areas: where the background shows ink, and where ink was drawn at all, white shapes on top or not.
+
+    Bare board is not ink, whatever shape is drawn there.
+    """
+    shown = drawn = Polygon()
+    for shape in art.grounds:
+        if inks.none(shape.fill):
+            shown = shown.difference(shape.area)
+        else:
+            shown, drawn = shown.union(shape.area), drawn.union(shape.area)
+    return _solid(shown), _solid(drawn)
+
+
+def _short(ink, panel, edge, reach, allowed):
+    """Length of edge where ink inside the panel does not carry on across it. `allowed` is where ink is needed."""
+    shown, drawn = (prep(area.buffer(SLACK)) for area in ink)
+    needed, worst = prep(allowed), 0.0
+    for line in _lines(linemerge(edge) if edge.geom_type == "MultiLineString" else edge):
+        inked = run = longest = 0.0
+        for number in range(int(line.length / STEP) + 1):
+            p, across = _step_out(line, panel, min((number + 0.5) * STEP, line.length - 0.01))
+            if shown.contains(Point(p.x - across[0] * 0.05, p.y - across[1] * 0.05)) and number < int(line.length / STEP):
+                steps = [Point(p.x + across[0] * d, p.y + across[1] * d) for d in (0.05, reach / 2, reach - 0.05)]
+                inked += STEP
+                run = run + STEP if any(needed.contains(s) and not drawn.contains(s) for s in steps) else 0.0
+                longest = max(longest, run)
+                continue
+            # an ink edge that crosses the line at a slope leaves a short run, no longer than the bleed itself
+            if longest > min(reach, inked * 0.9):
+                worst = max(worst, longest)
+            inked = run = longest = 0.0
+    return worst
+
+
+def _step_out(line, panel, at):
+    """A point on the edge and the direction that leaves the panel there."""
+    p, q = line.interpolate(at), line.interpolate(at + 0.01)
+    long = p.distance(q)
+    across = ((q.y - p.y) / long, -(q.x - p.x) / long)
+    if panel.contains(Point(p.x + across[0] * 0.05, p.y + across[1] * 0.05)):
+        across = (-across[0], -across[1])
+    return p, across
+
+
+def _lines(edge):
+    return [part for part in getattr(edge, "geoms", [edge]) if part.geom_type in ("LineString", "LinearRing")]
+
+
+def _bleed(art, printed, bleed):
+    """Where ink reaches a cut edge, it must run on past it, or a crooked cut leaves a white edge."""
+    outside = box(*art.box.blank.buffer(bleed + 1).bounds).difference(art.box.blank)
     for name, panel in art.box.panels.items():
-        inside = _solid(art.background.intersection(panel))
-        if name == "glue" or inside.area < 0.5 * panel.area:
+        if name == "glue":
             continue
-        own = inside.boundary.intersection(panel.boundary.intersection(art.box.cuts.buffer(SLACK)))
-        strip = own.buffer(bleed, cap_style="flat").difference(art.box.blank)
-        missing = strip.difference(art.background.buffer(SLACK))
-        if missing.area > SLACK:
-            yield {"kind": "bleed", "panel": name, "limit_mm": bleed, "missing_mm2": round(missing.area, 1),
-                   "advice": f"the background must run {bleed:g} mm past the cut line"}
+        short = _short(printed, panel, panel.boundary.intersection(art.box.cuts.buffer(SLACK)), bleed, outside)
+        if short:
+            yield {"kind": "bleed", "panel": name, "limit_mm": bleed, "length_mm": round(short, 1),
+                   "advice": f"the ink must run {bleed:g} mm past the cut line"}
 
 
-def _glue(art, onto):
+def _glue(art, printed, onto):
     glue = art.box.panels["glue"]
     others = unary_union([p for n, p in art.box.panels.items() if n != "glue"])
-    ink = unary_union([art.background, *(s.area for shapes in art.content.values() for s in shapes)])
+    ink = unary_union([printed[0], *(s.area for shapes in art.content.values() for s in shapes)])
     over = _solid(ink.intersection(glue)).difference(others.buffer(onto + SLACK, join_style="mitre"))
     if over.area > SLACK:
         yield {"kind": "glue", "panel": "glue", "measured_mm2": round(over.area, 1), "limit_mm": onto,
                "advice": "keep ink off the glue flap, or the box will not hold"}
     for name, panel in art.box.panels.items():
         seam = panel.intersection(glue)
-        if name == "glue" or seam.length < 1 or not _solid(art.background.intersection(panel)).buffer(SLACK).covers(seam):
-            continue
-        short = seam.buffer(onto, cap_style="flat").intersection(glue).difference(art.background.buffer(SLACK))
-        if short.area > SLACK * seam.length:
-            yield {"kind": "glue-seam", "panel": name, "limit_mm": onto,
-                   "advice": f"the background must run {onto:g} mm onto the glue flap, or a white line shows at the seam"}
+        if name != "glue" and seam.length > 1:
+            short = _short(printed, panel, seam, onto, glue)
+            if short:
+                yield {"kind": "glue-seam", "panel": name, "limit_mm": onto, "length_mm": round(short, 1),
+                       "advice": f"the ink must run {onto:g} mm onto the glue flap, or a white line shows at the corner"}
+
+
+def _wrap(art):
+    """A picture that runs around the box must meet itself where the last panel is glued to the first."""
+    if not any(shape.data.get("wraps") for shape in art.grounds):
+        return
+    first, last = art.box.panels["left"], art.box.panels["back"]
+    (x1, top, _, bottom), x2 = first.bounds, last.bounds[2]
+    wrong = 0
+    for step in range(int((bottom - top) / STEP)):
+        y = top + (step + 0.5) * STEP
+        wrong += fineprint.under(art.grounds, Point(x1 + 0.05, y)) != fineprint.under(art.grounds, Point(x2 - 0.05, y))
+    if wrong * STEP > JOIN:
+        yield {"kind": "seam-step", "panel": "back", "measured_mm": round(wrong * STEP, 1), "limit_mm": JOIN,
+               "advice": "the picture does not meet itself at the glued corner; make both ends the same height"}
 
 
 def _text(folder, data, art):
@@ -161,6 +226,11 @@ def _normal(colours):
     return [affine_transform(a, [k, 0, 0, k, -left * k, -top * k]) for a in colours.values()], right - left
 
 
+def _same(wanted, drawn):
+    return len(drawn) == len(wanted) and all(
+        min(one.symmetric_difference(other).area / one.area for other in drawn) < SAME for one in wanted)
+
+
 def _marks(folder, data, art):
     master, _ = _normal(visible_by_colour(svg.read(rec.inside(folder, data["mark"]["master"])).shapes))
     found = []
@@ -171,7 +241,6 @@ def _marks(folder, data, art):
                 groups.setdefault(shape.groups[1], []).append(shape)
         for group in groups.values():
             drawn, width = _normal(visible_by_colour(group))
-            same = len(drawn) == len(master) and all(
-                min(one.symmetric_difference(other).area / one.area for other in drawn) < SAME for one in master)
+            same = _same(master, drawn) or (len(drawn) == 1 and _same([unary_union(master)], drawn))
             found.append({"panel": name, "width": width, "same": same, "shapes": group})
     return found

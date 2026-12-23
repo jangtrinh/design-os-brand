@@ -1,7 +1,7 @@
 import math
 
 import pytest
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from design_os_brand import measure
@@ -97,3 +97,10 @@ def test_short_and_long_slots_are_gaps(length):
     slotted = box(0, 0, 100, 50).difference(box(49.5, 0, 50.5, length))
     spots = measure.thin_spots(measure.background(slotted), 2)
     assert len(spots) == 1 and spots[0].width == pytest.approx(1, abs=0.05)
+
+
+def test_a_gap_beside_a_small_round_end_is_measured_between_the_edges():
+    big, small = Point(0, 0).buffer(5, 128), Point(6 + 0.25, 0).buffer(1, 128)
+    bridge = LineString([(0, 0), (0, -12), (6.25, -12), (6.25, 0)]).buffer(0.8)
+    spot, = [s for s in measure.thin_spots(measure.background(unary_union([big, small, bridge])), 0.35)]
+    assert spot.width == pytest.approx(0.25, abs=0.01)

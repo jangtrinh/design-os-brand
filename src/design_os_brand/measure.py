@@ -46,8 +46,18 @@ def _necks(area, limit):
         parts = _pieces(piece.buffer(-limit / 2, ROUND))
         for index, part in enumerate(parts[1:], 1):
             a, b = min((nearest_points(part, other) for other in parts[:index]), key=lambda p: p[0].distance(p[1]))
-            middle = Point((a.x + b.x) / 2, (a.y + b.y) / 2)
-            yield Spot(middle.x, middle.y, 2 * piece.boundary.distance(middle))
+            yield Spot((a.x + b.x) / 2, (a.y + b.y) / 2, _neck_width(piece, a, b, limit))
+
+
+def _neck_width(piece, a, b, limit):
+    """The widest round tool that still passes from a to b."""
+    low, high = 0.0, limit
+    while high - low > limit * 0.01:
+        middle = (low + high) / 2
+        # a and b stay inside after a smaller cut, because they were inside after the cut of the full limit
+        joined = any(part.covers(a) and part.covers(b) for part in _pieces(piece.buffer(-middle / 2, ROUND).buffer(1e-9)))
+        low, high = (middle, high) if joined else (low, middle)
+    return low
 
 
 def _lost(area, limit, needles=True):
