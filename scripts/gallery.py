@@ -6,9 +6,9 @@ from: the scene, the positions, the dielines, the artwork, the maker and its hel
 
 Usage: python scripts/gallery.py BRAND SCENE.json PICTURE.png
 """
+import ast
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -30,8 +30,9 @@ def _maker(path):
         one = left.pop()
         if one not in found:
             found.add(one)
-            named = re.findall(r"^(?:from|import) ([\w, ]+?)(?: import .*)?$", one.read_text(encoding="utf-8"), re.M)
-            left += [one.with_name(f"{name}.py") for line in named for name in re.split(r"[, ]+", line) if one.with_name(f"{name}.py").is_file()]
+            for line in ast.walk(ast.parse(one.read_text(encoding="utf-8"))):
+                names = [n.name for n in line.names] if isinstance(line, ast.Import) else [line.module] if isinstance(line, ast.ImportFrom) else []
+                left += [one.with_name(f"{name}.py") for name in names if name and one.with_name(f"{name}.py").is_file()]
     return found
 
 

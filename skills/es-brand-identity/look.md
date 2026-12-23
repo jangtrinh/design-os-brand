@@ -35,9 +35,11 @@ Open the pictures at full size. Write one sentence for each item, and say who lo
 | L12 The mark when small | A gap closes, a mark on a letter is lost, or the shape becomes something else at its smallest screen size |
 | L13 The letters | A Vietnamese mark touches a letter or the line above, a word breaks badly, or the text is crowded |
 | L14 The movement | For a drawn pack: a stranger who sees the positions cannot say what a hand does first, or no sample was cut from the real board and the hand-over does not say so |
-| L15 A stranger sees the goods | Every word in a product picture is blurred, and at least two fresh viewers see one picture each. They say what is inside, what it reminds them of, and whether they would eat, drink or use it. Most of them name something that nobody would buy for that use, or all of them say no |
+| L15 A stranger sees the goods | Every word in a product picture is blurred, and at least two fresh viewers see one picture each. Each gives three guesses of what is inside. The right kind of goods is not the first guess of three in four, or one of them lists bait, medicine, pet food or hardware for something to eat |
 
 When L15 fails, ask what caused the reading before you change the pack. Often it is the goods in the picture: their colour, grain and moisture.
+Then list what stayed the same in every try that failed. That part is the next one to test.
+Also ask what the picture reminds them of and whether they would buy it. Those answers show what to repair; they always find something, so they decide nothing.
 
 Two people looking at the same sheet can disagree. Write both views down and let the owner decide, except for L6, where one is enough.
 

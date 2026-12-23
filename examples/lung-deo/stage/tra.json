@@ -1,0 +1,27 @@
+{
+ "size": [
+  2400,
+  1600
+ ],
+ "table": "#e6ebdf",
+ "reach": 620,
+ "camera": {
+  "look": [
+   -25,
+   18,
+   10
+  ],
+  "turn": 0,
+  "tilt": 42,
+  "away": 595,
+  "lens": 85,
+  "sharp": 2.0,
+  "focus": 0.975
+ },
+ "items": [
+  {
+   "label": "refill-bag",
+   "maker": "stage/tra.py"
+  }
+ ]
+}

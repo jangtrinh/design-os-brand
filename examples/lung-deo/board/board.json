@@ -27,6 +27,7 @@
    "name": "Cả nhà",
    "line": "Bảy món, một con đường. Món nào cũng có dốc xanh và đường trắng uốn khúc."
   },
+    {"scene": "stage/tra.json", "name": "Trong túi", "line": "Trà xanh khô từ túi Đi tiếp, bên một chén vừa pha."},
   {
    "scene": "stage/climb.json",
    "name": "Lái lên đèo",

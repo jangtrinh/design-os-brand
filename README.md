@@ -47,6 +47,7 @@ that came closest to their limit.
 <img src="examples/lung-deo/stage/refill.jpg" height="190" alt="Lưng Đèo, picture from the studio: Đi tiếp">
 <img src="examples/lung-deo/stage/sachet.jpg" height="190" alt="Lưng Đèo, picture from the studio: Thả dây">
 <img src="examples/lung-deo/stage/tea.jpg" height="190" alt="Lưng Đèo, picture from the studio: Hộp mỗi ngày">
+<img src="examples/lung-deo/stage/tra.jpg" height="190" alt="Lưng Đèo, picture from the studio: Trong túi">
 </p>
 
 <p>

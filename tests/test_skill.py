@@ -130,13 +130,13 @@ def test_a_picture_follows_the_helpers_of_its_maker_and_every_drawing_it_does_no
     shutil.copytree(ROOT / "examples/cham-pha", folder)
     stage = folder / "stage"
     stage.mkdir(exist_ok=True)
-    (stage / "maker.py").write_text("import json\nimport helper, bpy\nfrom other import cloth\n", encoding="utf-8")
-    for name in ("helper", "other", "unused"):
+    (stage / "maker.py").write_text("import json\nimport helper, bpy  # noqa: E402\nfrom other import cloth\nimport third as ware  # noqa\n", encoding="utf-8")
+    for name in ("helper", "other", "third", "unused"):
         (stage / f"{name}.py").write_text("size = 1\n", encoding="utf-8")
     scene = stage / "table.json"
     scene.write_text(json.dumps({"items": [{"maker": "stage/maker.py"}]}), encoding="utf-8")
     names = {path.relative_to(folder.resolve()).as_posix() for path in tool.sources(folder.resolve(), scene.resolve())}
-    assert names >= {"stage/maker.py", "stage/helper.py", "stage/other.py", "label/artwork.svg"} and "stage/unused.py" not in names
+    assert names >= {"stage/maker.py", "stage/helper.py", "stage/other.py", "stage/third.py", "label/artwork.svg"} and "stage/unused.py" not in names
     scene.write_text(json.dumps({"items": [{"maker": "stage/maker.py", "label": "jar-label", "geometry": "stage/unused.py"}]}), encoding="utf-8")
     assert "stage/unused.py" in {path.relative_to(folder.resolve()).as_posix() for path in tool.sources(folder.resolve(), scene.resolve())}
 

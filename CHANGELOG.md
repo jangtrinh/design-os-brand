@@ -31,6 +31,10 @@
   bag and a pocket sachet, bamboo picks on a card, and a tray of five plates. Its screen set is drawn by the same code.
 - `studio/pack.py` puts everything a printer, a maker and an owner need in one folder, with a first page that says what is still a draft.
 - The look checklist asks a stranger about the goods too (L15): every word in a product picture is blurred, and the viewer says what is inside.
+- A kept picture now follows every helper its maker imports, however the import is written. Twelve pictures had missed one.
+- The tea example shows the tea: dry leaf from the bag beside a poured cup, and a real mesh bag in the glass.
+- The stranger's test of the goods has a pass rule: the right kind of goods is the first guess of three in four, and nobody names bait, medicine,
+  pet food or hardware for something to eat.
 
 Known gaps:
 
