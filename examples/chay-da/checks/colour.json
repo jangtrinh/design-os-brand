@@ -1,0 +1,141 @@
+{
+  "check": "colour",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "fb9a9958d2338051057b0bc4bb315435cf82cefb8d888ee1d110bdedc2568af2",
+  "files": [],
+  "result": {
+    "ok": true,
+    "verified": true,
+    "surfaces": [
+      {
+        "surface": "jar-label",
+        "material": "adhesive-label",
+        "colours": [
+          {
+            "role": "chilli",
+            "name": "Đỏ ớt",
+            "srgb": [
+              0.8471,
+              0.1882,
+              0.1216
+            ],
+            "cmyk": [
+              5,
+              93,
+              95,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 193,
+            "printed_srgb": [
+              0.8675,
+              0.2119,
+              0.1677
+            ],
+            "difference": 2.43,
+            "spot": "Chay Da Chilli"
+          },
+          {
+            "role": "stone",
+            "name": "Đen đá",
+            "srgb": [
+              0.1686,
+              0.1451,
+              0.1373
+            ],
+            "cmyk": [
+              60,
+              62,
+              62,
+              70
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 254,
+            "printed_srgb": [
+              0.2514,
+              0.22,
+              0.2035
+            ],
+            "difference": 6.39,
+            "spot": "Chay Da Stone"
+          },
+          {
+            "role": "paper",
+            "name": "Trắng nhãn",
+            "srgb": [
+              1,
+              1,
+              1
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "flexo, 2 mực pha",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-adhesive-label",
+            "value": 300.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-label-mcc"
+            ]
+          }
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "pair": "stone on paper",
+        "use": "text",
+        "contrast": 15.09,
+        "limit": {
+          "id": "contrast-text",
+          "value": 4.5,
+          "basis": "standard",
+          "evidence": [
+            "wcag-text-contrast-min"
+          ]
+        }
+      },
+      {
+        "pair": "chilli on paper",
+        "use": "text",
+        "contrast": 4.81,
+        "limit": {
+          "id": "contrast-text",
+          "value": 4.5,
+          "basis": "standard",
+          "evidence": [
+            "wcag-text-contrast-min"
+          ]
+        }
+      }
+    ],
+    "findings": [],
+    "note": "Measured through the profile with paper white as white. A press proof is still needed."
+  }
+}

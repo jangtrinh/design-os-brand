@@ -1,0 +1,38 @@
+{
+  "check": "type",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "d1e7b59f94e02af6282f9420b67d2445df505bc7466a7b1a18456ce7bec84361",
+  "files": [
+    {
+      "path": "fonts/BricolageGrotesque-Bold.ttf",
+      "sha256": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d"
+    },
+    {
+      "path": "fonts/BricolageGrotesque-Regular.ttf",
+      "sha256": "972a6d098c9867ae131d0ea99e221e63976b11a19d4b931c2c7ace525674e4f6"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "faces": [
+      {
+        "role": "display",
+        "family": "Bricolage Grotesque Bold",
+        "letters_checked": 217,
+        "tallest": "Ẩ",
+        "lowest": "ỵ",
+        "line_height_needed": 1.53
+      },
+      {
+        "role": "label",
+        "family": "Bricolage Grotesque",
+        "letters_checked": 217,
+        "tallest": "Ẩ",
+        "lowest": "ỵ",
+        "line_height_needed": 1.478
+      }
+    ],
+    "findings": []
+  }
+}

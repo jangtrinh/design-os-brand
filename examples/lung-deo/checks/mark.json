@@ -25,17 +25,19 @@
         "limits": {
           "part": {
             "id": "smallest-part-coated-board",
-            "value": 0.15,
-            "basis": "standard",
+            "value": 0.1524,
+            "basis": "printer-practice",
             "evidence": [
+              "carton-line-positive-gpi",
               "fta-rule-folding-carton"
             ]
           },
           "gap": {
             "id": "smallest-gap-coated-board",
-            "value": 0.2,
-            "basis": "standard",
+            "value": 0.2286,
+            "basis": "printer-practice",
             "evidence": [
+              "carton-line-reversed-gpi",
               "fta-rule-folding-carton",
               "min-line-reversed-quad"
             ]

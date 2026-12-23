@@ -27,8 +27,17 @@ def _findings(result):
     return result.get("findings") or [{"surface": r["surface"], **f} for r in result.get("surfaces", []) for f in r.get("findings", [])]
 
 
-def run_check(folder, name):
+def _load(folder):
+    """The record, or an error that lists every problem in it."""
     data = rec.load(folder)
+    found = rec.problems(data)
+    if found:
+        raise rec.RecordError(f"{rec.FILE} has problems:\n  " + "\n  ".join(found))
+    return data
+
+
+def run_check(folder, name):
+    data = _load(folder)
     missing = [part for part in NEEDS[name] if not data.get(part)]
     if missing:
         raise rec.RecordError(f"the {name} check needs {', '.join(missing)} in {rec.FILE}")
@@ -50,10 +59,7 @@ def _line(finding):
 
 
 def _check(args):
-    data = rec.load(args.brand)
-    found = rec.problems(data)
-    if found:
-        raise rec.RecordError(f"{rec.FILE} has problems:\n  " + "\n  ".join(found))
+    data = _load(args.brand)
     names = [args.command] if args.command in RUN else [n for n in RUN if all(data.get(p) for p in NEEDS[n])
                                                         and (n != "artwork" or any("artwork" in s for s in data["surfaces"]))]
     results = {name: run_check(args.brand, name) for name in names}
@@ -79,7 +85,7 @@ def _status(args):
 
 
 def _surfaces(args, part):
-    data = rec.load(args.brand)
+    data = _load(args.brand)
     rows = [s for s in data.get("surfaces", []) if part in s and args.surface in (None, s["id"])]
     if not rows:
         raise rec.RecordError(f"no surface{' ' + args.surface if args.surface else ''} with a {part} in {rec.FILE}")

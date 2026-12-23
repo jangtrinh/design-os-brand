@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "75f57a93da98f6ba2b3d2d65d014d175af8b999881e23fccf92d9519dcdc6540",
+  "sections_sha256": "9cb0536fdb66aeeb6f34fe898d316109ebd90a5b6a53e03b1551571c7408d5a1",
   "files": [
     {
       "path": "mark/master.svg",
@@ -26,7 +26,7 @@
     },
     {
       "path": "box/artwork.svg",
-      "sha256": "a6272d220cab354bce57bfc0aacd1295c5e39c98e876ba77777811c69e684926"
+      "sha256": "325b3b41e461b097b720b84c52d57ba8c889cfd8a65eff29dc96e07470feaa0b"
     }
   ],
   "result": {
@@ -48,7 +48,7 @@
           "contrast": 3.98,
           "contrast_limit": 3.0
         },
-        "bleed_mm": 3.2,
+        "bleed_mm": 3.175,
         "mark_width_mm": 55.99991410320001
       }
     ],

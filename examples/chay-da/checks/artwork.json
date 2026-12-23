@@ -1,0 +1,48 @@
+{
+  "check": "artwork",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "a49b4bc240d34ac4f2e101994935391158dd96f1098574014f1d54c83a757d05",
+  "files": [
+    {
+      "path": "mark/master.svg",
+      "sha256": "00c06c3cbe9d9156342b0d8fe3679ae02d4741bb9d7bf61f187e4d8afdcabb0d"
+    },
+    {
+      "path": "fonts/BricolageGrotesque-Bold.ttf",
+      "sha256": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d"
+    },
+    {
+      "path": "fonts/BricolageGrotesque-Regular.ttf",
+      "sha256": "972a6d098c9867ae131d0ea99e221e63976b11a19d4b931c2c7ace525674e4f6"
+    },
+    {
+      "path": "label/dieline.svg",
+      "sha256": "ad53b99689904cf5c62f2013a8ed71b08e476bb7a1bcadf6814dd232d8ac6556"
+    },
+    {
+      "path": "label/artwork.svg",
+      "sha256": "69e9007e109a98465c005023abff13882316716ba5d6a3f78a78c5a2f416484c"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "surfaces": [
+      {
+        "surface": "jar-label",
+        "panels": [
+          "front"
+        ],
+        "closest": {
+          "text_pt": 6.24,
+          "text_limit_pt": 6.0,
+          "contrast": 4.81,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 2.0,
+        "mark_width_mm": 45.99995568
+      }
+    ],
+    "findings": []
+  }
+}

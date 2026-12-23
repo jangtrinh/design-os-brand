@@ -4,9 +4,10 @@ from xml.sax.saxutils import escape
 from design_os_brand import artwork, colour, dieline, folded, mark, record as rec, svg, typeface
 from design_os_brand.compose import find_surface, hex_of
 
-WIDE, HIGH, EDGE = 420, 297, 14
+WIDE, EDGE = 420, 14
 INK, QUIET, LINE, BAD, GOOD = "#1c211e", "#5a635d", "#d3d9d5", "#b3141c", "#1d6b43"
 CUT, FOLD = "#d6007f", "#007fb8"
+SWATCH = 34
 WORDS = {
     "vi": {"pass": "Đạt mọi phép kiểm", "fail": "chỗ phải sửa", "cut": "đường cắt", "fold": "đường gấp",
            "colours": "Màu: màn hình | bản in", "numbers": "Sát giới hạn nhất", "text": "Chữ nhỏ nhất", "tone": "Tương phản thấp nhất",
@@ -55,13 +56,18 @@ def make(folder, surface_id):
     art = artwork.load(folder, surface)
     source = rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8")
     _head(sheet, data, surface, words, open_ones, rows["colour"]["state"] == "measured")
-    _flat(sheet, art, found, words)
-    _folded(sheet, folder, data, surface, art, words)
-    _colours(sheet, data, rows["colour"], words)
-    _numbers(sheet, rows, words)
+    left, top, right, bottom = art.box.blank.bounds
+    split = 222 if right - left < 2 * (bottom - top) else 276
+    foot = max(_flat(sheet, art, found, words, split - 26), _folded(sheet, surface, art, split))
+    beside = len(data["colours"]) * SWATCH + 16 + surface["mark_width_mm"] < 222 - EDGE
+    at = (EDGE + len(data["colours"]) * SWATCH + 16, foot + 12) if beside else (split, foot + 12)
+    drop = _mark(sheet, folder, data, surface, words, at)
+    row = foot + 12 if beside else drop + 12
+    _colours(sheet, data, rows["colour"], words, row)
+    high = max(row + 40, drop, _numbers(sheet, data, rows, words, row)) + EDGE
     body = source[source.index(">", source.index("<svg")) + 1:source.rindex("</svg>")]
-    text = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {HIGH}" width="{WIDE}mm" height="{HIGH}mm">'
-            f'<defs><g id="art">{body}</g></defs><rect width="{WIDE}" height="{HIGH}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
+    text = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {high:.1f}" width="{WIDE}mm" height="{high:.1f}mm">'
+            f'<defs><g id="art">{body}</g></defs><rect width="{WIDE}" height="{high:.1f}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
     path = rec.inside(folder, f"proof/{surface_id}.svg")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -82,9 +88,9 @@ def _head(sheet, data, surface, words, open_ones, measured):
     sheet.add(f'<path d="M{EDGE} 33H{WIDE - EDGE}" stroke="{LINE}" stroke-width="0.3"/>')
 
 
-def _flat(sheet, art, found, words):
+def _flat(sheet, art, found, words, wide):
     left, top, right, bottom = art.box.blank.bounds
-    k = min(196 / (right - left), 172 / (bottom - top))
+    k = min(wide / (right - left + 6), 180 / (bottom - top + 6))
     x, y = EDGE - (left - 3) * k, 40 - (top - 3) * k
     lines = "".join(f'<path d="{_strokes(lines)}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="{0.6 / k:.3f}"/>'
                     f'<path d="{_strokes(lines)}" stroke="{ink}" stroke-width="{0.25 / k:.3f}"{dash}/>'
@@ -92,10 +98,10 @@ def _flat(sheet, art, found, words):
     sheet.add(f'<g transform="translate({x:.3f} {y:.3f}) scale({k:.5f})"><use href="#art"/><g fill="none">{lines}</g></g>')
     foot = 40 + (bottom - top + 6) * k + 4
     sheet.add(f'<path d="M{EDGE} {foot - 1}h8" stroke="{CUT}" stroke-width="0.4"/>')
-    wide = sheet.say(EDGE + 10, foot, 3, words["cut"], QUIET)
+    word = sheet.say(EDGE + 10, foot, 3, words["cut"], QUIET)
     if not art.box.folds.is_empty:
-        sheet.add(f'<path d="M{EDGE + wide + 16} {foot - 1}h8" stroke="{FOLD}" stroke-width="0.4" stroke-dasharray="1.6 1"/>')
-        sheet.say(EDGE + wide + 26, foot, 3, words["fold"], QUIET)
+        sheet.add(f'<path d="M{EDGE + word + 16} {foot - 1}h8" stroke="{FOLD}" stroke-width="0.4" stroke-dasharray="1.6 1"/>')
+        sheet.say(EDGE + word + 26, foot, 3, words["fold"], QUIET)
     panels = list(dict.fromkeys(f.get("panel") for f in found if f.get("panel") in art.box.panels))
     for panel in panels:
         kinds = [f for f in found if f.get("panel") == panel]
@@ -103,6 +109,7 @@ def _flat(sheet, art, found, words):
         sheet.add(f'<rect x="{x + a * k:.2f}" y="{y + b * k:.2f}" width="{(c - a) * k:.2f}" height="{(d - b) * k:.2f}" fill="none" '
                   f'stroke="{BAD}" stroke-width="0.8"/><circle cx="{x + a * k:.2f}" cy="{y + b * k:.2f}" r="3" fill="{BAD}"/>')
         sheet.say(x + a * k, y + b * k + 1.2, 3.4, str(len(kinds)), "#ffffff", 0.5)
+    return foot
 
 
 def _strokes(lines):
@@ -110,28 +117,33 @@ def _strokes(lines):
                    for part in getattr(lines, "geoms", [lines]) if not part.is_empty)
 
 
-def _folded(sheet, folder, data, surface, art, words):
-    size, start, room = surface["dieline"]["size_mm"], 222, WIDE - EDGE - 222
-    if surface["dieline"]["style"] in dieline.BOXES:
-        views = [folded.view(art.box, size, side) for side in ("front", "back")]
-    elif "around_mm" in surface["dieline"]:
-        views = [folded.around(art.box, surface["dieline"]["around_mm"])]
+def _folded(sheet, surface, art, start):
+    """The pack from the same artwork: a box from two sides, or a label around a jar. Returns where it ends on the sheet."""
+    cut, room = surface["dieline"], WIDE - EDGE - start
+    if cut["style"] in dieline.BOXES:
+        views = [folded.view(art.box, cut["size_mm"], side) for side in ("front", "back")]
+    elif "around_mm" in cut:
+        views = [folded.around(art.box, cut["around_mm"])]
     else:
-        views = []
-    wide = sum(b[2] - b[0] for _, b in views) + 12 * (len(views) - 1)
-    if views:
-        k = min(room / wide, 132 / max(b[3] - b[1] for _, b in views), 1.6)
-        x = start + (room - wide * k) / 2
-        for drawn, b in views:
-            sheet.add(f'<g transform="translate({x - b[0] * k:.3f} {42 - b[1] * k:.3f}) scale({k:.5f})">{drawn}</g>')
-            x += (b[2] - b[0] + 12) * k
-    shapes = svg.read(rec.inside(folder, data["mark"]["master"]))
-    text = rec.inside(folder, data["mark"]["master"]).read_text(encoding="utf-8")
-    inner = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")]
-    low, up, high, down = _bounds(shapes)
-    k = min(surface["mark_width_mm"] / (high - low), room / (high - low), 24 / (down - up))
-    sheet.say(start, 189, 3, words["mark"], QUIET)
-    sheet.add(f'<g transform="translate({start - low * k:.3f} {194 - up * k:.3f}) scale({k:.5f})">{inner}</g>')
+        return 0
+    wide, high = sum(b[2] - b[0] for _, b in views) + 12 * (len(views) - 1), max(b[3] - b[1] for _, b in views)
+    k = min(room / wide, 132 / high, 2)
+    x = start + (room - wide * k) / 2
+    for drawn, b in views:
+        sheet.add(f'<g transform="translate({x - b[0] * k:.3f} {42 - b[1] * k:.3f}) scale({k:.5f})">{drawn}</g>')
+        x += (b[2] - b[0] + 12) * k
+    return 42 + high * k
+
+
+def _mark(sheet, folder, data, surface, words, at):
+    """The master at the size it has on the pack, never enlarged."""
+    master = rec.inside(folder, data["mark"]["master"])
+    text, (low, up, high, down) = master.read_text(encoding="utf-8"), _bounds(svg.read(master))
+    k = surface["mark_width_mm"] / (high - low)
+    sheet.say(at[0], at[1], 3, words["mark"], QUIET)
+    sheet.add(f'<g transform="translate({at[0] - low * k:.3f} {at[1] + 5 - up * k:.3f}) scale({k:.5f})">'
+              f'{text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")]}</g>')
+    return at[1] + 5 + (down - up) * k
 
 
 def _bounds(drawing):
@@ -139,26 +151,26 @@ def _bounds(drawing):
     return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
-def _colours(sheet, data, row, words):
-    top, count = 238, len(data["colours"])
-    wide = min(34, 196 / count)
-    sheet.say(EDGE, top - 3, 3, words["colours"], QUIET)
-    printed = {c["role"]: c for c in row["colours"]}
+def _colours(sheet, data, row, words, top):
+    count = len(data["colours"])
+    wide = min(SWATCH, 200 / count)
+    sheet.say(EDGE, top, 3, words["colours"], QUIET)
+    printed, top = {c["role"]: c for c in row["colours"]}, top + 3
     for n, one in enumerate(data["colours"]):
-        x, seen = EDGE + n * wide, printed.get(one["role"])
-        half = (wide - 4) / 2
-        right = hex_of(seen["printed_srgb"]) if seen else "#ffffff"
-        sheet.add(f'<rect x="{x}" y="{top}" width="{half}" height="20" fill="{hex_of(one["srgb"])}"/>'
+        x, seen, spot = EDGE + n * wide, printed.get(one["role"]), one.get("spot")
+        half, screen = (wide - 4) / 2, hex_of(one["srgb"])
+        right = screen if spot else hex_of(seen["printed_srgb"]) if seen else "#ffffff"
+        sheet.add(f'<rect x="{x}" y="{top}" width="{half * 2}" height="20" fill="{screen}"/>'
                   f'<rect x="{x + half}" y="{top}" width="{half}" height="20" fill="{right}"/>'
                   f'<rect x="{x}" y="{top}" width="{half * 2}" height="20" fill="none" stroke="{LINE}" stroke-width="0.3"/>')
         sheet.say(x, top + 25.5, 3, one["name"])
-        ink = one.get("spot") and f"{words['spot']} {one['spot']}" or seen and " ".join(f"{k}{round(v)}" for k, v in zip("CMYK", seen["cmyk"])) or words["unknown"]
-        sheet.say(x, top + 30, 2.7, ink, QUIET)
-        if seen:
-            sheet.say(x, top + 34.2, 2.7, f"{words['off']} {sheet.number(seen['difference'], 1)}", QUIET)
+        ink = spot or seen and " ".join(f"{k}{round(v)}" for k, v in zip("CMYK", seen["cmyk"])) or words["unknown"]
+        sheet.say(x, top + 30, 2.7, words["spot"] if spot else ink, QUIET)
+        if spot or seen:
+            sheet.say(x, top + 34.2, 2.7, spot or f"{words['off']} {sheet.number(seen['difference'], 1)}", QUIET)
 
 
-def _numbers(sheet, rows, words):
+def _numbers(sheet, data, rows, words, top):
     """What came closest to its limit, one line each: the name, the measured number, the limit, and a bar between them."""
     near, tone, limit = rows["artwork"].get("closest"), rows["colour"], rows["mark"]["limits"]
     table = []
@@ -167,13 +179,13 @@ def _numbers(sheet, rows, words):
     table += [(words["part"], rows["mark"]["thinnest_part_mm"], limit["part"]["value"], "mm", 1)]
     if rows["mark"]["narrowest_gap_mm"] is not None:
         table += [(words["gap"], rows["mark"]["narrowest_gap_mm"], limit["gap"]["value"], "mm", 1)]
-    if tone["state"] == "measured":
-        table += [(words["ink"], max(c["total_ink"] for c in tone["colours"]), tone["limits"]["total_ink"]["value"], "%", -1),
-                  (words["shift"], max(c["difference"] for c in tone["colours"] if "spot" not in c or len(tone["colours"]) == 1),
-                   tone["limits"]["colour_difference"]["value"], "", -1)]
-    sheet.say(222, 235, 3, words["numbers"], QUIET)
+    mixed = [c for c in tone["colours"] if "spot" not in c and c["total_ink"]]
+    if mixed:
+        table += [(words["ink"], max(c["total_ink"] for c in mixed), tone["limits"]["total_ink"]["value"], "%", -1),
+                  (words["shift"], max(c["difference"] for c in mixed), tone["limits"]["colour_difference"]["value"], "", -1)]
+    sheet.say(222, top, 3, words["numbers"], QUIET)
     for n, (name, value, bound, unit, way) in enumerate(table):
-        y = 242 + n * 7.6
+        y = top + 7 + n * 7.6
         fine = value >= bound - 0.005 if way > 0 else value <= bound
         sheet.say(222, y, 3.4, name)
         sheet.say(334, y, 3.4, f"{sheet.number(value)}{'' if unit == '%' else ' '}{unit}".strip(), INK if fine else BAD, 1)
@@ -183,3 +195,4 @@ def _numbers(sheet, rows, words):
         sheet.add(f'<rect x="372" y="{y - 2.1:.2f}" width="34" height="1.6" fill="{LINE}"/><rect x="372" y="{y - 2.1:.2f}" '
                   f'width="{34 * share:.2f}" height="1.6" fill="{GOOD if fine else BAD}"/><path d="M{372 + 34 * mark_at:.2f} {y - 3.6:.2f}v4.6" '
                   f'stroke="{INK}" stroke-width="0.5"/>')
+    return top + 7 + (len(table) - 1) * 7.6

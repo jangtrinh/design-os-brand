@@ -1,5 +1,5 @@
 """Show the closed box from the same artwork file that is printed flat. Nothing is redrawn."""
-from math import cos, pi, radians, sin
+from math import asin, cos, pi, radians, sin
 
 TURN, TILT = 32, 22
 SHADE = {"front": 0, "back": 0, "left": 0.1, "right": 0.1, "top": 0.04}
@@ -57,21 +57,25 @@ def view(box, size, side, art="art", prefix="face"):
     return "".join(parts), (min(xs), min(ys), max(xs), max(ys))
 
 
-def around(box, across, art="art", prefix="face", strips=48):
+def around(box, across, art="art", prefix="face", strips=60):
     """The front of a flat label on a round pack, drawn as narrow upright strips of the same artwork."""
     left, top, right, bottom = box.panels["front"].bounds
-    middle, half = (left + right) / 2, across / 2
+    middle, half, high = (left + right) / 2, across / 2, bottom - top
     parts, reach = [], min((right - left) / 2, half * pi / 2)
     for n in range(strips):
         a, b = (-reach + 2 * reach * k / strips for k in (n, n + 1))
         u, v = half * sin(a / half), half * sin(b / half)
-        squeeze, dark = (v - u) / (b - a), 0.3 * (1 - cos((a + b) / across))
-        ident = f"{prefix}-strip-{n}"
-        parts.append(f'<clipPath id="{ident}"><rect x="{u:.3f}" y="0" width="{v - u + 0.05:.3f}" height="{bottom - top:.3f}"/></clipPath>'
-                     f'<g clip-path="url(#{ident})"><use href="#{art}" transform="matrix({squeeze:.6f} 0 0 1 '
-                     f'{u - (middle + a) * squeeze:.4f} {-top:.4f})"/><rect x="{u:.3f}" y="0" width="{v - u + 0.05:.3f}" '
-                     f'height="{bottom - top:.3f}" fill="#000000" fill-opacity="{dark:.3f}"/></g>')
-    return "".join(parts), (-half, 0, half, bottom - top)
+        squeeze, ident = (v - u) / (b - a), f"{prefix}-strip-{n}"
+        # each strip runs a little under the next one and is flattened first, so no light line shows between them
+        parts.append(f'<clipPath id="{ident}"><rect x="{u:.3f}" y="0" width="{min(v + 0.4, half * sin(reach / half)) - u:.3f}" height="{high:.3f}"/>'
+                     f'</clipPath><g clip-path="url(#{ident})" opacity="0.999"><use href="#{art}" transform="matrix({squeeze:.6f} 0 0 1 '
+                     f'{u - (middle + a) * squeeze:.4f} {-top:.4f})"/></g>')
+    edge = half * sin(reach / half)
+    stops = "".join(f'<stop offset="{k / 12:.3f}" stop-color="#000000" stop-opacity="{0.34 * (1 - cos(asin(max(-1, min(1, x / half))))):.3f}"/>'
+                    for k, x in ((k, -edge + 2 * edge * k / 12) for k in range(13)))
+    parts.append(f'<linearGradient id="{prefix}-round">{stops}</linearGradient><rect x="{-edge:.3f}" y="0" width="{2 * edge:.3f}" '
+                 f'height="{high:.3f}" fill="url(#{prefix}-round)"/>')
+    return "".join(parts), (-edge, 0, edge, high)
 
 
 def _points(edge):

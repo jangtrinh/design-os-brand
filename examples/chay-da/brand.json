@@ -1,0 +1,184 @@
+{
+  "format": "design-os-brand/1",
+  "identity": {
+    "name": "Chày Đá",
+    "languages": [
+      "vi"
+    ],
+    "category": "Gia vị đóng gói",
+    "offer": "Muối ớt giã, hũ thuỷ tinh 120 g",
+    "owners": [
+      "Jang"
+    ]
+  },
+  "approvals": [],
+  "foundation": {
+    "audience": "Người hay mua trái cây, hải sản về ăn cùng bạn bè tại nhà",
+    "promise": "Muối ớt giã còn thấy hạt, không phải bột đỏ",
+    "proof": [
+      "Hạt to nhỏ lẫn nhau nhìn thấy qua hũ",
+      "Phần trăm ớt ghi ngay trên nhãn"
+    ],
+    "character": [
+      "mạnh",
+      "gọn",
+      "vui"
+    ],
+    "refuses": [
+      "Vẽ ngọn lửa để nói cay",
+      "Gọi là gia truyền khi không có bằng chứng",
+      "Giấu tỉ lệ ớt"
+    ]
+  },
+  "taste": {
+    "heroes": [
+      {
+        "id": "chay-coi",
+        "file": "refs/chay-dam-coi.svg",
+        "why": "Chày nặng, đầu to, giáng xuống từ hai phía",
+        "source": "Tự vẽ"
+      }
+    ],
+    "lane": {
+      "name": "Chữ nặng như đá",
+      "why": "Chữ là hình; hai dấu thanh làm việc của cái chày"
+    },
+    "vetoes": [
+      "Quả ớt cười",
+      "Ngọn lửa",
+      "Nền giấy kraft giả"
+    ]
+  },
+  "mark": {
+    "kind": "wordmark",
+    "master": "mark/master.svg",
+    "clear_space": {
+      "share_of_height": 0.2
+    },
+    "min_width_px": 88
+  },
+  "colours": [
+    {
+      "role": "chilli",
+      "name": "Đỏ ớt",
+      "srgb": [
+        0.8471,
+        0.1882,
+        0.1216
+      ],
+      "spot": "Chay Da Chilli",
+      "cmyk": [
+        5,
+        93,
+        95,
+        0
+      ]
+    },
+    {
+      "role": "stone",
+      "name": "Đen đá",
+      "srgb": [
+        0.1686,
+        0.1451,
+        0.1373
+      ],
+      "spot": "Chay Da Stone",
+      "cmyk": [
+        60,
+        62,
+        62,
+        70
+      ]
+    },
+    {
+      "role": "paper",
+      "name": "Trắng nhãn",
+      "srgb": [
+        1,
+        1,
+        1
+      ],
+      "cmyk": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "front": "stone",
+      "back": "paper",
+      "use": "text"
+    },
+    {
+      "front": "chilli",
+      "back": "paper",
+      "use": "text"
+    }
+  ],
+  "type": [
+    {
+      "role": "display",
+      "family": "Bricolage Grotesque Bold",
+      "file": "fonts/BricolageGrotesque-Bold.ttf",
+      "licence": "OFL-1.1",
+      "languages": [
+        "vi"
+      ],
+      "outlined_only": true
+    },
+    {
+      "role": "label",
+      "family": "Bricolage Grotesque",
+      "file": "fonts/BricolageGrotesque-Regular.ttf",
+      "licence": "OFL-1.1",
+      "languages": [
+        "vi"
+      ],
+      "outlined_only": true
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "jar-label",
+      "object": "Nhãn hũ muối ớt 120 g",
+      "material": "adhesive-label",
+      "process": "flexo",
+      "mark_width_mm": 46,
+      "press": {
+        "condition": "flexo, 2 mực pha",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "dieline": {
+        "generator": "design-os-brand",
+        "style": "flat-label",
+        "size_mm": {
+          "width": 150,
+          "height": 50
+        },
+        "svg": "label/dieline.svg",
+        "around_mm": 54
+      },
+      "label": {
+        "market": "VN",
+        "goods": "food",
+        "net_amount": 120,
+        "net_unit": "g",
+        "nutrition": "shown"
+      },
+      "layout": "label/layout.json",
+      "artwork": "label/artwork.svg"
+    }
+  ],
+  "rules": [
+    {
+      "id": "accents-strike",
+      "statement": "Hai dấu thanh luôn là hai cái chày màu đỏ, không thay bằng dấu của phông chữ",
+      "basis": "proposed",
+      "owner": "Jang"
+    }
+  ]
+}
