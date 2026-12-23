@@ -25,6 +25,30 @@
         }
       }
     },
+    "pine-ink": {
+      "$description": "Xanh mực pha",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1373,
+          0.3176,
+          0.2627
+        ],
+        "alpha": 1,
+        "hex": "#235143"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            90,
+            45,
+            75,
+            45
+          ],
+          "spot": "Lung Deo Pine"
+        }
+      }
+    },
     "leaf": {
       "$description": "Xanh lá chè",
       "$value": {

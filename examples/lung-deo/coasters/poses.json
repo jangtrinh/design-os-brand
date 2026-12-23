@@ -1,0 +1,178 @@
+{
+ "poses": [
+  {
+   "name": "Ghép ba tấm, xoay tấm thứ tư",
+   "turn": 0,
+   "tilt": 62,
+   "packs": [
+    {
+     "surface": "coasters",
+     "id": "stop",
+     "root": "stop",
+     "at": [
+      -90.0,
+      90.0,
+      0.0
+     ],
+     "across": [
+      1.0,
+      0.0,
+      0
+     ],
+     "down": [
+      0.0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "surface": "coasters",
+     "id": "bend",
+     "root": "bend",
+     "at": [
+      -90.0,
+      0.0,
+      0.0
+     ],
+     "across": [
+      1.0,
+      0.0,
+      0
+     ],
+     "down": [
+      0.0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "surface": "coasters",
+     "id": "fork",
+     "root": "fork",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "across": [
+      1.0,
+      0.0,
+      0
+     ],
+     "down": [
+      0.0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "surface": "coasters",
+     "id": "hairpin",
+     "root": "hairpin",
+     "at": [
+      6.5873,
+      86.8064,
+      0.0
+     ],
+     "across": [
+      0.913545,
+      0.406737,
+      0
+     ],
+     "down": [
+      0.406737,
+      -0.913545,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Xếp thành hàng",
+   "turn": 0,
+   "tilt": 62,
+   "packs": [
+    {
+     "surface": "coasters",
+     "id": "bend",
+     "root": "bend",
+     "at": [
+      -180.0,
+      -45.0,
+      0.0
+     ],
+     "across": [
+      0.0,
+      1.0,
+      0
+     ],
+     "down": [
+      1.0,
+      -0.0,
+      0
+     ]
+    },
+    {
+     "surface": "coasters",
+     "id": "fork",
+     "root": "fork",
+     "at": [
+      -90.0,
+      45.0,
+      0.0
+     ],
+     "across": [
+      1.0,
+      0.0,
+      0
+     ],
+     "down": [
+      0.0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "surface": "coasters",
+     "id": "stop",
+     "root": "stop",
+     "at": [
+      0.0,
+      45.0,
+      0.0
+     ],
+     "across": [
+      1.0,
+      0.0,
+      0
+     ],
+     "down": [
+      0.0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "surface": "coasters",
+     "id": "hairpin",
+     "root": "hairpin",
+     "at": [
+      180.0,
+      45.0,
+      0.0
+     ],
+     "across": [
+      -0.0,
+      -1.0,
+      0
+     ],
+     "down": [
+      -1.0,
+      0.0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,22 @@ from design_os_brand import record as rec
 NAME = "TRÀ:Mây – Ngàn"
 
 
+def share(items, part):
+    """Every n-th test, so that a few machines can run the suite side by side. '2/4' is the second of four."""
+    which, of = (int(v) for v in part.split("/"))
+    if not 1 <= which <= of:
+        raise pytest.UsageError(f"--part {part}: write it as 1/4, 2/4, 3/4 or 4/4")
+    return items[which - 1::of]
+
+
+def pytest_addoption(parser):
+    parser.addoption("--part", default="1/1", help="run one share of the tests, such as 2/4")
+
+
+def pytest_collection_modifyitems(config, items):
+    items[:] = share(items, config.getoption("--part"))
+
+
 def complete(folder):
     """A record with every section, and one small file behind each path."""
     data = rec.new_record(NAME, ["vi", "en"], "Packaged tea", "Loose tea in paper boxes", ["Jang"])

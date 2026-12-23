@@ -1,0 +1,74 @@
+{
+ "poses": [
+  {
+   "name": "Mặt trước",
+   "turn": 0,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "sachet-bag",
+     "root": "front",
+     "at": [
+      0,
+      0,
+      108.0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "back": 180
+     }
+    }
+   ],
+   "glued": [
+    [
+     "sachet-bag:back",
+     "sachet-bag:front"
+    ]
+   ]
+  },
+  {
+   "name": "Mặt sau",
+   "turn": 180,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "sachet-bag",
+     "root": "front",
+     "at": [
+      0,
+      0,
+      108.0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "back": 180
+     }
+    }
+   ],
+   "glued": [
+    [
+     "sachet-bag:back",
+     "sachet-bag:front"
+    ]
+   ]
+  }
+ ]
+}

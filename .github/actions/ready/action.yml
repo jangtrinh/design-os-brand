@@ -1,0 +1,31 @@
+name: Ready
+description: Everything a check needs on a fresh machine
+inputs:
+  python:
+    description: Python version
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Folding boxes come from design-os-origami
+      uses: actions/checkout@v4
+      with:
+        repository: jangtrinh/design-os-origami
+        ref: d023d84cb8dddc2a427db1bdb5e2c933b865e27f
+        path: origami
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python }}
+    - name: Two renderers and a FOGRA39 profile
+      shell: bash
+      run: |
+        echo "DESIGN_OS_ORIGAMI=$GITHUB_WORKSPACE/origami" >> "$GITHUB_ENV"
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends librsvg2-bin poppler-utils colord-data
+        test -f /usr/share/color/icc/colord/FOGRA39L_coated.icc
+    - name: Install, and stop when no press profile is found, because most checks would be skipped
+      shell: bash
+      working-directory: brand
+      run: |
+        python -m pip install -e '.[dev]'
+        PYTHONPATH=tests python -c "from shipped import coated; print(coated()); raise SystemExit(coated() is None)"

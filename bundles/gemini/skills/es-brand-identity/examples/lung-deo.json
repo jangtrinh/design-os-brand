@@ -21,9 +21,18 @@
    },
    "vetoes": ["Màu đỏ, cam, vàng kim trên nền đồi xanh", "Lá trà ôm giọt nước", "Chữ thư pháp", "Nền kem và chữ có chân mảnh"]
   },
-  "mark": {"kind": "combination", "master": "mark/master.svg", "clear_space": {"share_of_height": 0.25}, "min_width_px": 112},
+  "mark": {
+   "kind": "combination",
+   "master": "mark/master.svg",
+   "clear_space": {"share_of_height": 0.25},
+   "min_width_px": 112,
+   "forms": [
+    {"id": "one-ink", "file": "mark/one-ink.svg", "use": "Một mực xanh thông, cho logo in hẹp hơn 57 mm: hai mực xanh lệch nhau sẽ lấp khe hở của nét"}
+   ]
+  },
   "colours": [
    {"role": "pine", "name": "Xanh thông", "srgb": [0.1373, 0.3176, 0.2588], "cmyk": [90, 45, 75, 45]},
+   {"role": "pine-ink", "name": "Xanh mực pha", "srgb": [0.1373, 0.3176, 0.2627], "spot": "Lung Deo Pine", "cmyk": [90, 45, 75, 45]},
    {"role": "leaf", "name": "Xanh lá chè", "srgb": [0.3294, 0.6431, 0.298], "cmyk": [72, 10, 90, 0]},
    {"role": "bud", "name": "Xanh búp non", "srgb": [0.7137, 0.8118, 0.2941], "cmyk": [38, 0, 85, 0]},
    {"role": "black", "name": "Đen một mực", "srgb": [0.1686, 0.1647, 0.1608], "cmyk": [0, 0, 0, 100]},
@@ -45,7 +54,11 @@
    {"id": "halfway-box", "object": "Hộp Nửa đường cho 50 g trà, hai nửa mở ra thành con đèo", "material": "coated-board", "process": "offset", "mark_width_mm": 46, "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 675.33, "height": 206.96}, "svg": "halfway/dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng", "units": {"count": 2, "each": 25}}, "layout": "halfway/layout.json", "artwork": "halfway/artwork.svg", "poses": "halfway/poses.json"},
    {"id": "levels-box", "object": "Hộp mười lăm tầng cho 45 g trà: nắp và thân", "material": "coated-board", "process": "offset", "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "mark_width_mm": 62, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 501.6, "height": 316.36}, "svg": "levels/dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 45, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng", "units": {"count": 15, "each": 3}}, "layout": "levels/layout.json", "artwork": "levels/artwork.svg", "poses": "levels/poses.json"},
    {"id": "levels-strip", "object": "Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng, bìa 230 g/m²", "material": "coated-board", "process": "offset", "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "mark_width_mm": 62, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 795.9, "height": 182.7}, "svg": "levels/strip-dieline.svg"}, "layout": "levels/strip-layout.json", "artwork": "levels/strip-artwork.svg"},
-   {"id": "levels-strip-back", "object": "Mặt sau của dải mười lăm bậc, in cùng tờ bìa", "material": "coated-board", "process": "offset", "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "mark_width_mm": 62, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 795.9, "height": 182.7}, "svg": "levels/strip-back-dieline.svg"}, "layout": "levels/strip-back-layout.json", "artwork": "levels/strip-back-artwork.svg"}
+   {"id": "levels-strip-back", "object": "Mặt sau của dải mười lăm bậc, in cùng tờ bìa", "material": "coated-board", "process": "offset", "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "mark_width_mm": 62, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 795.9, "height": 182.7}, "svg": "levels/strip-back-dieline.svg"}, "layout": "levels/strip-back-layout.json", "artwork": "levels/strip-back-artwork.svg"},
+   {"id": "sachet-bag", "object": "Túi ngoài của gói trà Thả dây 3 g, giấy ghép màng, gấp cạnh trái; giới hạn in tạm theo bìa tráng", "material": "coated-board", "process": "offset", "mark_width_mm": 58, "press": {"condition": "Tạm theo bìa tráng, offset 4 màu; chưa xác nhận cho giấy ghép màng", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 164.0, "height": 108.0}, "svg": "sachet/bag-dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 3, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"}, "layout": "sachet/bag-layout.json", "artwork": "sachet/bag-artwork.svg", "poses": "sachet/bag-poses.json"},
+   {"id": "sachet-tag", "object": "Thẻ treo miệng ly của gói trà Thả dây, dây trà quấn qua năm khe", "material": "coated-board", "process": "offset", "mark_width_mm": 25, "press": {"condition": "ISO coated, offset 4 màu và 1 mực pha", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 60.46, "height": 57.0}, "svg": "sachet/tag-dieline.svg"}, "layout": "sachet/tag-layout.json", "artwork": "sachet/tag-artwork.svg", "poses": "sachet/tag-poses.json", "mark_form": "one-ink"},
+   {"id": "coasters", "object": "Bốn tấm lót ly Nối đường, 90 × 90 mm, tờ in tráng bồi lên bìa dày 1,5 mm; nửa trái là mặt trước, nửa phải là mặt sau", "material": "coated-board", "process": "offset", "mark_width_mm": 58, "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 390.0, "height": 190.0}, "svg": "coasters/dieline.svg"}, "layout": "coasters/layout.json", "artwork": "coasters/artwork.svg", "poses": "coasters/poses.json"},
+   {"id": "refill-bag", "object": "Túi trà Đi tiếp 50 g, giấy ghép màng, đáy phẳng, tờ phẳng chưa gấp; giới hạn in tạm theo bìa tráng", "material": "coated-board", "process": "offset", "mark_width_mm": 38, "press": {"condition": "Tạm theo bìa tráng, offset 4 màu và 1 mực pha; chưa xác nhận cho giấy ghép màng", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 236.0, "height": 217.0}, "svg": "refill/dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"}, "layout": "refill/layout.json", "artwork": "refill/artwork.svg", "poses": "refill/poses.json", "mark_form": "one-ink"}
   ],
   "rules": [
    {"id": "road-keeps-winding", "statement": "Con đường trong logo và trên hộp luôn uốn khúc và hẹp dần khi lên cao", "basis": "proposed", "owner": "Jang"},
@@ -217,6 +230,84 @@
    ],
    "items": [
     {"panel": "step-2", "x": 14, "y": 13.5, "kind": "mark", "width": 62, "recolour": {"leaf": "paper", "pine": "paper"}}
+   ]
+  },
+  "sachet/bag-layout.json": {
+   "floods": [
+    {"panels": ["front", "back"], "colour": "paper"}
+   ],
+   "scenes": [
+    {"panels": ["front", "back"], "file": "sachet/bag-picture.svg", "x": -92.0, "y": -10.0, "width": 184.0}
+   ],
+   "items": [
+    {"panel": "front", "kind": "mark", "x": 8.5, "y": 12.0, "width": 58},
+    {"panel": "front", "kind": "text", "x": 8.5, "y": 52.4, "size_mm": 12.8, "font": "display", "colour": "pine", "lines": ["Trà xanh"], "label": "product-name"},
+    {"panel": "front", "kind": "text", "x": 8.5, "y": 67.2, "size_mm": 12.0, "font": "display", "colour": "pine", "lines": ["3 g"], "label": "net-quantity"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 14.5, "size_mm": 5.0, "font": "display", "colour": "pine", "lines": ["Thả một khúc dây,", "gói trà chìm xuống."], "leading": 1.2},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 30.5, "size_mm": 6.4, "font": "display", "colour": "pine", "lines": ["3 g"]},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 34.6, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["cho 150 ml", "nước"], "leading": 1.35},
+    {"panel": "back", "kind": "text", "x": 29.0, "y": 30.5, "size_mm": 6.4, "font": "display", "colour": "pine", "lines": ["80 °C"]},
+    {"panel": "back", "kind": "text", "x": 29.0, "y": 34.6, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["nước sôi", "để nguội bớt"], "leading": 1.35},
+    {"panel": "back", "kind": "text", "x": 53.0, "y": 30.5, "size_mm": 6.4, "font": "display", "colour": "pine", "lines": ["2 phút"]},
+    {"panel": "back", "kind": "text", "x": 53.0, "y": 34.6, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["rồi kéo", "gói trà lên"], "leading": 1.35},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 44.2, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Thành phần: 100% búp trà xanh"], "leading": 1.4, "label": "ingredients"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 48.56, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Bảo quản: nơi khô mát, mở ra thì pha ngay"], "leading": 1.4, "label": "storage"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 52.92, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Cảnh báo: không dùng khi trà ẩm, mốc hoặc có mùi lạ"], "leading": 1.4, "label": "warnings"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 57.28, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Ngày sản xuất, số lô: xem ô trắng bên dưới"], "leading": 1.4, "label": "made-on"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 61.64, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Hạn sử dụng: 18 tháng kể từ ngày sản xuất"], "leading": 1.4, "label": "best-before"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 66.0, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.4, "label": "origin"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 70.36, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Cơ sở trà Lưng Đèo (tên giả định)", "1 đường Ví Dụ, phường Mẫu, Việt Nam"], "leading": 1.4, "label": "responsible"},
+    {"panel": "back", "kind": "text", "x": 8.0, "y": 78.08, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Mẫu thử của design-os-brand, không phải hàng bán"], "leading": 1.4},
+    {"panel": "back", "kind": "drawing", "x": 8.0, "y": 93.16, "width": 44.0, "file": "box/date-field.svg"}
+   ]
+  },
+  "sachet/tag-layout.json": {"floods": [{"panels": ["card"], "colour": "paper"}], "scenes": [{"panels": ["card"], "file": "sachet/tag-picture.svg", "x": -10.0, "y": -10.0, "width": 80.46}], "items": [{"panel": "card", "kind": "mark", "x": 18.5, "y": 3.2, "width": 25}]},
+  "coasters/layout.json": {
+   "floods": [
+    {"panels": ["bend", "hairpin", "fork", "stop", "bend-back", "hairpin-back", "fork-back", "stop-back"], "colour": "paper"}
+   ],
+   "scenes": [
+    {"panels": ["bend", "hairpin", "fork", "stop", "bend-back", "hairpin-back", "fork-back", "stop-back"], "file": "coasters/picture.svg", "x": -10.0, "y": -10.0, "width": 410.0}
+   ],
+   "items": [
+    {"panel": "stop", "kind": "text", "x": 45.0, "y": 47.6, "size_mm": 7.6, "font": "display", "colour": "paper", "lines": ["lưng đèo"], "align": "middle"},
+    {"panel": "bend-back", "kind": "mark", "x": 16.0, "y": 27, "width": 58},
+    {"panel": "bend-back", "kind": "text", "x": 45.0, "y": 62, "size_mm": 3.4, "font": "label", "colour": "pine", "lines": ["Xoay tấm lót,", "ghép cạnh nào cũng liền."], "align": "middle", "leading": 1.4},
+    {"panel": "hairpin-back", "kind": "mark", "x": 16.0, "y": 27, "width": 58},
+    {"panel": "hairpin-back", "kind": "text", "x": 45.0, "y": 62, "size_mm": 3.4, "font": "label", "colour": "pine", "lines": ["Xoay tấm lót,", "ghép cạnh nào cũng liền."], "align": "middle", "leading": 1.4},
+    {"panel": "fork-back", "kind": "mark", "x": 16.0, "y": 27, "width": 58},
+    {"panel": "fork-back", "kind": "text", "x": 45.0, "y": 62, "size_mm": 3.4, "font": "label", "colour": "pine", "lines": ["Xoay tấm lót,", "ghép cạnh nào cũng liền."], "align": "middle", "leading": 1.4},
+    {"panel": "stop-back", "kind": "mark", "x": 16.0, "y": 27, "width": 58},
+    {"panel": "stop-back", "kind": "text", "x": 45.0, "y": 62, "size_mm": 3.4, "font": "label", "colour": "pine", "lines": ["Xoay tấm lót,", "ghép cạnh nào cũng liền."], "align": "middle", "leading": 1.4}
+   ]
+  },
+  "refill/layout.json": {
+   "floods": [
+    {"panels": ["left-b-foot", "left-a-foot", "front-foot", "right-a-foot", "right-b-foot", "back-foot", "left-b-0", "left-a-0", "front-0", "right-a-0", "right-b-0", "back-0", "left-b-80", "left-a-80", "front-80", "right-a-80", "right-b-80", "back-80", "left-b-96", "left-a-96", "front-96", "right-a-96", "right-b-96", "back-96", "left-b-112", "left-a-112", "front-112", "right-a-112", "right-b-112", "back-112", "left-b-128", "left-a-128", "front-128", "right-a-128", "right-b-128", "back-128", "left-b-144", "left-a-144", "front-144", "right-a-144", "right-b-144", "back-144", "left-b-160", "left-a-160", "front-160", "right-a-160", "right-b-160", "back-160", "left-b-top", "left-a-top", "front-top", "right-a-top", "right-b-top", "back-top"], "colour": "paper"}
+   ],
+   "scenes": [
+    {"panels": ["left-b-foot", "left-a-foot", "front-foot", "right-a-foot", "right-b-foot", "back-foot", "left-b-0", "left-a-0", "front-0", "right-a-0", "right-b-0", "back-0", "left-b-80", "left-a-80", "front-80", "right-a-80", "right-b-80", "back-80", "left-b-96", "left-a-96", "front-96", "right-a-96", "right-b-96", "back-96", "left-b-112", "left-a-112", "front-112", "right-a-112", "right-b-112", "back-112", "left-b-128", "left-a-128", "front-128", "right-a-128", "right-b-128", "back-128", "left-b-144", "left-a-144", "front-144", "right-a-144", "right-b-144", "back-144", "left-b-160", "left-a-160", "front-160", "right-a-160", "right-b-160", "back-160", "left-b-top", "left-a-top", "front-top", "right-a-top", "right-b-top", "back-top"], "file": "refill/picture.svg", "x": -22.0, "y": -198.0, "width": 256.0}
+   ],
+   "items": [
+    {"panel": "front-0", "kind": "mark", "x": 6, "y": 22.4, "width": 38},
+    {"panel": "front-0", "kind": "text", "x": 6, "y": 48.6, "size_mm": 10.8, "font": "display", "colour": "pine", "lines": ["Trà xanh"], "label": "product-name"},
+    {"panel": "front-0", "kind": "text", "x": 6, "y": 61.4, "size_mm": 10.2, "font": "display", "colour": "pine", "lines": ["50 g"], "label": "net-quantity"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 9.4, "size_mm": 4.4, "font": "display", "colour": "pine", "lines": ["Cuộn miệng túi xuống,", "gập hai đầu giữ lại."], "leading": 1.2},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 24.4, "size_mm": 6.0, "font": "display", "colour": "pine", "lines": ["3 g"]},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 28.4, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["cho 150 ml", "nước"], "leading": 1.35},
+    {"panel": "back-0", "kind": "text", "x": 26, "y": 24.4, "size_mm": 6.0, "font": "display", "colour": "pine", "lines": ["80 °C"]},
+    {"panel": "back-0", "kind": "text", "x": 26, "y": 28.4, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["nước sôi", "để nguội bớt"], "leading": 1.35},
+    {"panel": "back-0", "kind": "text", "x": 48, "y": 24.4, "size_mm": 6.0, "font": "display", "colour": "pine", "lines": ["2 phút"]},
+    {"panel": "back-0", "kind": "text", "x": 48, "y": 28.4, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["ủ, rồi", "rót cạn"], "leading": 1.35},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 38.4, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Thành phần: 100% búp trà xanh"], "leading": 1.35, "label": "ingredients"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 42.54, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Bảo quản: nơi khô mát, cuộn kín sau khi mở"], "leading": 1.35, "label": "storage"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 46.68, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Cảnh báo: không dùng khi trà ẩm, mốc hoặc có mùi lạ"], "leading": 1.35, "label": "warnings"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 50.82, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Ngày sản xuất, số lô: xem ở đáy túi"], "leading": 1.35, "label": "made-on"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 54.96, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Hạn sử dụng: 18 tháng kể từ ngày sản xuất"], "leading": 1.35, "label": "best-before"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 59.1, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.35, "label": "origin"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 63.24, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Cơ sở trà Lưng Đèo (tên giả định)", "1 đường Ví Dụ, phường Mẫu, Việt Nam"], "leading": 1.35, "label": "responsible"},
+    {"panel": "back-0", "kind": "text", "x": 6, "y": 70.62, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Mẫu thử của design-os-brand, không phải hàng bán"], "leading": 1.35},
+    {"panel": "back-foot", "kind": "drawing", "x": 15, "y": 8.8, "width": 44, "file": "box/date-field.svg"}
    ]
   }
  }

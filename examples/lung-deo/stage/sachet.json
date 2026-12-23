@@ -1,0 +1,10 @@
+{
+ "size": [2400, 1600],
+ "table": "#e6ebdf",
+ "reach": 620,
+ "camera": {"look": [28, 0, 62], "turn": 26, "tilt": 14, "away": 800, "lens": 85, "sharp": 16},
+ "items": [
+  {"label": "sachet-bag", "maker": "stage/sachet.py", "at": [-128, 10, 0], "turn": 8, "lean": 10},
+  {"label": "sachet-tag", "maker": "stage/sachet.py", "at": [88, 0, 0], "turn": 20}
+ ]
+}

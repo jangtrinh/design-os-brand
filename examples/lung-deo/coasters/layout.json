@@ -1,0 +1,138 @@
+{
+ "floods": [
+  {
+   "panels": [
+    "bend",
+    "hairpin",
+    "fork",
+    "stop",
+    "bend-back",
+    "hairpin-back",
+    "fork-back",
+    "stop-back"
+   ],
+   "colour": "paper"
+  }
+ ],
+ "scenes": [
+  {
+   "panels": [
+    "bend",
+    "hairpin",
+    "fork",
+    "stop",
+    "bend-back",
+    "hairpin-back",
+    "fork-back",
+    "stop-back"
+   ],
+   "file": "coasters/picture.svg",
+   "x": -10.0,
+   "y": -10.0,
+   "width": 410.0
+  }
+ ],
+ "items": [
+  {
+   "panel": "stop",
+   "kind": "text",
+   "x": 45.0,
+   "y": 47.6,
+   "size_mm": 7.6,
+   "font": "display",
+   "colour": "paper",
+   "lines": [
+    "lưng đèo"
+   ],
+   "align": "middle"
+  },
+  {
+   "panel": "bend-back",
+   "kind": "mark",
+   "x": 16.0,
+   "y": 27,
+   "width": 58
+  },
+  {
+   "panel": "bend-back",
+   "kind": "text",
+   "x": 45.0,
+   "y": 62,
+   "size_mm": 3.4,
+   "font": "label",
+   "colour": "pine",
+   "lines": [
+    "Xoay tấm lót,",
+    "ghép cạnh nào cũng liền."
+   ],
+   "align": "middle",
+   "leading": 1.4
+  },
+  {
+   "panel": "hairpin-back",
+   "kind": "mark",
+   "x": 16.0,
+   "y": 27,
+   "width": 58
+  },
+  {
+   "panel": "hairpin-back",
+   "kind": "text",
+   "x": 45.0,
+   "y": 62,
+   "size_mm": 3.4,
+   "font": "label",
+   "colour": "pine",
+   "lines": [
+    "Xoay tấm lót,",
+    "ghép cạnh nào cũng liền."
+   ],
+   "align": "middle",
+   "leading": 1.4
+  },
+  {
+   "panel": "fork-back",
+   "kind": "mark",
+   "x": 16.0,
+   "y": 27,
+   "width": 58
+  },
+  {
+   "panel": "fork-back",
+   "kind": "text",
+   "x": 45.0,
+   "y": 62,
+   "size_mm": 3.4,
+   "font": "label",
+   "colour": "pine",
+   "lines": [
+    "Xoay tấm lót,",
+    "ghép cạnh nào cũng liền."
+   ],
+   "align": "middle",
+   "leading": 1.4
+  },
+  {
+   "panel": "stop-back",
+   "kind": "mark",
+   "x": 16.0,
+   "y": 27,
+   "width": 58
+  },
+  {
+   "panel": "stop-back",
+   "kind": "text",
+   "x": 45.0,
+   "y": 62,
+   "size_mm": 3.4,
+   "font": "label",
+   "colour": "pine",
+   "lines": [
+    "Xoay tấm lót,",
+    "ghép cạnh nào cũng liền."
+   ],
+   "align": "middle",
+   "leading": 1.4
+  }
+ ]
+}

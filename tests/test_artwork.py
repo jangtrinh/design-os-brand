@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from shapely.geometry import box as square
 
 from boxes import BODY, MASTER, WASH, box, fixed_limits, kinds, lay, redraw  # noqa: F401
 from design_os_brand import artwork, compose, record as rec
@@ -175,3 +176,26 @@ def test_bleed_one_third_too_short(box):
     art = artwork.load(box, rec.load(box)["surfaces"][0])
     replace_background(box, art.background.intersection(art.box.blank.buffer(2, join_style="mitre")))
     assert "bleed" in kinds(artwork.check(box))
+
+
+def sheet(folder, bleed):
+    """A bag laid flat: folds in both directions make nine panels, and the middle one lies far from every cut."""
+    lines = lambda group, rows: f'<g id="{group}">' + "".join(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}"/>' for a, b, c, d in rows) + "</g>"
+    page = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 40 40">'
+    names = "".join(f'<circle id="{down}-{along}" cx="{5 + 10 * x}" cy="{5 + 10 * y}"/>'
+                    for y, down in enumerate(["top", "mid", "low"]) for x, along in enumerate(["left", "front", "right"]))
+    (folder / "box/bag.svg").write_text(
+        page + lines("CUT", [(0, 0, 30, 0), (30, 0, 30, 30), (30, 30, 0, 30), (0, 30, 0, 0)])
+        + lines("CREASE", [(10, 0, 10, 30), (20, 0, 20, 30), (0, 10, 30, 10), (0, 20, 30, 20)]) + f'<g id="NAMES">{names}</g></svg>', encoding="utf-8")
+    ink = compose.path_of(square(0, 0, 30, 30).buffer(bleed, join_style="mitre"))
+    (folder / "box/bag-art.svg").write_text(f'{page}<g id="background"><path d="{ink}" fill="#1a3326"/></g></svg>', encoding="utf-8")
+    return artwork.load(folder, {**rec.load(folder)["surfaces"][0], "artwork": "box/bag-art.svg", "dieline": {
+        "generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 30, "height": 30}, "svg": "box/bag.svg"}})
+
+
+def test_a_panel_with_folds_on_every_side_needs_no_bleed_of_its_own(box):
+    def short(bleed):
+        bag = sheet(box, bleed)
+        return {found["panel"] for found in artwork._bleed(bag, (bag.background, bag.background), 3)}
+    assert short(3.1) == set()
+    assert len(short(1)) == 8 and "mid-front" not in short(1)

@@ -16,6 +16,12 @@
 - `validate` and `look` for the hand-over.
 - The skill `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build, and a local MCP server.
 - A picture studio in `studio/`: it folds a pack from its own dieline, prints the real artwork on it and renders it in daylight with Blender.
+- The front page shows a studio picture of each pack, and drops it as soon as the pack changes.
+- The tea example is a range of seven: four boxes, a single tea bag with its card, coasters whose road joins at every edge, and a refill bag. Small
+  marks are printed in one ready-mixed green ink, because two greens that shift against each other close the gaps of the drawing.
+- The tea example has a screen set drawn by the same code as its packs: avatar, cover, and three posts that join into one road.
+- The bleed check no longer stops on a panel that has a fold on every side.
+- The tests can be split: `pytest --part 2/4` runs the second of four shares.
 
 Known gaps:
 

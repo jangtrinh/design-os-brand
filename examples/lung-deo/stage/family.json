@@ -1,0 +1,18 @@
+{
+ "size": [2400, 1500],
+ "table": "#e6ebdf",
+ "reach": 1000,
+ "camera": {"look": [23, 68, 78], "turn": 22, "tilt": 20, "away": 1950, "lens": 85, "sharp": 26},
+ "items": [
+  {"pack": "levels/poses.json", "pose": "nhấc nửa chừng", "at": [-154, 100, 0], "filling": "bud"},
+  {"pack": "climb/poses.json", "pose": "Lưng đèo", "at": [41, 178, 0]},
+  {"label": "refill-bag", "maker": "stage/refill.py", "at": [166, 207, 0], "turns": 5, "grams": 30},
+  {"pack": "halfway/poses.json", "pose": "Mở hết", "at": [-196, -58, 0]},
+  {"label": "sachet-bag", "maker": "stage/sachet.py", "at": [7, -8, 0], "turn": 6, "lean": 10},
+  {"label": "coasters", "maker": "stage/coasters.py", "show": "stop", "at": [322.5, 141.3, 0]},
+  {"label": "coasters", "maker": "stage/coasters.py", "show": "fork", "at": [322.5, 51.15, 0]},
+  {"label": "coasters", "maker": "stage/coasters.py", "show": "bend", "at": [232.35, 51.15, 0]},
+  {"label": "coasters", "maker": "stage/coasters.py", "show": "hairpin", "at": [164, -76, 0], "turn": 24},
+  {"label": "sachet-tag", "maker": "stage/sachet.py", "at": [322.5, 141.3, 1.55], "turn": 14}
+ ]
+}

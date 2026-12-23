@@ -1,0 +1,44 @@
+{
+ "size": [
+  2400,
+  1600
+ ],
+ "table": "#e6ebdf",
+ "reach": 620,
+ "camera": {
+  "look": [
+   52,
+   20,
+   70
+  ],
+  "turn": 26,
+  "tilt": 14,
+  "away": 940,
+  "lens": 85,
+  "sharp": 16
+ },
+ "items": [
+  {
+   "label": "refill-bag",
+   "maker": "stage/refill.py",
+   "at": [
+    -46,
+    20,
+    0
+   ],
+   "turns": 1,
+   "grams": 50
+  },
+  {
+   "label": "refill-bag",
+   "maker": "stage/refill.py",
+   "at": [
+    90,
+    0,
+    0
+   ],
+   "turns": 5,
+   "grams": 30
+  }
+ ]
+}

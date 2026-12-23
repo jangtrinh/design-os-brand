@@ -114,6 +114,8 @@ link_types:
     target_id: "circular-21-2014-tt-bkhcn"
   - link_type: "about"
     target_id: "decree-15-2018-nd-cp"
+  - link_type: "cites"
+    target_id: "vn-qn-several-units"
 ---
 
 # What a food label in Vietnam must show
@@ -182,6 +184,8 @@ Derived: the net quantity has its own heights, by amount.
 <!-- ease:claim id=vn-qn-height-over-1kg -->
 - Net quantity height for goods sold by length, area or count: at least 2 mm.
 <!-- ease:claim id=vn-qn-height-length-count -->
+- A pack that holds several units must state the quantity of each unit and the total quantity of all units.
+<!-- ease:claim id=vn-qn-several-units -->
 - The nominal quantity must be easy to see and read under normal retail display.
 <!-- ease:claim id=vn-qn-position-visible -->
 - Under the metrology circular, a liquid prepackaged good states its quantity in volume units.

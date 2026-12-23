@@ -44,6 +44,7 @@ Derived: the net quantity has its own heights, by amount.
 - Net quantity height, over 200 to 1000 g or mL: at least 4 mm. [vn-qn-height-200-1000]
 - Net quantity height, over 1 kg or L: at least 6 mm. [vn-qn-height-over-1kg]
 - Net quantity height for goods sold by length, area or count: at least 2 mm. [vn-qn-height-length-count]
+- A pack that holds several units must state the quantity of each unit and the total quantity of all units. [vn-qn-several-units]
 - The nominal quantity must be easy to see and read under normal retail display. [vn-qn-position-visible]
 - Under the metrology circular, a liquid prepackaged good states its quantity in volume units. [vn-liquid-quantity-by-volume]
 - Decree 37 Annex II lets a liquid be declared by actual volume or by net mass, while Circular 21 says volume. [vn-liquid-quantity-decree-allows-mass]

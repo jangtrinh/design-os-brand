@@ -1,0 +1,762 @@
+{
+ "poses": [
+  {
+   "name": "Chưa mở",
+   "turn": 0,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "refill-bag",
+     "root": "front-0",
+     "at": [
+      0,
+      0,
+      80
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "left-a-0": 180,
+      "right-a-0": 180,
+      "left-a-foot": 180,
+      "right-a-foot": 180,
+      "left-b-0": 180,
+      "right-b-0": 180,
+      "left-b-foot": 180,
+      "right-b-foot": 180,
+      "glue-0": 180,
+      "back-0": 180,
+      "glue-foot": 180,
+      "back-foot": 180
+     },
+     "hide": [
+      "glue-foot",
+      "left-b-foot",
+      "left-a-foot",
+      "front-foot",
+      "right-a-foot",
+      "right-b-foot",
+      "back-foot",
+      "glue-0",
+      "left-b-0",
+      "left-a-0",
+      "right-a-0",
+      "right-b-0",
+      "back-0",
+      "glue-80",
+      "left-b-80",
+      "left-a-80",
+      "right-a-80",
+      "right-b-80",
+      "back-80",
+      "glue-96",
+      "left-b-96",
+      "left-a-96",
+      "right-a-96",
+      "right-b-96",
+      "back-96",
+      "glue-112",
+      "left-b-112",
+      "left-a-112",
+      "right-a-112",
+      "right-b-112",
+      "back-112",
+      "glue-128",
+      "left-b-128",
+      "left-a-128",
+      "right-a-128",
+      "right-b-128",
+      "back-128",
+      "glue-144",
+      "left-b-144",
+      "left-a-144",
+      "right-a-144",
+      "right-b-144",
+      "back-144",
+      "glue-160",
+      "left-b-160",
+      "left-a-160",
+      "right-a-160",
+      "right-b-160",
+      "back-160",
+      "glue-top",
+      "left-b-top",
+      "left-a-top",
+      "right-a-top",
+      "right-b-top",
+      "back-top"
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "points": [
+      [
+       -11.0,
+       -1,
+       164.0
+      ],
+      [
+       85.0,
+       -1,
+       164.0
+      ],
+      [
+       85.0,
+       -1,
+       172.0
+      ],
+      [
+       -11.0,
+       -1,
+       172.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    }
+   ]
+  },
+  {
+   "name": "Cuộn một vòng",
+   "turn": 0,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "refill-bag",
+     "root": "front-0",
+     "at": [
+      0,
+      0,
+      80
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "left-a-0": 180,
+      "right-a-0": 180,
+      "left-a-foot": 180,
+      "right-a-foot": 180,
+      "left-b-0": 180,
+      "right-b-0": 180,
+      "left-b-foot": 180,
+      "right-b-foot": 180,
+      "glue-0": 180,
+      "back-0": 180,
+      "glue-foot": 180,
+      "back-foot": 180,
+      "front-160": 180,
+      "left-a-160": 180,
+      "right-a-160": 180,
+      "left-b-160": 180,
+      "right-b-160": 180,
+      "glue-160": 180,
+      "back-160": 180
+     },
+     "hide": [
+      "glue-foot",
+      "left-b-foot",
+      "left-a-foot",
+      "front-foot",
+      "right-a-foot",
+      "right-b-foot",
+      "back-foot",
+      "glue-0",
+      "left-b-0",
+      "left-a-0",
+      "right-a-0",
+      "right-b-0",
+      "back-0",
+      "glue-80",
+      "left-b-80",
+      "left-a-80",
+      "right-a-80",
+      "right-b-80",
+      "back-80",
+      "glue-96",
+      "left-b-96",
+      "left-a-96",
+      "right-a-96",
+      "right-b-96",
+      "back-96",
+      "glue-112",
+      "left-b-112",
+      "left-a-112",
+      "right-a-112",
+      "right-b-112",
+      "back-112",
+      "glue-128",
+      "left-b-128",
+      "left-a-128",
+      "right-a-128",
+      "right-b-128",
+      "back-128",
+      "glue-144",
+      "left-b-144",
+      "left-a-144",
+      "front-144",
+      "right-a-144",
+      "right-b-144",
+      "back-144",
+      "glue-160",
+      "left-b-160",
+      "left-a-160",
+      "front-160",
+      "right-a-160",
+      "right-b-160",
+      "glue-top",
+      "left-b-top",
+      "left-a-top",
+      "front-top",
+      "right-a-top",
+      "right-b-top",
+      "back-top"
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "points": [
+      [
+       0,
+       -1,
+       148.0
+      ],
+      [
+       11.0,
+       -1,
+       148.0
+      ],
+      [
+       11.0,
+       -1,
+       156.0
+      ],
+      [
+       0,
+       -1,
+       156.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    },
+    {
+     "points": [
+      [
+       63.0,
+       -1,
+       148.0
+      ],
+      [
+       74,
+       -1,
+       148.0
+      ],
+      [
+       74,
+       -1,
+       156.0
+      ],
+      [
+       63.0,
+       -1,
+       156.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    }
+   ]
+  },
+  {
+   "name": "Cuộn ba vòng",
+   "turn": 0,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "refill-bag",
+     "root": "front-0",
+     "at": [
+      0,
+      0,
+      80
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "left-a-0": 180,
+      "right-a-0": 180,
+      "left-a-foot": 180,
+      "right-a-foot": 180,
+      "left-b-0": 180,
+      "right-b-0": 180,
+      "left-b-foot": 180,
+      "right-b-foot": 180,
+      "glue-0": 180,
+      "back-0": 180,
+      "glue-foot": 180,
+      "back-foot": 180,
+      "front-128": 180,
+      "left-a-128": 180,
+      "right-a-128": 180,
+      "front-144": 180,
+      "left-b-128": 180,
+      "left-a-144": 180,
+      "right-b-128": 180,
+      "right-a-144": 180,
+      "front-160": 180,
+      "glue-128": 180,
+      "left-b-144": 180,
+      "left-a-160": 180,
+      "back-128": 180,
+      "right-b-144": 180,
+      "right-a-160": 180,
+      "glue-144": 180,
+      "left-b-160": 180,
+      "back-144": 180,
+      "right-b-160": 180,
+      "glue-160": 180,
+      "back-160": 180
+     },
+     "hide": [
+      "glue-foot",
+      "left-b-foot",
+      "left-a-foot",
+      "front-foot",
+      "right-a-foot",
+      "right-b-foot",
+      "back-foot",
+      "glue-0",
+      "left-b-0",
+      "left-a-0",
+      "right-a-0",
+      "right-b-0",
+      "back-0",
+      "glue-80",
+      "left-b-80",
+      "left-a-80",
+      "right-a-80",
+      "right-b-80",
+      "back-80",
+      "glue-96",
+      "left-b-96",
+      "left-a-96",
+      "right-a-96",
+      "right-b-96",
+      "back-96",
+      "glue-112",
+      "left-b-112",
+      "left-a-112",
+      "front-112",
+      "right-a-112",
+      "right-b-112",
+      "back-112",
+      "glue-128",
+      "left-b-128",
+      "left-a-128",
+      "front-128",
+      "right-a-128",
+      "right-b-128",
+      "glue-144",
+      "left-b-144",
+      "left-a-144",
+      "front-144",
+      "right-a-144",
+      "right-b-144",
+      "back-144",
+      "glue-160",
+      "left-b-160",
+      "left-a-160",
+      "front-160",
+      "right-a-160",
+      "right-b-160",
+      "back-160",
+      "glue-top",
+      "left-b-top",
+      "left-a-top",
+      "front-top",
+      "right-a-top",
+      "right-b-top",
+      "back-top"
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "points": [
+      [
+       0,
+       -1,
+       116.0
+      ],
+      [
+       11.0,
+       -1,
+       116.0
+      ],
+      [
+       11.0,
+       -1,
+       124.0
+      ],
+      [
+       0,
+       -1,
+       124.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    },
+    {
+     "points": [
+      [
+       63.0,
+       -1,
+       116.0
+      ],
+      [
+       74,
+       -1,
+       116.0
+      ],
+      [
+       74,
+       -1,
+       124.0
+      ],
+      [
+       63.0,
+       -1,
+       124.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    }
+   ]
+  },
+  {
+   "name": "Cuộn năm vòng",
+   "turn": 0,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "refill-bag",
+     "root": "front-0",
+     "at": [
+      0,
+      0,
+      80
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "left-a-0": 180,
+      "right-a-0": 180,
+      "left-a-foot": 180,
+      "right-a-foot": 180,
+      "left-b-0": 180,
+      "right-b-0": 180,
+      "front-96": 180,
+      "left-b-foot": 180,
+      "right-b-foot": 180,
+      "glue-0": 180,
+      "left-a-96": 180,
+      "back-0": 180,
+      "right-a-96": 180,
+      "front-112": 180,
+      "glue-foot": 180,
+      "back-foot": 180,
+      "left-b-96": 180,
+      "left-a-112": 180,
+      "right-b-96": 180,
+      "right-a-112": 180,
+      "front-128": 180,
+      "glue-96": 180,
+      "left-b-112": 180,
+      "left-a-128": 180,
+      "back-96": 180,
+      "right-b-112": 180,
+      "right-a-128": 180,
+      "front-144": 180,
+      "glue-112": 180,
+      "left-b-128": 180,
+      "left-a-144": 180,
+      "back-112": 180,
+      "right-b-128": 180,
+      "right-a-144": 180,
+      "front-160": 180,
+      "glue-128": 180,
+      "left-b-144": 180,
+      "left-a-160": 180,
+      "back-128": 180,
+      "right-b-144": 180,
+      "right-a-160": 180,
+      "glue-144": 180,
+      "left-b-160": 180,
+      "back-144": 180,
+      "right-b-160": 180,
+      "glue-160": 180,
+      "back-160": 180
+     },
+     "hide": [
+      "glue-foot",
+      "left-b-foot",
+      "left-a-foot",
+      "front-foot",
+      "right-a-foot",
+      "right-b-foot",
+      "back-foot",
+      "glue-0",
+      "left-b-0",
+      "left-a-0",
+      "right-a-0",
+      "right-b-0",
+      "back-0",
+      "glue-80",
+      "left-b-80",
+      "left-a-80",
+      "front-80",
+      "right-a-80",
+      "right-b-80",
+      "back-80",
+      "glue-96",
+      "left-b-96",
+      "left-a-96",
+      "front-96",
+      "right-a-96",
+      "right-b-96",
+      "glue-112",
+      "left-b-112",
+      "left-a-112",
+      "front-112",
+      "right-a-112",
+      "right-b-112",
+      "back-112",
+      "glue-128",
+      "left-b-128",
+      "left-a-128",
+      "front-128",
+      "right-a-128",
+      "right-b-128",
+      "back-128",
+      "glue-144",
+      "left-b-144",
+      "left-a-144",
+      "front-144",
+      "right-a-144",
+      "right-b-144",
+      "back-144",
+      "glue-160",
+      "left-b-160",
+      "left-a-160",
+      "front-160",
+      "right-a-160",
+      "right-b-160",
+      "back-160",
+      "glue-top",
+      "left-b-top",
+      "left-a-top",
+      "front-top",
+      "right-a-top",
+      "right-b-top",
+      "back-top"
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "points": [
+      [
+       0,
+       -1,
+       84.0
+      ],
+      [
+       11.0,
+       -1,
+       84.0
+      ],
+      [
+       11.0,
+       -1,
+       92.0
+      ],
+      [
+       0,
+       -1,
+       92.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    },
+    {
+     "points": [
+      [
+       63.0,
+       -1,
+       84.0
+      ],
+      [
+       74,
+       -1,
+       84.0
+      ],
+      [
+       74,
+       -1,
+       92.0
+      ],
+      [
+       63.0,
+       -1,
+       92.0
+      ]
+     ],
+     "fill": "#235142",
+     "edge": "#173a2c",
+     "layer": 5
+    }
+   ]
+  },
+  {
+   "name": "Mặt sau, chưa mở",
+   "turn": 180,
+   "tilt": 0,
+   "packs": [
+    {
+     "surface": "refill-bag",
+     "root": "front-0",
+     "at": [
+      0,
+      0,
+      80
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      0,
+      -1
+     ],
+     "folds": {
+      "left-a-0": 180,
+      "right-a-0": 180,
+      "left-a-foot": 180,
+      "right-a-foot": 180,
+      "left-b-0": 180,
+      "right-b-0": 180,
+      "left-b-foot": 180,
+      "right-b-foot": 180,
+      "glue-0": 180,
+      "back-0": 180,
+      "glue-foot": 180,
+      "back-foot": 180
+     },
+     "hide": [
+      "glue-foot",
+      "left-b-foot",
+      "left-a-foot",
+      "front-foot",
+      "right-a-foot",
+      "right-b-foot",
+      "back-foot",
+      "glue-0",
+      "left-b-0",
+      "left-a-0",
+      "front-0",
+      "right-a-0",
+      "right-b-0",
+      "glue-80",
+      "left-b-80",
+      "left-a-80",
+      "front-80",
+      "right-a-80",
+      "right-b-80",
+      "glue-96",
+      "left-b-96",
+      "left-a-96",
+      "front-96",
+      "right-a-96",
+      "right-b-96",
+      "glue-112",
+      "left-b-112",
+      "left-a-112",
+      "front-112",
+      "right-a-112",
+      "right-b-112",
+      "glue-128",
+      "left-b-128",
+      "left-a-128",
+      "front-128",
+      "right-a-128",
+      "right-b-128",
+      "glue-144",
+      "left-b-144",
+      "left-a-144",
+      "front-144",
+      "right-a-144",
+      "right-b-144",
+      "glue-160",
+      "left-b-160",
+      "left-a-160",
+      "front-160",
+      "right-a-160",
+      "right-b-160",
+      "glue-top",
+      "left-b-top",
+      "left-a-top",
+      "front-top",
+      "right-a-top",
+      "right-b-top"
+     ]
+    }
+   ],
+   "shapes": []
+  }
+ ]
+}

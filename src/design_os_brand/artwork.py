@@ -161,7 +161,7 @@ def _step_out(line, panel, at):
 
 
 def _lines(edge):
-    return [part for part in getattr(edge, "geoms", [edge]) if part.geom_type in ("LineString", "LinearRing")]
+    return [part for part in getattr(edge, "geoms", [edge]) if part.geom_type in ("LineString", "LinearRing") and not part.is_empty]
 
 
 def _bleed(art, printed, bleed):
