@@ -87,6 +87,7 @@
           "role": { "$ref": "#/$defs/id" },
           "name": { "$ref": "#/$defs/text" },
           "srgb": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+          "cmyk": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 100 } },
           "spot": { "$ref": "#/$defs/text" }
         }
       }
@@ -121,16 +122,6 @@
         }
       }
     },
-    "print": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["condition"],
-      "properties": {
-        "condition": { "$ref": "#/$defs/text" },
-        "profile_name": { "$ref": "#/$defs/text" },
-        "profile_sha256": { "$ref": "#/$defs/sha256" }
-      }
-    },
     "surfaces": {
       "type": "array",
       "minItems": 1,
@@ -143,6 +134,16 @@
           "object": { "$ref": "#/$defs/text" },
           "material": { "enum": ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label", "screen"] },
           "mark_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "press": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["condition", "profile_name", "profile_sha256"],
+            "properties": {
+              "condition": { "$ref": "#/$defs/text" },
+              "profile_name": { "$ref": "#/$defs/text" },
+              "profile_sha256": { "$ref": "#/$defs/sha256" }
+            }
+          },
           "printer_limits": {
             "type": "array",
             "items": {

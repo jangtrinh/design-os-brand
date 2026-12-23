@@ -52,6 +52,18 @@ def test_changed_value_in_the_record_reopens_its_gate(brand, edit):
     assert states(brand)["mark"] == "approved" and states(brand)["system"] == "changed"
 
 
+def test_later_stages_fill_a_surface_without_reopening_the_mark(brand, edit):
+    approve_all(brand, "mark")
+    press = {"condition": "Offset", "profile_name": "P", "profile_sha256": "0" * 64}
+    edit(brand, lambda d: d["surfaces"][0].update(press=press, artwork="box/dieline.svg"))
+    assert states(brand)["mark"] == "approved"
+    gates.approve(brand, "system", "Jang", "ok")
+    edit(brand, lambda d: d["surfaces"][0]["press"].update(condition="Digital"))
+    assert states(brand)["system"] == "changed"
+    edit(brand, lambda d: d["surfaces"][0].update(mark_width_mm=12))
+    assert states(brand)["mark"] == "changed"
+
+
 def test_missing_file_reopens(brand):
     approve_all(brand)
     (brand / "box/artwork.svg").unlink()

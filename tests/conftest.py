@@ -26,7 +26,6 @@ def complete(folder):
     data["pairs"] = [{"front": "ink", "back": "paper", "use": "text"}]
     data["type"] = [{"role": "body", "family": "Test", "file": "fonts/body.ttf", "licence": "OFL-1.1",
                      "languages": ["vi", "en"]}]
-    data["print"] = {"condition": "Coated offset"}
     data["surfaces"] = [{"id": "tea-box", "object": "Box for 50 g", "material": "coated-board", "mark_width_mm": 30,
                          "dieline": {"generator": "design-os-origami", "style": "tuck-box",
                                      "size_mm": {"width": 70, "depth": 40, "height": 110}, "svg": "box/dieline.svg"},

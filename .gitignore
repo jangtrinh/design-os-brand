@@ -9,3 +9,4 @@ projects/
 
 # Captured pages belong to their publishers. The repo keeps short quotes, addresses and hashes only.
 knowledge/*/_evidence/*/sources/
+*.lock

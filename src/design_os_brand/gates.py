@@ -8,31 +8,34 @@ GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
 CHECKS = {"foundation": [], "taste": [], "mark": ["mark"], "system": ["colour", "type"],
           "packaging": ["artwork"], "release": ["tokens"]}
 SECTIONS = {"foundation": ["identity", "foundation"], "taste": ["taste"], "mark": ["mark", "surfaces"],
-            "system": ["colours", "pairs", "type", "print"], "packaging": ["surfaces"], "release": ["rules"]}
-CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "print"],
+            "system": ["colours", "pairs", "type", "surfaces"], "packaging": ["surfaces"], "release": ["rules"]}
+CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "surfaces"],
                   "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours"],
                   "tokens": ["identity", "colours", "type"]}
+# A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
+AT_MARK = ("id", "object", "material", "mark_width_mm", "printer_limits")
+AT_SYSTEM = ("id", "material", "press", "printer_limits")
+SURFACE_FIELDS = {"mark": AT_MARK, "system": AT_SYSTEM, "colour": AT_SYSTEM}
 
 
 class GateError(Exception):
     """An approval cannot be given or trusted. The message says what to do."""
 
 
-def view(data, sections, basics_only=False):
-    """The part of the record a gate or a check depends on."""
-    part = {name: data.get(name) for name in sections}
-    if basics_only and part.get("surfaces"):
-        later = ("dieline", "artwork")
-        part["surfaces"] = [{k: v for k, v in s.items() if k not in later} for s in part["surfaces"]]
+def view(data, sections, name):
+    """The part of the record that a gate or a check called `name` depends on."""
+    part = {section: data.get(section) for section in sections}
+    if name in SURFACE_FIELDS and part.get("surfaces"):
+        part["surfaces"] = [{k: s[k] for k in SURFACE_FIELDS[name] if k in s} for s in part["surfaces"]]
     return part
 
 
 def _gate_view(data, gate):
-    return view(data, SECTIONS[gate], basics_only=gate == "mark")
+    return view(data, SECTIONS[gate], gate)
 
 
 def _check_view(data, name):
-    return view(data, CHECK_SECTIONS[name], basics_only=name == "mark")
+    return view(data, CHECK_SECTIONS[name], name)
 
 
 def files_of(data, gate):
