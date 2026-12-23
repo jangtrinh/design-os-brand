@@ -695,7 +695,7 @@ def hills_from_above(s):
     text = (HERE / "source/hills_from_above.py").read_text(encoding="utf-8")
     for old, new in (("D, W = 48.22, 78.22", f"D, W = {deep}, {wide}"), ("FULL = 252.9", f"FULL = {2 * (deep + wide)}"),
                      ("ND, NW = 161, 261", f"ND, NW = {round(deep / .3)}, {round(wide / .3)}"), ("NB = 150 ", "NB = 200 "),
-                     ("TOP + 44", "TOP + 58"), ("FULL, 130)", "FULL, 145)"), ("over=3)", f"over={BLEED})"),
+                     ("TOP + 44", "TOP + 58"), ("PAGE = 130", "PAGE = 145"), ("over=3)", f"over={BLEED})"),
                      ("return Polygon([(a, TOP), (a - 3, c), (a - 3, 10), (b + 3, 10), (b + 3, c), (b, TOP)])",
                       f"return box(a - {BLEED}, 10, b + {BLEED}, TOP)")):
         if text.count(old) != 1:
@@ -712,7 +712,10 @@ def top_hills(s):
     m = hills_from_above(s)
     d, w, top, back, full, ridge = m.D, m.W, m.TOP, m.BACK, m.FULL, m.ridge
     r, e = d + w, 2 * d + w                                              # the corners front/right and right/back
-    bare = Polygon([(d + 9, back + 9), (d + w - 11, back + 9), (d + w - 11, top - 4), (d + 9, top - 4)]).buffer(3)
+    near, tall = MARK * MARK_SHAPE * MARK_FREE, MARK * MARK_SHAPE     # the free space around the name on the lid, and the line under it: rows stop where it begins
+    x, y = d + LID_MARK[0], back - s.over + LID_MARK[1]
+    bare = frame(x - near, y - near, x + MARK + near, y + tall + near + 5.5).buffer(.6, join_style="mitre")
+    m.BARE = bare
     m.HILLS = [(bare, 7, PINE, LEAF, 3),
                (ridge((d - 14, top + 66), (d + 8, top + 52), (d + 30, top + 36), (d + 52, top + 18), (d + 66, top + 6)), 10, LEAF, BUD, 5),
                (ridge((d + 48, top + 70), (r - 14, top + 50), (r + 4, top + 34), (r + 20, top + 18), (r + 34, top + 6)), 10, BUD, LEAF, 5),
@@ -723,8 +726,8 @@ def top_hills(s):
     m.foot = lambda x: top + s.print_to - 1.2 + 1.2 * np.sin(2 * pi * 3 * np.asarray(x) / full + .6)
     # the road comes out of the white, climbs the front, passes the name on the lid and goes over the far edge
     line = m.curve([(d + 20, top + 60), (d + 23, top + 50), (d + 33, top + 43), (d + 44, top + 37), (d + 41, top + 29), (d + 33, top + 23),
-                    (d + 37, top + 15.5), (d + 51, top + 11.5), (d + 64, top + 5), (r - 7, top - 4), (r - 5.5, top - 16), (r - 9, top - 27),
-                    (r - 11.5, back + 9), (r - 8.5, back + 1), (r - 10, back - 8), (r - 17, back - 18), (r - 27, back - 25), (r - 27, back - 36),
+                    (d + 37, top + 15.5), (d + 51, top + 11.5), (d + 64, top + 5), (r - 6, top - 4), (r - 4.8, top - 16), (r - 7, top - 27),
+                    (r - 8.6, back + 9), (r - 7, back + 1), (r - 10, back - 8), (r - 17, back - 18), (r - 27, back - 25), (r - 27, back - 36),
                     (r - 20, back - 46), (r - 20, back - 58)], 24)
 
     def road():
@@ -780,6 +783,9 @@ def text(panel, x, y, size, font, ink, lines, **more):
 
 FRONT = 13                           # left edge of mark and words
 MARK = 58
+MARK_SHAPE = 65.444 / 178.38         # height to width of mark/master.svg
+MARK_FREE = json.loads((HERE / "brand.json").read_text(encoding="utf-8"))["mark"]["clear_space"]["share_of_height"]
+LID_MARK = (5.6, 10)                 # the name on the lid, from its upper left corner on the sheet
 
 
 def words(s):
@@ -790,8 +796,8 @@ def words(s):
              text("front", FRONT - .2, 44, 11.6, "display", "pine", ["Trà xanh"], label="product-name"),
              text("front", FRONT, 52.4, 4.4, "text", "black", ["một tôm hai lá"]),
              text("front", right + .5, 52.4, 7.4, "display", "pine", ["50 g"], align="end", label="net-quantity"),
-             {"panel": "lid", "kind": "mark", "x": 5, "y": 11.2, "width": MARK, "recolour": white},
-             text("lid", 5 + MARK / 2, 38.6, 3, "label", "paper", ["Lái nút theo đường để mở"], align="middle"),
+             {"panel": "lid", "kind": "mark", "x": LID_MARK[0], "y": LID_MARK[1], "width": MARK, "recolour": white},
+             text("lid", LID_MARK[0] + MARK / 2, LID_MARK[1] + MARK * MARK_SHAPE * (1 + MARK_FREE) + 3.1, 3, "label", "paper", ["Lái nút theo đường để mở"], align="middle"),
              {"panel": "cap-1", "kind": "drawing", "x": (s.cap - 10.6) / 2, "y": (s.cap - 10.6) / 2, "width": 10.6, "file": f"{OUT}/wheel.svg", "turn": 180}]
     y = 18
     for number, line in (("3 g", "cho 150 ml nước"), ("80 °C", "nước sôi để nguội bớt"), ("2 phút", "ủ, rồi rót cạn")):
@@ -830,7 +836,8 @@ def record(spec, sheet):
                "press": first["press"], "dieline": {"generator": "design-os-brand", "style": "drawn",
                                                     "size_mm": {"width": sheet.size[0], "height": sheet.size[1]}, "svg": f"{OUT}/dieline.svg"},
                "label": first["label"], "layout": f"{OUT}/layout.json", "artwork": f"{OUT}/artwork.svg", "poses": f"{OUT}/poses.json"}
-    data["surfaces"] = [x for x in data["surfaces"] if not x["id"].startswith(OUT)] + [surface]
+    known = [x["id"] for x in data["surfaces"]]
+    data["surfaces"] = [surface if x["id"] == ID else x for x in data["surfaces"]] + ([] if ID in known else [surface])
     found = rec.problems(data)
     if found:
         raise SystemExit("; ".join(found))

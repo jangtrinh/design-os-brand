@@ -16,9 +16,19 @@ numbers that came closest to their limit.
 
 ![Chấm Phá: flat artwork on its dieline, the folded pack and the measured numbers](examples/cham-pha/proof/jar-label.svg)
 
-**Lưng Đèo** (tuck-box, 78 x 48 x 120 mm, offset on coated-board). [Record](examples/lung-deo/brand.json)
+**Lưng Đèo** (tuck-box, 78 x 48 x 120 mm, offset on coated-board; drawn, 295.5 x 475.7 mm, offset on coated-board; drawn, 675.33 x 206.96 mm, offset on coated-board; drawn, 501.6 x 316.36 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board). [Record](examples/lung-deo/brand.json)
 
 ![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/tea-box.svg)
+
+![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/climb-box.svg)
+
+![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/halfway-box.svg)
+
+![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/levels-box.svg)
+
+![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/levels-strip.svg)
+
+![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/levels-strip-back.svg)
 
 <!-- examples:end -->
 
@@ -30,7 +40,7 @@ numbers that came closest to their limit.
 | Check the mark | `mark` | Every thin part and narrow gap in millimetres, for the material, the process and the number of inks |
 | Check colour | `colour` | Ink mix, colour shift (CIEDE2000), total ink and contrast, through a named press profile |
 | Check type | `type` | Every letter of each language, read from the font file |
-| Make the pack | `box`, `compose`, `artwork` | A real dieline, artwork built from a layout, a form of your own folded on its own lines, and checks for bleed, folds, glue, small text and the food label |
+| Make the pack | `box`, `compose`, `artwork` | A real dieline, artwork built from a layout, a form of your own folded on its own lines, and checks for bleed, folds, glue, small text, the free space around the mark and the food label |
 | Show the owner | `proof`, `approve` | One sheet to judge, and an approval tied to the exact files |
 | Send to print | `print` | A PDF in exact inks, with cut and fold lines on their own spot inks |
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |

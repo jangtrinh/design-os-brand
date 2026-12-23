@@ -39,6 +39,8 @@ def test_complete_record_passes(brand):
     (lambda d: d["mark"].update(master="../secret.svg"), "/mark/master"),
     (lambda d: d["mark"].update(min_width_px=True), "/mark/min_width_px"),
     (lambda d: d["rules"][0].update(basis="maybe"), "/rules/0/basis"),
+    (lambda d: d["surfaces"][0].update(label={"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "shown",
+                                              "units": {"count": 2.5, "each": 20}}), "/surfaces/0/label/units/count"),
 ])
 def test_broken_record_names_the_field(brand, edit, change, field):
     edit(brand, change)
@@ -79,6 +81,7 @@ def test_repeated_key_is_refused(tmp_path):
 def test_schema_uses_only_keywords_the_checker_knows():
     assert unsupported_keywords(rec.schema()) == []
     assert unsupported_keywords({"type": "object", "oneOf": []}) == ["oneOf"]
+    assert unsupported_keywords({"items": {"type": "null"}}) == ["type null"]
     with pytest.raises(SchemaError):
         rec.check_against({"oneOf": []}, {})
 

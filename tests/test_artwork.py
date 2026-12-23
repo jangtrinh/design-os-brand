@@ -61,6 +61,35 @@ def test_mark_smaller_than_the_size_it_was_checked_at(box):
     assert kinds(result) == ["mark-size"]
 
 
+def crowd(box, y):
+    """The mark is 15 mm high and asks for half of that around it, 7.5 mm."""
+    word = {"panel": "front", "kind": "text", "x": 40, "y": y, "size_mm": 4, "font": "body", "colour": "ink", "align": "middle", "lines": ["Ngàn"]}
+    return lay(box, items=[{"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30}, word])
+
+
+def test_words_too_close_to_the_mark(box):
+    assert crowd(box, 48)["ok"]
+    finding, = crowd(box, 43)["findings"]
+    assert (finding["kind"], finding["near"]) == ("clear-space", "another element") and finding["limit_mm"] == 7.5 > finding["measured_mm"] > 0
+
+
+@pytest.mark.parametrize(("band", "gap"), [("M80 99H150V101H80Z", None), ("M80 86H150V88H80Z", 3), ("M80 74H150V75H80Z", 0)])
+def test_a_line_of_the_pattern_too_close_to_the_mark(box, band, gap):
+    lay(box)
+    top = artwork.load(box, rec.load(box)["surfaces"][0]).box.panels["front"].bounds[1]
+    drop = top + 35 + 3 - 86                                          # the second band starts 3 mm under the mark
+    redraw(box, "</g>", f'<path d="{band}" transform="translate(0 {drop})" fill="#ddeeff"/></g>'.replace("#ddeeff", "#fffad7"))
+    found = [f for f in artwork.check(box)["findings"] if f["kind"] == "clear-space"]
+    assert [f["measured_mm"] for f in found] == ([] if gap is None else [pytest.approx(gap, abs=0.1)])
+
+
+def test_a_plate_behind_the_mark_only_is_part_of_it(box):
+    lay(box)
+    left, top = artwork.load(box, rec.load(box)["surfaces"][0]).box.panels["front"].bounds[:2]
+    redraw(box, "</g>", f'<rect x="{left + 30}" y="{top + 25}" width="5" height="5" fill="#fffad7"/></g>')
+    assert artwork.check(box)["ok"]
+
+
 def test_no_mark_at_all(box):
     assert kinds(lay(box, items=[])) == ["no-mark"]
 

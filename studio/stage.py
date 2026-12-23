@@ -147,6 +147,21 @@ def pack(name, folded, art, look):
     return thing
 
 
+def plain(name, shapes, colour=None):
+    """The flat shapes of a position: what lies in the pack and is not printed here, such as tea bags. One colour, or each its own."""
+    for shade in [colour] if colour else sorted({s["fill"] for s in shapes}):
+        mesh, bm = bpy.data.meshes.new(name), bmesh.new()
+        for shape in shapes:
+            if colour or shape["fill"] == shade:
+                bm.faces.new([bm.verts.new(Vector(p) * MM) for p in shape["points"]])
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.01 * MM)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.materials.append(material(f"{name} {shade}", colour=shade, rough=0.42, coat=0.15, grain=0.35, grain_mm=2.4))
+        bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
+
+
 def table(colour, rough=0.75):
     """A floor that turns up into the wall behind, with no line between them."""
     depth, height, bend, wide = 30, 30, 6, 60
@@ -212,6 +227,8 @@ def main(ready, picture, samples=192):
         look = {"rough": 0.5, "coat": 0.12, "grain": 0.1, **item.get("look", {})}
         for part, folded in enumerate(item.get("folded", ())):
             pack(f"item {number} {part}", folded, plan["art"][folded["surface"]], look)
+        if item.get("shapes"):
+            plain(f"item {number} inside", item["shapes"], plan["colours"].get(item.get("filling"), item.get("filling")))
         if "maker" in item:
             spec = importlib.util.spec_from_file_location("maker", Path(plan["brand"]) / item["maker"])
             maker = importlib.util.module_from_spec(spec)

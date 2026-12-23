@@ -20,9 +20,9 @@ def brand(tmp_path):
 
     def use(data):
         data["mark"]["forms"] = [{"id": "seal", "file": "mark/seal.svg", "use": "small packs"}]
-        data["surfaces"][0].update(mark_form="seal", mark_width_mm=20)
+        data["surfaces"][0].update(mark_form="seal", mark_width_mm=16)
     change(folder, rec.FILE, use)
-    change(folder, surface_of(folder)["layout"], lambda d: [i.pop("recolour", None) or i.update(width=20) for i in d["items"] if i["kind"] == "mark"])
+    change(folder, surface_of(folder)["layout"], lambda d: [i.pop("recolour", None) or i.update(width=16) for i in d["items"] if i["kind"] == "mark"])
     compose.write(folder, surface_of(folder)["id"])
     return folder
 

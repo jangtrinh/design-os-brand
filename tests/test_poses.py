@@ -163,7 +163,8 @@ def test_a_glued_flap_lies_inside_the_wall(sleeve):
 def test_positions_stand_side_by_side_at_one_scale(sleeve):
     (sleeve.folder / "box/poses.json").write_text(json.dumps({"poses": [SHUT, {**SHUT, "name": "turned", "turn": 212}]}), encoding="utf-8")
     text = poses.sheet(sleeve.folder, "box/poses.json")
-    assert text.count("<defs>") == 2 and "p1-art-sleeve" in text and "p2-art-sleeve" in text and "scale(" not in text
+    assert text.count("<defs>") == 2 and "p1-clip-sleeve-front" in text and "p2-clip-sleeve-" in text and "scale(" not in text
+    assert text.count('id="art-sleeve"') == 1                    # the page holds the artwork once
 
 
 def test_an_empty_file_is_refused(sleeve):
@@ -181,7 +182,8 @@ def test_the_artwork_check_and_the_proof_use_the_positions(tmp_path):
     rec.save(brand, data)
     assert rec.problems(data) == []
     assert "glue-misses" in {f["kind"] for f in artwork.check(brand)["findings"]}
-    assert "p1-art-sleeve" in proof.build(stage.folder, "sleeve")
+    text = proof.build(stage.folder, "sleeve")
+    assert "p1-clip-sleeve-front" in text and text.count('id="art"') == 1 and 'id="art-sleeve"' not in text
 
 
 def test_a_broken_positions_file_is_a_message_and_not_a_crash(tmp_path, capsys):

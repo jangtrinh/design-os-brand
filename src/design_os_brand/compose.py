@@ -3,7 +3,7 @@ import json
 from xml.sax.saxutils import quoteattr
 
 from shapely.affinity import affine_transform, rotate
-from shapely.geometry import box as frame
+from shapely.geometry import MultiPolygon, box as frame
 from shapely.ops import unary_union
 
 from design_os_brand import dieline, limits, record as rec, svg, typeface
@@ -18,6 +18,7 @@ FIELDS = {
 
 PARTS = {"floods", "scenes", "items"}
 SCENE = ({"panels", "file", "x", "y", "width"}, {"recolour", "wraps"})
+CRUMB_MM2 = 0.05
 
 
 class LayoutError(Exception):
@@ -50,6 +51,11 @@ def path_of(area):
     parts = [area] if area.geom_type == "Polygon" else [g for g in getattr(area, "geoms", []) if g.geom_type == "Polygon"]
     return "".join("M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in ring.coords[:-1]) + "Z"
                    for part in parts if not part.is_empty for ring in (part.exterior, *part.interiors))
+
+
+def _without_crumbs(area):
+    """Cutting a picture at the edge of a panel can leave specks that no press holds."""
+    return MultiPolygon([part for part in getattr(area, "geoms", [area]) if part.geom_type == "Polygon" and part.area > CRUMB_MM2])
 
 
 class _Page:
@@ -115,7 +121,7 @@ class _Page:
     def clipped(shape, move, clip, swap, note):
         area = affine_transform(shape.area, [move[0], 0, 0, move[0], move[1], move[2]])
         whole = clip.buffer(1e-6).covers(area)
-        path = _commands(shape.contours, move) if whole else path_of(area.intersection(clip))
+        path = _commands(shape.contours, move) if whole else path_of(_without_crumbs(area.intersection(clip)))
         rule = ' fill-rule="evenodd"' if whole and shape.even_odd else ""
         return f'<path d="{path}" fill="{swap.get(shape.fill, shape.fill)}"{rule}{note}/>' if path else ""
 

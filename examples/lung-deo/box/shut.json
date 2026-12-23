@@ -1,0 +1,2 @@
+{"poses":[{"name":"shut","through":[["tea-box:glue","tea-box:lid-tuck"],["tea-box:glue","tea-box:base-tuck"],["tea-box:back","tea-box:lid-tuck"],["tea-box:glue","tea-box:top-left"],["tea-box:glue","tea-box:bottom-left"]],"packs":[{"surface":"tea-box","root":"front","at":[0,0,120],"across":[1,0,0],"down":[0,0,-1],
+"folds":{"left":90,"right":90,"back":90,"glue":92,"lid":90,"lid-tuck":94,"top-left":90.5,"top-right":90.5,"bottom-left":90.5,"bottom-right":90.5,"base":90,"base-tuck":94}}]}]}

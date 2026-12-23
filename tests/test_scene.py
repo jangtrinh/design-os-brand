@@ -1,4 +1,7 @@
+from types import SimpleNamespace
+
 import pytest
+from shapely.geometry import MultiPolygon, box as frame
 from shapely.ops import unary_union
 
 from boxes import BODY, box, fixed_limits, kinds, lay  # noqa: F401
@@ -66,3 +69,9 @@ def test_the_mark_in_one_colour_is_still_the_mark(box):
     dark = [{"panels": BODY, "colour": "ink"}]
     mark = {"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30, "recolour": {"ink": "paper", "sun": "paper"}}
     assert "mark-drift" not in kinds(lay(box, floods=dark, items=[mark]))
+
+
+def test_a_picture_cut_at_the_edge_leaves_no_crumb():
+    hill, crumb = frame(0, 0, 10, 12), frame(20, 9.9, 20.2, 12)
+    shape = SimpleNamespace(area=MultiPolygon([hill, crumb]), fill="#000000", even_odd=False)
+    assert compose._Page.clipped(shape, (1, 0, 0), frame(0, 0, 30, 10), {}, "").count("M") == 1

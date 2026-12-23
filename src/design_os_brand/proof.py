@@ -55,7 +55,7 @@ def build(folder, surface_id):
     language = "vi" if data["identity"]["languages"][0] == "vi" else "en"
     words = WORDS[language]
     sheet = _Sheet(rec.inside(folder, data["type"][-1]["file"]), language)
-    results = {"mark": mark.audit(folder), "colour": colour.proof(folder), "artwork": artwork.check(folder)}
+    results = {"mark": mark.audit(folder), "colour": colour.proof(folder), "artwork": artwork.check(folder, surface_id)}
     shared = [f for f in results["colour"]["findings"] if "surface" not in f] + typeface.check(folder)["findings"]
     rows = {name: next(r for r in result["surfaces"] if r["surface"] == surface_id) for name, result in results.items()}
     found = [f for f in results["artwork"]["findings"] if f["surface"] == surface_id]
@@ -125,7 +125,7 @@ def _folded(sheet, folder, surface, art, start):
     """The pack from the same artwork: a box from two sides, or a label around a jar. Returns where it ends on the sheet."""
     cut, room = surface["dieline"], WIDE - EDGE - start
     if "poses" in surface:
-        drawing, wide, high = poses.row(folder, surface["poses"])
+        drawing, wide, high = poses.row(folder, surface["poses"], drawn={surface["id"]: "art"})
         k = min(room / wide, 132 / high, 2)
         sheet.add(f'<g transform="translate({start + (room - wide * k) / 2:.3f} 42) scale({k:.5f})">{drawing}</g>')
         return 42 + high * k

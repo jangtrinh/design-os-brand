@@ -12,6 +12,7 @@ GOODS = {"net-quantity": "net quantity", "made-on": "manufacture date", "best-be
 FIELDS = {**CORE, **GOODS, "nutrition": "nutrition values"}
 STEPS = ((50, "50"), (200, "200"), (1000, "1000"), (float("inf"), "more"))
 AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b", re.I)
+SEVERAL = re.compile(r"(\d+)\s*(?:[^\W\d]+\s*){0,2}[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b", re.I)
 DATE = re.compile(r"\d{1,4}\s*[./\- ]\s*\d{1,2}\s*[./\- ]\s*\d{1,4}")
 GOOD_DATE = re.compile(r"(0[1-9]|[12]\d|3[01])\s*[./\- ]\s*(0[1-9]|1[0-2])\s*[./\- ]\s*(\d{4}|\d{2})")
 VAGUE = re.compile(r"\b(khoảng|tối thiểu|xấp xỉ|about|minimum|approx\w*)\b", re.I)
@@ -30,7 +31,7 @@ def check(folder, data, surface, art):
             own.setdefault(line["label"], []).append(line)
     found = [*_present(facts, own, lines), *_sizes(own, lines), *_dates(own)]
     if "net-quantity" in own:
-        found += _quantity(facts, own["net-quantity"], fonts)
+        found += [*_quantity(facts, own["net-quantity"], fonts), *_units(facts, own["net-quantity"])]
     return found
 
 
@@ -92,16 +93,36 @@ def _quantity(facts, lines, fonts):
         return
     step = next(name for top, name in STEPS if facts["net_amount"] <= top)
     least = limits.pick(f"net-quantity-height-{step}")["value"]
-    match, line = right[0]
-    weight = float(line["weight"]) if line["weight"] else None
-    height = min(bounds[3] - bounds[1] for bounds in (
-        typeface.outline(fonts[line["font"]], letter, float(line["size-mm"]), weight=weight).bounds
-        for letter in match.group(0) if letter.isalnum()))
+    height, match, line = max(((_lowest(match.group(0), line, fonts), match, line) for match, line in right), key=lambda row: row[0])
     if height < least - 0.005:
         yield {"kind": "label-quantity-height", "panel": line["panel"], "text": match.group(0), "measured_mm": round(height, 2),
                "limit_mm": least, "advice": "every letter and digit of the net quantity must reach this height"}
 
 
+def _lowest(words, line, fonts):
+    weight = float(line["weight"]) if line["weight"] else None
+    boxes = [typeface.outline(fonts[line["font"]], letter, float(line["size-mm"]), weight=weight).bounds for letter in words if letter.isalnum()]
+    return min(b[3] - b[1] for b in boxes)
+
+
+def _units(facts, lines):
+    """A pack that holds several units states the amount of each and the total: Decree 37/2026, annex on quantity, item 3."""
+    inside = facts.get("units")
+    if not inside:
+        return
+    count, each, unit = inside["count"], inside["each"], facts["net_unit"]
+    if abs(count * each - facts["net_amount"]) > 1e-6:
+        yield {"kind": "label-units-sum", "measured": round(count * each, 3), "limit": facts["net_amount"],
+               "advice": f"{count} x {each:g} {unit} is not the net amount in the record"}
+    if not any(int(m.group(1)) == count and _amount(m.group(2), m.group(3)) == (each, unit) for line in lines for m in SEVERAL.finditer(line["text"])):
+        yield {"kind": "label-units", "text": " ".join(line["text"] for line in lines),
+               "advice": f"write the units too, for example {count} × {each:g} {unit}, in the net quantity"}
+
+
 def _base(match):
-    amount, unit = float(match.group(1).replace(",", ".")), match.group(2).lower()
+    return _amount(*match.groups())
+
+
+def _amount(number, unit):
+    amount, unit = float(number.replace(",", ".")), unit.lower()
     return (amount * 1000, {"kg": "g", "l": "ml"}[unit]) if unit in ("kg", "l") else (amount, unit)

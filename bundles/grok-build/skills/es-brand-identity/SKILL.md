@@ -44,7 +44,7 @@ python3 build.py --spec examples/EXAMPLE.json --output-dir NEW_FOLDER
 
 <!-- examples:start -->
 - [Chấm Phá](examples/cham-pha.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks
-- [Lưng Đèo](examples/lung-deo.json): tuck-box, 78 x 48 x 120 mm, offset on coated-board
+- [Lưng Đèo](examples/lung-deo.json): tuck-box, 78 x 48 x 120 mm, offset on coated-board; drawn, 295.5 x 475.7 mm, offset on coated-board; drawn, 675.33 x 206.96 mm, offset on coated-board; drawn, 501.6 x 316.36 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board; drawn, 795.9 x 182.7 mm, offset on coated-board
 <!-- examples:end -->
 
 The examples take their fonts and drawings from the checkout. For your own spec, name that folder with `--drawings`.

@@ -1,0 +1,409 @@
+{
+ "poses": [
+  {
+   "name": "Đóng",
+   "turn": 27,
+   "tilt": 20,
+   "packs": [
+    {
+     "surface": "halfway-box",
+     "root": "base",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      1,
+      0
+     ],
+     "folds": {
+      "right": 90,
+      "left": 90.0,
+      "top": 90,
+      "low-front": 90,
+      "low-back": 90,
+      "high-front": 90,
+      "high-back": 90,
+      "glue-low-front": 90,
+      "glue-low-back": 90,
+      "glue-high-front": 90,
+      "glue-high-back": 90,
+      "low-lid": 146.97613244420336,
+      "high-lid": 123.02386755579664,
+      "low-lid-front": 90,
+      "low-lid-back": 90,
+      "high-lid-front": 90,
+      "high-lid-back": 90,
+      "tongue": -1,
+      "tongue-tip": 20
+     }
+    }
+   ],
+   "glued": [
+    [
+     "halfway-box:glue-low-front",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-low-back",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-high-front",
+     "halfway-box:top"
+    ],
+    [
+     "halfway-box:glue-high-back",
+     "halfway-box:top"
+    ]
+   ]
+  },
+  {
+   "name": "Mở nửa chừng",
+   "turn": -20,
+   "tilt": 26,
+   "packs": [
+    {
+     "surface": "halfway-box",
+     "root": "base",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      1,
+      0
+     ],
+     "folds": {
+      "right": 90,
+      "left": 45,
+      "top": 90,
+      "low-front": 90,
+      "low-back": 90,
+      "high-front": 90,
+      "high-back": 90,
+      "glue-low-front": 90,
+      "glue-low-back": 90,
+      "glue-high-front": 90,
+      "glue-high-back": 90,
+      "low-lid": 146.97613244420336,
+      "high-lid": 123.02386755579664,
+      "low-lid-front": 90,
+      "low-lid-back": 90,
+      "high-lid-front": 90,
+      "high-lid-back": 90,
+      "tongue": -10,
+      "tongue-tip": 4
+     }
+    }
+   ],
+   "glued": [
+    [
+     "halfway-box:glue-low-front",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-low-back",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-high-front",
+     "halfway-box:top"
+    ],
+    [
+     "halfway-box:glue-high-back",
+     "halfway-box:top"
+    ]
+   ]
+  },
+  {
+   "name": "Mở hết",
+   "turn": -16,
+   "tilt": 44,
+   "packs": [
+    {
+     "surface": "halfway-box",
+     "root": "base",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      1,
+      0
+     ],
+     "folds": {
+      "right": 90,
+      "left": 0,
+      "top": 90,
+      "low-front": 90,
+      "low-back": 90,
+      "high-front": 90,
+      "high-back": 90,
+      "glue-low-front": 90,
+      "glue-low-back": 90,
+      "glue-high-front": 90,
+      "glue-high-back": 90,
+      "low-lid": 146.97613244420336,
+      "high-lid": 123.02386755579664,
+      "low-lid-front": 90,
+      "low-lid-back": 90,
+      "high-lid-front": 90,
+      "high-lid-back": 90,
+      "tongue": -160,
+      "tongue-tip": 4
+     }
+    }
+   ],
+   "glued": [
+    [
+     "halfway-box:glue-low-front",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-low-back",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-high-front",
+     "halfway-box:top"
+    ],
+    [
+     "halfway-box:glue-high-back",
+     "halfway-box:top"
+    ]
+   ]
+  },
+  {
+   "name": "Nhấc một nắp",
+   "turn": -24,
+   "tilt": 34,
+   "packs": [
+    {
+     "surface": "halfway-box",
+     "root": "base",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      1,
+      0
+     ],
+     "folds": {
+      "right": 90,
+      "left": 0,
+      "top": 90,
+      "low-front": 90,
+      "low-back": 90,
+      "high-front": 90,
+      "high-back": 90,
+      "glue-low-front": 90,
+      "glue-low-back": 90,
+      "glue-high-front": 90,
+      "glue-high-back": 90,
+      "low-lid": -55,
+      "high-lid": 123.02386755579664,
+      "low-lid-front": 60,
+      "low-lid-back": 60,
+      "high-lid-front": 90,
+      "high-lid-back": 90,
+      "tongue": -160,
+      "tongue-tip": 4
+     }
+    }
+   ],
+   "shapes": [
+    {
+     "points": [
+      [
+       13,
+       3,
+       3
+      ],
+      [
+       69,
+       3,
+       90
+      ],
+      [
+       69,
+       51.0,
+       90
+      ],
+      [
+       13,
+       51.0,
+       3
+      ]
+     ],
+     "fill": "#c6d6bd",
+     "edge": "#6f8f6a"
+    },
+    {
+     "points": [
+      [
+       69,
+       3,
+       90
+      ],
+      [
+       73.5,
+       3,
+       101
+      ],
+      [
+       73.5,
+       51.0,
+       101
+      ],
+      [
+       69,
+       51.0,
+       90
+      ]
+     ],
+     "fill": "#e2ebdc",
+     "edge": "#6f8f6a"
+    },
+    {
+     "points": [
+      [
+       13,
+       3,
+       3
+      ],
+      [
+       75,
+       3,
+       3
+      ],
+      [
+       75,
+       3,
+       92
+      ],
+      [
+       69,
+       3,
+       90
+      ]
+     ],
+     "fill": "#b2c6a8",
+     "edge": "#6f8f6a"
+    }
+   ],
+   "glued": [
+    [
+     "halfway-box:glue-low-front",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-low-back",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-high-front",
+     "halfway-box:top"
+    ],
+    [
+     "halfway-box:glue-high-back",
+     "halfway-box:top"
+    ]
+   ]
+  },
+  {
+   "name": "Mặt sau",
+   "turn": 208,
+   "tilt": 20,
+   "packs": [
+    {
+     "surface": "halfway-box",
+     "root": "base",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "across": [
+      1,
+      0,
+      0
+     ],
+     "down": [
+      0,
+      1,
+      0
+     ],
+     "folds": {
+      "right": 90,
+      "left": 90.0,
+      "top": 90,
+      "low-front": 90,
+      "low-back": 90,
+      "high-front": 90,
+      "high-back": 90,
+      "glue-low-front": 90,
+      "glue-low-back": 90,
+      "glue-high-front": 90,
+      "glue-high-back": 90,
+      "low-lid": 146.97613244420336,
+      "high-lid": 123.02386755579664,
+      "low-lid-front": 90,
+      "low-lid-back": 90,
+      "high-lid-front": 90,
+      "high-lid-back": 90,
+      "tongue": -1,
+      "tongue-tip": 20
+     }
+    }
+   ],
+   "glued": [
+    [
+     "halfway-box:glue-low-front",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-low-back",
+     "halfway-box:base"
+    ],
+    [
+     "halfway-box:glue-high-front",
+     "halfway-box:top"
+    ],
+    [
+     "halfway-box:glue-high-back",
+     "halfway-box:top"
+    ]
+   ]
+  }
+ ]
+}

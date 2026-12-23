@@ -246,6 +246,124 @@
       "layout": "climb/layout.json",
       "artwork": "climb/artwork.svg",
       "poses": "climb/poses.json"
+    },
+    {
+      "id": "halfway-box",
+      "object": "Hộp Nửa đường cho 50 g trà, hai nửa mở ra thành con đèo",
+      "material": "coated-board",
+      "process": "offset",
+      "mark_width_mm": 46,
+      "press": {
+        "condition": "ISO coated, offset 4 màu",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "dieline": {
+        "generator": "design-os-brand",
+        "style": "drawn",
+        "size_mm": {
+          "width": 675.33,
+          "height": 206.96
+        },
+        "svg": "halfway/dieline.svg"
+      },
+      "label": {
+        "market": "VN",
+        "goods": "food",
+        "net_amount": 50,
+        "net_unit": "g",
+        "nutrition": "exempt",
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng",
+        "units": {
+          "count": 2,
+          "each": 25
+        }
+      },
+      "layout": "halfway/layout.json",
+      "artwork": "halfway/artwork.svg",
+      "poses": "halfway/poses.json"
+    },
+    {
+      "id": "levels-box",
+      "object": "Hộp mười lăm tầng cho 45 g trà: nắp và thân",
+      "material": "coated-board",
+      "process": "offset",
+      "press": {
+        "condition": "ISO coated, offset 4 màu",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "mark_width_mm": 62,
+      "dieline": {
+        "generator": "design-os-brand",
+        "style": "drawn",
+        "size_mm": {
+          "width": 501.6,
+          "height": 316.36
+        },
+        "svg": "levels/dieline.svg"
+      },
+      "label": {
+        "market": "VN",
+        "goods": "food",
+        "net_amount": 45,
+        "net_unit": "g",
+        "nutrition": "exempt",
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng",
+        "units": {
+          "count": 15,
+          "each": 3
+        }
+      },
+      "layout": "levels/layout.json",
+      "artwork": "levels/artwork.svg",
+      "poses": "levels/poses.json"
+    },
+    {
+      "id": "levels-strip",
+      "object": "Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng, bìa 230 g/m²",
+      "material": "coated-board",
+      "process": "offset",
+      "press": {
+        "condition": "ISO coated, offset 4 màu",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "mark_width_mm": 62,
+      "dieline": {
+        "generator": "design-os-brand",
+        "style": "drawn",
+        "size_mm": {
+          "width": 795.9,
+          "height": 182.7
+        },
+        "svg": "levels/strip-dieline.svg"
+      },
+      "layout": "levels/strip-layout.json",
+      "artwork": "levels/strip-artwork.svg"
+    },
+    {
+      "id": "levels-strip-back",
+      "object": "Mặt sau của dải mười lăm bậc, in cùng tờ bìa",
+      "material": "coated-board",
+      "process": "offset",
+      "press": {
+        "condition": "ISO coated, offset 4 màu",
+        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
+      },
+      "mark_width_mm": 62,
+      "dieline": {
+        "generator": "design-os-brand",
+        "style": "drawn",
+        "size_mm": {
+          "width": 795.9,
+          "height": 182.7
+        },
+        "svg": "levels/strip-back-dieline.svg"
+      },
+      "layout": "levels/strip-back-layout.json",
+      "artwork": "levels/strip-back-artwork.svg"
     }
   ],
   "rules": [

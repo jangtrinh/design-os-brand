@@ -100,8 +100,8 @@
   {
    "panel": "lid",
    "kind": "mark",
-   "x": 5,
-   "y": 11.2,
+   "x": 5.6,
+   "y": 10,
    "width": 58,
    "recolour": {
     "leaf": "paper",
@@ -111,8 +111,8 @@
   {
    "panel": "lid",
    "kind": "text",
-   "x": 34.0,
-   "y": 38.6,
+   "x": 34.6,
+   "y": 39.699,
    "size_mm": 3,
    "font": "label",
    "colour": "paper",

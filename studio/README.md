@@ -30,7 +30,8 @@ Sizes are millimetres, angles are degrees.
 
 An item is one of two things:
 
-- `pack`: a positions file, as the surface field `poses` names it, with `pose`, `at`, `turn` and `look` (`rough`, `coat`, `grain`).
+- `pack`: a positions file, as the surface field `poses` names it, with `pose`, `at`, `turn` and `look` (`rough`, `coat`, `grain`). Plain `shapes` of the position, such as the bags
+  inside, are drawn too; `filling` gives them all one colour, when their own colours were shaded for the proof sheet.
 - `label`: a surface id, with `maker`: a Python file of the brand that builds the object. It defines `make(item, plan)` and finds `stage.py` as `studio`
   and the shapes of `objects.py` there: turned glass, a label round a jar, grains, a strip, wood, cord.
 

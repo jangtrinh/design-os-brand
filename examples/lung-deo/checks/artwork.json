@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "dc6130676abaf3ccb5fa184a3d0e9d09c7608aa9bef1839706a19bc625402f3e",
+  "sections_sha256": "edd112dd1fe1217f3f29cd44181afbda8dd26f807a8c7ba96217d98f86ec2a09",
   "files": [
     {
       "path": "mark/master.svg",
@@ -26,7 +26,7 @@
     },
     {
       "path": "box/artwork.svg",
-      "sha256": "a21edcc724b93aff7105d5e2e4f79c30a5fab884ed4be7e7c4edcd5f0b0a6844"
+      "sha256": "323d940e5e844a0ef71d5d7147dae65f2b3665b96706f6b087cc19a9fdae4e4e"
     },
     {
       "path": "climb/dieline.svg",
@@ -34,11 +34,51 @@
     },
     {
       "path": "climb/artwork.svg",
-      "sha256": "35865762a2c52bd05a54e8b46e7e0e060d822d1e6124ee5d9ef8f5655a7dd40c"
+      "sha256": "767bb69f1a9667b95b3b1d082013afa491e41270d81d699a03806478b31ce818"
     },
     {
       "path": "climb/poses.json",
       "sha256": "5116e6a713afd8d7966281fcfe7d9d31887730167414fa2ae65081a601426b47"
+    },
+    {
+      "path": "halfway/dieline.svg",
+      "sha256": "3ee571f0118d913f0a9a5a222fb647ea896c425599d1921317f719f04696c696"
+    },
+    {
+      "path": "halfway/artwork.svg",
+      "sha256": "07548cca4591951ec3494dd70f5bd0607dcee8dbb59ab7d60997585bb77ef2e0"
+    },
+    {
+      "path": "halfway/poses.json",
+      "sha256": "7fc20ab56b793b00e2a09cde8c992d35685f9ab46a8da1ced4b4787484e9c638"
+    },
+    {
+      "path": "levels/dieline.svg",
+      "sha256": "1ab506aebf5f29b40c4cdab4a75a947c55e86fbb88f8780c6f9e85b202291843"
+    },
+    {
+      "path": "levels/artwork.svg",
+      "sha256": "abb65355135791f46124e6fcf304cae64f5837fafffe3725b6fa97c5ccc84c48"
+    },
+    {
+      "path": "levels/poses.json",
+      "sha256": "5adf166d445794efc761b25605cc6083854bcb554d094e3f816b207cd43e47bd"
+    },
+    {
+      "path": "levels/strip-dieline.svg",
+      "sha256": "28d415c48c31d77c49ea6b7eb846ec1329251e4feca2dfa14809ffa5caacbdc3"
+    },
+    {
+      "path": "levels/strip-artwork.svg",
+      "sha256": "d424274895555dcae15e288de1cf51e1e41fd7ea66927774dd9de529b121cd60"
+    },
+    {
+      "path": "levels/strip-back-dieline.svg",
+      "sha256": "795742d7082ed8da2e47943a3f5d769ad74b0d88f30fc2e2df0f69746b7f5054"
+    },
+    {
+      "path": "levels/strip-back-artwork.svg",
+      "sha256": "12708fb8613362d22e3c6f5323b892108def4213e6b61da61f8c58781e07ea7e"
     }
   ],
   "result": {
@@ -81,7 +121,70 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
-        "mark_width_mm": 58.00007862000001
+        "mark_width_mm": 58.000078620000004
+      },
+      {
+        "surface": "halfway-box",
+        "panels": [
+          "base",
+          "high-back",
+          "high-front",
+          "left",
+          "low-back",
+          "low-front",
+          "tongue",
+          "top"
+        ],
+        "closest": {
+          "text_pt": 8.22,
+          "text_limit_pt": 8.0,
+          "contrast": 9.02,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 3.175,
+        "mark_width_mm": 45.99992087999999
+      },
+      {
+        "surface": "levels-box",
+        "panels": [
+          "base",
+          "body-back",
+          "body-front",
+          "body-right",
+          "lid-front"
+        ],
+        "closest": {
+          "text_pt": 8.5,
+          "text_limit_pt": 8.0,
+          "contrast": 9.02,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 3.175,
+        "mark_width_mm": 62.00007174000001
+      },
+      {
+        "surface": "levels-strip",
+        "panels": [
+          "step-1",
+          "step-8"
+        ],
+        "closest": {
+          "text_pt": 14.17,
+          "text_limit_pt": 8.0,
+          "contrast": 9.02,
+          "contrast_limit": 4.5
+        },
+        "bleed_mm": 3.175,
+        "mark_width_mm": 62.00007173999995
+      },
+      {
+        "surface": "levels-strip-back",
+        "panels": [
+          "step-2"
+        ],
+        "closest": null,
+        "bleed_mm": 3.175,
+        "mark_width_mm": 62.00007174000001
       }
     ],
     "findings": []

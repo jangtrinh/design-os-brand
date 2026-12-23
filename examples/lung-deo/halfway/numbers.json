@@ -1,0 +1,382 @@
+{
+ "closed": [
+  {
+   "value": 78.0,
+   "unit": "mm",
+   "what": "width"
+  },
+  {
+   "value": 54.0,
+   "unit": "mm",
+   "what": "depth"
+  },
+  {
+   "value": 120.0,
+   "unit": "mm",
+   "what": "height"
+  }
+ ],
+ "open": [
+  {
+   "value": 198.0,
+   "unit": "mm",
+   "what": "length on the table"
+  },
+  {
+   "value": 54.0,
+   "unit": "mm",
+   "what": "depth"
+  },
+  {
+   "value": 120.0,
+   "unit": "mm",
+   "what": "height of the right peak"
+  },
+  {
+   "value": 78.0,
+   "unit": "mm",
+   "what": "height of the left peak"
+  }
+ ],
+ "cut": [
+  {
+   "value": 56.98,
+   "unit": "degrees",
+   "what": "right slope"
+  },
+  {
+   "value": 33.02,
+   "unit": "degrees",
+   "what": "left slope"
+  },
+  {
+   "value": 143.12,
+   "unit": "mm",
+   "what": "length of the diagonal"
+  }
+ ],
+ "board": [
+  {
+   "value": 0.5,
+   "unit": "mm",
+   "what": "thickness"
+  },
+  {
+   "value": 400,
+   "unit": "g/m2",
+   "what": "weight of the board"
+  },
+  {
+   "value": 25.23,
+   "unit": "g",
+   "what": "weight of the empty box"
+  }
+ ],
+ "volume": [
+  {
+   "value": 237,
+   "unit": "ml",
+   "what": "inside the low half"
+  },
+  {
+   "value": 237,
+   "unit": "ml",
+   "what": "inside the high half"
+  },
+  {
+   "value": 150,
+   "unit": "ml",
+   "what": "loose leaf, 25 g"
+  }
+ ],
+ "play": [
+  {
+   "value": 1.0,
+   "unit": "mm",
+   "what": "between the two shut lids"
+  },
+  {
+   "value": 0.25,
+   "unit": "mm",
+   "what": "each side of a lid, beside its tuck"
+  },
+  {
+   "value": 0.2,
+   "unit": "mm",
+   "what": "low lid above the hinge board"
+  },
+  {
+   "value": 0.21,
+   "unit": "mm",
+   "what": "high lid above the hinge board"
+  },
+  {
+   "value": 15.0,
+   "unit": "mm",
+   "what": "side tucks"
+  },
+  {
+   "value": 14.0,
+   "unit": "mm",
+   "what": "glue flaps"
+  }
+ ],
+ "closure": [
+  {
+   "value": 22.0,
+   "unit": "mm",
+   "what": "neck of the tongue"
+  },
+  {
+   "value": 26.0,
+   "unit": "mm",
+   "what": "shoulders of the tongue"
+  },
+  {
+   "value": 23.8,
+   "unit": "mm",
+   "what": "slit length"
+  },
+  {
+   "value": 0.7,
+   "unit": "mm",
+   "what": "slit width"
+  },
+  {
+   "value": 1.14,
+   "unit": "mm",
+   "what": "each shoulder behind the slit"
+  },
+  {
+   "value": 13.0,
+   "unit": "mm",
+   "what": "tongue behind the wall"
+  }
+ ],
+ "blank": [
+  {
+   "value": 675.33,
+   "unit": "mm",
+   "what": "width"
+  },
+  {
+   "value": 206.96,
+   "unit": "mm",
+   "what": "height"
+  },
+  {
+   "value": 630.65,
+   "unit": "cm2",
+   "what": "board used"
+  }
+ ],
+ "press-sheet": [
+  {
+   "value": 720,
+   "unit": "mm",
+   "what": "short side"
+  },
+  {
+   "value": 1020,
+   "unit": "mm",
+   "what": "long side"
+  },
+  {
+   "value": 5,
+   "unit": "blanks",
+   "what": "one piece, on one sheet"
+  },
+  {
+   "value": 176.0,
+   "unit": "mm",
+   "what": "mean pitch"
+  },
+  {
+   "value": 18,
+   "unit": "mm",
+   "what": "shift of every second blank"
+  },
+  {
+   "value": 42.94,
+   "unit": "%",
+   "what": "of the sheet used"
+  }
+ ],
+ "movement": [
+  {
+   "claim": "panels that cut or miss their glue, 0 to 90 degrees",
+   "value": 0,
+   "limit": 0,
+   "unit": "",
+   "holds": true
+  },
+  {
+   "claim": "one half reaches into the other, 0 to 90 degrees",
+   "value": 0.0,
+   "limit": 0.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "the hinge line of the two halves comes apart",
+   "value": 0.0,
+   "limit": 0.05,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "shut, an outer face stands off the block",
+   "value": 0.0,
+   "limit": 0.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "shut, air between the two lids",
+   "value": 1.0,
+   "limit": 0.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "shut and upright, its own weight holds the high half shut with",
+   "value": 10.07,
+   "limit": 2,
+   "unit": "N mm",
+   "holds": true
+  },
+  {
+   "claim": "open, an underside stands off the table",
+   "value": 0.0,
+   "limit": 0.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "open, the full low half alone falls over only when tilted by",
+   "value": 32.26,
+   "limit": 10,
+   "unit": "degrees",
+   "holds": true
+  },
+  {
+   "claim": "open, the full high half alone falls over only when tilted by",
+   "value": 45.82,
+   "limit": 10,
+   "unit": "degrees",
+   "holds": true
+  },
+  {
+   "claim": "open, full, low lid over its peak: moment left to hold the pack down",
+   "value": 16.44,
+   "limit": 1,
+   "unit": "N mm",
+   "holds": true
+  },
+  {
+   "claim": "open, full, high lid over its peak: moment left to hold the pack down",
+   "value": 26.88,
+   "limit": 1,
+   "unit": "N mm",
+   "holds": true
+  },
+  {
+   "claim": "open, the empty low half alone falls over only when tilted by",
+   "value": 30.73,
+   "limit": 10,
+   "unit": "degrees",
+   "holds": true
+  },
+  {
+   "claim": "open, the empty high half alone falls over only when tilted by",
+   "value": 45.23,
+   "limit": 10,
+   "unit": "degrees",
+   "holds": true
+  },
+  {
+   "claim": "open, empty, low lid over its peak: moment left to hold the pack down",
+   "value": 2.67,
+   "limit": 1,
+   "unit": "N mm",
+   "holds": true
+  },
+  {
+   "claim": "open, empty, high lid over its peak: moment left to hold the pack down",
+   "value": 5.69,
+   "limit": 1,
+   "unit": "N mm",
+   "holds": true
+  },
+  {
+   "claim": "the low lid cuts a panel while it opens",
+   "value": 0,
+   "limit": 0,
+   "unit": "",
+   "holds": true
+  },
+  {
+   "claim": "the low lid reaches into the other half while it opens",
+   "value": 0.0,
+   "limit": 0.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "the low lid ends above the board of the hinge by",
+   "value": 0.2,
+   "limit": 0.15,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "the high lid cuts a panel while it opens",
+   "value": 0,
+   "limit": 0,
+   "unit": "",
+   "holds": true
+  },
+  {
+   "claim": "the high lid reaches into the other half while it opens",
+   "value": 0.0,
+   "limit": 0.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "the high lid ends above the board of the hinge by",
+   "value": 0.21,
+   "limit": 0.15,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "the tongue is wider than its slit on one side, and must bow, by",
+   "value": 1.14,
+   "limit": 1.5,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "the shoulder of the tongue holds behind the end of the slit by",
+   "value": 1.14,
+   "limit": 0.6,
+   "unit": "mm",
+   "holds": true
+  },
+  {
+   "claim": "25 g of tea fills this much of the low half",
+   "value": 63.23,
+   "limit": 75,
+   "unit": "%",
+   "holds": true
+  },
+  {
+   "claim": "25 g of tea fills this much of the high half",
+   "value": 63.23,
+   "limit": 75,
+   "unit": "%",
+   "holds": true
+  }
+ ]
+}

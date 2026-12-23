@@ -24,6 +24,7 @@ ROUND, EASE = 900, 380                                                # how far 
 
 D, W = 48.22, 78.22          # depth and width of the box
 FULL = 252.9
+PAGE = 130                    # how far down the drawing goes
 TOP, BACK = 78.0, 78.0 - D   # the top edge of the sides; the back edge of the lid
 ND, NW = 161, 261            # cells across the depth and the width
 H = D / ND
@@ -231,9 +232,12 @@ def curve(pts, steps=16):
     return [tuple(v) for v in [*out, pts[-1]]]
 
 
-# the flat ground behind the two logos: rows stop where it begins
+# the free space around the two logos, a quarter of their height on every side, and the flat ground behind them: rows stop where it begins
+FREE = [box(50.6, 76.9, 124.1, 111.2), box(50.6, 38.0, 124.1, 72.3)]
 BARE = unary_union([Polygon([(60, 91), (80, 87), (101, 82), (119.5, 81), (119.5, 113), (56, 114)]),
-                    Polygon([(56, 55), (80, 50), (101, 43), (119, 42), (120, 80), (62, 86)])]).buffer(2.5)
+                    Polygon([(56, 55), (80, 50), (101, 43), (119, 42), (120, 80), (62, 86)])]).buffer(2.5).union(unary_union(FREE).buffer(.6, join_style="mitre"))
+
+FACE = box(D - 1.2, TOP, D + W + 1.2, 114)                            # no row comes round the corner to end as a stub on the front
 
 
 def ridge(*pts):
@@ -245,18 +249,18 @@ HILLS = [(BARE, 8, PINE, LEAF, 3),
          (ridge((205, 112), (217, 105), (229, 96), (238, 86)), 8.5, PINE, LEAF, 3),
          (ridge((182, 108), (196, 100), (209, 91), (222, 82)), 9, BUD, LEAF, 4),
          (ridge((127, 112), (142, 105), (158, 94), (172, 83)), 9, LEAF, BUD, 4),
-         (ridge((-26, 110), (-10, 102), (6, 97), (24, 90), (40, 82), (50, 77.5)), 9.5, LEAF, BUD, 4),
+         (ridge((-26, 110), (-10, 102), (6, 97), (24, 90), (35, 84), (42, 78.5)), 9.5, LEAF, BUD, 4),
          (ridge((2, 122), (14, 115), (26, 107)), 8, BUD, LEAF, 4)]
 
 # the road leaves the white on the right side, goes over the corner of the lid and comes down the back
 ROAD = {"right": [(146, 124), (149, 114), (155.5, 107), (154, 101), (147, 96), (147, 90), (153.6, 84.4)],
-        "lid": [(RIGHT + 1.5, 43), (121, 36.5), (114, 32.5)],
+        "lid": [(RIGHT + 1.5, 41), (121.5, 34), (114, 31)],
         "back": [(189, 82), (194, 87.5), (201.5, 91), (204, 96.5), (199.5, 102), (199, 107), (205, 112.5), (207, 124)]}
 
 
 def foot(x):
     """The lower edge of the top: a hill line like those at the foot of the box, lowest under the logo."""
-    return (111.2 + 1.4 * np.cos(2 * pi * (x - 80) / FULL) - .9 * np.sin(2 * pi * 3 * x / FULL + .6)
+    return (112 + 1.4 * np.cos(2 * pi * (x - 80) / FULL) - .9 * np.sin(2 * pi * 3 * x / FULL + .6)
             + .5 * np.sin(2 * pi * 5 * x / FULL + 1))
 
 
@@ -314,7 +318,7 @@ def parts(shape):
 
 
 def on_page(area):
-    page = box(0, 0, FULL, 130)
+    page = box(0, 0, FULL, PAGE)
     return unary_union([translate(area, k * FULL).intersection(page) for k in (-1, 0, 1)])
 
 
@@ -341,7 +345,7 @@ def draw():
             if k < count - 1:
                 rows += short_rows(rows_at, -(k + 1.12) * PITCH)
         if i == 0:
-            rows = [piece for line in rows for piece in parts(line.difference(BARE))]
+            rows = [piece for line in rows for piece in parts(line.difference(BARE.union(FACE)))]
         row = unary_union([line.buffer(ROW / 2, quad_segs=6) for line in rows if line.length > 4])
         row = row.difference(verge).buffer(-.3).buffer(.3)            # rows end round, a step before the road
         row = [p for p in parts(row) if p.area > 2.5 or p.distance(verge) > .1]
@@ -364,7 +368,7 @@ def draw():
         area = area.difference(unary_union(hairs).buffer(.02))        # no hair of a hill beside the road
         out += [(area, land), (stroke.intersection(area), ink)]
     out.append((way.intersection(ground), PAPER))
-    return [(bleed_up(shape).simplify(.008), ink) for shape, ink in out]
+    return [(bleed_up(shape.intersection(box(0, 0, FULL, PAGE))).simplify(.008), ink) for shape, ink in out]
 
 
 def bleed_up(shape, over=3):
@@ -376,7 +380,7 @@ def bleed_up(shape, over=3):
 def check(drawn):
     """The layout scales and places the drawing by its ink, so the ink must fill the page width from y = 0."""
     left, high, right, low = unary_union([shape for shape, _ in drawn]).bounds
-    assert abs(left) < 1e-6 and abs(high) < 1e-6 and abs(right - FULL) < 1e-6 and low <= 114, (left, high, right, low)
+    assert abs(left) < 1e-6 and abs(high) < 1e-6 and abs(right - FULL) < 1e-6 and low <= 115, (left, high, right, low)
     seen, over = {}, None
     for shape, ink in reversed(drawn):
         shown = shape if over is None else shape.difference(over)

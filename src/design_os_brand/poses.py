@@ -80,8 +80,10 @@ def _path(area, place=lambda p: p):
 class Stage:
     """Everything the positions of one file share: the record, the dielines and the artwork, each read once."""
 
-    def __init__(self, folder, data=None):
-        self.folder, self.data, self.boxes, self.art, self.clips = folder, data or rec.load(folder), {}, {}, {}
+    def __init__(self, folder, data=None, drawn=None):
+        """`drawn` names the artwork the page already holds: {surface: id}. A page holds each artwork once, however many positions show it."""
+        self.folder, self.data, self.boxes, self.art, self.clips = folder, data or rec.load(folder), {}, [], {}
+        self.drawn = dict(drawn or {})
 
     def box(self, ident):
         if ident not in self.boxes:
@@ -113,11 +115,14 @@ class Stage:
         raise PoseError(f"no colour has the role {role}")
 
     def _artwork(self, ident):
-        if ident not in self.art:
+        """The id of this artwork on the page."""
+        if ident not in self.drawn:
             text = rec.inside(self.folder, compose.find_surface(self.data, ident)["artwork"]).read_text(encoding="utf-8")
             svg.read_text(text)
             body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")].replace(' id="', ' data-id="')
-            self.art[ident] = f'<g id="art-{ident}">{body}</g>'
+            self.drawn[ident] = f"art-{ident}"
+            self.art.append(f'<g id="{self.drawn[ident]}">{body}</g>')
+        return self.drawn[ident]
 
     def panel(self, camera, pack, spot):
         """One panel of a pack: its print when it looks at us, bare board when it does not."""
@@ -128,11 +133,11 @@ class Stage:
         ground = "#ffffff" if front else self.colour(pack["inside"]) if "inside" in pack else BOARD
         text = f'<path d="{edge}" fill="{ground}" fill-rule="evenodd"/>'
         if front:
-            self._artwork(ident)
+            shown = self._artwork(ident)
             self.clips[clip] = f'<clipPath id="{clip}"><path d="{_path(spot.area)}" clip-rule="evenodd"/></clipPath>'
             (x0, y0), (x1, y1), (x2, y2) = (place(p) for p in ((0, 0), (1, 0), (0, 1)))
             matrix = " ".join(f"{v:.6f}" for v in (x1 - x0, y1 - y0, x2 - x0, y2 - y0, x0, y0))
-            text += f'<g transform="matrix({matrix})"><g clip-path="url(#{clip})"><use href="#art-{ident}"/></g></g>'
+            text += f'<g transform="matrix({matrix})"><g clip-path="url(#{clip})"><use href="#{shown}"/></g></g>'
         light = round(max(0.0, min(0.24, 0.17 * (0.86 - dot(normal, camera.light)))), 3)
         text += (f'<path d="{edge}" fill="#000000" fill-opacity="{pack.get("shades", {}).get(spot.name, light)}" fill-rule="evenodd" '
                  'stroke="#000000" stroke-opacity="0.2" stroke-width="0.25" stroke-linejoin="round"/>')
@@ -198,15 +203,14 @@ def _order(camera, faces, glued):
 def view(stage, pose, prefix=""):
     """One position. Returns (definitions, drawing, bounds)."""
     camera, name = Camera(pose.get("turn", TURN), pose.get("tilt", TILT)), pose.get("name", "pose")
-    stage.art, stage.clips = {}, {}
+    stage.art, stage.clips = [], {}
     faces = [stage.panel(camera, pack, spot) for pack, panels in stage.fold(pose) for n, spot in panels.items() if n not in pack.get("hide", [])]
     faces += [stage.shape(f"{name}, shape {n}", camera, entry) for n, entry in enumerate(pose.get("shapes", []), 1)]
     if not faces:
         raise PoseError(f"{name}: a position needs at least one panel or shape")
     body = "".join(f.text for f in _order(camera, faces, {tuple(pair) for pair in pose.get("glued", ())}))
-    defs = "".join([*stage.art.values(), *stage.clips.values()])
-    for word in ("art-", "clip-"):
-        defs, body = defs.replace(f'id="{word}', f'id="{prefix}{word}'), body.replace(f"#{word}", f"#{prefix}{word}")
+    clips = "".join(stage.clips.values()).replace('id="clip-', f'id="{prefix}clip-')
+    defs, body = "".join(stage.art) + clips, body.replace("#clip-", f"#{prefix}clip-")
     edges = [f.page.bounds for f in faces]
     return defs, body, (min(b[0] for b in edges), min(b[1] for b in edges), max(b[2] for b in edges), max(b[3] for b in edges))
 
@@ -228,9 +232,9 @@ def check(folder, file, data=None):
     return [found for pose in load(folder, file) for found in stage.findings(pose)]
 
 
-def row(folder, file, data=None):
+def row(folder, file, data=None, drawn=None):
     """Every position side by side, at one scale and standing on one line. Returns (drawing, width, height) in millimetres."""
-    stage, parts, x = Stage(folder, data), [], 0.0
+    stage, parts, x = Stage(folder, data, drawn), [], 0.0
     views = [view(stage, pose, f"p{n}-") for n, pose in enumerate(load(folder, file), 1)]
     high = max(b[3] - b[1] for *_, b in views)
     for defs, body, (left, _, right, bottom) in views:

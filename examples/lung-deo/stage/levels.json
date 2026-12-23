@@ -1,0 +1,42 @@
+{
+ "size": [
+  1800,
+  2250
+ ],
+ "table": "#dfe6d6",
+ "reach": 900,
+ "camera": {
+  "look": [
+   66,
+   30,
+   214
+  ],
+  "turn": 24,
+  "tilt": 19,
+  "away": 1360,
+  "lens": 85,
+  "sharp": 22
+ },
+ "items": [
+  {
+   "pack": "levels/poses.json",
+   "pose": "đóng",
+   "at": [
+    -88,
+    72,
+    0
+   ],
+   "filling": "bud"
+  },
+  {
+   "pack": "levels/poses.json",
+   "pose": "nhấc hết",
+   "at": [
+    74,
+    0,
+    0
+   ],
+   "filling": "bud"
+  }
+ ]
+}

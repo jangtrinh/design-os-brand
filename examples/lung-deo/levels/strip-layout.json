@@ -1,0 +1,119 @@
+{
+ "floods": [
+  {
+   "panels": [
+    "left-14-a",
+    "left-14-b",
+    "left-hold-14",
+    "left-12-a",
+    "left-12-b",
+    "left-hold-12",
+    "left-10-a",
+    "left-10-b",
+    "left-hold-10",
+    "left-8-a",
+    "left-8-b",
+    "left-hold-8",
+    "left-6-a",
+    "left-6-b",
+    "left-hold-6",
+    "left-4-a",
+    "left-4-b",
+    "left-hold-4",
+    "left-2-a",
+    "left-2-b",
+    "left-hold-2",
+    "left-0-a",
+    "left-0-b",
+    "right-hold-15",
+    "right-13-a",
+    "right-13-b",
+    "right-hold-13",
+    "right-11-a",
+    "right-11-b",
+    "right-hold-11",
+    "right-9-a",
+    "right-9-b",
+    "right-hold-9",
+    "right-7-a",
+    "right-7-b",
+    "right-hold-7",
+    "right-5-a",
+    "right-5-b",
+    "right-hold-5",
+    "right-3-a",
+    "right-3-b",
+    "right-hold-3",
+    "right-1-a",
+    "right-1-b",
+    "right-hold-1"
+   ],
+   "colour": "pine"
+  }
+ ],
+ "scenes": [
+  {
+   "panels": [
+    "hanger",
+    "step-15",
+    "step-14",
+    "step-13",
+    "step-12",
+    "step-11",
+    "step-10",
+    "step-9",
+    "step-8",
+    "step-7",
+    "step-6",
+    "step-5",
+    "step-4",
+    "step-3",
+    "step-2",
+    "step-1",
+    "bend-14",
+    "bend-13",
+    "bend-12",
+    "bend-11",
+    "bend-10",
+    "bend-9",
+    "bend-8",
+    "bend-7",
+    "bend-6",
+    "bend-5",
+    "bend-4",
+    "bend-3",
+    "bend-2",
+    "bend-1"
+   ],
+   "file": "levels/strip.svg",
+   "x": -92.9,
+   "y": -3.6,
+   "width": 789.1
+  }
+ ],
+ "items": [
+  {
+   "panel": "step-1",
+   "x": 14,
+   "y": 13.5,
+   "kind": "mark",
+   "width": 62,
+   "recolour": {
+    "leaf": "paper",
+    "pine": "paper"
+   }
+  },
+  {
+   "panel": "step-8",
+   "x": 14,
+   "y": 54.14,
+   "kind": "text",
+   "size_mm": 5,
+   "font": "display",
+   "colour": "pine",
+   "lines": [
+    "Lưng đèo rồi."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "outside": {
+  "wide": {
+   "value": 100.0,
+   "unit": "mm"
+  },
+  "deep": {
+   "value": 73.2,
+   "unit": "mm"
+  },
+  "high": {
+   "value": 123.8,
+   "unit": "mm"
+  }
+ },
+ "tea": {
+  "net": {
+   "value": 45.0,
+   "unit": "g"
+  },
+  "sachets": {
+   "value": 15.0,
+   "unit": "pieces"
+  },
+  "in_one_sachet": {
+   "value": 3.0,
+   "unit": "g"
+  },
+  "room_for_tea": {
+   "value": 6.0,
+   "unit": "ml/g",
+   "note": "design figure from the research (300 ml for 50 g); pour the real tea before fixing the size"
+  },
+  "loose_filling": {
+   "value": 1.1,
+   "unit": "times"
+  },
+  "room_in_one_sachet": {
+   "value": 19.8,
+   "unit": "ml"
+  },
+  "room_in_all": {
+   "value": 297.0,
+   "unit": "ml"
+  }
+ },
+ "sachet": {
+  "length": {
+   "value": 83.3,
+   "unit": "mm"
+  },
+  "flat_width": {
+   "value": 49.09,
+   "unit": "mm"
+  },
+  "pressed_width": {
+   "value": 44.9,
+   "unit": "mm"
+  },
+  "end_seal": {
+   "value": 5.0,
+   "unit": "mm"
+  },
+  "thickness_in_the_middle": {
+   "value": 7.34,
+   "unit": "mm"
+  },
+  "average_thickness": {
+   "value": 5.29,
+   "unit": "mm"
+  },
+  "film_and_fin_seal": {
+   "value": 0.2,
+   "unit": "mm"
+  }
+ },
+ "strip": {
+  "pitch_of_a_closed_step": {
+   "value": 7.9,
+   "unit": "mm",
+   "note": "the height of the box follows from it"
+  },
+  "step_length": {
+   "value": 89.3,
+   "unit": "mm"
+  },
+  "depth_of_step_1": {
+   "value": 65.4,
+   "unit": "mm"
+  },
+  "depth_of_step_15": {
+   "value": 53.9,
+   "unit": "mm"
+  },
+  "length_unfolded": {
+   "value": 1551.3,
+   "unit": "mm"
+  },
+  "card": {
+   "value": 0.3,
+   "unit": "mm",
+   "note": "230 g/m2"
+  },
+  "joint_flap_under_step_8": {
+   "value": 14.0,
+   "unit": "mm"
+  },
+  "weight_hanging_full": {
+   "value": 72.36,
+   "unit": "g"
+  }
+ },
+ "hanging": {
+  "fall_of_each_step": {
+   "value": 14.0,
+   "unit": "mm"
+  },
+  "slope_of_each_step": {
+   "value": 9.02,
+   "unit": "degrees"
+  },
+  "ribbon_between_two_glued_places": {
+   "value": 35.9,
+   "unit": "mm"
+  },
+  "ribbon_width": {
+   "value": 14.0,
+   "unit": "mm"
+  },
+  "steepest_step": {
+   "value": 9.03,
+   "unit": "degrees",
+   "note": "folds from soft to stiff"
+  },
+  "flattest_step": {
+   "value": 9.01,
+   "unit": "degrees"
+  },
+  "fold_stiffness_tried_from": {
+   "value": 1.0,
+   "unit": "N mm/rad",
+   "note": "assumed: 0.02 N mm/rad for each mm of fold"
+  },
+  "fold_stiffness_tried_to": {
+   "value": 12.0,
+   "unit": "N mm/rad",
+   "note": "assumed: 0.2 N mm/rad for each mm of fold"
+  },
+  "length_without_ribbons_free_folds": {
+   "value": 1462.3,
+   "unit": "mm"
+  },
+  "length_without_ribbons_soft_folds": {
+   "value": 1435.52,
+   "unit": "mm"
+  },
+  "length_without_ribbons_stiff_folds": {
+   "value": 1019.25,
+   "unit": "mm"
+  }
+ },
+ "lifting": {
+  "lid_goes_up": {
+   "value": 319.0,
+   "unit": "mm"
+  },
+  "top_of_lid_above_the_table": {
+   "value": 442.8,
+   "unit": "mm"
+  },
+  "limit": {
+   "value": 450.0,
+   "unit": "mm"
+  }
+ },
+ "fit": {
+  "play_lid_over_body": {
+   "value": 1.0,
+   "unit": "mm",
+   "note": "every side"
+  },
+  "smallest_overlap_square_to_the_cut": {
+   "value": 21.97,
+   "unit": "mm"
+  },
+  "overlap_upright": {
+   "value": 24.0,
+   "unit": "mm"
+  },
+  "free_above_the_closed_stack": {
+   "value": 4.06,
+   "unit": "mm"
+  },
+  "lid_may_lean": {
+   "value": 2.84,
+   "unit": "mm"
+  },
+  "strip_to_front_and_back_wall": {
+   "value": 1.9,
+   "unit": "mm"
+  },
+  "sachet_ends_to_front_and_back_wall": {
+   "value": 1.31,
+   "unit": "mm"
+  },
+  "corner_flaps_end_behind_the_cut_edge": {
+   "value": 1.28,
+   "unit": "mm"
+  },
+  "steps_to_the_nearest_corner_flap": {
+   "value": 1.1,
+   "unit": "mm"
+  },
+  "slope_of_the_cut": {
+   "value": 23.75,
+   "unit": "degrees"
+  }
+ },
+ "glue": {
+  "flap_width": {
+   "value": 14.0,
+   "unit": "mm"
+  },
+  "smallest_place_under_a_ribbon": {
+   "value": 110.55,
+   "unit": "mm2"
+  }
+ },
+ "road": {
+  "folds_it_crosses": {
+   "value": 28.0,
+   "unit": "folds"
+  },
+  "largest_jump_at_a_fold": {
+   "value": 0.05,
+   "unit": "mm"
+  },
+  "limit": {
+   "value": 0.3,
+   "unit": "mm"
+  },
+  "width_at_the_lowest_bend": {
+   "value": 7.52,
+   "unit": "mm"
+  },
+  "width_at_the_highest_bend": {
+   "value": 3.51,
+   "unit": "mm"
+  },
+  "green_between_road_and_front_edge": {
+   "value": 1.6,
+   "unit": "mm"
+  }
+ },
+ "sheet": {
+  "size": {
+   "value": [
+    720,
+    1020
+   ],
+   "unit": "mm"
+  },
+  "box_file": {
+   "value": [
+    501.6,
+    316.36
+   ],
+   "unit": "mm"
+  },
+  "strip_file": {
+   "value": [
+    795.9,
+    182.7
+   ],
+   "unit": "mm"
+  },
+  "boxes_from_one_sheet": {
+   "value": 3.0,
+   "unit": "pieces"
+  },
+  "strips_from_one_sheet": {
+   "value": 3.0,
+   "unit": "pieces"
+  }
+ }
+}

@@ -199,6 +199,15 @@
               "goods": { "enum": ["food", "drink"] },
               "net_amount": { "type": "number", "exclusiveMinimum": 0 },
               "net_unit": { "enum": ["g", "ml"] },
+              "units": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["count", "each"],
+                "properties": {
+                  "count": { "type": "integer", "minimum": 2 },
+                  "each": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              },
               "nutrition": { "enum": ["shown", "exempt"] },
               "nutrition_reason": { "$ref": "#/$defs/text" }
             }

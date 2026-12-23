@@ -6,7 +6,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 from shapely.prepared import prep
 
-from design_os_brand import dieline, fineprint, label, limits, poses, record as rec, svg, typeface
+from design_os_brand import clearspace, dieline, fineprint, label, limits, poses, record as rec, svg, typeface
 from design_os_brand.compose import hex_of
 from design_os_brand.mark import visible_by_colour
 
@@ -42,11 +42,12 @@ def load(folder, surface):
     return Art(box, drawing, unary_union([s.area for s in background]) if background else Polygon(), background, content, loose)
 
 
-def check(folder):
+def check(folder, only=None):
+    """Every printed surface of the brand, or one of them."""
     data = rec.load(folder)
     rows, findings = [], []
     for surface in data["surfaces"]:
-        if surface["material"] != "screen":
+        if surface["material"] != "screen" and only in (None, surface["id"]):
             row, found = _surface(folder, data, surface)
             rows.append(row)
             findings += [{"surface": surface["id"], **f} for f in found]
@@ -74,6 +75,7 @@ def _surface(folder, data, surface):
     if "poses" in surface:
         found += poses.check(folder, surface["poses"], data)
     marks = _marks(folder, data, art, surface)
+    found += clearspace.check(data, art, marks)
     found += fineprint.check(data, surface, art, marks)
     found += label.check(folder, data, surface, art)
     row["closest"], row["bleed_mm"] = fineprint.closest(data, surface, art), limit("bleed")

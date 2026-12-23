@@ -1,0 +1,40 @@
+{
+ "size": [
+  2400,
+  1500
+ ],
+ "table": "#dfe6d6",
+ "reach": 760,
+ "camera": {
+  "look": [
+   128,
+   10,
+   62
+  ],
+  "turn": -7,
+  "tilt": 31,
+  "away": 1010,
+  "lens": 85,
+  "sharp": 20
+ },
+ "items": [
+  {
+   "pack": "halfway/poses.json",
+   "pose": "Đóng",
+   "at": [
+    -26,
+    84,
+    0
+   ]
+  },
+  {
+   "pack": "halfway/poses.json",
+   "pose": "Mở hết",
+   "at": [
+    182,
+    -44,
+    0
+   ]
+  }
+ ]
+}

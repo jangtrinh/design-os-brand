@@ -32,9 +32,9 @@ def test_the_examples_pass_on_the_press_they_name(example, capsys):
 
 
 def test_the_example_artwork_is_what_the_layout_builds(example):
-    surface, = rec.load(example)["surfaces"]
-    before = (example / surface["artwork"]).read_bytes()
-    assert run(example, "compose") == 0 and (example / surface["artwork"]).read_bytes() == before
+    files = [example / surface["artwork"] for surface in rec.load(example)["surfaces"]]
+    before = [file.read_bytes() for file in files]
+    assert run(example, "compose") == 0 and [file.read_bytes() for file in files] == before
 
 
 def small_mark(folder):

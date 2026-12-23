@@ -20,7 +20,7 @@ def label(box):
         items = [{"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30}]
         items += [{"panel": "back", "kind": "text", "x": 5, "y": 12 + 8 * n, "size_mm": size, "font": "body", "colour": "ink",
                    "label": name, "lines": [text]} for n, (name, (size, text)) in enumerate(rows.items())]
-        return lay(box, items=[*items, *extra])
+        return lay(box, items=[*extra, *items])
     return run
 
 
@@ -57,6 +57,23 @@ def test_net_quantity_height(label):
 def test_net_quantity_must_be_the_one_in_the_record(label):
     assert kinds(label({"net-quantity": (3.2, "Khối lượng tịnh 45 g")})) == ["label-quantity"]
     assert label({"net-quantity": (3.2, "Khối lượng tịnh 0,05 kg")})["ok"]
+
+
+def test_the_largest_statement_of_the_amount_decides(label):
+    small = {"panel": "front", "kind": "text", "x": 5, "y": 5, "size_mm": 2.8, "font": "body", "colour": "ink", "label": "net-quantity", "lines": ["50 g"]}
+    result = label({}, {}, [small])
+    assert result["ok"], result["findings"]
+
+
+@pytest.mark.parametrize("text, wrong", [("2 gói x 25 g, 50 g", []), ("2x25g, 50 g", []), ("50 g", ["label-units"]), ("2 x 20 g, 50 g", ["label-units"]),
+                                         ("5 gói x 25 g, 50 g", ["label-units"])])
+def test_a_pack_of_several_units_states_each_and_the_total(label, text, wrong):
+    assert kinds(label({"net-quantity": (3.2, text)}, {"units": {"count": 2, "each": 25}})) == wrong
+
+
+def test_the_units_must_add_up_to_the_total(label):
+    finding, = label({"net-quantity": (3.2, "15 gói x 3,3 g, 50 g")}, {"units": {"count": 15, "each": 3.3}})["findings"]
+    assert finding["kind"] == "label-units-sum" and finding["measured"] == 49.5
 
 
 def test_vague_quantity_words(label):

@@ -15,6 +15,8 @@ class SchemaError(Exception):
 
 def unsupported_keywords(schema):
     found = [key for key in schema if key not in KNOWN]
+    if isinstance(schema.get("type"), str) and schema["type"] not in {*TYPES, "number", "integer"}:
+        found.append(f"type {schema['type']}")
     for group in ("properties", "$defs"):
         for child in schema.get(group, {}).values():
             found += unsupported_keywords(child)
@@ -42,9 +44,9 @@ def _walk(root, node, value, path):
         return
     here = path or "/"
     kind = node.get("type")
-    if kind == "number":
-        if not _is_number(value):
-            yield f"{here}: must be a number"
+    if kind in ("number", "integer"):
+        if not _is_number(value) or (kind == "integer" and value != int(value)):
+            yield f"{here}: must be {'a' if kind == 'number' else 'a whole'} number"
             return
     elif kind and not isinstance(value, TYPES[kind]):
         yield f"{here}: must be {'an' if kind[0] in 'aeiou' else 'a'} {kind}"
