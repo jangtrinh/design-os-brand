@@ -1,0 +1,89 @@
+{
+ "drawings": "examples/lung-deo",
+ "record": {
+  "format": "design-os-brand/1",
+  "identity": {"name": "Lưng Đèo", "languages": ["vi"], "category": "Trà đóng gói", "offer": "Trà xanh búp, hộp giấy 50 g", "owners": ["Jang"]},
+  "approvals": [],
+  "foundation": {
+   "audience": "Người đi làm muốn pha một ấm trà ngon mà không cần học cách pha",
+   "promise": "Trà vùng cao pha dễ, vị đậm, không gắt",
+   "proof": ["Một loại lá: một tôm hai lá", "Cách pha ba con số in ngay trên hộp"],
+   "character": ["thẳng", "sáng", "vững"],
+   "refuses": ["Nói trà chữa bệnh", "Ghi tên vùng trà có chỉ dẫn địa lý khi chưa được phép", "Hoa văn trang trí không mang nghĩa"]
+  },
+  "taste": {
+   "heroes": [
+    {"id": "duong-deo", "file": "refs/duong-deo.svg", "why": "Dốc xanh, đường trắng bẻ khúc hai lần rồi mất hút trên cao. Ai đi đèo cũng nhớ", "source": "Tự vẽ"}
+   ],
+   "lane": {
+    "name": "Nương chè bên đường đèo",
+    "why": "Hình phẳng, chữ tròn đầu, ba màu xanh; chân hộp là đồi chè nhìn ngang, nắp hộp là đồi chè nhìn từ trên"
+   },
+   "vetoes": ["Màu đỏ, cam, vàng kim trên nền đồi xanh", "Lá trà ôm giọt nước", "Chữ thư pháp", "Nền kem và chữ có chân mảnh"]
+  },
+  "mark": {"kind": "combination", "master": "mark/master.svg", "clear_space": {"share_of_height": 0.25}, "min_width_px": 112},
+  "colours": [
+   {"role": "pine", "name": "Xanh thông", "srgb": [0.1373, 0.3176, 0.2588], "cmyk": [90, 45, 75, 45]},
+   {"role": "leaf", "name": "Xanh lá chè", "srgb": [0.3294, 0.6431, 0.298], "cmyk": [72, 10, 90, 0]},
+   {"role": "bud", "name": "Xanh búp non", "srgb": [0.7137, 0.8118, 0.2941], "cmyk": [38, 0, 85, 0]},
+   {"role": "black", "name": "Đen một mực", "srgb": [0.1686, 0.1647, 0.1608], "cmyk": [0, 0, 0, 100]},
+   {"role": "paper", "name": "Trắng giấy", "srgb": [1.0, 1.0, 1.0], "cmyk": [0, 0, 0, 0]}
+  ],
+  "pairs": [
+   {"front": "pine", "back": "paper", "use": "text"},
+   {"front": "black", "back": "paper", "use": "text"},
+   {"front": "paper", "back": "pine", "use": "text"}
+  ],
+  "type": [
+   {"role": "display", "family": "National Park Bold", "file": "fonts/NationalPark-Bold.ttf", "licence": "OFL-1.1", "languages": ["vi"], "outlined_only": true},
+   {"role": "text", "family": "National Park", "file": "fonts/NationalPark-Regular.ttf", "licence": "OFL-1.1", "languages": ["vi"]},
+   {"role": "label", "family": "Be Vietnam Pro Medium", "file": "fonts/BeVietnamPro-Medium.ttf", "licence": "OFL-1.1", "languages": ["vi"]}
+  ],
+  "surfaces": [
+   {"id": "tea-box", "object": "Hộp giấy cho 50 g trà", "material": "coated-board", "process": "offset", "mark_width_mm": 62, "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-origami", "style": "tuck-box", "size_mm": {"width": 78, "depth": 48, "height": 120}, "svg": "box/dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"}, "layout": "box/layout.json", "artwork": "box/artwork.svg"}
+  ],
+  "rules": [
+   {"id": "road-keeps-winding", "statement": "Con đường trong logo và trên hộp luôn uốn khúc và hẹp dần khi lên cao", "basis": "proposed", "owner": "Jang"},
+   {"id": "rows-follow-the-hill", "statement": "Luống chè chạy theo sườn đồi, cách đều nhau, và chỉ đứt ở chỗ con đường cắt qua", "basis": "proposed", "owner": "Jang"},
+   {"id": "one-number", "statement": "Mặt trước chỉ có một con số, là khối lượng tịnh", "basis": "proposed", "owner": "Jang"}
+  ]
+ },
+ "layouts": {
+  "box/layout.json": {
+   "floods": [
+    {"panels": ["left", "front", "right", "back"], "colour": "paper"},
+    {"panels": ["base", "base-tuck", "bottom-left", "bottom-right"], "colour": "pine"},
+    {"panels": ["lid", "lid-tuck", "top-left", "top-right"], "colour": "pine"}
+   ],
+   "scenes": [
+    {"panels": ["left", "front", "right", "back", "lid", "lid-tuck", "top-left", "top-right"], "file": "box/top.svg", "x": 0, "y": -78, "width": 252.9, "wraps": true},
+    {"panels": ["left", "front", "right", "back"], "file": "box/scene.svg", "x": 0, "y": 85.5, "width": 252.9, "wraps": true}
+   ],
+   "items": [
+    {"panel": "front", "kind": "mark", "x": 8.1, "y": 6.4, "width": 62, "recolour": {"leaf": "paper", "pine": "paper"}},
+    {"panel": "lid", "kind": "mark", "x": 8.1, "y": 14, "width": 62, "recolour": {"leaf": "paper", "pine": "paper"}},
+    {"panel": "front", "kind": "text", "x": 39.1, "y": 53, "size_mm": 15, "font": "display", "colour": "pine", "lines": ["Trà xanh"], "align": "middle", "label": "product-name"},
+    {"panel": "front", "kind": "text", "x": 39.1, "y": 60.2, "size_mm": 4.4, "font": "text", "colour": "black", "lines": ["một tôm hai lá"], "align": "middle"},
+    {"panel": "front", "kind": "text", "x": 39.1, "y": 78, "size_mm": 11, "font": "display", "colour": "pine", "lines": ["50 g"], "align": "middle", "label": "net-quantity"},
+    {"panel": "left", "kind": "text", "x": 7, "y": 47, "size_mm": 9, "font": "display", "colour": "pine", "lines": ["3 g"]},
+    {"panel": "left", "kind": "text", "x": 7, "y": 51.4, "size_mm": 2.7, "font": "label", "colour": "black", "lines": ["cho 150 ml nước"]},
+    {"panel": "left", "kind": "text", "x": 7, "y": 61.5, "size_mm": 9, "font": "display", "colour": "pine", "lines": ["80 °C"]},
+    {"panel": "left", "kind": "text", "x": 7, "y": 65.9, "size_mm": 2.7, "font": "label", "colour": "black", "lines": ["nước sôi để nguội bớt"]},
+    {"panel": "left", "kind": "text", "x": 7, "y": 76, "size_mm": 9, "font": "display", "colour": "pine", "lines": ["2 phút"]},
+    {"panel": "left", "kind": "text", "x": 7, "y": 80.4, "size_mm": 2.7, "font": "label", "colour": "black", "lines": ["ủ, rồi rót cạn"]},
+    {"panel": "right", "kind": "text", "x": 7, "y": 48, "size_mm": 7, "font": "display", "colour": "pine", "lines": ["Chậm lớn,", "đậm vị."], "leading": 1.15},
+    {"panel": "right", "kind": "text", "x": 7, "y": 63.5, "size_mm": 2.7, "font": "label", "colour": "black", "lines": ["Ở lưng chừng đèo, đêm lạnh", "làm búp trà lớn chậm.", "Búp nhỏ, dày và đậm."], "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 43.2, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Thành phần: 100% búp trà xanh"], "label": "ingredients", "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 48.3, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Bảo quản: nơi khô mát, đậy kín sau khi mở"], "label": "storage", "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 53.4, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Cảnh báo: không dùng khi trà ẩm, mốc hoặc có mùi lạ"], "label": "warnings", "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 58.5, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Ngày sản xuất: xem ở đáy hộp"], "label": "made-on", "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 63.6, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Hạn sử dụng: 18 tháng kể từ ngày sản xuất"], "label": "best-before", "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 68.7, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Sản xuất tại Việt Nam"], "label": "origin", "leading": 1.5},
+    {"panel": "back", "kind": "text", "x": 7, "y": 73.8, "size_mm": 2.4, "font": "label", "colour": "black", "lines": ["Cơ sở trà Lưng Đèo (tên giả định)", "1 đường Ví Dụ, phường Mẫu, Việt Nam"], "label": "responsible", "leading": 1.5},
+    {"panel": "base", "kind": "drawing", "x": 7, "y": 13, "width": 50, "file": "box/date-field.svg"},
+    {"panel": "base", "kind": "text", "x": 7, "y": 10.5, "size_mm": 3, "font": "label", "colour": "paper", "lines": ["Ngày sản xuất, số lô"]},
+    {"panel": "base", "kind": "text", "x": 7, "y": 36, "size_mm": 3, "font": "label", "colour": "paper", "lines": ["Mẫu thử của design-os-brand,", "không phải hàng bán"], "leading": 1.4}
+   ]
+  }
+ }
+}

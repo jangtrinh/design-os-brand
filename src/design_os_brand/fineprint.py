@@ -118,7 +118,8 @@ def _mark(mark, art, inks, limit):
     if all(inks.none(f) for f in fills):
         name = f"smallest-part{behind}"
     else:
-        name = "smallest-gap" + ("" if all(inks.one(f) for f in fills) else "-several-inks")
+        simple = not behind and all(inks.one(f) or inks.none(f) for f in fills)
+        name = "smallest-gap" + ("" if simple else "-several-inks")
     yield from _thin(measure.background(unary_union(list(colours.values()))), limit(name), "narrow-gap", under)
 
 

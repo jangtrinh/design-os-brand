@@ -73,7 +73,16 @@
           "required": ["share_of_height"],
           "properties": { "share_of_height": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 } }
         },
-        "min_width_px": { "type": "number", "exclusiveMinimum": 0 }
+        "min_width_px": { "type": "number", "exclusiveMinimum": 0 },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "file", "use"],
+            "properties": { "id": { "$ref": "#/$defs/id" }, "file": { "$ref": "#/$defs/path" }, "use": { "$ref": "#/$defs/text" } }
+          }
+        }
       }
     },
     "colours": {
@@ -136,6 +145,7 @@
           "material": { "enum": ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label", "screen"] },
           "process": { "enum": ["offset", "flexo", "digital", "gravure"] },
           "mark_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+          "mark_form": { "$ref": "#/$defs/id" },
           "press": {
             "type": "object",
             "additionalProperties": false,

@@ -2,11 +2,11 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "9cb0536fdb66aeeb6f34fe898d316109ebd90a5b6a53e03b1551571c7408d5a1",
+  "sections_sha256": "94ebff940ef71d0624f9cb3d24506de09f58a63ef7a9cfd016642fc7e7351df0",
   "files": [
     {
       "path": "mark/master.svg",
-      "sha256": "7e3b33b3756ad9da50b8fa56fb200ed391652f8dc5847e0e73bdb67694f57cf8"
+      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
     },
     {
       "path": "fonts/NationalPark-Bold.ttf",
@@ -26,7 +26,7 @@
     },
     {
       "path": "box/artwork.svg",
-      "sha256": "325b3b41e461b097b720b84c52d57ba8c889cfd8a65eff29dc96e07470feaa0b"
+      "sha256": "a21edcc724b93aff7105d5e2e4f79c30a5fab884ed4be7e7c4edcd5f0b0a6844"
     }
   ],
   "result": {
@@ -45,11 +45,11 @@
         "closest": {
           "text_pt": 8.5,
           "text_limit_pt": 8.0,
-          "contrast": 3.98,
-          "contrast_limit": 3.0
+          "contrast": 9.02,
+          "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
-        "mark_width_mm": 55.99991410320001
+        "mark_width_mm": 62.00007174000001
       }
     ],
     "findings": []

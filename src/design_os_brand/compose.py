@@ -2,16 +2,17 @@
 import json
 from xml.sax.saxutils import quoteattr
 
-from shapely.affinity import affine_transform
+from shapely.affinity import affine_transform, rotate
+from shapely.geometry import box as frame
 from shapely.ops import unary_union
 
 from design_os_brand import dieline, limits, record as rec, svg, typeface
 
 FIELDS = {
-    "mark": ({"panel", "kind", "x", "y", "width"}, {"recolour"}),
-    "drawing": ({"panel", "kind", "x", "y", "width", "file"}, {"recolour"}),
+    "mark": ({"panel", "kind", "x", "y", "width"}, {"recolour", "turn"}),
+    "drawing": ({"panel", "kind", "x", "y", "width", "file"}, {"recolour", "turn"}),
     "text": ({"panel", "kind", "x", "y", "size_mm", "font", "colour", "lines"},
-             {"align", "leading", "spacing", "weight", "label", "lang"}),
+             {"align", "leading", "spacing", "weight", "label", "lang", "turn"}),
 }
 
 
@@ -38,11 +39,11 @@ def flood_area(box, names, bleed, on_glue):
     """The chosen panels, out past every cut edge by the bleed, and a little way onto the glue flap."""
     chosen = unary_union([box.panels[name] for name in names])
     outside = chosen.buffer(bleed, join_style="mitre").difference(box.blank)
-    onto = None
-    if "glue" in box.panels and "glue" not in names:
-        beside = [p for n, p in box.panels.items() if n in names and p.intersection(box.panels["glue"]).length > 1]
-        onto = unary_union(beside).buffer(on_glue).intersection(box.panels["glue"]) if beside else None
-    return unary_union([part for part in (chosen, outside, onto) if part is not None])
+    onto = []
+    for flap in (box.panels[name] for name in box.glue if name not in names):
+        beside = [p for n, p in box.panels.items() if n in names and p.intersection(flap).length > 1]
+        onto += [unary_union(beside).buffer(on_glue).intersection(flap)] if beside else []
+    return unary_union([chosen, outside, *onto])
 
 
 def path_of(area):
@@ -89,7 +90,7 @@ class _Page:
         for name in names:
             self.panel(name)
         bleed = limits.pick("bleed", self.surface["material"], self.surface)["value"]
-        onto = limits.pick("glue-ink-overlap", self.surface["material"], self.surface)["value"] if "glue" in self.box.panels else 0
+        onto = limits.pick("glue-ink-overlap", self.surface["material"], self.surface)["value"] if self.box.glue else 0
         return flood_area(self.box, names, bleed, onto)
 
     def flood(self, flood):
@@ -124,16 +125,24 @@ class _Page:
         _fields(item["kind"], item, *FIELDS[item["kind"]])
         left, top = self.panel(item["panel"]).bounds[:2]
         x, y = left + item["x"], top + item["y"]
+        turn = item.get("turn", 0)
+        if isinstance(turn, bool) or not isinstance(turn, (int, float)) or not 0 <= turn < 360:
+            raise LayoutError("turn must be degrees, clockwise, from 0 up to 360")
         return self.text(item, x, y) if item["kind"] == "text" else self.picture(item, x, y)
 
     def picture(self, item, x, y):
-        file = self.data["mark"]["master"] if item["kind"] == "mark" else item["file"]
-        shapes, scale, (low_x, low_y, *_) = self.source(file, item["width"])
-        swap = self.swap(item)
+        """Turned or not, x and y are the top left corner of what is seen, and width runs along the reading direction."""
+        file = rec.mark_file(self.data, self.surface) if item["kind"] == "mark" else item["file"]
+        shapes, scale, (low_x, low_y, high_x, high_y) = self.source(file, item["width"])
+        swap, turn = self.swap(item), item.get("turn", 0)
+        seen = rotate(frame(0, 0, (high_x - low_x) * scale, (high_y - low_y) * scale), turn, origin=(0, 0)).bounds
+        x, y = x - seen[0], y - seen[1]
+        turned = f"translate({x:.4f} {y:.4f}) rotate({turn}) translate({-low_x * scale:.4f} {-low_y * scale:.4f})" if turn else (
+            f"translate({x - low_x * scale:.4f} {y - low_y * scale:.4f})")
+        note = f' data-turn="{turn}"' if turn else ""
         inner = "".join(f'<path d="{_commands(s.contours)}" fill="{swap.get(s.fill, s.fill)}"'
-                        f'{" fill-rule=" + quoteattr("evenodd") if s.even_odd else ""}/>' for s in shapes)
-        return (f'<g id="{self.ident(item["kind"])}" transform="translate({x - low_x * scale:.4f} {y - low_y * scale:.4f}) '
-                f'scale({scale:.6f})">{inner}</g>')
+                        f'{" fill-rule=" + quoteattr("evenodd") if s.even_odd else ""}{note}/>' for s in shapes)
+        return f'<g id="{self.ident(item["kind"])}" transform="{turned} scale({scale:.6f})">{inner}</g>'
 
     def text(self, item, x, y):
         if item["font"] not in self.fonts:
@@ -141,13 +150,16 @@ class _Page:
         shift = {"start": 0, "middle": 0.5, "end": 1}.get(item.get("align", "start"))
         if shift is None:
             raise LayoutError("align must be start, middle or end")
-        parts = []
+        parts, turn = [], item.get("turn", 0)
         for number, words in enumerate(item["lines"]):
             line = typeface.outline(rec.inside(self.folder, self.fonts[item["font"]]), words, item["size_mm"],
                                     item.get("spacing", 0), item.get("weight"))
-            place = f'translate({x - line.width * shift:.4f} {y + number * item["size_mm"] * item.get("leading", 1.4):.4f})'
+            along, down = -line.width * shift, number * item["size_mm"] * item.get("leading", 1.4)
+            place = f"translate({x:.4f} {y:.4f}) rotate({turn}) translate({along:.4f} {down:.4f})" if turn else (
+                f"translate({x + along:.4f} {y + down:.4f})")
             about = {"text": words, "size-mm": item["size_mm"], "font": item["font"], "spacing": item.get("spacing", 0),
                      "weight": item.get("weight", ""), "label": item.get("label", ""), "lang": item.get("lang", "vi")}
+            about.update({"turn": turn} if turn else {})
             notes = " ".join(f"data-{key}={quoteattr(str(value))}" for key, value in about.items())
             parts.append(f'<path d="{line.d}" transform="{place}" fill="{self.colour(item["colour"])}" {notes}/>')
         return f'<g id="{self.ident("text")}">' + "".join(parts) + "</g>"

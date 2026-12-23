@@ -43,6 +43,13 @@ class _Sheet:
 
 
 def make(folder, surface_id):
+    path = rec.inside(folder, f"proof/{surface_id}.svg")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(build(folder, surface_id), encoding="utf-8")
+    return path
+
+
+def build(folder, surface_id):
     data = rec.load(folder)
     surface = find_surface(data, surface_id)
     language = "vi" if data["identity"]["languages"][0] == "vi" else "en"
@@ -66,12 +73,8 @@ def make(folder, surface_id):
     _colours(sheet, data, rows["colour"], words, row)
     high = max(row + 40, drop, _numbers(sheet, data, rows, words, row)) + EDGE
     body = source[source.index(">", source.index("<svg")) + 1:source.rindex("</svg>")]
-    text = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {high:.1f}" width="{WIDE}mm" height="{high:.1f}mm">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {high:.1f}" width="{WIDE}mm" height="{high:.1f}mm">'
             f'<defs><g id="art">{body}</g></defs><rect width="{WIDE}" height="{high:.1f}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
-    path = rec.inside(folder, f"proof/{surface_id}.svg")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
-    return path
 
 
 def _head(sheet, data, surface, words, open_ones, measured):
@@ -136,9 +139,9 @@ def _folded(sheet, surface, art, start):
 
 
 def _mark(sheet, folder, data, surface, words, at):
-    """The master at the size it has on the pack, never enlarged."""
-    master = rec.inside(folder, data["mark"]["master"])
-    text, (low, up, high, down) = master.read_text(encoding="utf-8"), _bounds(svg.read(master))
+    """The form this surface uses, at the size it has on the pack, never enlarged."""
+    drawing = rec.inside(folder, rec.mark_file(data, surface))
+    text, (low, up, high, down) = drawing.read_text(encoding="utf-8"), _bounds(svg.read(drawing))
     k = surface["mark_width_mm"] / (high - low)
     sheet.say(at[0], at[1], 3, words["mark"], QUIET)
     sheet.add(f'<g transform="translate({at[0] - low * k:.3f} {at[1] + 5 - up * k:.3f}) scale({k:.5f})">'

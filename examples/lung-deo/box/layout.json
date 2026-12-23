@@ -25,7 +25,7 @@
     "top-left",
     "top-right"
    ],
-   "colour": "cap"
+   "colour": "pine"
   }
  ],
  "scenes": [
@@ -34,11 +34,15 @@
     "left",
     "front",
     "right",
-    "back"
+    "back",
+    "lid",
+    "lid-tuck",
+    "top-left",
+    "top-right"
    ],
-   "file": "box/cap.svg",
+   "file": "box/top.svg",
    "x": 0,
-   "y": -10,
+   "y": -78,
    "width": 252.9,
    "wraps": true
   },
@@ -60,22 +64,22 @@
   {
    "panel": "front",
    "kind": "mark",
-   "x": 11.1,
-   "y": 10.5,
-   "width": 56,
+   "x": 8.1,
+   "y": 6.4,
+   "width": 62,
    "recolour": {
-    "cap": "paper",
+    "leaf": "paper",
     "pine": "paper"
    }
   },
   {
    "panel": "lid",
    "kind": "mark",
-   "x": 11.1,
-   "y": 16.5,
-   "width": 56,
+   "x": 8.1,
+   "y": 14,
+   "width": 62,
    "recolour": {
-    "cap": "paper",
+    "leaf": "paper",
     "pine": "paper"
    }
   },
@@ -113,7 +117,7 @@
    "y": 78,
    "size_mm": 11,
    "font": "display",
-   "colour": "cap",
+   "colour": "pine",
    "lines": [
     "50 g"
    ],

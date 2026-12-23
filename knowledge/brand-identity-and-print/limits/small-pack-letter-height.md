@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: this is a threshold that decides whether a pack counts as small. It is not a letter size to reach.

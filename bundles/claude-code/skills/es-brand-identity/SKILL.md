@@ -1,0 +1,106 @@
+---
+name: es-brand-identity
+description: "Use when making or checking a brand that must be printed: name, logo, colours, Vietnamese type, packaging, labels, proof sheets and print files."
+metadata:
+  author: DESIGN:OS
+---
+
+# Brand identity, from brief to printed box
+
+One record, `brand.json`, holds the brand. The tool measures what can be measured. An owner approves the rest, in their own words.
+The work goes round: Concept → Build → Check → Hand over → Adjust.
+
+The commands need the design-os-brand package: a checkout (`--repo-root PATH`) or an installed copy. This folder alone holds only guidance,
+the three commands and [tool.py](tool.py), which finds the package.
+
+Do not use it for a legal opinion on a name, a mark or a label, or in place of a printer's contract proof.
+
+## 1. Concept
+
+1. Ask the owner what is not known: audience, promise, proof, what the brand refuses, what it is printed on, and by whom.
+2. Read [concepts.md](concepts.md). Before you draw a pack or any other touchpoint, send separate workers out to research. One takes form:
+   how it opens, what it shows, what it becomes afterwards. One takes pattern and surface. Each gets a different direction and
+   brings back real references with links.
+3. Show the options side by side on the folded object, then let the owner choose. Show at least two forms before you settle on a plain
+   tuck box. A plain box with a flat colour band is not a proposal.
+4. Test the idea of the mark and the name on strangers before you refine it: items L6 and L7 in [look.md](look.md).
+
+Read [contract.md](contract.md) for every command, field and limit, and [rules.md](rules.md) before you draw.
+
+## 2. Build
+
+For a new brand, work in steps: `init`, then `status` after each one. It names the next step.
+
+```sh
+design-os-brand -C BRAND init --name NAME --language vi --category CATEGORY --offer OFFER --owner OWNER
+design-os-brand -C BRAND box && design-os-brand -C BRAND compose && design-os-brand -C BRAND check && design-os-brand -C BRAND proof
+```
+
+To build a whole folder from one spec file, use [build.py](build.py). It refuses a folder that exists.
+
+```sh
+python3 build.py --spec examples/EXAMPLE.json --output-dir NEW_FOLDER
+```
+
+<!-- examples:start -->
+- [Chấm Phá](examples/cham-pha.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks
+- [Chày Đá](examples/chay-da.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks
+- [Lưng Đèo](examples/lung-deo.json): tuck-box, 78 x 48 x 120 mm, offset on coated-board
+<!-- examples:end -->
+
+The examples take their fonts and drawings from the checkout. For your own spec, name that folder with `--drawings`.
+
+## 3. Check
+
+```sh
+python3 validate.py BRAND
+python3 look.py BRAND --out FOLDER
+```
+
+[validate.py](validate.py) prints `<check>: <what to fix>` for each problem, or `ok`. [look.py](look.py) measures L1 to L5.
+Open the sheet and judge L6 to L13 yourself, with fresh viewers for L6 and L7. An exit code of 0 is not a finished look.
+
+## 4. Hand over
+
+Use these words, and fill in every line:
+
+```text
+OUTPUT: <brand folder, proof sheet, print file>
+VALIDATE: <exit code, and `ok` or the lines>
+LOOK: <exit code, sheet path, one sentence for each of L6 to L13 and who looked> or NOT RUN: <reason>
+GATES: <opened by whom> / <still waiting>
+NOT VERIFIED: the printer's own proof; the file is not PDF/X; name, mark and label checks are screening, not legal advice
+OPEN: <values nobody has decided, limits the printer must confirm>
+```
+
+Never open a gate for an owner. Never write their words. If nobody has answered, the gate is waiting.
+
+## 5. Adjust
+
+Change the source, never the result: the record, the layout or the drawing. Then build and check again.
+
+| What goes wrong | Do this |
+| --- | --- |
+| `mark` finds a narrow gap | Open the gap in the drawing, or make the mark larger on that surface |
+| `colour` says the profile is not on this machine | Install the printer's profile, or name its folder in `DESIGN_OS_BRAND_PROFILES`. It is not a pass until then |
+| `artwork-current` or `proof-current` | Run the command it names. Do not edit the file |
+| `artwork` finds `text-inks` | Give that text a colour made of one ink |
+| `approvals` says changed | Show the owner what changed and ask again |
+| A viewer sees something crude in the mark | Drop the idea and start from another one |
+
+## References
+
+Read one when its line applies. They are short copies of the knowledge pack, with the id of each claim.
+
+<!-- references:start -->
+- [One brand record and the token file made from it](references/brand-record-and-tokens.md): A brand record is being filled in, or its values must reach a website, an app or Figma.
+- [Taking a brand colour from screen to press](references/colour-from-screen-to-press.md): A brand colour will be printed, or a printer sends a profile, a limit or a proof.
+- [Readable colour pairs and colour blindness](references/contrast-and-colour-vision.md): Two brand colours will be used together for text, buttons or graphics.
+- [Artwork on a folding box](references/folding-carton-artwork.md): Artwork is being placed on a dieline, or a box file is about to go to a printer.
+- [How small a mark can be printed](references/mark-at-small-size.md): A mark is being drawn, or placed on a box, a label or a carton at a known width in millimetres.
+- [Screening a name and a mark before you love them](references/name-and-mark-screening.md): A shortlist of names exists, or a mark is about to be approved.
+- [What a food label in Vietnam must show](references/vietnam-food-label.md): A packed food or drink will be sold in Vietnam.
+- [Can this font write Vietnamese](references/vietnamese-letters-in-fonts.md): A typeface is being chosen, or a font file is handed over for a Vietnamese brand.
+<!-- references:end -->
+
+Sources and licences: [ATTRIBUTION.md](ATTRIBUTION.md).

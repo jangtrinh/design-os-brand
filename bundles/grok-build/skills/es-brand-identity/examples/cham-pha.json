@@ -1,0 +1,67 @@
+{
+ "drawings": "examples/cham-pha",
+ "record": {
+  "format": "design-os-brand/1",
+  "identity": {"name": "Chấm Phá", "languages": ["vi"], "category": "Gia vị đóng gói", "offer": "Muối ớt giã, hũ thuỷ tinh 120 g", "owners": ["Jang"]},
+  "approvals": [],
+  "foundation": {
+   "audience": "Người hay mua trái cây, hải sản về ăn cùng bạn bè tại nhà",
+   "promise": "Muối ớt giã còn thấy hạt, không phải bột đỏ",
+   "proof": ["Hạt to nhỏ lẫn nhau nhìn thấy qua hũ", "Phần trăm ớt ghi ngay trên nhãn"],
+   "character": ["mạnh", "gọn", "vui"],
+   "refuses": ["Vẽ ngọn lửa để nói cay", "Gọi là gia truyền khi không có bằng chứng", "Giấu tỉ lệ ớt"]
+  },
+  "taste": {
+   "heroes": [
+    {"id": "manh-ot", "file": "refs/manh-ot.svg", "why": "Ớt giã dở: mảnh to mảnh nhỏ, cạnh còn sắc", "source": "Tự vẽ"}
+   ],
+   "lane": {"name": "Chữ nặng, dấu vỡ", "why": "Chấm phá: chấm muối, phá mảnh ớt. Chữ là hình, dấu là mảnh ớt"},
+   "vetoes": ["Quả ớt cười", "Ngọn lửa", "Nền giấy kraft giả"]
+  },
+  "mark": {"kind": "wordmark", "master": "mark/master.svg", "clear_space": {"share_of_height": 0.2}, "min_width_px": 88},
+  "colours": [
+   {"role": "chilli", "name": "Đỏ ớt", "srgb": [0.8471, 0.1882, 0.1216], "spot": "Cham Pha Chilli", "cmyk": [5, 93, 95, 0]},
+   {"role": "stone", "name": "Đen cối", "srgb": [0.1686, 0.1451, 0.1373], "spot": "Cham Pha Stone", "cmyk": [60, 62, 62, 70]},
+   {"role": "paper", "name": "Trắng nhãn", "srgb": [1, 1, 1], "cmyk": [0, 0, 0, 0]}
+  ],
+  "pairs": [
+   {"front": "stone", "back": "paper", "use": "text"},
+   {"front": "chilli", "back": "paper", "use": "text"}
+  ],
+  "type": [
+   {"role": "display", "family": "Bricolage Grotesque Bold", "file": "fonts/BricolageGrotesque-Bold.ttf", "licence": "OFL-1.1", "languages": ["vi"], "outlined_only": true},
+   {"role": "label", "family": "Bricolage Grotesque", "file": "fonts/BricolageGrotesque-Regular.ttf", "licence": "OFL-1.1", "languages": ["vi"], "outlined_only": true}
+  ],
+  "surfaces": [
+   {"id": "jar-label", "object": "Nhãn hũ muối ớt 120 g", "material": "adhesive-label", "process": "flexo", "mark_width_mm": 49, "press": {"condition": "flexo, 2 mực pha", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "flat-label", "size_mm": {"width": 150, "height": 50}, "svg": "label/dieline.svg", "around_mm": 54}, "label": {"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown"}, "layout": "label/layout.json", "artwork": "label/artwork.svg"}
+  ],
+  "rules": [
+   {"id": "marks-are-flakes", "statement": "Các dấu của tên luôn là mảnh ớt màu đỏ, không thay bằng dấu của phông chữ", "basis": "proposed", "owner": "Jang"}
+  ]
+ },
+ "layouts": {
+  "label/layout.json": {
+   "floods": [
+    {"panels": ["front"], "colour": "paper"}
+   ],
+   "scenes": [
+    {"panels": ["front"], "file": "label/crushed.svg", "y": 39.06, "x": -4.03, "width": 156.43}
+   ],
+   "items": [
+    {"panel": "front", "kind": "mark", "x": 50.5, "y": 5.2, "width": 49},
+    {"panel": "front", "kind": "text", "x": 75, "y": 32.2, "size_mm": 7, "font": "display", "colour": "stone", "lines": ["Muối ớt giã"], "align": "middle", "label": "product-name"},
+    {"panel": "front", "kind": "text", "x": 75, "y": 39.6, "size_mm": 5.4, "font": "display", "colour": "chilli", "lines": ["120 g"], "align": "middle", "label": "net-quantity"},
+    {"panel": "front", "kind": "text", "x": 4, "y": 7, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Chấm trái cây, hải sản, thịt nướng."], "leading": 1.36},
+    {"panel": "front", "kind": "text", "x": 4, "y": 10.94, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Ngày sản xuất: in trên nắp"], "leading": 1.36, "label": "made-on"},
+    {"panel": "front", "kind": "text", "x": 4, "y": 14.88, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Hạn sử dụng: 12 tháng kể từ ngày sản xuất"], "leading": 1.36, "label": "best-before"},
+    {"panel": "front", "kind": "text", "x": 4, "y": 18.83, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Bếp Chấm Phá (tên giả định)", "2 đường Ví Dụ, phường Mẫu, Việt Nam"], "leading": 1.36, "label": "responsible"},
+    {"panel": "front", "kind": "text", "x": 4, "y": 25.76, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Sản xuất tại Việt Nam"], "leading": 1.36, "label": "origin"},
+    {"panel": "front", "kind": "text", "x": 4, "y": 29.7, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Mẫu thử của design-os-brand,", "không phải hàng bán"], "leading": 1.36},
+    {"panel": "front", "kind": "text", "x": 104.5, "y": 7, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Thành phần: muối 62%, ớt 24%,", "đường 8%, tỏi 6%"], "leading": 1.36, "label": "ingredients"},
+    {"panel": "front", "kind": "text", "x": 104.5, "y": 13.93, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Bảo quản: nơi khô mát, đậy kín sau khi mở"], "leading": 1.36, "label": "storage"},
+    {"panel": "front", "kind": "text", "x": 104.5, "y": 17.88, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Cảnh báo: rất mặn và cay, có tỏi"], "leading": 1.36, "label": "warnings"},
+    {"panel": "front", "kind": "text", "x": 104.5, "y": 21.82, "size_mm": 2.2, "font": "label", "colour": "stone", "lines": ["Trong 100 g (số liệu giả định): năng lượng", "134 kcal, chất đạm 3 g, carbohydrat 23 g,", "đường tổng số 11 g, chất béo 4 g,", "natri 24 400 mg"], "leading": 1.36, "label": "nutrition"}
+   ]
+  }
+ }
+}

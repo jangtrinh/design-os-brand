@@ -16,6 +16,7 @@ FLAT = "flat-label"
 DRAWN = "drawn"
 STYLES = (*BOXES, FLAT, DRAWN)
 MARGIN = 10
+HOLE = "hole-"
 BODY = ("left", "front", "right", "back")
 GRID = 0.01
 # Origami adds a small allowance for the thickness of the board, so a panel is a little wider than the box.
@@ -33,6 +34,11 @@ class Dieline:
     blank: object
     cuts: object
     folds: object
+
+    @property
+    def glue(self):
+        """The names of the glue flaps: `glue`, and `glue-...` on a form that has several."""
+        return [name for name in self.panels if name == "glue" or name.startswith("glue-")]
 
 
 def generator():
@@ -109,7 +115,7 @@ def read(path, style, size):
     else:
         panels = _label(faces, size) if style == FLAT else _name(faces, glue, size)
     box = tuple(float(v) for v in root.get("viewBox").split())
-    return Dieline(box, panels, unary_union(faces), cuts, folds)
+    return Dieline(box, panels, unary_union(list(panels.values())), cuts, folds)
 
 
 def _size(face):
@@ -128,10 +134,13 @@ def _label(faces, size):
 
 
 def _by_points(faces, root, size):
-    """A hand-drawn form names its panels with one circle inside each: <circle id="front" cx="40" cy="60"/> in the NAMES layer."""
+    """A hand-drawn form names its panels with one circle inside each: <circle id="front" cx="40" cy="60"/> in the NAMES layer.
+
+    A closed cut inside a panel is a hole when its name starts with `hole-`. It is not board, so nothing is printed there.
+    """
     points = [(node.get("id"), Point(float(node.get("cx")), float(node.get("cy")))) for group in root.iter("{http://www.w3.org/2000/svg}g")
               if group.get("id") == "NAMES" for node in group]
-    panels = {}
+    panels, open_ = {}, []
     for face in faces:
         names = [name for name, point in points if face.contains(point)]
         if len(names) != 1:
@@ -139,8 +148,11 @@ def _by_points(faces, root, size):
             raise DielineError(f"the panel at {here.x:.0f}, {here.y:.0f} mm needs exactly one name; it has {len(names)}")
         if names[0] in panels:
             raise DielineError(f"two panels are called {names[0]}")
-        panels[names[0]] = face
-    if len(points) != len(panels) or not panels:
+        if names[0].startswith(HOLE):
+            open_.append(face)
+        else:
+            panels[names[0]] = face
+    if len(points) != len(panels) + len(open_) or not panels:
         raise DielineError("a name lies outside every closed panel; close the cut lines or move the name")
     if [round(v, 1) for v in _size(unary_union(faces))] != [round(size["width"], 1), round(size["height"], 1)]:
         raise DielineError("the drawn form does not match the size in the record")

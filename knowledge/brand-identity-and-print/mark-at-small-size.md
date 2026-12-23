@@ -172,12 +172,12 @@ The GWG 2015 packaging offset variant has two minimum text size warning threshol
 <!-- ease:claim id=label-line-positive-amherst -->
 - Amherst Label asks for 0.75 pt reversed lines on flexo or screen labels and 0.5 pt on digital labels.
 <!-- ease:claim id=min-line-reversed-label-amherst -->
-- Multi-Color asks for 0.1 mm positive, 0.25 mm reversed and 0.4 mm multi-ink lines on labels.
+- Multi-Color asks for 0.1 mm positive, 0.25 mm reversed and 0.4 mm multi-ink lines on labels, on a sheet that lists offset, flexo and silkscreen printing.
 <!-- ease:claim id=min-line-reversed-label-mcc -->
 - Multi-Color asks for label text of at least 3 pt positive, 4 pt reversed and 6 pt when built from several inks.
 <!-- ease:claim id=min-text-label-mcc -->
 
-Decision: for every process the tool uses the Amherst figures for flexo or screen labels, which are stricter than its digital ones.
+Decision: on a label the tool uses Multi-Color's 0.1 mm positive and 0.25 mm reversed lines whatever the process, from a sheet that covers offset, flexo and silkscreen. Amherst's 0.5 pt and 0.75 pt figures for flexo or screen apply only when the record names flexo, where the stricter flexo gap of 0.5291 mm is kept.
 
 ### Corrugated board
 - EcoEnclose asks for positive strokes of at least 1 pt on flexo shipping boxes.
@@ -188,10 +188,12 @@ Decision: for every process the tool uses the Amherst figures for flexo or scree
 <!-- ease:claim id=min-line-reversed-corrugated-ecoenclose -->
 - EcoEnclose asks for at least 12 pt Helvetica, and 14 pt when reversed, on one-colour flexo shipping boxes.
 <!-- ease:claim id=min-text-reversed-corrugated-ecoenclose -->
-- Box Genie asks for at least 6 pt positive and 8 pt reversed text.
+- Box Genie asks for at least 6 pt positive and 8 pt reversed text on its digitally printed boxes.
 <!-- ease:claim id=min-text-reversed-boxgenie -->
 - Box Genie asks for 0.5 pt positive and 0.75 pt reversed lines on its digitally printed boxes.
 <!-- ease:claim id=min-line-reversed-boxgenie -->
+
+Decision: corrugated board has no general number for parts, gaps, one-ink text or white text. Box Genie's figures apply only when the record says the press is digital, and EcoEnclose's only when it says flexo. No source was found for offset on corrugated board, so the tool stops and says to ask the printer.
 
 Decision: text built from several inks has no safe size on corrugated board, because two inks can move a quarter inch apart. The tool asks for one ink instead.
 
@@ -200,9 +202,9 @@ The GWG 2015 packaging flexo variant has two minimum line width warning threshol
 <!-- ease:claim id=min-line-gwg-flexo -->
 The GWG 2015 packaging flexo variant has two minimum text size warning thresholds, A=5.0 and B=14.0 (points).
 <!-- ease:claim id=min-text-gwg-flexo -->
-Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels) and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, digital and unnamed processes do not get them.
+Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels) and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, gravure and digital jobs do not get them.
 
-Decision: a limit whose name ends in -flexo or -gravure applies only when the brand record names that process. With no process named, the tool stops and asks for it.
+Decision: a limit whose name ends in -flexo, -gravure or -digital applies only when the brand record names that process. With no process named, the tool stops and asks for it.
 
 ### Foil and raised finishes
 - Flyeralarm asks for a gap of at least 1 pt (0.35 mm) between hot-foil elements, with lines of at least 1 pt.
@@ -227,7 +229,7 @@ A contract proof must register any two colours within 0.05 mm.
 <!-- ease:claim id=registration-proof-fogra -->
 
 ### What the tool does with this
-Decision: for each material it takes the strictest number among the sources its limit rests on, adds the flexo or gravure figure only when the record names that process, and says where the number came from. A flexo-only source is used for every process only where no other source was found, which is the case for parts and gaps built from several inks on corrugated board. A printer's own number in the brand record replaces it. Inches convert exactly. A point value is cut down to four decimals of a millimetre (1 pt is taken as 0.3527 mm), so art drawn to the exact size passes.
+Decision: for each material it takes the strictest number among the sources its limit rests on, adds a flexo, gravure or digital figure only when the record names that process, and says where the number came from. A flexo-only source is used for every process only where no other source was found, which is the case for parts and gaps built from several inks on corrugated board. A printer's own number in the brand record replaces it. Inches convert exactly. A point value is cut down to four decimals of a millimetre (1 pt is taken as 0.3527 mm), so art drawn to the exact size passes.
 
 ## Failure Modes (Mandatory)
 - The flexo association's tables are guidelines, not standards: smallest type and rule widths depend on the press, so the printer's own press test replaces them.

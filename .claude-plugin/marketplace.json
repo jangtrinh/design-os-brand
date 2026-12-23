@@ -1,0 +1,13 @@
+{
+  "name": "design-os-brand-local",
+  "owner": {
+    "name": "DESIGN:OS"
+  },
+  "description": "Brand identity from brief to printed box: a record, measured checks, proof sheets and print files.",
+  "plugins": [
+    {
+      "name": "design-os-brand",
+      "source": "./bundles/claude-code"
+    }
+  ]
+}

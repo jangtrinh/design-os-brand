@@ -15,3 +15,4 @@ link_types:
 
 ## Notes
 
+Decision: read this number both ways. Ink must run that far onto the glue flap, and any ink beyond it is a finding. `test_ink_on_the_glue_flap` tests the ink beyond it, and `test_ink_that_stops_at_the_seam` the ink that stops short.

@@ -1,0 +1,43 @@
+# Look: what is measured and what an eye must judge
+
+Run `python3 look.py BRAND --out FOLDER`. For each surface it writes two pictures.
+
+- `SURFACE-look.png`: the proof sheet, the print file drawn by another program, the mark at pack size and at its smallest screen
+  size, and the mark in one ink turned five ways.
+- `SURFACE-strangers.png`: only the bare mark in one ink, with no words. This is the one to send to fresh viewers.
+
+A surface that uses another form of the mark gets two rows in one ink: that form first, then the master. Each one needs L6.
+
+## Measured by look.py
+
+One failed item gives exit code 1.
+
+| Item | Passes when |
+| --- | --- |
+| L1 | The proof sheet and the print file both have something drawn on them |
+| L2 | The print file, drawn by Poppler, and the artwork, drawn by librsvg, differ on 0.1 square mm or less, in the same inks |
+| L3 | The cut size in the print file is the size of the dieline |
+| L4 | The print file has no live fonts; all text is outlines |
+| L5 | The print file has no spot ink that the record does not name, apart from the cut and fold lines |
+
+## Judged by an eye
+
+Open the pictures at full size. Write one sentence for each item, and say who looked. The maker does not judge L6 and L7.
+
+| Item | Fails when |
+| --- | --- |
+| L6 A stranger sees the mark | At least two fresh viewers see the mark in one ink, upright, mirrored, upside down, turned and small, with no name and no story. They list everything it could be, rude and unlucky readings included. One crude reading from one viewer drops the idea |
+| L7 A stranger hears the name | A fresh viewer reads the name aloud. It is slang, an innuendo, an insult or bad luck, or it becomes one when a single mark is misread or left out (`Đèo` read as `Đéo`) |
+| L8 The pack is an idea | No research with real references came first, or the options were not shown side by side on the folded object, or the result is a plain box with a flat colour band |
+| L9 One colour family | A colour from outside the picture's own family needs a reason a stranger can see. Without one, it goes |
+| L10 The front at arm's length | Who made it, what it is and how much is inside cannot be read in one look |
+| L11 Every corner | The pattern stops, jumps or repeats badly at a fold, at the seam or at the top, or a panel looks forgotten |
+| L12 The mark when small | A gap closes, a mark on a letter is lost, or the shape becomes something else at its smallest screen size |
+| L13 The letters | A Vietnamese mark touches a letter or the line above, a word breaks badly, or the text is crowded |
+
+Two people looking at the same sheet can disagree. Write both views down and let the owner decide, except for L6, where one is enough.
+
+## Without the two programs
+
+Without librsvg or Poppler, look.py ends with exit code 2 and names what is missing. Write `LOOK: NOT RUN` with that reason in the hand-over.
+Do not replace it with a guess, and do not install programs without asking.

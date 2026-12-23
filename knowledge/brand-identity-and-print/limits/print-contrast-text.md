@@ -17,3 +17,4 @@ link_types:
 
 ## Notes
 
+Decision: this applies to every printed material. It is borrowed from the screen rule and waits for the owner's confirmation.

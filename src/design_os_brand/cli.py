@@ -4,52 +4,11 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (artwork, colour, compose, dieline, gates, limits, mark, printfile, profiles, proof, record as rec, svg,
-                             tokens, typeface)
+from design_os_brand import (checks, compose, dieline, gates, limits, mark, pictures, printfile, profiles, proof, record as rec, svg,
+                             tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
-          printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
-NEEDS = {"mark": ("mark", "surfaces"), "colour": ("colours", "pairs", "surfaces"), "type": ("type",),
-         "artwork": ("mark", "colours", "type", "surfaces"), "tokens": ("mark", "colours", "pairs", "type")}
-RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check}
-
-
-def _files(data, name):
-    """Every file a check reads, so its receipt goes stale when one of them changes."""
-    fonts, master = [f["file"] for f in data.get("type", [])], [data["mark"]["master"]] if "mark" in data else []
-    boxes = [p for s in data.get("surfaces", []) if "artwork" in s for p in (s["dieline"]["svg"], s["artwork"])]
-    found = {"mark": master, "colour": [], "type": fonts, "artwork": master + fonts + boxes, "tokens": [tokens.FILE] + fonts}[name]
-    return list(dict.fromkeys(found))
-
-
-def _findings(result):
-    """All findings of one check, whatever level they are stored at."""
-    return result.get("findings") or [{"surface": r["surface"], **f} for r in result.get("surfaces", []) for f in r.get("findings", [])]
-
-
-def _load(folder):
-    """The record, or an error that lists every problem in it."""
-    data = rec.load(folder)
-    found = rec.problems(data)
-    if found:
-        raise rec.RecordError(f"{rec.FILE} has problems:\n  " + "\n  ".join(found))
-    return data
-
-
-def run_check(folder, name):
-    data = _load(folder)
-    missing = [part for part in NEEDS[name] if not data.get(part)]
-    if missing:
-        raise rec.RecordError(f"the {name} check needs {', '.join(missing)} in {rec.FILE}")
-    if name == "artwork" and not any("artwork" in s for s in data["surfaces"]):
-        raise rec.RecordError("no surface has artwork yet; run `design-os-brand compose`")
-    if name == "tokens":
-        tokens.write(folder)
-    result = RUN[name](folder)
-    gates.write_receipt(folder, name, result["ok"], _files(data, name), result)
-    if name == "mark":
-        rec.inside(folder, "checks/mark.svg").write_text(mark.picture(folder, result), encoding="utf-8")
-    return result
+          pictures.LookError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
 def _line(finding):
@@ -59,16 +18,15 @@ def _line(finding):
 
 
 def _check(args):
-    data = _load(args.brand)
-    names = [args.command] if args.command in RUN else [n for n in RUN if all(data.get(p) for p in NEEDS[n])
-                                                        and (n != "artwork" or any("artwork" in s for s in data["surfaces"]))]
-    results = {name: run_check(args.brand, name) for name in names}
+    data = checks.load(args.brand)
+    names = [args.command] if args.command in checks.RUN else checks.ready(data)
+    results = {name: checks.run_check(args.brand, name) for name in names}
     lines = []
     for name, result in results.items():
-        why = "" if result["ok"] or _findings(result) else "  not verified: " + "; ".join(
+        why = "" if result["ok"] or checks.findings(result) else "  not verified: " + "; ".join(
             f"{r['surface']}, {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
-        lines += [f"{name}: {'pass' if result['ok'] else 'fix'}", *([why] if why else []), *map(_line, _findings(result))]
-    skipped = [n for n in RUN if n not in names] if args.command == "check" else []
+        lines += [f"{name}: {'pass' if result['ok'] else 'fix'}", *([why] if why else []), *map(_line, checks.findings(result))]
+    skipped = [n for n in checks.RUN if n not in names] if args.command == "check" else []
     lines += [f"{name}: not run, the record has nothing for it yet" for name in skipped]
     return results, "\n".join(lines), 0 if results and all(r["ok"] for r in results.values()) else 1
 
@@ -85,7 +43,7 @@ def _status(args):
 
 
 def _surfaces(args, part):
-    data = _load(args.brand)
+    data = checks.load(args.brand)
     rows = [s for s in data.get("surfaces", []) if part in s and args.surface in (None, s["id"])]
     if not rows:
         raise rec.RecordError(f"no surface{' ' + args.surface if args.surface else ''} with a {part} in {rec.FILE}")
@@ -128,6 +86,21 @@ def _print(args):
     return made, "\n".join(f"wrote {p}" for p in made) + "\nThis is not a PDF/X file. Ask the printer for a contract proof.", 0
 
 
+def _validate(args):
+    result = validation.judge(args.brand)
+    return result, validation.words(result), 1 if result["problems"] else 0
+
+
+def _look(args):
+    made, lines, good = {}, [], True
+    for surface in _surfaces(args, "artwork"):
+        sheet = Path(args.out) / f"{surface['id']}-look.png"
+        made[surface["id"]] = rows = pictures.look(args.brand, surface["id"], sheet)
+        good &= all(ok for _, ok, _ in rows)
+        lines += [f"{item} {'pass' if ok else 'fix'}: {words}" for item, ok, words in rows] + [f"wrote {sheet}", f"wrote {sheet.with_name(surface['id'] + '-strangers.png')}"]
+    return made, "\n".join(lines), 0 if good else 1
+
+
 def _approve(args):
     entry = gates.approve(args.brand, args.gate, args.who, args.words, args.file)
     return entry, f"{args.gate} approved by {args.who}, bound to {len(entry['files'])} file(s)", 0
@@ -168,6 +141,10 @@ def parser():
                                   ("print", _print, "write the PDF for the printer")):
         add(name, function, about).add_argument("--surface", help="one surface only")
     subs.choices["print"].add_argument("--draft", action="store_true", help="before approval: writes a file marked as a draft")
+    seen = add("look", _look, "draw everything an eye must judge on one picture, and compare the print file with the artwork")
+    seen.add_argument("--surface", help="one surface only")
+    seen.add_argument("--out", required=True, help="folder for the picture")
+    add("validate", _validate, "last check before a hand-over; changes nothing")
     yes = add("approve", _approve, "record an owner's approval in their own words")
     yes.add_argument("gate", choices=gates.GATES)
     yes.add_argument("--who", required=True)

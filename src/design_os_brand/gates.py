@@ -13,8 +13,8 @@ CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "
                   "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours", "type"],
                   "tokens": ["identity", "mark", "colours", "pairs", "type"]}
 # A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
-AT_MARK = ("id", "object", "material", "mark_width_mm", "printer_limits")
-AT_SYSTEM = ("id", "material", "press", "printer_limits")
+AT_MARK = ("id", "object", "material", "process", "mark_width_mm", "mark_form", "printer_limits")
+AT_SYSTEM = ("id", "material", "process", "press", "printer_limits")
 SURFACE_FIELDS = {"mark": AT_MARK, "system": AT_SYSTEM, "colour": AT_SYSTEM}
 
 
@@ -43,7 +43,7 @@ def files_of(data, gate):
     if gate == "taste":
         return [hero["file"] for hero in data["taste"]["heroes"]]
     if gate == "mark":
-        return [data["mark"]["master"]]
+        return list(dict.fromkeys([data["mark"]["master"], *(form["file"] for form in data["mark"].get("forms", []))]))
     if gate == "system":
         return list(dict.fromkeys(face["file"] for face in data["type"]))
     if gate == "packaging":

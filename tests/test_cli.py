@@ -1,36 +1,24 @@
 """The commands on real brands: the two shipped examples pass, and one planted fault per check makes the command fail."""
 import json
-import shutil
-from pathlib import Path
 
 import pytest
 
-from design_os_brand import cli, profiles, record as rec
+from design_os_brand import cli, record as rec
+from fontmaker import make
+from shipped import FOLDERS, LABEL, change, copy, needs_press, surface_of
 
-EXAMPLES = Path(__file__).parents[1] / "examples"
-PRESS = "Coated FOGRA39 (ISO 12647-2:2004)"
-needs_press = pytest.mark.skipif(PRESS not in [p["name"] for p in profiles.find()], reason=f"{PRESS} is not on this machine")
-
-
-@pytest.fixture(params=["lung-deo", "chay-da"])
+@pytest.fixture(params=FOLDERS, ids=lambda folder: folder.name)
 def example(request, tmp_path):
-    return Path(shutil.copytree(EXAMPLES / request.param, tmp_path / request.param))
+    return copy(request.param, tmp_path)
 
 
 @pytest.fixture
 def jar(tmp_path):
-    return Path(shutil.copytree(EXAMPLES / "chay-da", tmp_path / "chay-da"))
+    return copy(LABEL, tmp_path)
 
 
 def run(folder, *words):
     return cli.main(["-C", str(folder), *words])
-
-
-def edit(folder, name, change):
-    path = folder / name
-    data = json.loads(path.read_text(encoding="utf-8"))
-    change(data)
-    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
 @pytest.mark.parametrize("name", ["mark", "type", "artwork", "tokens"])
@@ -50,19 +38,19 @@ def test_the_example_artwork_is_what_the_layout_builds(example):
 
 
 def small_mark(folder):
-    edit(folder, rec.FILE, lambda d: d["surfaces"][0].update(mark_width_mm=20))
+    change(folder, rec.FILE, lambda d: d["surfaces"][0].update(mark_width_mm=8))
 
 
 def pale_pair(folder):
-    edit(folder, rec.FILE, lambda d: d["pairs"].append({"front": "paper", "back": "paper", "use": "text"}))
+    change(folder, rec.FILE, lambda d: d["pairs"].append({"front": "paper", "back": "paper", "use": "text"}))
 
 
 def font_without_vietnamese(folder):
-    edit(folder, rec.FILE, lambda d: d["type"][0].update(file="fonts/Boldonse-Regular.ttf"))
+    make(folder / rec.load(folder)["type"][0]["file"], letters="abc")
 
 
 def text_on_the_cut(folder):
-    edit(folder, "label/layout.json", lambda d: d["items"][3].update(x=0.5))
+    change(folder, surface_of(folder)["layout"], lambda d: d["items"][3].update(x=0.5))
     assert run(folder, "compose") == 0
 
 
@@ -76,7 +64,7 @@ def test_a_planted_fault_fails_its_check(jar, name, fault, word, capsys):
 
 @pytest.mark.parametrize("command", ["check", "mark", "box", "compose", "proof", "print"])
 def test_a_record_with_a_missing_value_stops_every_command(jar, command, capsys):
-    edit(jar, rec.FILE, lambda d: d["surfaces"][0].pop("process"))
+    change(jar, rec.FILE, lambda d: d["surfaces"][0].pop("process"))
     assert run(jar, command) == 2
     assert "/surfaces/0/process" in capsys.readouterr().err
 
@@ -84,7 +72,7 @@ def test_a_record_with_a_missing_value_stops_every_command(jar, command, capsys)
 def test_no_final_print_file_without_the_owner(jar, capsys):
     assert run(jar, "print") == 2 and "approval" in capsys.readouterr().err
     assert run(jar, "print", "--draft") == 0
-    assert [p.name for p in (jar / "print").glob("*.pdf")] == ["jar-label-draft.pdf"]
+    assert [p.name for p in (jar / "print").glob("*.pdf")] == [f"{surface_of(jar)['id']}-draft.pdf"]
 
 
 def test_status_names_the_next_command(jar, capsys):

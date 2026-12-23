@@ -87,6 +87,17 @@ def inside(folder, relative):
     return path
 
 
+def mark_file(data, surface=None):
+    """The drawing of the mark for this surface: the form it names, or the master."""
+    wanted = (surface or {}).get("mark_form")
+    if not wanted:
+        return data["mark"]["master"]
+    for form in data["mark"].get("forms", []):
+        if form["id"] == wanted:
+            return form["file"]
+    raise RecordError(f"surface {surface['id']}: the mark has no form '{wanted}'")
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -127,12 +138,16 @@ def _disagreements(data):
     for path, key in (("colours", "role"), ("surfaces", "id"), ("rules", "id")):
         found += _repeats(data.get(path, []), key, f"/{path}")
     found += _repeats(data.get("taste", {}).get("heroes", []), "id", "/taste/heroes")
+    found += _repeats(data.get("mark", {}).get("forms", []), "id", "/mark/forms")
+    forms = {form["id"] for form in data.get("mark", {}).get("forms", [])}
     roles = {colour["role"] for colour in data.get("colours", [])}
     for index, pair in enumerate(data.get("pairs", [])):
         for side in ("front", "back"):
             if pair[side] not in roles:
                 found.append(f"/pairs/{index}/{side}: no colour has the role '{pair[side]}'")
     for index, surface in enumerate(data.get("surfaces", [])):
+        if surface.get("mark_form", None) not in {None, *forms}:
+            found.append(f"/surfaces/{index}/mark_form: the mark has no form '{surface['mark_form']}'")
         if surface["material"] != "screen" and "process" not in surface:
             found.append(f"/surfaces/{index}/process: say how it is printed; the limits of offset and flexo differ")
     if data.get("type"):

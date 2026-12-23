@@ -1,0 +1,149 @@
+"""The skill folder: its shape, its rules and their homes, and every generated copy."""
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+from design_os_brand import contract, pictures, validation
+from shipped import FOLDERS, ROOT
+
+SKILL = ROOT / "skills/es-brand-identity"
+PAGES = [*SKILL.glob("*.md"), *(ROOT / n for n in ("README.md", "AGENTS.md", "CLAUDE.md", "llms.txt", "ATTRIBUTION.md", "CHANGELOG.md", "docs/spec.md"))]
+
+
+def read(name):
+    return (SKILL / name).read_text(encoding="utf-8")
+
+
+def script(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f"scripts/{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_guide_is_short_and_says_when_to_use_it():
+    text = read("SKILL.md")
+    assert len(text.splitlines()) <= 120
+    head = text.split("---\n")[1]
+    assert re.search(rf"^name: {SKILL.name}$", head, re.M)
+    about = re.search(r'^description: "(.*)"$', head, re.M)[1]
+    assert about.startswith("Use when ") and len(about) <= 200
+
+
+def test_the_guide_names_every_file_and_every_link_works():
+    links = set(re.findall(r"\]\((?!http)([^)#]+)\)", read("SKILL.md")))
+    files = {p.relative_to(SKILL).as_posix() for p in SKILL.rglob("*") if p.is_file() and p.suffix != ".pyc"} - {"SKILL.md"}
+    assert files == links
+    for page in PAGES:
+        for link in re.findall(r"\]\((?!http)([^)#]+)\)", page.read_text(encoding="utf-8")):
+            assert (page.parent / link).exists(), f"{page.name}: {link}"
+
+
+def test_every_rule_has_three_parts_and_a_home():
+    looks = set(re.findall(r"^\| (L\d+)\b", read("look.md"), re.M))
+    rules = re.split(r"^## \d+\. ", read("rules.md"), flags=re.M)[1:]
+    named = set()
+    for rule in rules:
+        assert all(rule.count(f"\n{part}") == 1 for part in ("Statement: ", "Keep it (API): ", "Rejected when: ")), rule
+        why = rule.split("Rejected when: ")[1]
+        home = {n for n in re.findall(r"`([\w-]+)`", why) if n in {"contract", *validation.NAMES}} | (set(re.findall(r"L\d+", why)) & looks)
+        assert home, rule
+        named |= home
+    assert {"contract", *validation.NAMES} <= named
+    assert {name for name in looks if int(name[1:]) > 5} <= named
+
+
+def test_the_look_page_lists_what_the_command_measures():
+    measured = read("look.md").split("## Measured by look.py")[1].split("## ")[0]
+    assert re.findall(r"^\| (L\d+) \|", measured, re.M) == re.findall(r'\("(L\d+)", ', (ROOT / "src/design_os_brand/pictures.py").read_text())
+    assert f"{pictures.ALLOWED_MM2:g} square mm" in measured
+
+
+def test_strangers_judge_the_mark_and_the_name():
+    page = " ".join(read("look.md").split())
+    for words in ("two fresh viewers", "no name and no story", "upright, mirrored, upside down, turned and small", "One crude reading", "reads the name aloud",
+                  "needs a reason a stranger can see"):
+        assert words in page, words
+
+
+def test_the_header_of_validate_names_every_check():
+    head = read("validate.py").split('"""')[1]
+    assert all(re.search(rf"\b{name}\b", head) for name in ("contract", *validation.NAMES))
+
+
+@pytest.mark.parametrize("name", ["build.py", "validate.py", "look.py"])
+def test_a_command_explains_itself(name):
+    done = subprocess.run([sys.executable, str(SKILL / name), "--help"], capture_output=True, text=True)
+    assert done.returncode == 0 and "Exit code 0" in done.stdout
+
+
+def test_generated_files_and_bundles_are_current(capsys):
+    assert script("skill_files").main(["--check"]) == 0, capsys.readouterr().out
+    assert script("sync_host_bundles").main(["--check"]) == 0, capsys.readouterr().out
+
+
+def test_an_edited_contract_reference_or_example_is_noticed(tmp_path, monkeypatch, capsys):
+    tool = script("skill_files")
+    (tmp_path / "skills").mkdir()
+    for name in ("examples", "knowledge", "skills/es-brand-identity"):
+        shutil.copytree(ROOT / name, tmp_path / name)
+    for name in ("README.md", "ATTRIBUTION.md"):
+        shutil.copyfile(ROOT / name, tmp_path / name)
+    monkeypatch.setattr(tool, "ROOT", tmp_path)
+    monkeypatch.setattr(tool, "SKILL", tmp_path / "skills/es-brand-identity")
+    assert tool.main([]) == 0 and tool.main(["--check"]) == 0
+    example, reference = next(tool.SKILL.glob("examples/*.json")), next(tool.SKILL.glob("references/*.md"))
+    for path in (tool.SKILL / "contract.md", example, reference):
+        kept = path.read_text(encoding="utf-8")
+        path.write_text(kept + "\n", encoding="utf-8")
+        capsys.readouterr()
+        assert tool.main(["--check"]) == 1 and path.name in capsys.readouterr().out
+        path.write_text(kept, encoding="utf-8")
+    (tool.SKILL / "examples/gone.json").write_text("{}", encoding="utf-8")
+    assert tool.main(["--check"]) == 1 and "no longer made" in capsys.readouterr().out
+
+
+def test_an_old_extra_or_linked_bundle_file_is_noticed(tmp_path, monkeypatch, capsys):
+    tool = script("sync_host_bundles")
+    shutil.copytree(SKILL, tmp_path / tool.SKILL)
+    shutil.copyfile(ROOT / "pyproject.toml", tmp_path / "pyproject.toml")
+    monkeypatch.setattr(tool, "ROOT", tmp_path)
+    assert tool.main(["--check"]) == 1 and tool.main([]) == 0 and tool.main(["--check"]) == 0
+    page = tmp_path / "bundles/codex" / tool.SKILL / "rules.md"
+    page.write_text("changed", encoding="utf-8")
+    assert tool.main(["--check"]) == 1 and tool.main([]) == 0
+    (page.parent / "extra.md").write_text("x", encoding="utf-8")
+    assert tool.main(["--check"]) == 1 and tool.main([]) == 0 and not (page.parent / "extra.md").exists()
+    page.unlink()
+    page.symlink_to(SKILL / "rules.md")
+    assert tool.main(["--check"]) == 1 and tool.main([]) == 0 and not page.is_symlink() and tool.main(["--check"]) == 0
+
+
+def test_there_is_one_example_for_each_brand():
+    made = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (SKILL / "examples").glob("*.json")}
+    assert len(made) >= 2 and set(made) == {folder.name for folder in FOLDERS}
+    for name, spec in made.items():
+        assert spec["record"]["approvals"] == [] and spec["drawings"] == f"examples/{name}"
+
+
+def test_the_contract_is_short_and_reads_as_json():
+    body = re.search(r"```json\n(.*)\n```", read("contract.md"), re.S)[1]
+    data = json.loads(body)
+    assert data["source_sha256"] == contract.source_hash() and len(body.splitlines()) < 150
+
+
+def test_pages_use_plain_words():
+    banned = re.compile(r"—|–|\b(seamless|powerful|robust|cutting-edge|delve|crucial|pivotal|showcase|vibrant|stunning|print-safe|open source)\b", re.I)
+    for page in PAGES:
+        found = [m[0] for m in banned.finditer(page.read_text(encoding="utf-8")) if m[0].lower() != "open source" or page.name != "ATTRIBUTION.md"]
+        assert not found, f"{page.name}: {found}"
+
+
+def test_no_page_holds_a_path_from_this_machine():
+    for page in [*PAGES, *SKILL.rglob("*.md"), *SKILL.rglob("*.json"), *(ROOT / "bundles").rglob("*.json")]:
+        assert not re.search(r"/Users/|/home/|/private/", page.read_text(encoding="utf-8")), page

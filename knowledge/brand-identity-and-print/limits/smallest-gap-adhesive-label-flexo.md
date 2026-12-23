@@ -13,6 +13,8 @@ link_types:
     target_id: "min-line-gwg-flexo"
   - link_type: "limit-from"
     target_id: "gwg-white-or-several-inks"
+  - link_type: "limit-from"
+    target_id: "min-line-reversed-label-amherst"
 ---
 
 ## Notes

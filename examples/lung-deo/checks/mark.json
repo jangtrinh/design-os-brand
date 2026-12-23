@@ -2,34 +2,34 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "e1efd88b171fd0ca9aaa44c3741bb7149a46d04747544a32ecedaddcb23dd8f8",
+  "sections_sha256": "f9ee7dad48662007e07eaba63abde70717f2c66dffff5492c2e842be89a9cce5",
   "files": [
     {
       "path": "mark/master.svg",
-      "sha256": "7e3b33b3756ad9da50b8fa56fb200ed391652f8dc5847e0e73bdb67694f57cf8"
+      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
     }
   ],
   "result": {
     "ok": true,
     "colours": [
       "#235142",
-      "#e84238"
+      "#54a44c"
     ],
     "surfaces": [
       {
         "surface": "tea-box",
         "material": "coated-board",
-        "mark_width_mm": 56,
-        "thinnest_part_mm": 0.818,
-        "narrowest_gap_mm": 0.445,
+        "mark_width_mm": 62,
+        "form": "master",
+        "thinnest_part_mm": 0.736,
+        "narrowest_gap_mm": 0.576,
         "limits": {
           "part": {
             "id": "smallest-part-coated-board",
             "value": 0.1524,
             "basis": "printer-practice",
             "evidence": [
-              "carton-line-positive-gpi",
-              "fta-rule-folding-carton"
+              "carton-line-positive-gpi"
             ]
           },
           "gap": {
@@ -38,7 +38,6 @@
             "basis": "printer-practice",
             "evidence": [
               "carton-line-reversed-gpi",
-              "fta-rule-folding-carton",
               "min-line-reversed-quad"
             ]
           }
@@ -47,9 +46,9 @@
       }
     ],
     "screen": {
-      "width_px": 96,
-      "thinnest_part_px": 1.4,
-      "narrowest_gap_px": 0.76,
+      "width_px": 112,
+      "thinnest_part_px": 1.33,
+      "narrowest_gap_px": 1.04,
       "note": "measured only; no standard sets a limit, so an owner judges it by eye"
     }
   }

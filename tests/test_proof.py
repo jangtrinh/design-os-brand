@@ -1,28 +1,20 @@
-import json
 import re
-import shutil
 from math import sin
-from pathlib import Path
 from xml.etree import ElementTree
 
 import pytest
 
 from design_os_brand import compose, dieline, folded, proof, record as rec
-
-EXAMPLES = Path(__file__).parents[1] / "examples"
-
-
-def brand(name, folder):
-    return Path(shutil.copytree(EXAMPLES / name, folder / name))
-
+from shipped import BOX, FOLDERS, LABEL, change, copy, surface_of
 
 def words(path):
     return [t.text for t in ElementTree.parse(path).iter("{http://www.w3.org/2000/svg}title")]
 
 
-@pytest.mark.parametrize("name, surface", [("lung-deo", "tea-box"), ("chay-da", "jar-label")])
-def test_the_sheet_is_complete_and_stands_alone(name, surface, tmp_path):
-    path = proof.make(brand(name, tmp_path), surface)
+@pytest.mark.parametrize("source", FOLDERS, ids=lambda folder: folder.name)
+def test_the_sheet_is_complete_and_stands_alone(source, tmp_path):
+    folder = copy(source, tmp_path)
+    path = proof.make(folder, surface_of(folder)["id"])
     text = path.read_text(encoding="utf-8")
     assert not re.search(r'(?:href|src)="(?!#)|<text|<image', text)
     ids = re.findall(r'id="([^"]+)"', text)
@@ -30,26 +22,26 @@ def test_the_sheet_is_complete_and_stands_alone(name, surface, tmp_path):
 
 
 def test_the_sheet_counts_open_findings_in_its_heading(tmp_path):
-    folder = brand("chay-da", tmp_path)
-    plan = json.loads((folder / "label/layout.json").read_text(encoding="utf-8"))
-    plan["items"][3]["x"] = 0.5
-    (folder / "label/layout.json").write_text(json.dumps(plan), encoding="utf-8")
-    compose.write(folder, "jar-label")
-    said = words(proof.make(folder, "jar-label"))
+    folder = copy(LABEL, tmp_path)
+    surface = surface_of(folder)
+    change(folder, surface["layout"], lambda plan: plan["items"][3].update(x=0.5))
+    compose.write(folder, surface["id"])
+    said = words(proof.make(folder, surface["id"]))
     assert any(w.endswith("chỗ phải sửa") for w in said) and "Đạt mọi phép kiểm" not in said
 
 
 def test_an_unmeasured_press_never_reads_as_a_pass(tmp_path):
-    folder = brand("lung-deo", tmp_path)
+    folder = copy(BOX, tmp_path)
     data = rec.load(folder)
     del data["surfaces"][0]["press"]
     rec.save(folder, data)
-    said = words(proof.make(folder, "tea-box"))
+    said = words(proof.make(folder, surface_of(folder)["id"]))
     assert "Đạt mọi phép kiểm" not in said and "chưa đo được" in said
 
 
 def test_spot_inks_have_no_total_ink_or_shift(tmp_path):
-    said = words(proof.make(brand("chay-da", tmp_path), "jar-label"))
+    folder = copy(LABEL, tmp_path)
+    said = words(proof.make(folder, surface_of(folder)["id"]))
     assert "Tổng mực cao nhất" not in said and "mực pha" in said
 
 

@@ -1633,6 +1633,38 @@
     "links_in_count": 1
   },
   {
+    "id": "gwg-ink-coverage-colours-counted",
+    "path": "claims/gwg-ink-coverage-colours-counted.md",
+    "sha256": "0b9f7edf88eb70a460aeec4591c4afed8c07ae92927875977231621e863f9bdd",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "gwg-org-wp-content-uploads-2026-05-gwg2022-differences-1-pdf"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "gwg-org-wp-content-uploads-2026-09-gwg-packaging"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "colour-from-screen-to-press"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "gwg-white-or-several-inks",
     "path": "claims/gwg-white-or-several-inks.md",
     "sha256": "c4ff930a89d8fc1998c82f31575633f20003c879689b95e43d6b59e038add709",
@@ -1905,7 +1937,7 @@
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-part-adhesive-label"
+        "source_id": "smallest-part-adhesive-label-flexo"
       }
     ],
     "source_count": 1,
@@ -1947,7 +1979,7 @@
   {
     "id": "label-margin-mcc",
     "path": "claims/label-margin-mcc.md",
-    "sha256": "def708f4a293e6b6a16972ad5a06658e6a8946bed83776d974e45ea98f56af80",
+    "sha256": "722a9f9a69186df798448a5c0d7af9adbd0bb0d60d94e4ce203565a36de055e4",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -2121,11 +2153,11 @@
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-gap-corrugated-board"
+        "source_id": "smallest-gap-corrugated-board-digital"
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-part-corrugated-board"
+        "source_id": "smallest-part-corrugated-board-digital"
       }
     ],
     "source_count": 1,
@@ -2217,7 +2249,7 @@
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-gap-adhesive-label"
+        "source_id": "smallest-gap-adhesive-label-flexo"
       }
     ],
     "source_count": 1,
@@ -2227,7 +2259,7 @@
   {
     "id": "min-line-reversed-label-mcc",
     "path": "claims/min-line-reversed-label-mcc.md",
-    "sha256": "0c42f50b5bb5d0f5524a226cb33b631f30819d7235a4df84f58c6054f07fb324",
+    "sha256": "3b2aa3098c93e00370a566bb86879152e30a5103f10ad581425ece223540378e",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -2249,7 +2281,15 @@
       },
       {
         "link_type": "limit-from",
+        "source_id": "smallest-gap-adhesive-label"
+      },
+      {
+        "link_type": "limit-from",
         "source_id": "smallest-gap-several-inks-adhesive-label"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "smallest-part-adhesive-label"
       },
       {
         "link_type": "limit-from",
@@ -2258,7 +2298,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 3
+    "links_in_count": 5
   },
   {
     "id": "min-line-reversed-multicolour-quad",
@@ -2451,7 +2491,7 @@
   {
     "id": "min-text-reversed-boxgenie",
     "path": "claims/min-text-reversed-boxgenie.md",
-    "sha256": "b93eab8f804073d386fb4c59bc62060963d6d789abd75553f2dfc8a03da826b4",
+    "sha256": "9b08b3c7a8f349a4637a1ad2b261b55284a84b5fc354796d8829970fa8e25cc6",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "claim",
     "superseded_by": null,
@@ -2473,11 +2513,11 @@
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-text-corrugated-board"
+        "source_id": "smallest-text-corrugated-board-digital"
       },
       {
         "link_type": "limit-from",
-        "source_id": "smallest-text-white-corrugated-board"
+        "source_id": "smallest-text-white-corrugated-board-digital"
       }
     ],
     "source_count": 1,
@@ -5931,7 +5971,7 @@
   {
     "id": "colour-from-screen-to-press",
     "path": "colour-from-screen-to-press.md",
-    "sha256": "a6eb90bd50d0458c71814aa9f64634ab6391bb62abe15a4a00f5bd0a887de44d",
+    "sha256": "b3f33be780d527d4bc6313c32e6efb7b99106b672d019f7b7a3d5ed4597145ca",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -6006,6 +6046,10 @@
       {
         "link_type": "cites",
         "target_id": "tac-label-mcc"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "gwg-ink-coverage-colours-counted"
       },
       {
         "link_type": "cites",
@@ -7319,7 +7363,7 @@
   {
     "id": "glue-ink-overlap-coated-board",
     "path": "limits/glue-ink-overlap-coated-board.md",
-    "sha256": "98ab032836b1e419744ff7bcf14039bf8da8454ceb749c8eb1f7bf92770c94d2",
+    "sha256": "1d7d28b3ba4a1436c1ea3c7b7697061ee03b2a770f19c2cb54302cd61f80bce1",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7342,7 +7386,7 @@
   {
     "id": "glue-ink-overlap-corrugated-board",
     "path": "limits/glue-ink-overlap-corrugated-board.md",
-    "sha256": "c87a9a8666f173dfa9d1efcf88b58eae2ec553d767f3745303fb65e6e2ea88ed",
+    "sha256": "e42dbf56a1997682f37b99b71cbe4bae19fbdf39affcd1ce5c6741d05abb5f8d",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7365,7 +7409,7 @@
   {
     "id": "glue-ink-overlap-uncoated-board",
     "path": "limits/glue-ink-overlap-uncoated-board.md",
-    "sha256": "53045ee77a7e41e38c9109638f6460aae2ba7c8af17671c933a36366b0b99589",
+    "sha256": "5531f79a28a4d254de6b7120eaa284315e1f01ab01ed41020baa756d31f0d3e5",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7503,7 +7547,7 @@
   {
     "id": "print-contrast-large-text",
     "path": "limits/print-contrast-large-text.md",
-    "sha256": "2b72c37a813fc92e68c80396b3d38f013cc1b675d1b2e5945fe87784e28919a2",
+    "sha256": "8e1a26937825e90a8546de2b36ab131851d435a1e0a7e19714d0b75b0d864c9b",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7530,7 +7574,7 @@
   {
     "id": "print-contrast-text",
     "path": "limits/print-contrast-text.md",
-    "sha256": "51ca60d3c62d2bfd231a49c44c72eadb39cbd83caeed7200897ec34bf246c88c",
+    "sha256": "2cc3b2796b4b0778fed8aebcfbe95c1ab8c94cf4f4058713775c0b57fdd87bd7",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7746,7 +7790,7 @@
   {
     "id": "small-pack-letter-height",
     "path": "limits/small-pack-letter-height.md",
-    "sha256": "fcda68cc1b208ca9dfd7f0f94346c8b1616d37a67f1cc747cd51a9a4a4ab56bb",
+    "sha256": "b84547bf33388cf80745ca2a69bac6989f9c8f79a2e867c3589a4c3032559929",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7769,7 +7813,7 @@
   {
     "id": "smallest-gap-adhesive-label-flexo",
     "path": "limits/smallest-gap-adhesive-label-flexo.md",
-    "sha256": "02dcbf5545cd45ae432c08d7458b03e34d49b0df5fb0755076c36d8e0b27cdb8",
+    "sha256": "24d22ce9b4b0d121bf559455a3b675d631746c5b0f954aa46034511c630336e7",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7786,6 +7830,10 @@
       {
         "link_type": "limit-from",
         "target_id": "gwg-white-or-several-inks"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-reversed-label-amherst"
       }
     ],
     "links_in": [],
@@ -7796,7 +7844,7 @@
   {
     "id": "smallest-gap-adhesive-label",
     "path": "limits/smallest-gap-adhesive-label.md",
-    "sha256": "f647035859a7cf9a24ab94c12b7a1117f507364377e71f154c917d7250707aa9",
+    "sha256": "cce0f882eb3068476562db2054233f7b2c0ab72bd10bed3a4cdc8d93348300de",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -7808,7 +7856,7 @@
     "links_out": [
       {
         "link_type": "limit-from",
-        "target_id": "min-line-reversed-label-amherst"
+        "target_id": "min-line-reversed-label-mcc"
       }
     ],
     "links_in": [],
@@ -7871,6 +7919,29 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-gap-corrugated-board-digital",
+    "path": "limits/smallest-gap-corrugated-board-digital.md",
+    "sha256": "6b636e55ae62e4d206f167d6efcf83050282cf1b48dccfe4e98341e1f80c4db2",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-reversed-boxgenie"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-gap-corrugated-board-flexo",
     "path": "limits/smallest-gap-corrugated-board-flexo.md",
     "sha256": "830e46847ff23aa1ee02b983def3f730be4f98efb5a2168506767e60e7507b82",
@@ -7886,29 +7957,6 @@
       {
         "link_type": "limit-from",
         "target_id": "corrugated-gap-ecoenclose"
-      }
-    ],
-    "links_in": [],
-    "source_count": 0,
-    "evidence_age_days": null,
-    "links_in_count": 0
-  },
-  {
-    "id": "smallest-gap-corrugated-board",
-    "path": "limits/smallest-gap-corrugated-board.md",
-    "sha256": "a0fc552cef9fe94ba2291eee42e8ca57a36011b34b7f7030b6dc979266f1b1d6",
-    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
-    "object_type": "limit",
-    "superseded_by": null,
-    "domain": null,
-    "trust_tier": null,
-    "when": null,
-    "description": null,
-    "status": "active",
-    "links_out": [
-      {
-        "link_type": "limit-from",
-        "target_id": "min-line-reversed-boxgenie"
       }
     ],
     "links_in": [],
@@ -8144,9 +8192,9 @@
     "links_in_count": 0
   },
   {
-    "id": "smallest-part-adhesive-label",
-    "path": "limits/smallest-part-adhesive-label.md",
-    "sha256": "6b9baa97eb1634e92cc2af9b3258a658c2908e920f23cdc95a19c04d6476b65f",
+    "id": "smallest-part-adhesive-label-flexo",
+    "path": "limits/smallest-part-adhesive-label-flexo.md",
+    "sha256": "34eff2e016ad65e87dbc7882406aa7e2cd223200086182de732695463f0278dd",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "limit",
     "superseded_by": null,
@@ -8159,6 +8207,29 @@
       {
         "link_type": "limit-from",
         "target_id": "label-line-positive-amherst"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "smallest-part-adhesive-label",
+    "path": "limits/smallest-part-adhesive-label.md",
+    "sha256": "3cd8d2349485732345e1320035e5762a2765950b20b71f7ca92edd2ff2418cd2",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-reversed-label-mcc"
       }
     ],
     "links_in": [],
@@ -8190,6 +8261,29 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-part-corrugated-board-digital",
+    "path": "limits/smallest-part-corrugated-board-digital.md",
+    "sha256": "5a630486c887bdc7fd9f70c08a8235454a6d5bf8d5c23d2bb520f9e3de39faa0",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-line-reversed-boxgenie"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-part-corrugated-board-flexo",
     "path": "limits/smallest-part-corrugated-board-flexo.md",
     "sha256": "2268fab7f5f3ba451fe6f9ffb63e25652fa78d117a229e85bc45640206e44d80",
@@ -8205,29 +8299,6 @@
       {
         "link_type": "limit-from",
         "target_id": "corrugated-line-positive-ecoenclose"
-      }
-    ],
-    "links_in": [],
-    "source_count": 0,
-    "evidence_age_days": null,
-    "links_in_count": 0
-  },
-  {
-    "id": "smallest-part-corrugated-board",
-    "path": "limits/smallest-part-corrugated-board.md",
-    "sha256": "069c0f680fd4b48e02dabbddd903f8497ca2dbc8adea5b7f3ae6c6ca7279d12b",
-    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
-    "object_type": "limit",
-    "superseded_by": null,
-    "domain": null,
-    "trust_tier": null,
-    "when": null,
-    "description": null,
-    "status": "active",
-    "links_out": [
-      {
-        "link_type": "limit-from",
-        "target_id": "min-line-reversed-boxgenie"
       }
     ],
     "links_in": [],
@@ -8524,6 +8595,29 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-text-corrugated-board-digital",
+    "path": "limits/smallest-text-corrugated-board-digital.md",
+    "sha256": "afdfa01d2dbacffbd52632374a730dd563f7215b19b99f982dbdae1f436c0e96",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-text-reversed-boxgenie"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-text-corrugated-board-flexo",
     "path": "limits/smallest-text-corrugated-board-flexo.md",
     "sha256": "3ce554e466938e09f59440688a702738d4395caa8e40e34152c52a172fe49fb0",
@@ -8539,29 +8633,6 @@
       {
         "link_type": "limit-from",
         "target_id": "min-text-reversed-corrugated-ecoenclose"
-      }
-    ],
-    "links_in": [],
-    "source_count": 0,
-    "evidence_age_days": null,
-    "links_in_count": 0
-  },
-  {
-    "id": "smallest-text-corrugated-board",
-    "path": "limits/smallest-text-corrugated-board.md",
-    "sha256": "7e0d8acf8b6de28bb5ef3fd39eae4a95a9747e581b8894c40f952a54207b735c",
-    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
-    "object_type": "limit",
-    "superseded_by": null,
-    "domain": null,
-    "trust_tier": null,
-    "when": null,
-    "description": null,
-    "status": "active",
-    "links_out": [
-      {
-        "link_type": "limit-from",
-        "target_id": "min-text-reversed-boxgenie"
       }
     ],
     "links_in": [],
@@ -8774,6 +8845,29 @@
     "links_in_count": 0
   },
   {
+    "id": "smallest-text-white-corrugated-board-digital",
+    "path": "limits/smallest-text-white-corrugated-board-digital.md",
+    "sha256": "e17a8492c503321eea0580bb672a3253634899cdb6a5855db2e55a3d7730439a",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "min-text-reversed-boxgenie"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "smallest-text-white-corrugated-board-flexo",
     "path": "limits/smallest-text-white-corrugated-board-flexo.md",
     "sha256": "b9cf9c7e11bed4e9f21975b52d1a76d4b60a124e692c859e9b7df819d017e30f",
@@ -8789,29 +8883,6 @@
       {
         "link_type": "limit-from",
         "target_id": "min-text-reversed-corrugated-ecoenclose"
-      }
-    ],
-    "links_in": [],
-    "source_count": 0,
-    "evidence_age_days": null,
-    "links_in_count": 0
-  },
-  {
-    "id": "smallest-text-white-corrugated-board",
-    "path": "limits/smallest-text-white-corrugated-board.md",
-    "sha256": "241838bbb53e959d5b8723b43a781be03ce5c6aeccfe9e99298fe18713bffd90",
-    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
-    "object_type": "limit",
-    "superseded_by": null,
-    "domain": null,
-    "trust_tier": null,
-    "when": null,
-    "description": null,
-    "status": "active",
-    "links_out": [
-      {
-        "link_type": "limit-from",
-        "target_id": "min-text-reversed-boxgenie"
       }
     ],
     "links_in": [],
@@ -8945,7 +9016,7 @@
   {
     "id": "mark-at-small-size",
     "path": "mark-at-small-size.md",
-    "sha256": "856cf3dd40880b37eb6b94ba3999dc00e158323d535eeb6022e086db2c62c101",
+    "sha256": "2393eed52f6f1d40917fbc616fb64ab5fba4e79ef3a669e57995cb54172e18b0",
     "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
     "object_type": "guide",
     "superseded_by": null,
@@ -9780,6 +9851,29 @@
     "links_in_count": 1
   },
   {
+    "id": "gwg-org-wp-content-uploads-2026-05-gwg2022-differences-1-pdf",
+    "path": "sources/gwg-org-wp-content-uploads-2026-05-gwg2022-differences-1-pdf.md",
+    "sha256": "5ec3642c58e85c0588c0ab3b21abac87f66a69c60ea040cfc9fdbd56a3961ea6",
+    "ontology_sha256": "be30e7cb29291559e7210b48c4b7b1c3a55aac77530de3abfeb632c50ffe2e4a",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "gwg-ink-coverage-colours-counted"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "gwg-org-wp-content-uploads-2026-09-gwg-packaging",
     "path": "sources/gwg-org-wp-content-uploads-2026-09-gwg-packaging.md",
     "sha256": "534180a0d1f7a9a39617a2c3f52a03334992f96e7d2a14234a9a00e2047bbc9a",
@@ -9800,6 +9894,10 @@
       {
         "link_type": "supported-by",
         "source_id": "black-small-text-overprint"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "gwg-ink-coverage-colours-counted"
       },
       {
         "link_type": "supported-by",
@@ -9840,7 +9938,7 @@
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 11
+    "links_in_count": 12
   },
   {
     "id": "hajim-rochester-edu-ece-sites-gsharma-ciede2000",

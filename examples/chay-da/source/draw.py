@@ -1,5 +1,5 @@
 """Draw the mark and the crushed-chilli pattern of the second example. Run from the repository root with the package importable."""
-from math import atan2, cos, hypot, pi, sin
+from math import cos, pi, sin
 from pathlib import Path
 from random import Random
 
@@ -14,34 +14,40 @@ CHILLI, STONE = "#d8301f", "#2b2523"
 WIDE, HIGH, BLEED = 154, 54, 2
 
 
-def pestle(foot, lean, long, fat, thin):
-    """A stone pestle: a round foot that strikes, a slimmer round grip. `lean` is where the grip points, in degrees from up."""
-    turn = lean * pi / 180
-    top = (foot[0] + long * sin(turn), foot[1] - long * cos(turn))
-    slope = atan2(top[1] - foot[1], top[0] - foot[0])
-    open_by = pi / 2 - atan2(fat - thin, hypot(top[0] - foot[0], top[1] - foot[1]))
-    ends = [(c[0] + r * cos(slope + s * open_by), c[1] + r * sin(slope + s * open_by)) for c, r, s in
-            ((foot, fat, 1), (top, thin, 1), (top, thin, -1), (foot, fat, -1))]
-    a, b, c, d = (f"{x:.3f} {y:.3f}" for x, y in ends)
-    return f"M{a}L{b}A{thin} {thin} 0 0 0 {c}L{d}A{fat} {fat} 0 1 0 {a}Z"
+def chip(middle, points):
+    """One broken flake of chilli, laid as a tone mark."""
+    return "M" + "L".join(f"{middle[0] + x:.3f} {middle[1] + y:.3f}" for x, y in points) + "Z"
+
+
+FALLING = ((-17, -9.5), (-7.5, -10.5), (15.5, 3.2), (13, 8.6), (1, 6.4))
+RISING = ((17.5, -10), (9, -11.2), (-14.5, 2), (-13.2, 8.2), (2.5, 5.6))
 
 
 def mark():
-    """The two tone marks of the name are pestles, coming down from both sides. The letters stay as the font draws them."""
+    """The two tone marks of the name are broken flakes of chilli, the same flakes that lie at the foot of the label."""
+    from design_os_brand import compose, svg
     font, size = HERE / "fonts/Boldonse-Regular.ttf", 60
     parts, at, bowls = [], 0, []
-    for piece in ("ch", "a", "y", " ", "đ", "a"):
+    for piece in ("c", "h", "a", "y", " ", "đ", "a"):
         line = typeface.outline(font, piece, size, 1.2)
         if piece == "a":
             bowls.append((at + (line.bounds[0] + line.bounds[2]) / 2, line.bounds[1]))
-        if line.d:
-            parts.append(f'<path d="{line.d}" transform="translate({at:.3f} 0)" fill="{STONE}"/>')
+        path = line.d
+        if piece == "c":  # the font's c is almost closed and reads as an o when small, so its mouth is cut wider
+            shape = svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="{path}" fill="#000000"/></svg>').shapes[0].area
+            left, top, right, low = shape.bounds
+            middle, half = (top + low) / 2, (low - top) * 0.15
+            mouth = Polygon([((left + right) / 2, middle - half * 0.8), (right + 1, middle - half * 1.25), (right + 1, middle + half * 1.25),
+                             ((left + right) / 2, middle + half * 0.8)])
+            path = compose.path_of(shape.difference(mouth))
+        if path:
+            parts.append(f'<path d="{path}" transform="translate({at:.3f} 0)" fill="{STONE}"/>')
         at += line.width * (0.8 if piece == " " else 1)
-    for (x, top), lean, shift in zip(bowls, (-32, 32), (3.2, -3.2)):
-        parts.append(f'<path d="{pestle((x + shift, top - 11.5), lean, 27, 7.6, 4.4)}" fill="{CHILLI}"/>')
+    for (x, top), shape in zip(bowls, (FALLING, RISING)):
+        parts.append(f'<path d="{chip((x, top - 14), shape)}" fill="{CHILLI}"/>')
     low = max(typeface.outline(font, "y", size).bounds[3], 0)
     left = typeface.outline(font, "c", size).bounds[0]
-    up = bowls[0][1] - 11.5 - 27 * cos(32 * pi / 180) - 4.4
+    up = bowls[0][1] - 14 + min(y for _, y in FALLING + RISING)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left:.2f} {up:.2f} {at - left - 1.2:.2f} {low - up:.2f}">{"".join(parts)}</svg>\n')
 
 

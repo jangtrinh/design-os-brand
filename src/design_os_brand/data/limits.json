@@ -562,30 +562,35 @@
    "applies_to": "adhesive-label",
    "claims": [
     "min-line-gwg-flexo",
-    "gwg-white-or-several-inks"
+    "gwg-white-or-several-inks",
+    "min-line-reversed-label-amherst"
    ],
    "sources": [
     {
      "publisher": "Ghent Workgroup",
      "url": "https://gwg.org/wp-content/uploads/2026/09/GWG-Packaging-Specifications-2015-Final.pdf"
+    },
+    {
+     "publisher": "Amherst Label (Inovar Packaging)",
+     "url": "https://inovarpackaging.com/wp-content/uploads/2024/07/AL-ART-SPECIFICATIONS-2024-1.pdf"
     }
    ]
   },
   {
    "id": "smallest-gap-adhesive-label",
    "title": "Narrowest gap, adhesive label",
-   "value": "0.2645",
+   "value": "0.25",
    "unit": "mm",
    "compare": "at-least",
    "basis": "printer-practice",
    "applies_to": "adhesive-label",
    "claims": [
-    "min-line-reversed-label-amherst"
+    "min-line-reversed-label-mcc"
    ],
    "sources": [
     {
-     "publisher": "Amherst Label (Inovar Packaging)",
-     "url": "https://inovarpackaging.com/wp-content/uploads/2024/07/AL-ART-SPECIFICATIONS-2024-1.pdf"
+     "publisher": "Multi-Color Corporation",
+     "url": "https://www.mcclabel.com/wp-content/uploads/2023/06/MCC_Artwork_Guidelines.pdf"
     }
    ]
   },
@@ -632,6 +637,24 @@
    ]
   },
   {
+   "id": "smallest-gap-corrugated-board-digital",
+   "title": "Narrowest gap, corrugated board, digital",
+   "value": "0.2645",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "corrugated-board",
+   "claims": [
+    "min-line-reversed-boxgenie"
+   ],
+   "sources": [
+    {
+     "publisher": "Box Genie",
+     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-gap-corrugated-board-flexo",
    "title": "Narrowest gap, corrugated board, flexo",
    "value": "1.5875",
@@ -646,24 +669,6 @@
     {
      "publisher": "EcoEnclose",
      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
-    }
-   ]
-  },
-  {
-   "id": "smallest-gap-corrugated-board",
-   "title": "Narrowest gap, corrugated board",
-   "value": "0.2645",
-   "unit": "mm",
-   "compare": "at-least",
-   "basis": "printer-practice",
-   "applies_to": "corrugated-board",
-   "claims": [
-    "min-line-reversed-boxgenie"
-   ],
-   "sources": [
-    {
-     "publisher": "Box Genie",
-     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
     }
    ]
   },
@@ -839,8 +844,8 @@
    ]
   },
   {
-   "id": "smallest-part-adhesive-label",
-   "title": "Thinnest part, adhesive label",
+   "id": "smallest-part-adhesive-label-flexo",
+   "title": "Thinnest part, adhesive label, flexo",
    "value": "0.1763",
    "unit": "mm",
    "compare": "at-least",
@@ -853,6 +858,24 @@
     {
      "publisher": "Amherst Label (Inovar Packaging)",
      "url": "https://inovarpackaging.com/wp-content/uploads/2024/07/AL-ART-SPECIFICATIONS-2024-1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "smallest-part-adhesive-label",
+   "title": "Thinnest part, adhesive label",
+   "value": "0.1",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "min-line-reversed-label-mcc"
+   ],
+   "sources": [
+    {
+     "publisher": "Multi-Color Corporation",
+     "url": "https://www.mcclabel.com/wp-content/uploads/2023/06/MCC_Artwork_Guidelines.pdf"
     }
    ]
   },
@@ -875,6 +898,24 @@
    ]
   },
   {
+   "id": "smallest-part-corrugated-board-digital",
+   "title": "Thinnest part, corrugated board, digital",
+   "value": "0.1763",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "corrugated-board",
+   "claims": [
+    "min-line-reversed-boxgenie"
+   ],
+   "sources": [
+    {
+     "publisher": "Box Genie",
+     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-part-corrugated-board-flexo",
    "title": "Thinnest part, corrugated board, flexo",
    "value": "0.3527",
@@ -889,24 +930,6 @@
     {
      "publisher": "EcoEnclose",
      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
-    }
-   ]
-  },
-  {
-   "id": "smallest-part-corrugated-board",
-   "title": "Thinnest part, corrugated board",
-   "value": "0.1763",
-   "unit": "mm",
-   "compare": "at-least",
-   "basis": "printer-practice",
-   "applies_to": "corrugated-board",
-   "claims": [
-    "min-line-reversed-boxgenie"
-   ],
-   "sources": [
-    {
-     "publisher": "Box Genie",
-     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
     }
    ]
   },
@@ -1130,6 +1153,24 @@
    ]
   },
   {
+   "id": "smallest-text-corrugated-board-digital",
+   "title": "Smallest text in one ink, corrugated board, digital",
+   "value": "6",
+   "unit": "pt",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "corrugated-board",
+   "claims": [
+    "min-text-reversed-boxgenie"
+   ],
+   "sources": [
+    {
+     "publisher": "Box Genie",
+     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-text-corrugated-board-flexo",
    "title": "Smallest text in one ink, corrugated board, flexo",
    "value": "12",
@@ -1144,24 +1185,6 @@
     {
      "publisher": "EcoEnclose",
      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
-    }
-   ]
-  },
-  {
-   "id": "smallest-text-corrugated-board",
-   "title": "Smallest text in one ink, corrugated board",
-   "value": "6",
-   "unit": "pt",
-   "compare": "at-least",
-   "basis": "printer-practice",
-   "applies_to": "corrugated-board",
-   "claims": [
-    "min-text-reversed-boxgenie"
-   ],
-   "sources": [
-    {
-     "publisher": "Box Genie",
-     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
     }
    ]
   },
@@ -1315,6 +1338,24 @@
    ]
   },
   {
+   "id": "smallest-text-white-corrugated-board-digital",
+   "title": "Smallest white text, corrugated board, one ink, digital",
+   "value": "8",
+   "unit": "pt",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "corrugated-board",
+   "claims": [
+    "min-text-reversed-boxgenie"
+   ],
+   "sources": [
+    {
+     "publisher": "Box Genie",
+     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
+    }
+   ]
+  },
+  {
    "id": "smallest-text-white-corrugated-board-flexo",
    "title": "Smallest white text, corrugated board, one ink, flexo",
    "value": "14",
@@ -1329,24 +1370,6 @@
     {
      "publisher": "EcoEnclose",
      "url": "https://www.ecoenclose.com/custom-printed-box-art-specs-requirements"
-    }
-   ]
-  },
-  {
-   "id": "smallest-text-white-corrugated-board",
-   "title": "Smallest white text, corrugated board, one ink",
-   "value": "8",
-   "unit": "pt",
-   "compare": "at-least",
-   "basis": "printer-practice",
-   "applies_to": "corrugated-board",
-   "claims": [
-    "min-text-reversed-boxgenie"
-   ],
-   "sources": [
-    {
-     "publisher": "Box Genie",
-     "url": "https://cdn.shopify.com/s/files/1/0496/2988/8661/files/Box_Genie_Artwork_Preparation.pdf"
     }
    ]
   },

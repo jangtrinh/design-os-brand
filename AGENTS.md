@@ -1,0 +1,50 @@
+# Working in this repository
+
+Read `.project-agent.md` first. It holds the runtime, the port and the rules for evidence.
+
+## Where things are
+
+| Place | Holds |
+| --- | --- |
+| `src/design_os_brand/` | The package. One module for each step, about 200 lines |
+| `src/design_os_brand/data/limits.json` | Every number a check uses. Made from the pack, never edited |
+| `knowledge/` | The knowledge pack: limits, claims, quotes, sources |
+| `examples/` | Finished brands, invented. Each `brand.json` is found by looking, so no test or script names one |
+| `skills/es-brand-identity/` | The skill. The only source for the bundles |
+| `bundles/` and the three marketplace files | Copies for each host. Never edited |
+
+## Generated files
+
+Run these after a change in the package, the pack, an example or the skill, in this order:
+
+```bash
+python3 scripts/limits_from_pack.py
+```
+
+```bash
+python3 scripts/skill_files.py
+```
+
+```bash
+python3 scripts/sync_host_bundles.py
+```
+
+Each one takes `--check`, which writes nothing and exits with 1 when a file is old.
+
+## Before you hand over
+
+```bash
+python3 -m pytest
+```
+
+Then run `validate` and `look` on each example. Open the look sheet; a passing exit code is not a look.
+
+## Rules
+
+- Never open a gate for an owner, and never write their words. Only `approve` writes `approvals`.
+- A number in a check needs a claim in the pack. A limit nobody can source is an owner's decision and says so.
+- A check that cannot run says `not verified`. It never passes.
+- Each check has a test with one broken input that it must catch.
+- Research form and pattern before drawing a pack, and show a new mark to strangers first. See the skill's `concepts.md`.
+- Keep captured pages, press profiles and evidence pictures out of git.
+- Write plain English in short sentences. No praise words.

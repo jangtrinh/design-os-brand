@@ -23,6 +23,8 @@ source_attribution:
     sha256: "3120b6e3c1b4be155b525e09656c3e11140139ea0ae5e6e6b2a7a5b5e3b1c17f"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-graphicpkg-guide.txt"
     sha256: "9ef6df92ce5bbab8b361e1789b18df9bfa9f42637bb6eb777d757c8223a24759"
+  - uri: "_evidence/brand-identity-and-print-261223/sources/b-gwg-2022-differences.txt"
+    sha256: "cae2078f56b5a9c51b96a945fe66efe7b2ed932ad024aa21473a891375e590b2"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-gwg-packaging-2015.txt"
     sha256: "a12d7252ed6f382ddbd9281fd6ef52cf91fb223d254560ca8b239f268fad23c1"
   - uri: "_evidence/brand-identity-and-print-261223/sources/b-icc-registry-gracol2013-crpc6.txt"
@@ -78,6 +80,8 @@ link_types:
     target_id: "tac-quad-packaging-uncoated"
   - link_type: "cites"
     target_id: "tac-label-mcc"
+  - link_type: "cites"
+    target_id: "gwg-ink-coverage-colours-counted"
   - link_type: "cites"
     target_id: "black-small-text-overprint"
   - link_type: "cites"
@@ -145,13 +149,16 @@ Sharma publishes a plain-text file of CIELAB pairs with expected CIEDE2000 value
 <!-- ease:claim id=tac-gwg-packaging-offset -->
 - The GWG 2015 packaging gravure variant warns when CMYK coverage averaged over a 15 mm square exceeds 310 percent.
 <!-- ease:claim id=tac-gwg-packaging-gravure -->
-Decision: the 310 percent limit applies only when the record names gravure as the process. The same holds for every limit whose name ends in -flexo or -gravure.
+Decision: the 310 percent limit applies only when the record names gravure as the process. The same holds for every limit whose name ends in -flexo, -gravure or -digital.
 - Graphic Packaging International limits total ink on its cartons to 280 percent, to 200 percent for heatset offset and to 250 percent on Maravac board.
 <!-- ease:claim id=tac-gpi-cartons -->
 - Quad limits total ink to 300 percent on coated and 260 percent on uncoated packaging stock, below the 300 percent of the uncoated reference profile.
 <!-- ease:claim id=tac-quad-packaging-uncoated -->
 - Multi-Color limits ink coverage on labels to 300 percent.
 <!-- ease:claim id=tac-label-mcc -->
+- The GWG 2022 packaging variants calculate ink coverage over all CMYK and spot colours together, while the GWG 2015 packaging sheet sums the CMYK process colours only.
+<!-- ease:claim id=gwg-ink-coverage-colours-counted -->
+Observed: the GWG numbers in this section are from the 2015 sheet, and GWG has published a 2022 set. The tool sums each colour's own build and does not add a spot ink printed over another colour, so a person checks overprinted spots.
 
 ### Black
 Under GWG rules, 100 percent black text smaller than 12 pt must be set to overprint.

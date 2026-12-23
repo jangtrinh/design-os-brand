@@ -30,8 +30,11 @@ def _rows(lines):
     return [pair for part in parts if not part.is_empty for pair in zip(part.coords, part.coords[1:])]
 
 
-def write(folder, surface_id, draft=False):
-    """A final file needs an approved packaging gate. A draft may be written before that and says so in its name and title."""
+def write(folder, surface_id, draft=False, into=None):
+    """A final file needs an approved packaging gate. A draft may be written before that and says so in its name and title.
+
+    `into` is another path for the file, for a comparison that must leave the brand folder alone.
+    """
     data = rec.load(folder)
     surface = find_surface(data, surface_id)
     if "dieline" not in surface or "artwork" not in surface:
@@ -60,5 +63,5 @@ def write(folder, surface_id, draft=False):
     out = limits.pick("bleed", surface["material"], surface)["value"]
     bleed = (trim[0] - out, trim[1] - out, trim[2] + out, trim[3] + out)
     condition = surface["press"]["condition"] if "press" in surface else "not chosen"
-    return pdf.save(rec.inside(folder, f"print/{surface_id}{'-draft' if draft else ''}.pdf"), page, trim, bleed,
+    return pdf.save(into or rec.inside(folder, f"print/{surface_id}{'-draft' if draft else ''}.pdf"), page, trim, bleed,
                     f"{'DRAFT, not approved. ' if draft else ''}{data['identity']['name']}: {surface['object']}", f"Press condition: {condition}. Not a PDF/X file.")

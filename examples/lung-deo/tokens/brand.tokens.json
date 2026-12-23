@@ -2,29 +2,6 @@
   "$description": "Lưng Đèo",
   "colour": {
     "$type": "color",
-    "cap": {
-      "$description": "Đỏ mũ cột",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.9098,
-          0.2588,
-          0.2196
-        ],
-        "alpha": 1,
-        "hex": "#e84238"
-      },
-      "$extensions": {
-        "io.github.jangtrinh.design-os-brand": {
-          "cmyk": [
-            0,
-            88,
-            82,
-            0
-          ]
-        }
-      }
-    },
     "pine": {
       "$description": "Xanh thông",
       "$value": {
@@ -169,24 +146,6 @@
       "back": {
         "$value": "{colour.pine}"
       }
-    },
-    "cap-on-paper": {
-      "$description": "For large text",
-      "front": {
-        "$value": "{colour.cap}"
-      },
-      "back": {
-        "$value": "{colour.paper}"
-      }
-    },
-    "paper-on-cap": {
-      "$description": "For graphic",
-      "front": {
-        "$value": "{colour.paper}"
-      },
-      "back": {
-        "$value": "{colour.cap}"
-      }
     }
   },
   "font": {
@@ -226,7 +185,7 @@
     "min-width": {
       "$type": "dimension",
       "$value": {
-        "value": 96,
+        "value": 112,
         "unit": "px"
       }
     }

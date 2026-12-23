@@ -1,0 +1,74 @@
+# Concepts: what to decide before drawing
+
+A brand that passes every print check can still be dull. The checks protect the work. They do not make it.
+Decide these things first, with pictures, and let the owner choose.
+
+## 1. Send people out before you draw
+
+Do this before any pack, label or other touchpoint. Use separate workers, so that one idea does not colour the next.
+Each worker gets one direction and brings back real references, each with a link and one sentence on why it works.
+
+| Worker | Question | Brings back |
+| --- | --- | --- |
+| Form | How does it open? What does it show first? What does it become when it is empty? | Three structures that already exist, with a picture of the opening |
+| Pattern and surface | What covers the object, and what does it do at the folds, the top and the back? | Three directions that differ in kind, not in colour |
+| Shelf | What stands next to it in the shop, and what do they all do? | Ten neighbours and the habit they share |
+
+Two workers must never get the same direction. A worker who finds nothing says so. A made-up reference is worse than none.
+References are for learning how something works. Do not copy a living brand's drawing, name or pack.
+
+## 2. Offer choices on the folded object
+
+Make one brand folder per option. Run `compose` and `proof` in each, then put the folded views side by side.
+A flat swatch hides the folds, the top and the back, where most ideas fail.
+Show at least two forms before you settle on a plain tuck box.
+
+A plain box with a flat colour band is not a proposal. Each option answers these questions in one line each:
+
+- What does a hand do first, and what does it find?
+- What does the pattern do when it turns a corner?
+- What is it good for when the product is gone?
+- What would be lost if the logo were taken off?
+
+Words, drawings and the mark can stand at any angle: `turn` takes degrees, clockwise, from 0 up to 360.
+
+The tool makes three folding boxes and a flat label by itself: `tuck-box`, `tuck-123-bottom`, `crash-lock-box` and `flat-label`.
+Any other form can be drawn by hand: save its cut lines, creases, pleats and glue areas as layers, put one named point in each panel,
+and use the style `drawn`. All artwork checks work on it. The proof sheet does not fold it, so make a paper model and show a photo.
+
+## 3. The mark
+
+Start from what the thing does or where it comes from, then look for a shape that says it without a caption.
+Then forget the story, because a stranger never hears it.
+
+- Test the idea in one ink before you refine it. Run `look` and send only `SURFACE-strangers.png` to at least two fresh viewers.
+- Ask them: "List everything this could be, rude and unlucky readings included." Give no name, no brief and no hint.
+- One crude reading ends the idea. New colours or proportions do not repair it.
+- Shapes that often go wrong: an upright capsule, a dome on a shaft, two equal round humps, a round shape with a slit, a coil
+  that gets thinner towards the top.
+- A name set in type with one drawn idea often beats a separate symbol. A symbol is a choice, not a duty.
+- If fine parts are lost on a small pack, draw a coarser form for it. List it in `mark.forms` and name it in the surface's `mark_form`.
+
+## 4. The name, read aloud
+
+Say it fast, say it in each region's accent, and write it without its marks. In Vietnamese one mark can change a word into an insult:
+`Đèo` is a mountain pass, and `Đéo` is a swear word. Ask fresh viewers to read it aloud, then ask what else it sounds like.
+Then screen the name for owners of the same or a similar one. That is screening, not legal clearance.
+
+## 5. Colour
+
+Take the colours from one picture: the place, the product or the material. Each colour belongs to that family.
+A colour from outside needs a reason a stranger can see on the pack. A reason that must be explained is not one.
+Check the family on the folded object, where the top and the sides meet.
+
+Choose inks at the same time. Two spot inks on a label can say more than four process inks.
+
+## 6. Type
+
+Look at `ẫ`, `ữ`, `ợ` and `Ằ` before you look at the alphabet. A font that has the letters may still draw their marks badly.
+Two families are enough: one with a voice for a few words, one that stays clear at the smallest text on the pack.
+
+## 7. What the material allows
+
+Ask the printer for the process and the board before you draw thin things. The strictest limit of the two applies.
+`design-os-brand limits WORD` shows each number and the claims behind it. The printer's own number replaces it, in `printer_limits`.

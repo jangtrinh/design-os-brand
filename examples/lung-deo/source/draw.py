@@ -5,7 +5,7 @@ from pathlib import Path
 from design_os_brand import typeface
 
 HERE = Path(__file__).parents[1]
-CAP, PINE, LEAF, BUD, PAPER = "#e84238", "#235142", "#54a44c", "#b6cf4b", "#ffffff"
+PINE, LEAF, BUD, PAPER = "#235142", "#54a44c", "#b6cf4b", "#ffffff"
 WIDTH = 252.9
 
 
@@ -32,24 +32,50 @@ def road(bottom, top, middle, swing, wide, narrow, turns, start):
     return smooth(left) + "L" + smooth(right[::-1])[1:] + "Z"
 
 
+def curve(points, steps=24):
+    """Points along a smooth curve through the given points."""
+    around, out = [points[0], *points, points[-1]], []
+    for a, b, c, d in zip(around, around[1:], around[2:], around[3:]):
+        for k in range(steps):
+            t = k / steps
+            out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t ** 2 + (3 * q - p - 3 * r + s) * t ** 3)
+                             for p, q, r, s in zip(a, b, c, d)))
+    return [*out, points[-1]]
+
+
 def mark():
-    """A Vietnamese kilometre stone. The road up the pass is cut out of its body; the letters are as tall as the body."""
-    from shapely.geometry import box
+    """The name walks up a slope. The road up the pass is cut out of the slope: it turns back twice and narrows as it climbs."""
+    from shapely.affinity import translate
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import unary_union
     from design_os_brand import compose, svg
-    wide, cap, gap, low = 36, 25, 2.8, 60
-    cut = road(low, cap + gap, lambda t: 15.5 + 2.5 * t, 8.2, 16, 3.2, 1.2, 0)
-    area = svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60"><path d="{cut}" fill="#000000"/></svg>').shapes[0].area
-    body = compose.path_of(box(0, cap + gap, wide, low).difference(area))
-    font = HERE / "fonts/NationalPark-Bold.ttf"
-    tall = -typeface.outline(font, "L", 1).bounds[1]
-    size = (low - cap - gap) / tall
-    first, rest = (typeface.outline(font, part, size, 0.3) for part in ("Lư", "ng Đèo"))
-    left = wide + 9 - first.bounds[0]
-    after = left + first.width + 1.7  # opens the narrow gap between the horn of ư and the n
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {after + rest.bounds[2]:.2f} {low + rest.bounds[3]:.2f}">'
-            f'<path d="M0 {wide / 2}A{wide / 2} {wide / 2} 0 0 1 {wide} {wide / 2}V{cap}H0Z" fill="{CAP}"/><path d="{body}" fill="{PINE}"/>'
-            f'<path d="{first.d}" transform="translate({left:.3f} {low})" fill="{PINE}"/>'
-            f'<path d="{rest.d}" transform="translate({after:.3f} {low})" fill="{PINE}"/></svg>\n')
+
+    def area(d):
+        return svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="{d}" fill="#000000"/></svg>').shapes[0].area
+
+    font, climb, letters, at = HERE / "fonts/NationalPark-Bold.ttf", 0.13, [], 0
+    for letter in "Lưng Đèo":
+        line = typeface.outline(font, letter, 40)
+        if line.d:
+            shape = area(line.d)
+            if letter == "è":  # the font's grave is short and steep; a long flat one cannot be read as an acute
+                body = max(shape.geoms, key=lambda part: part.area)
+                left, top, right, _ = body.bounds
+                middle = (left + right) / 2
+                shape = unary_union([body, LineString([(middle - 7.2, top - 8.6), (middle + 2.6, top - 4.2)]).buffer(1.9)])
+            letters.append(translate(shape, at, -climb * (at + line.width / 2)))
+        at += line.width + (1.7 if letter == "ư" else 0.5)  # the horn of ư needs air before the n
+    word = unary_union(letters)
+    left, high, right, _ = word.bounds
+    foot = 14.5
+    slope = Polygon([(left, 6.5 - climb * left), (right, 6.5 - climb * right), (right, foot), (left, foot)])
+    way = curve([(right - x, y) for x, y in ((64, foot + 3), (50, 8.6), (22, 5.2), (10.5, 2.6), (13.5, -0.6), (30, -1.2), (37, -3.4),
+                                             (32.5, -5.6), (16, -7.2), (6, -9))])
+    road_up = unary_union([LineString(pair).buffer((5.2 - 3.5 * n / len(way)) / 2) for n, pair in enumerate(zip(way, way[1:]))])
+    cut = slope.difference(word.buffer(2.6)).difference(road_up)
+    slope = unary_union([part for part in getattr(cut, "geoms", [cut]) if part.area > 4])
+    paths = "".join(f'<path d="{compose.path_of(translate(shape, -left, -high))}" fill="{ink}"/>' for shape, ink in ((word, PINE), (slope, LEAF)))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {right - left:.2f} {foot - high:.2f}">{paths}</svg>\n'
 
 
 def ridge(base, waves):

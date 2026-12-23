@@ -1,0 +1,63 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    env:
+      DESIGN_OS_ORIGAMI: ${{ github.workspace }}/origami
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        working-directory: brand
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: brand
+      - name: Folding boxes come from design-os-origami
+        uses: actions/checkout@v4
+        with:
+          repository: jangtrinh/design-os-origami
+          ref: d023d84cb8dddc2a427db1bdb5e2c933b865e27f
+          path: origami
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Two renderers and a FOGRA39 profile
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends librsvg2-bin poppler-utils colord-data
+          test -f /usr/share/color/icc/colord/FOGRA39L_coated.icc
+      - run: python -m pip install -e '.[dev]'
+      - name: Without a press profile most checks would be skipped, so stop here
+        run: PYTHONPATH=tests python -c "from shipped import coated; print(coated()); raise SystemExit(coated() is None)"
+      - name: Generated files are current
+        run: |
+          python scripts/limits_from_pack.py --check
+          python scripts/skill_files.py --check
+          python scripts/sync_host_bundles.py --check
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m pytest -rs | tee "$RUNNER_TEMP/tests.txt"
+      - name: No test was skipped, apart from the one that needs the exact profile of the examples
+        run: |
+          if grep '^SKIPPED' "$RUNNER_TEMP/tests.txt" | grep -v 'needs the exact press profile'; then exit 1; fi
+      - name: Build, validate and look at every example
+        run: python tests/run_examples.py --out "$RUNNER_TEMP/examples"
+      - name: Keep the look sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: look-sheets-${{ matrix.python }}
+          path: ${{ runner.temp }}/examples/look
+          if-no-files-found: warn

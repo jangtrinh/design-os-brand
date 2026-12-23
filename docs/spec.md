@@ -1,7 +1,7 @@
-# design-os-brand: specification, first slice
+# Specification
 
-One brand record drives the whole job: brief, taste, mark, colour, type, packaging, print proof, hand-over, later checks.
-The record is a file. Every stage reads it, and only the CLI writes approvals into it.
+One brand record drives the whole job: brief, taste, mark, colour, type, packaging, proof, print file, hand-over, later checks.
+The record is a file. Every step reads it, and only the command `approve` writes approvals into it.
 
 ## Who it is for
 
@@ -18,20 +18,72 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 
 | Part | Holds |
 | --- | --- |
-| identity | exact name spelling, languages, category, offer |
+| identity | exact name spelling, languages, category, offer, owners |
 | foundation | audience, promise, proof, character, what the brand refuses |
 | taste | hero references, one chosen lane, vetoes |
-| mark | master SVG path and hash, minimum size, clear space |
-| colours | role, sRGB components, print profile used, measured CMYK and colour difference, optional spot ink |
-| type | family, weights, font file, licence, languages proved |
-| surfaces | each real object: size, material, smallest printable gap, dieline source and hash |
+| mark | master SVG path, other forms of it, minimum size on screen, clear space |
+| colours | role, name, sRGB components, optional ink mix or spot ink |
+| pairs | which colour stands on which, and for what use |
+| type | family, font file, licence, languages proved |
+| surfaces | each real object: material, process, mark width, mark form, press profile, dieline, layout, artwork, label facts, the printer's own limits |
 | rules | statement, basis (`decided`, `measured`, `source`, `proposed`), owner, evidence |
 | approvals | gate, who, when, their words, SHA-256 of each approved file |
 
 ## Gates
 
-A gate opens only from a recorded human approval. The approval stores the hash of each approved file.
-If a file changes, that gate and every later gate reopen. A `proposed` rule is never printed as a rule.
+A gate opens only from a recorded human approval. The approval stores the hash of each approved file and of the values it covers.
+If one changes, that gate and every later gate reopen. A `proposed` rule is never printed as a rule.
+
+Mark, system, packaging and release also wait for their checks to pass on the current files.
+
+## Limits
+
+Each number comes from a limit in `knowledge/`, and each limit names its claims. A limit applies to a material and, where the sources
+differ, to a process. The stricter of the two wins. The printer's own number, in `printer_limits`, replaces both.
+Corrugated board has numbers for flexo and for digital printing. For offset and gravure no source gives one, so the check stops and says to
+ask the printer.
+Total ink for gravure is a limit of the process, not of the material. The contrast limits for print apply to ink on a surface, and the
+screen limits apply to pairs used on screens. Text in several inks on corrugated board has no safe size in any source, so the answer is one ink.
+
+Contrast in print and the largest colour shift are borrowed from neighbouring standards. They stay marked as an owner's decision.
+
+## Dieline, layout, artwork
+
+A folding box comes from design-os-origami. A flat label is a rectangle; `around_mm` is the width of the jar it wraps, for the picture only.
+A form drawn by hand is an SVG with the layers CUT, CREASE, PLEAT, GLUE and NAMES. NAMES holds one point inside each panel.
+
+A layout has three parts. `floods` fill panels with a colour. `scenes` are pictures that run over several panels, and round the pack with
+`wraps`. `items` are the mark, drawings and text on one panel. Text becomes outlines, with its words, size and font kept as notes for the checks.
+An item can stand at any angle: `turn` is in degrees, clockwise, from 0 up to 360, and the checks compare the item as if it stood upright.
+
+A mark can have other forms in `mark.forms`, such as a coarser drawing for small sizes, and a surface that names one in `mark_form` is checked,
+shown and printed with it, while the mark approval covers every form.
+
+## Label
+
+`label` on a surface turns on the check for food and drink made and sold in Vietnam: required fields, language, letter height, net quantity
+and dates. It is screening, not legal advice. Imported goods need another label.
+
+## Print file
+
+The PDF has exact inks, spot inks by name, black text that overprints when small, a trim box, a bleed box, and the cut and fold lines on
+their own spot inks. It is not a PDF/X file. A final file needs the packaging gate. `--draft` writes one before that, and says so in its
+name and title.
+
+## Hand-over
+
+`validate` works in stages, because each stage is made from the one before it: record; files; approvals, mark, colour, type;
+artwork and tokens are current; artwork; proof and print file are current. The first stage that fails is reported, and the later ones are
+named as not judged.
+
+`look` draws one sheet: the proof, the print file drawn by another program, the mark at its real sizes, and the mark in one ink, turned.
+It draws the print file with Poppler and the artwork with librsvg, in the same inks, and measures the area where they differ.
+A second picture holds the bare mark, and the form this surface uses, for people who do not know the brand.
+
+## Server
+
+`design-os-brand-mcp --workspace FOLDER` offers status, check, compose, proof, draft print, validate and limits over standard input and output.
+It works inside that folder only. It has no tool for an approval or a final print file.
 
 ## Acceptance
 
@@ -42,16 +94,19 @@ If a file changes, that gate and every later gate reopen. A `proposed` rule is n
 | BR-03 | `approve` refuses without the approver's own words, and refuses files that do not exist |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
+| MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |
 | CL-01 | Colour proof converts through a named ICC profile and reports the colour difference (CIEDE2000) |
-| CL-02 | With no profile the result reads `not verified`. The words `print-safe` never appear |
+| CL-02 | With no profile the result reads `not verified`, and it never passes |
 | CL-03 | Exported tokens use the object form of the 2025.10 token format for colour and dimension |
 | TY-01 | Type check proves every Vietnamese letter exists in the font file, both cases, all tone marks |
-| PK-01 | The box comes from design-os-origami; its parameters and file hash are in the record |
+| PK-01 | The dieline is made or drawn as named panels; its size and file are in the record |
 | PK-02 | Artwork outside the bleed, inside a glue area or across the safe margin fails, with the panel named |
-| PK-03 | The proof sheet shows the flat artwork on the dieline and the folded box from the same file |
+| PK-03 | The proof sheet shows the flat artwork on the dieline and the folded pack from the same file |
+| PK-04 | A print file that lost one shape, or shows it in another ink, fails L2 |
 | QA-01 | Every number used by a check links to a claim in `knowledge/`; a test fails when one does not |
-| QA-02 | `validate` and `look` run offline; each check has one deliberately broken example |
+| QA-02 | `validate` and `look` run offline; each check has one deliberately broken input |
 | QA-03 | Two examples run end to end; a different runtime reviews the result |
+| QA-04 | The contract, references, examples and bundles are generated; a test fails when one is old |
 
 ## Limits stated to users
 

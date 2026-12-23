@@ -33,17 +33,18 @@
   "taste": {
     "heroes": [
       {
-        "id": "cot-cay-so",
-        "file": "refs/cot-cay-so.svg",
-        "why": "Cột cây số: mũ đỏ, thân trắng, tên nơi đến và một con số. Ai đi đèo cũng nhớ",
+        "id": "duong-deo",
+        "file": "refs/duong-deo.svg",
+        "why": "Dốc xanh, đường trắng bẻ khúc hai lần rồi mất hút trên cao. Ai đi đèo cũng nhớ",
         "source": "Tự vẽ"
       }
     ],
     "lane": {
-      "name": "Biển báo bên đường đèo",
-      "why": "Hình phẳng, chữ tròn đầu, ít mực; đọc được từ xa trên kệ"
+      "name": "Nương chè bên đường đèo",
+      "why": "Hình phẳng, chữ tròn đầu, ba màu xanh; chân hộp là đồi chè nhìn ngang, nắp hộp là đồi chè nhìn từ trên"
     },
     "vetoes": [
+      "Màu đỏ, cam, vàng kim trên nền đồi xanh",
       "Lá trà ôm giọt nước",
       "Chữ thư pháp",
       "Nền kem và chữ có chân mảnh"
@@ -55,24 +56,9 @@
     "clear_space": {
       "share_of_height": 0.25
     },
-    "min_width_px": 96
+    "min_width_px": 112
   },
   "colours": [
-    {
-      "role": "cap",
-      "name": "Đỏ mũ cột",
-      "srgb": [
-        0.9098,
-        0.2588,
-        0.2196
-      ],
-      "cmyk": [
-        0,
-        88,
-        82,
-        0
-      ]
-    },
     {
       "role": "pine",
       "name": "Xanh thông",
@@ -164,16 +150,6 @@
       "front": "paper",
       "back": "pine",
       "use": "text"
-    },
-    {
-      "front": "cap",
-      "back": "paper",
-      "use": "large-text"
-    },
-    {
-      "front": "paper",
-      "back": "cap",
-      "use": "graphic"
     }
   ],
   "type": [
@@ -212,7 +188,7 @@
       "object": "Hộp giấy cho 50 g trà",
       "material": "coated-board",
       "process": "offset",
-      "mark_width_mm": 56,
+      "mark_width_mm": 62,
       "press": {
         "condition": "ISO coated, offset 4 màu",
         "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
@@ -243,7 +219,13 @@
   "rules": [
     {
       "id": "road-keeps-winding",
-      "statement": "Con đường trong logo và trên hộp luôn hẹp dần khi lên cao",
+      "statement": "Con đường trong logo và trên hộp luôn uốn khúc và hẹp dần khi lên cao",
+      "basis": "proposed",
+      "owner": "Jang"
+    },
+    {
+      "id": "rows-follow-the-hill",
+      "statement": "Luống chè chạy theo sườn đồi, cách đều nhau, và chỉ đứt ở chỗ con đường cắt qua",
       "basis": "proposed",
       "owner": "Jang"
     },

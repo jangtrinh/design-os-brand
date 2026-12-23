@@ -1,0 +1,94 @@
+# Rules and where each one is enforced
+
+Each rule names its home: a check in [validate.py](validate.py), a measured item (L1 to L5) or an eye item (L6 and up) in [look.md](look.md).
+
+## 1. Work from the contract this version makes
+Statement: commands, fields and limits come from the generated contract, not from memory.
+Keep it (API): read [contract.md](contract.md); `python3 scripts/skill_files.py` makes it again.
+Rejected when: `contract` finds an edited copy or one from another version.
+
+## 2. One record, and nothing in it is guessed
+Statement: `brand.json` holds the whole brand. An unknown value stays open and is asked for.
+Keep it (API): `design-os-brand init`, then fill it in with the owner; `design-os-brand status` names the next step.
+Rejected when: `record` finds a missing part, a wrong type or two parts that disagree.
+
+## 3. Every file it names is in the folder
+Statement: fonts, drawings and the dieline travel with the record.
+Keep it (API): use paths inside the brand folder.
+Rejected when: `files` finds a missing file or a path that leaves the folder.
+
+## 4. Only a person opens a gate
+Statement: foundation, taste, mark, system, packaging and release each wait for an owner's own words.
+Keep it (API): show the work, wait for the answer, and let the owner's words be recorded with `design-os-brand approve`. Never write them yourself.
+Rejected when: `approvals` finds approved work that has changed since, or an approval that was edited.
+
+## 5. The mark survives its smallest print
+Statement: every part and every gap is wide enough for the material, the process and the number of inks.
+Keep it (API): draw plain filled shapes; set `mark_width_mm` on each surface; run `design-os-brand mark`.
+Rejected when: `mark` finds a thin part, a narrow gap, live text, a picture, a filter or a link in the SVG.
+
+## 6. Printed colour is measured, not hoped for
+Statement: each colour goes through a named press profile, or is a named spot ink. Pairs that carry text keep their contrast.
+Keep it (API): choose `press` from `design-os-brand profiles`; list each pair with its use; run `design-os-brand colour`.
+Rejected when: `colour` finds a large shift, too much ink, a weak pair, or a profile that is not on this machine.
+
+## 7. The font has every letter
+Statement: each language is proved in the font file itself, both cases, all marks.
+Keep it (API): name the languages of each face; run `design-os-brand type`.
+Rejected when: `type` finds a missing, empty or cut letter, or a font that forbids embedding.
+
+## 8. Artwork comes from the layout
+Statement: the layout is the source. Nobody edits the artwork file by hand.
+Keep it (API): change the layout, then run `design-os-brand compose`.
+Rejected when: `artwork-current` finds artwork that the layout does not make.
+
+## 9. Design tokens come from the record
+Statement: a website and a box use the same colours, sizes and font names.
+Keep it (API): `design-os-brand tokens`.
+Rejected when: `tokens` finds a missing or old token file.
+
+## 10. Ink starts and stops in the right place
+Statement: ink runs past each cut, content stays clear of cuts and folds, the glue flap stays bare, and a scene meets itself at the seam.
+Keep it (API): use `floods` and `scenes` for backgrounds and `items` for content; `wraps` for a scene that goes round.
+Rejected when: `artwork` finds a short bleed, content too near an edge, ink under glue, or a step at the seam.
+
+## 11. Small text is printed in one ink
+Statement: small letters and thin lines use one ink, or white on one ink.
+Keep it (API): give small text a colour whose `cmyk` uses one ink, or a spot ink.
+Rejected when: `artwork` finds text or detail below the limit for its number of inks, or below its contrast.
+
+## 12. The label says what the law asks
+Statement: a Vietnamese food or drink label shows each required field, in Vietnamese, large enough.
+Keep it (API): mark each text item with `label`; fill in `label` on the surface; use the wording from the reference.
+Rejected when: `artwork` finds a missing field, small letters, a vague amount or an unclear date. This is screening, not legal advice.
+
+## 13. The mark on the pack is the approved mark
+Statement: the pack carries the master, or the form that the record names for this surface, at the size it was checked at or larger, in the
+record's colours.
+Keep it (API): place it with `kind: mark`; name a form with `mark_form`; change its colours only with `recolour` and its angle only with `turn`.
+Rejected when: `artwork` finds another drawing, a smaller mark or a colour outside the record.
+
+## 14. What an owner sees is what a printer gets
+Statement: the proof sheet and the print file are made from the current sources and show the same shapes.
+Keep it (API): run `proof` and `print --draft` last; after the packaging gate is open, run `print`.
+Rejected when: `proof-current` or `print-current` finds an old file, or L1 to L5 fail.
+
+## 15. A stranger reads the mark and the name first
+Statement: people who know nothing about the brand find no crude or unlucky reading.
+Keep it (API): show `SURFACE-strangers.png` to two fresh viewers; have the name read aloud.
+Rejected when: L6 or L7 fails. One crude reading is enough.
+
+## 16. The pack is an idea
+Statement: form, pattern and second use were researched, at least two forms were shown on the folded object, and the owner chose.
+Keep it (API): follow [concepts.md](concepts.md), parts 1 and 2, before drawing.
+Rejected when: L8 fails.
+
+## 17. Colours belong to one family
+Statement: a colour from outside the picture's own family has a reason a stranger can see.
+Keep it (API): take colours from one picture; look at the folded views.
+Rejected when: L9 fails.
+
+## 18. The pack works in a hand and on a shelf
+Statement: the front says who, what and how much; the pattern survives every corner; the marks on the letters stay clear.
+Keep it (API): judge the folded views and the print file on the look sheet.
+Rejected when: L10, L11, L12 or L13 fails.

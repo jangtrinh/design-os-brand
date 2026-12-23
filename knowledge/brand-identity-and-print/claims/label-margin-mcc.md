@@ -25,3 +25,5 @@ Multi-Color asks for text and graphics to stay 1.8 mm away from the cut edge of 
 ## Evidence
 
 Quotes and captures are recorded in the evidence list of the frontmatter, one entry per ledger atom.
+
+Observed: the Multi-Color capture is a two-column page. The line that holds 1.8 mm also holds words of the other column, so the quote on file is the opening of the same left-column sentence, and a person can read the number on capture line 64.

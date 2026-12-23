@@ -2,7 +2,7 @@
   "check": "colour",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "ce797400ec3afb432068bc16000d542fe4a7fcfb67b126014a6408b84c07db7b",
+  "sections_sha256": "07e642ad629b4f8e0115ff9e7bf68fb7d48bb4564e7f5a4dd777cad58f97beea",
   "files": [],
   "result": {
     "ok": true,
@@ -12,29 +12,6 @@
         "surface": "tea-box",
         "material": "coated-board",
         "colours": [
-          {
-            "role": "cap",
-            "name": "Đỏ mũ cột",
-            "srgb": [
-              0.9098,
-              0.2588,
-              0.2196
-            ],
-            "cmyk": [
-              0,
-              88,
-              82,
-              0
-            ],
-            "ink_chosen_by": "owner",
-            "total_ink": 170,
-            "printed_srgb": [
-              0.9104,
-              0.2573,
-              0.2211
-            ],
-            "difference": 0.15
-          },
           {
             "role": "pine",
             "name": "Xanh thông",
@@ -212,32 +189,6 @@
           "basis": "standard",
           "evidence": [
             "wcag-text-contrast-min"
-          ]
-        }
-      },
-      {
-        "pair": "cap on paper",
-        "use": "large-text",
-        "contrast": 3.98,
-        "limit": {
-          "id": "contrast-large-text",
-          "value": 3.0,
-          "basis": "standard",
-          "evidence": [
-            "wcag-large-text-contrast"
-          ]
-        }
-      },
-      {
-        "pair": "paper on cap",
-        "use": "graphic",
-        "contrast": 3.98,
-        "limit": {
-          "id": "contrast-graphic",
-          "value": 3.0,
-          "basis": "standard",
-          "evidence": [
-            "wcag-non-text-contrast"
           ]
         }
       }

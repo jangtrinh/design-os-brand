@@ -46,6 +46,28 @@ def test_one_changed_byte_reopens_the_gate_and_all_later_gates(brand):
     assert "mark/master.svg" in row["why"]
 
 
+@pytest.fixture
+def forms(brand, edit):
+    """The mark has a second drawing, and the only surface uses the master."""
+    (brand / "mark/small.svg").write_bytes((brand / "mark/master.svg").read_bytes())
+    edit(brand, lambda d: d["mark"].update(forms=[{"id": "small", "file": "mark/small.svg", "use": "under 40 mm"}]))
+    return brand
+
+
+def test_the_mark_approval_covers_every_form_of_it(forms):
+    approve_all(forms, "mark")
+    assert [f["path"] for f in rec.load(forms)["approvals"][-1]["files"]] == ["mark/master.svg", "mark/small.svg"]
+    path = forms / "mark/small.svg"
+    path.write_bytes(path.read_bytes() + b"\n")
+    assert states(forms)["mark"] == "changed"
+
+
+def test_another_form_on_a_surface_reopens_the_mark(forms, edit):
+    approve_all(forms, "mark")
+    edit(forms, lambda d: d["surfaces"][0].update(mark_form="small"))
+    assert states(forms)["mark"] == "changed"
+
+
 def test_changed_value_in_the_record_reopens_its_gate(brand, edit):
     approve_all(brand)
     edit(brand, lambda d: d["colours"][0].update(srgb=[0.1, 0.2, 0.16]))
@@ -207,3 +229,12 @@ class TestReceipts:
         assert "checks/mark.json" in [f["path"] for f in rec.load(brand)["approvals"][-1]["files"]]
         body = json.loads((brand / "checks/mark.json").read_text(encoding="utf-8"))
         assert body["ok"] is True and body["result"] == {"finding": "none"}
+
+
+@pytest.mark.parametrize("name", ["mark", "colour", "system"])
+def test_another_printing_process_makes_earlier_results_stale(brand, name):
+    data = rec.load(brand)
+    sections = gates.CHECK_SECTIONS.get(name) or gates.SECTIONS[name]
+    before = gates.view(data, sections, name)
+    data["surfaces"][0]["process"] = "flexo"
+    assert gates.view(data, sections, name) != before

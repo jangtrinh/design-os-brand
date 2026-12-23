@@ -1,7 +1,7 @@
 """Check finished artwork on its box: bleed, safe area, glue, colours, text size, and whether the mark is still the mark."""
 from dataclasses import dataclass
 
-from shapely.affinity import affine_transform
+from shapely.affinity import affine_transform, rotate
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 from shapely.prepared import prep
@@ -68,10 +68,10 @@ def _surface(folder, data, surface):
     found += _safe(art, limit)
     printed = _printed(art, fineprint.Inks(data, surface, hex_of))
     found += _bleed(art, printed, limit("bleed"))
-    if "glue" in art.box.panels:
+    if art.box.glue:
         found += [*_glue(art, printed, limit("glue-ink-overlap")), *_wrap(art)]
     found += _text(folder, data, art)
-    marks = _marks(folder, data, art)
+    marks = _marks(folder, data, art, surface)
     found += fineprint.check(data, surface, art, marks)
     found += label.check(folder, data, surface, art)
     row["closest"], row["bleed_mm"] = fineprint.closest(data, surface, art), limit("bleed")
@@ -80,7 +80,7 @@ def _surface(folder, data, surface):
         found.append({"kind": "no-mark", "advice": "no panel carries the mark"})
     for m in marks:
         if not m["same"]:
-            found.append({"kind": "mark-drift", "panel": m["panel"], "advice": "this mark is not the approved master"})
+            found.append({"kind": "mark-drift", "panel": m["panel"], "advice": "this mark is not the approved drawing"})
         elif m["width"] < surface["mark_width_mm"] - SLACK:
             found.append({"kind": "mark-size", "panel": m["panel"], "measured_mm": round(m["width"], 2),
                           "limit_mm": surface["mark_width_mm"], "advice": "smaller than the size the mark was checked at"})
@@ -164,7 +164,7 @@ def _bleed(art, printed, bleed):
     """Where ink reaches a cut edge, it must run on past it, or a crooked cut leaves a white edge."""
     outside = box(*art.box.blank.buffer(bleed + 1).bounds).difference(art.box.blank)
     for name, panel in art.box.panels.items():
-        if name == "glue":
+        if name in art.box.glue:
             continue
         short = _short(printed, panel, panel.boundary.intersection(art.box.cuts.buffer(SLACK)), bleed, outside)
         if short:
@@ -173,16 +173,21 @@ def _bleed(art, printed, bleed):
 
 
 def _glue(art, printed, onto):
-    glue = art.box.panels["glue"]
-    others = unary_union([p for n, p in art.box.panels.items() if n != "glue"])
+    for flap in art.box.glue:
+        yield from _flap(art, printed, onto, flap)
+
+
+def _flap(art, printed, onto, flap):
+    glue = art.box.panels[flap]
+    others = unary_union([p for n, p in art.box.panels.items() if n not in art.box.glue])
     ink = unary_union([printed[0], *(s.area for shapes in art.content.values() for s in shapes)])
     over = _solid(ink.intersection(glue)).difference(others.buffer(onto + SLACK, join_style="mitre"))
     if over.area > SLACK:
-        yield {"kind": "glue", "panel": "glue", "measured_mm2": round(over.area, 1), "limit_mm": onto,
+        yield {"kind": "glue", "panel": flap, "measured_mm2": round(over.area, 1), "limit_mm": onto,
                "advice": "keep ink off the glue flap, or the box will not hold"}
     for name, panel in art.box.panels.items():
         seam = panel.intersection(glue)
-        if name != "glue" and seam.length > 1:
+        if name not in art.box.glue and seam.length > 1:
             short = _short(printed, panel, seam, onto, glue)
             if short:
                 yield {"kind": "glue-seam", "panel": name, "limit_mm": onto, "length_mm": round(short, 1),
@@ -191,7 +196,7 @@ def _glue(art, printed, onto):
 
 def _wrap(art):
     """A picture that runs around the box must meet itself where the last panel is glued to the first."""
-    if not any(shape.data.get("wraps") for shape in art.grounds):
+    if not any(shape.data.get("wraps") for shape in art.grounds) or not {"left", "back"} <= set(art.box.panels):
         return
     first, last = art.box.panels["left"], art.box.panels["back"]
     (x1, top, _, bottom), x2 = first.bounds, last.bounds[2]
@@ -204,6 +209,11 @@ def _wrap(art):
                "advice": "the picture does not meet itself at the glued corner; make both ends the same height"}
 
 
+def _upright(area, note):
+    """Undo the turn that the layout asked for, so words and marks are compared standing up."""
+    return rotate(area, -float(note.get("turn", 0)), origin=(0, 0))
+
+
 def _text(folder, data, art):
     fonts = {f["role"]: f["file"] for f in data["type"]}
     for name, shapes in art.content.items():
@@ -213,7 +223,7 @@ def _text(folder, data, art):
             note, size = shape.data, float(shape.data["size-mm"])
             line = typeface.outline(rec.inside(folder, fonts[note["font"]]), note["text"], size, float(note["spacing"]),
                                     float(note["weight"]) if note["weight"] else None)
-            left, top, right, bottom = shape.area.bounds
+            left, top, right, bottom = _upright(shape.area, note).bounds
             wide, high = line.bounds[2] - line.bounds[0], line.bounds[3] - line.bounds[1]
             if abs(right - left - wide) > SLACK or abs(bottom - top - high) > SLACK:
                 yield {"kind": "text-changed", "panel": name, "text": note["text"],
@@ -232,8 +242,8 @@ def _same(wanted, drawn):
         min(one.symmetric_difference(other).area / one.area for other in drawn) < SAME for one in wanted)
 
 
-def _marks(folder, data, art):
-    master, _ = _normal(visible_by_colour(svg.read(rec.inside(folder, data["mark"]["master"])).shapes))
+def _marks(folder, data, art, surface):
+    master, _ = _normal(visible_by_colour(svg.read(rec.inside(folder, rec.mark_file(data, surface))).shapes))
     found = []
     for name, shapes in art.content.items():
         groups = {}
@@ -241,7 +251,7 @@ def _marks(folder, data, art):
             if len(shape.groups) > 1 and shape.groups[1].startswith("mark"):
                 groups.setdefault(shape.groups[1], []).append(shape)
         for group in groups.values():
-            drawn, width = _normal(visible_by_colour(group))
+            drawn, width = _normal({colour: _upright(area, group[0].data) for colour, area in visible_by_colour(group).items()})
             same = _same(master, drawn) or (len(drawn) == 1 and _same([unary_union(master)], drawn))
             found.append({"panel": name, "width": width, "same": same, "shapes": group})
     return found

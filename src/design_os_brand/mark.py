@@ -33,28 +33,37 @@ def _findings(colours, ink, scale, part, gap):
     return found
 
 
-def audit(folder):
-    data = rec.load(folder)
-    drawing = svg.read(rec.inside(folder, data["mark"]["master"]))
+def _measured(folder, file):
+    """Colours, ink, width, thinnest part and narrowest gap of one drawing, in its own units."""
+    drawing = svg.read(rec.inside(folder, file))
     if not drawing.shapes:
-        raise MarkError("the master SVG draws nothing")
+        raise MarkError(f"{file} draws nothing")
     colours = visible_by_colour(drawing.shapes)
     ink = unary_union(list(colours.values()))
-    width = ink.bounds[2] - ink.bounds[0]
-    thinnest = min(measure.narrowest(area) for area in colours.values())
-    narrowest = measure.narrowest(measure.background(ink))
+    return (colours, ink, ink.bounds[2] - ink.bounds[0], min(measure.narrowest(area) for area in colours.values()),
+            measure.narrowest(measure.background(ink)))
+
+
+def audit(folder):
+    data = rec.load(folder)
+    master = data["mark"]["master"]
+    seen = {master: _measured(folder, master)}
     rows = []
     for surface in data["surfaces"]:
         if surface["material"] == "screen":
             continue
+        file = rec.mark_file(data, surface)
+        colours, ink, width, thinnest, narrowest = seen[file] = seen.get(file) or _measured(folder, file)
         scale = surface["mark_width_mm"] / width
         part = limits.pick("smallest-part", surface["material"], surface)
         gap = limits.pick("smallest-gap", surface["material"], surface)
         rows.append({"surface": surface["id"], "material": surface["material"], "mark_width_mm": surface["mark_width_mm"],
+                     "form": surface.get("mark_form", "master"),
                      "thinnest_part_mm": round(thinnest * scale, 3),
                      "narrowest_gap_mm": round(narrowest * scale, 3) if narrowest < width else None,
                      "limits": {"part": part, "gap": gap},
                      "findings": _findings(colours, ink, scale, part, gap)})
+    colours, _, width, thinnest, narrowest = seen[master]
     scale = data["mark"]["min_width_px"] / width
     screen = {"width_px": data["mark"]["min_width_px"], "thinnest_part_px": round(thinnest * scale, 2),
               "narrowest_gap_px": round(narrowest * scale, 2) if narrowest < width else None,
@@ -66,12 +75,16 @@ def audit(folder):
 def picture(folder, result):
     """The mark in grey with every finding numbered, one row per surface, and the numbers listed below it."""
     data = rec.load(folder)
-    text = rec.inside(folder, data["mark"]["master"]).read_text(encoding="utf-8")
-    x, y, width, height = svg.read_text(text).view_box
-    unit = width / 100
-    body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")]
-    parts, down = [], 0
+    named = {surface["id"]: surface for surface in data["surfaces"]}
+    if not result["surfaces"]:
+        raise MarkError("no surface in the record is printed, so there is no size to show the mark at")
+    parts, down, frames = [], 0, []
     for row in result["surfaces"]:
+        text = rec.inside(folder, rec.mark_file(data, named[row["surface"]])).read_text(encoding="utf-8")
+        x, y, width, height = svg.read_text(text).view_box
+        unit = width / 100
+        body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")]
+        frames.append((x - 6 * unit, y - 9 * unit, x + width + 6 * unit))
         count = len(row["findings"])
         title = f"{row['surface']}, {row['material']}, mark {row['mark_width_mm']:g} mm wide: " + (
             "nothing below the limit" if not count else f"{count} place{'' if count == 1 else 's'} below the limit")
@@ -85,9 +98,9 @@ def picture(folder, result):
                                f"{number}  {what} {f['width_mm']:.3f} mm, needs {f['limit_mm']:.2f} mm", "#000000"))
         parts.append("</g>")
         down += height + (14 + (count + 2) // 3 * 3) * unit
-    frame = f'{x - 6 * unit} {y - 9 * unit} {width + 12 * unit} {down}'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{frame}"><rect x="{x - 6 * unit}" y="{y - 9 * unit}" '
-            f'width="{width + 12 * unit}" height="{down}" fill="#ffffff"/>' + "".join(parts) + "</svg>\n")
+    left, top, right = min(f[0] for f in frames), min(f[1] for f in frames), max(f[2] for f in frames)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left} {top} {right - left} {down}"><rect x="{left}" y="{top}" '
+            f'width="{right - left}" height="{down}" fill="#ffffff"/>' + "".join(parts) + "</svg>\n")
 
 
 def _text(x, y, size, words, colour, weight="normal", anchor="start"):

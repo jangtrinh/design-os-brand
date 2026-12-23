@@ -33,15 +33,15 @@
   "taste": {
     "heroes": [
       {
-        "id": "chay-coi",
-        "file": "refs/chay-dam-coi.svg",
-        "why": "Chày nặng, đầu to, giáng xuống từ hai phía",
+        "id": "manh-ot",
+        "file": "refs/manh-ot.svg",
+        "why": "Ớt giã dở: mảnh to mảnh nhỏ, cạnh còn sắc",
         "source": "Tự vẽ"
       }
     ],
     "lane": {
       "name": "Chữ nặng như đá",
-      "why": "Chữ là hình; hai dấu thanh làm việc của cái chày"
+      "why": "Chữ là hình; hai dấu thanh là hai mảnh ớt vỡ"
     },
     "vetoes": [
       "Quả ớt cười",
@@ -176,7 +176,7 @@
   "rules": [
     {
       "id": "accents-strike",
-      "statement": "Hai dấu thanh luôn là hai cái chày màu đỏ, không thay bằng dấu của phông chữ",
+      "statement": "Hai dấu thanh luôn là hai mảnh ớt màu đỏ, không thay bằng dấu của phông chữ",
       "basis": "proposed",
       "owner": "Jang"
     }
