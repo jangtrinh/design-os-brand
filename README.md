@@ -16,10 +16,6 @@ numbers that came closest to their limit.
 
 ![Chấm Phá: flat artwork on its dieline, the folded pack and the measured numbers](examples/cham-pha/proof/jar-label.svg)
 
-**Chày Đá** (flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks). [Record](examples/chay-da/brand.json)
-
-![Chày Đá: flat artwork on its dieline, the folded pack and the measured numbers](examples/chay-da/proof/jar-label.svg)
-
 **Lưng Đèo** (tuck-box, 78 x 48 x 120 mm, offset on coated-board). [Record](examples/lung-deo/brand.json)
 
 ![Lưng Đèo: flat artwork on its dieline, the folded pack and the measured numbers](examples/lung-deo/proof/tea-box.svg)

@@ -54,7 +54,7 @@ Decision: text built from several inks has no safe size on corrugated board, bec
 ### Flexo on cartons, labels and boxes
 The GWG 2015 packaging flexo variant has two minimum line width warning thresholds, A=0.3 and B=1.5 (points). [min-line-gwg-flexo]
 The GWG 2015 packaging flexo variant has two minimum text size warning thresholds, A=5.0 and B=14.0 (points). [min-text-gwg-flexo]
-Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels) and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, digital and unnamed processes do not get them.
+Decision: when the record says the press is flexo, the tool also applies the flexo association's type sizes above (6 pt in one ink on cartons and labels) and EcoEnclose's box figures (1 pt parts, 1/16 inch gaps, 12 pt text, 14 pt white text). Offset, gravure and digital jobs do not get them.
 
 Decision: a limit whose name ends in -flexo, -gravure or -digital applies only when the brand record names that process. With no process named, the tool stops and asks for it.
 

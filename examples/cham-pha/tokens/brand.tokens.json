@@ -1,5 +1,5 @@
 {
-  "$description": "Chày Đá",
+  "$description": "Chấm Phá",
   "colour": {
     "$type": "color",
     "chilli": {
@@ -22,12 +22,12 @@
             95,
             0
           ],
-          "spot": "Chay Da Chilli"
+          "spot": "Cham Pha Chilli"
         }
       }
     },
     "stone": {
-      "$description": "Đen đá",
+      "$description": "Đen cối",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -46,7 +46,7 @@
             62,
             70
           ],
-          "spot": "Chay Da Stone"
+          "spot": "Cham Pha Stone"
         }
       }
     },

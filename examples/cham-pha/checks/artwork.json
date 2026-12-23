@@ -2,11 +2,11 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "a49b4bc240d34ac4f2e101994935391158dd96f1098574014f1d54c83a757d05",
+  "sections_sha256": "658acb4aa5f784849e6a3865819addb01f09bee08ba3529d5f06d02812bb7d94",
   "files": [
     {
       "path": "mark/master.svg",
-      "sha256": "00c06c3cbe9d9156342b0d8fe3679ae02d4741bb9d7bf61f187e4d8afdcabb0d"
+      "sha256": "61ba0d10f5c10e5d754a9b231c1ad7fbd044c0b1c5d3891e58c8d420a4d58d87"
     },
     {
       "path": "fonts/BricolageGrotesque-Bold.ttf",
@@ -22,7 +22,7 @@
     },
     {
       "path": "label/artwork.svg",
-      "sha256": "69e9007e109a98465c005023abff13882316716ba5d6a3f78a78c5a2f416484c"
+      "sha256": "f23fd4ea9e476d3ce5edae02d7cf96da17e0fd63f7d9f596a2091f3ec4e9d742"
     }
   ],
   "result": {
@@ -40,7 +40,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 2.0,
-        "mark_width_mm": 45.99995568
+        "mark_width_mm": 49.000099500000005
       }
     ],
     "findings": []

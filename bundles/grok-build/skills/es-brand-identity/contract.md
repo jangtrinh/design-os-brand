@@ -1,11 +1,11 @@
-<!-- sha256: 54ba71974ac07ee12d00caef2547746260c2d320e59aa60b83627d8f06b4f7ad -->
+<!-- sha256: 28687a89700c8847ba409b8d2f064a2853e636ff955c3904f1bf1e97b4ac8052 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "44d9d00b85c0813762b80236a08a540c40f6080d1721830d0bff4dccb17362c3",
+ "source_sha256": "913b6693982728661af2167b86af8fadb016f040f38b6341528121777122196f",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the six gates and the next step",
@@ -46,8 +46,9 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "material": ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label", "screen"],
   "process": ["offset", "flexo", "digital", "gravure"],
   "dieline style": ["tuck-box", "tuck-123-bottom", "crash-lock-box", "flat-label", "drawn"],
-  "dieline style drawn": "SVG in mm with the layers CUT, CREASE, PLEAT, GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside each panel",
-  "mark_form": "the id of one of the mark's forms, for a surface where the master is too fine; without it the surface carries the master"
+  "dieline style drawn": "SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts to tear), GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside each panel",
+  "mark_form": "the id of one of the mark's forms, for a surface where the master is too fine; without it the surface carries the master",
+  "poses": "a JSON file with the positions a drawn pack opens through: {poses: [{name, turn, tilt, packs: [{id, surface, root, at, across, down, folds {panel: degrees}, hide, layer, layers, shades, inside}], shapes: [{points, fill, edge, shade, layer}], glued: [[pack:flap, pack:wall]], through: [[pack:panel, pack:panel]]}]}. 90 is a box corner with the print outside. `check artwork` folds every position and reports panels that cut through each other and flaps that miss their wall"
  },
  "layout file": {
   "floods": {"needs": ["colour", "panels"], "may": []},

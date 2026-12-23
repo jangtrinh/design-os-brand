@@ -44,7 +44,6 @@ python3 build.py --spec examples/EXAMPLE.json --output-dir NEW_FOLDER
 
 <!-- examples:start -->
 - [Chấm Phá](examples/cham-pha.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks
-- [Chày Đá](examples/chay-da.json): flat-label, 150 x 50 mm, flexo on adhesive-label, 2 spot inks
 - [Lưng Đèo](examples/lung-deo.json): tuck-box, 78 x 48 x 120 mm, offset on coated-board
 <!-- examples:end -->
 

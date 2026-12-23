@@ -2,7 +2,7 @@
   "check": "colour",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "fb9a9958d2338051057b0bc4bb315435cf82cefb8d888ee1d110bdedc2568af2",
+  "sections_sha256": "598e38d802c64bfff2e22cf887ee0b02045b20b086d88cb5ae7b342c27a220c8",
   "files": [],
   "result": {
     "ok": true,
@@ -34,11 +34,11 @@
               0.1677
             ],
             "difference": 2.43,
-            "spot": "Chay Da Chilli"
+            "spot": "Cham Pha Chilli"
           },
           {
             "role": "stone",
-            "name": "Đen đá",
+            "name": "Đen cối",
             "srgb": [
               0.1686,
               0.1451,
@@ -58,7 +58,7 @@
               0.2035
             ],
             "difference": 6.39,
-            "spot": "Chay Da Stone"
+            "spot": "Cham Pha Stone"
           },
           {
             "role": "paper",

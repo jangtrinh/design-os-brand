@@ -32,8 +32,6 @@ Each font keeps its own licence file beside it.
 - Bricolage Grotesque, OFL-1.1, in `examples/cham-pha/fonts/`
   - Boldonse-OFL.txt: Copyright 2024 The Boldonse Project Authors (https://github.com/googlefonts/boldonse)
   - BricolageGrotesque-OFL.txt: Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
-- Bricolage Grotesque Bold, OFL-1.1, in `examples/chay-da/fonts/`
-- Bricolage Grotesque, OFL-1.1, in `examples/chay-da/fonts/`
 - National Park Bold, OFL-1.1, in `examples/lung-deo/fonts/`
 - National Park, OFL-1.1, in `examples/lung-deo/fonts/`
 - Be Vietnam Pro Medium, OFL-1.1, in `examples/lung-deo/fonts/`

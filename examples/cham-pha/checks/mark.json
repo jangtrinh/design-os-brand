@@ -2,11 +2,11 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "95a8b09ec78f784ceef9f9edd62d89b1ce59daec04a8e7864bc95416ada0fe89",
+  "sections_sha256": "738bf5ec57cf73f3a07fc37efe481999c91efc2946678e505a9b79df729f7218",
   "files": [
     {
       "path": "mark/master.svg",
-      "sha256": "00c06c3cbe9d9156342b0d8fe3679ae02d4741bb9d7bf61f187e4d8afdcabb0d"
+      "sha256": "61ba0d10f5c10e5d754a9b231c1ad7fbd044c0b1c5d3891e58c8d420a4d58d87"
     }
   ],
   "result": {
@@ -19,26 +19,27 @@
       {
         "surface": "jar-label",
         "material": "adhesive-label",
-        "mark_width_mm": 46,
-        "thinnest_part_mm": 0.991,
-        "narrowest_gap_mm": 0.621,
+        "mark_width_mm": 49,
+        "form": "master",
+        "thinnest_part_mm": 0.858,
+        "narrowest_gap_mm": 0.618,
         "limits": {
           "part": {
-            "id": "smallest-part-adhesive-label",
-            "value": 0.1764,
+            "id": "smallest-part-adhesive-label-flexo",
+            "value": 0.1763,
             "basis": "printer-practice",
             "evidence": [
-              "label-line-positive-amherst",
-              "fta-rule-narrow-web"
+              "label-line-positive-amherst"
             ]
           },
           "gap": {
             "id": "smallest-gap-adhesive-label-flexo",
-            "value": 0.5292,
+            "value": 0.5291,
             "basis": "printer-practice",
             "evidence": [
               "min-line-gwg-flexo",
-              "gwg-white-or-several-inks"
+              "gwg-white-or-several-inks",
+              "min-line-reversed-label-amherst"
             ]
           }
         },
@@ -47,8 +48,8 @@
     ],
     "screen": {
       "width_px": 88,
-      "thinnest_part_px": 1.9,
-      "narrowest_gap_px": 1.19,
+      "thinnest_part_px": 1.54,
+      "narrowest_gap_px": 1.11,
       "note": "measured only; no standard sets a limit, so an owner judges it by eye"
     }
   }
