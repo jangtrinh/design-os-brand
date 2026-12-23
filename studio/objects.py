@@ -130,3 +130,61 @@ def in_jar(radius, low, high, count, deep=5.0, mound=2.0, seed=2):
             r = radius * rng.random() ** 0.5
             out.append((r * cos(a), r * sin(a), high + mound * (1 - (r / radius) ** 2) * rng.random() - deep * 0.5 * rng.random()))
     return out
+
+
+def strip(name, line, widths, thick, skin):
+    """A thin flat strip: `line` holds its middle as (x, y, z), `widths` the width at each point. Its grain runs along it."""
+    points, sheet = [], []
+    for n, (here, wide) in enumerate(zip(line, widths)):
+        before, after = line[max(n - 1, 0)], line[min(n + 1, len(line) - 1)]
+        dx, dy = after[0] - before[0], after[1] - before[1]
+        long = (dx * dx + dy * dy) ** 0.5
+        side = (-dy / long * wide / 2, dx / long * wide / 2)
+        for across, up in ((-1, 0), (1, 0), (1, 1), (-1, 1)):
+            points.append((here[0] + across * side[0], here[1] + across * side[1], here[2] + (up - 0.5) * thick))
+            sheet.append((n / (len(line) - 1), (across + 1) / 2 + up * 0.13))
+    faces = [(4 * n + a, 4 * n + 4 + a, 4 * n + 4 + b, 4 * n + b) for n in range(len(line) - 1) for a, b in ((0, 1), (1, 2), (2, 3), (3, 0))]
+    faces += [(0, 1, 2, 3), tuple(4 * len(line) - k for k in (1, 2, 3, 4))]
+    thing = _object(name, points, faces, skin, smooth=False)
+    uv = thing.data.uv_layers.new(name="grain")
+    for loop in thing.data.loops:
+        uv.data[loop.index].uv = sheet[loop.vertex_index]
+    edge = thing.modifiers.new("edge", "BEVEL")
+    edge.width, edge.segments, edge.limit_method = min(0.25, thick * 0.35) * MM, 2, "ANGLE"
+    return thing
+
+
+def wood(name, pale, dark, rough=0.5, lines=(1.5, 26.0)):
+    """Wood or bamboo with its grain along the strip. `lines` is how fast the grain changes along and across."""
+    made = bpy.data.materials.new(name)
+    made.use_nodes = True
+    nodes, links = made.node_tree.nodes, made.node_tree.links
+    where, size, noise, ramp = (nodes.new(f"ShaderNode{n}") for n in ("TexCoord", "Mapping", "TexNoise", "ValToRGB"))
+    own = nodes.new("ShaderNodeObjectInfo")
+    size.inputs["Scale"].default_value = (*lines, 1)
+    noise.inputs["Detail"].default_value, noise.inputs["Scale"].default_value = 5, 1
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (tuple((int(c[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5)) + (1,) for c in (dark, pale))
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.28, 0.62
+    links.new(where.outputs["UV"], size.inputs["Vector"])
+    links.new(own.outputs["Random"], size.inputs["Location"])
+    links.new(size.outputs["Vector"], noise.inputs["Vector"])
+    links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    base = nodes["Principled BSDF"].inputs
+    links.new(ramp.outputs["Color"], base["Base Color"])
+    base["Roughness"].default_value = rough
+    return made
+
+
+def cord(name, points, thick, skin):
+    """A round cord through the given points."""
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions, curve.bevel_depth, curve.bevel_resolution = "3D", thick / 2 * MM, 4
+    line = curve.splines.new("NURBS")
+    line.points.add(len(points) - 1)
+    for spot, p in zip(line.points, points):
+        spot.co = (*(v * MM for v in p), 1)
+    line.use_endpoint_u, line.order_u = True, min(4, len(points))
+    curve.materials.append(skin)
+    thing = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(thing)
+    return thing
