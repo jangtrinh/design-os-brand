@@ -1,15 +1,17 @@
-"""Cối chấm on the table: the clear bowl with its salt and enamel patch, and the red lid turned over as a dish."""
+"""Cối chấm on the table: the clear bowl with its salt and enamel patch, and the red lid: on the bowl, or beside it as the dish."""
 import json
 import sys
+from math import cos, radians, sin
 from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(studio.__file__).parent))  # noqa: F821  the studio puts itself here before it runs this file
 import objects  # noqa: E402
+import lid  # noqa: E402
 import parts  # noqa: E402
 
 
@@ -82,7 +84,7 @@ def make(item, plan):
 
     # salt fills the glass to its level and touches the walls, so it shows from the side
     body = [paired(r, z) for z, r in g["salt_rings"]]
-    body = [[(x * 0.99, y * 0.99, z + (0.5 if i == 0 else -1.8 if i == 2 else 0)) for x, y, z in ring] for i, ring in enumerate(body)]
+    body = [[(x * 0.99, y * 0.99, z + (0.5 if i == 0 else 0)) for x, y, z in ring] for i, ring in enumerate(body)]
     parts.walls("salt body", body, salt.bed, True)
     for low, high in zip(body, body[1:]):
         for i in range(len(low)):
@@ -92,8 +94,8 @@ def make(item, plan):
                 p = a.lerp(b, u).lerp(d.lerp(c, u), v)
                 salt.grain((p.x, p.y, p.z), tilt=0.5, scale=salt.rng.uniform(0.8, 1.35))
     level = g["salt"]
-    ring = [(x * 0.95, y * 0.95) for x, y in g["salt_rings"][-1][1]]
-    salt.fill(ring, level - 6, level + 0.6, lambda x, y, z: (x, y, z + 3.0 * max(0, 1 - (x * x + y * y) / 1500)), per_mm2=1.1, walls_seen=False)
+    ring = [(x * 0.985, y * 0.985) for x, y in g["salt_rings"][-1][1]]
+    salt.fill(ring, level - 6, level + 1.2, lambda x, y, z: (x, y, z + 2.0 * max(0, 1 - (x * x + y * y) / 1300)), per_mm2=1.15, walls_seen=False)
 
     # the white enamel patch and the name, on the front facet
     a0, a1 = Vector((*rim[0], H)), Vector((*rim[1], H))
@@ -114,15 +116,22 @@ def make(item, plan):
         sheet.data.flip_normals()
     parts.walls("patch edge", [[place(x, y, 0.02) for x, y in g["patch"]], [place(x, y, 0.25) for x, y in g["patch"]]], enamel)
 
-    # the lid, turned over: red glaze all round, the well inside the ring glazed white
-    red = parts.glaze(studio, "red glaze", "#c92a18", rough=0.09)  # noqa: F821
-    white = parts.glaze(studio, "white glaze", "#f6f3ec", rough=0.09, speck="#8d7a5c")  # noqa: F821
-    lt, rh = g["lt"], g["rh"]
-    parts.block("lid", g["lid"], 0.02, lt, red, bevel=1.6)
-    parts.block("lid ring", g["ring"], lt - 0.6, lt + rh, red, bevel=1.1, holes=[g["dish"]])
-    parts.block("dish glaze", g["dish"], lt - 0.2, lt + 0.15, white)
-    salt.fill(g["dish"], lt + 0.2, lt + 3.4, lambda x, y, z: (x, y, z), per_mm2=0.75, walls_seen=False)
-    cx = sum(p[0] for p in g["dish"]) / len(g["dish"])
-    cy = sum(p[1] for p in g["dish"]) / len(g["dish"])
-    salt.spill((cx - 64, cy - 30), 10, 26)
-    salt.spill((cx - 4, cy - 40), 4, 7, z=lt)
+    # the lid is one red piece. On the bowl its well hangs in the mouth; beside it the same piece stands on that well and is the dish
+    if item.get("lid") == "away":
+        return
+    l = g["lid"]
+    red = parts.glaze(studio, "red glaze", "#c92a18", rough=0.09, coat=0.25, shine=0.3)  # noqa: F821
+    made = lid.piece(l, red)
+    if "dish" not in item:
+        place = Matrix.Translation(Vector((*l["at"], H - l["down"] + 0.05)) * parts.MM) @ Matrix.Rotation(radians(l["turn"]), 4, "Z")
+        made.matrix_world = place
+        return
+    x, y, turn = item["dish"]
+    c, s = cos(radians(turn)), sin(radians(turn))
+    lay = lambda u, v, z: (x + u * c - v * s, y + u * s + v * c, z)
+    made.matrix_world = Matrix.Translation(Vector((x, y, 0)) * parts.MM) @ Matrix.Rotation(radians(turn), 4, "Z")
+    top = l["down"] + l["thick"]
+    salt.fill([(u * 0.985, v * 0.985) for u, v in l["dish"][0]], l["floor"], top - 1.2,
+              lambda u, v, z: lay(u, v, z + 2.2 * max(0, 1 - (u * u + v * v) / 700)), per_mm2=0.95, walls_seen=False)
+    salt.spill(lay(24, -36, 0)[:2], 6, 9, z=top, kinds=salt.pale)
+    salt.spill(lay(30, -60, 0)[:2], 11, 26, kinds=salt.pale)

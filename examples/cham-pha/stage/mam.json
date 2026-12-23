@@ -2,6 +2,6 @@
  "size": [2400, 1800],
  "table": "#f4ece2",
  "reach": 900,
- "camera": {"look": [6, -10, 8], "turn": 8, "tilt": 47, "away": 960, "lens": 85, "sharp": 16},
+ "camera": {"look": [20, -46, 8], "turn": 6, "tilt": 50, "away": 990, "lens": 85, "sharp": 16},
  "items": [{"label": "tray-transfer", "maker": "stage/mam.py", "geometry": "mam/geometry.json"}]
 }

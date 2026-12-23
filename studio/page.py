@@ -28,15 +28,21 @@ def on_white(ink, share):
     return "#" + "".join(f"{round(int(ink[i:i + 2], 16) * share + 255 * (1 - share)):02x}" for i in (1, 3, 5))
 
 
+def plain(strip):
+    """Nothing but table along this edge: no step in its colour from one place to the next. Table alone steps by 4 at most, an object by 13 or more."""
+    tones = [strip.getpixel((0, y)) for y in range(strip.height)]
+    return all(abs(a - b) < 8 for one, two in zip(tones, tones[1:]) for a, b in zip(one, two))
+
+
 def widened(shot, shape):
     """A picture much narrower than the room, with its empty table carried on to the left and right, so that nothing is cut off.
-    One that is nearly as wide stays as it is: a shadow at its edge would smear, and it loses only a strip at the top and the bottom."""
+    One that is nearly as wide, or has an object at its edge, stays as it is: the edge would smear. It loses a strip at the top and the bottom."""
     more = round((shot.height * shape - shot.width) / 2)
-    if shot.width > 0.93 * shot.height * shape:
+    strips = [shot.crop((edge, 0, edge + 12, shot.height)).resize((1, max(2, shot.height // 40)), Image.BOX) for edge in (0, shot.width - 12)]
+    if shot.width > 0.93 * shot.height * shape or not all(map(plain, strips)):
         return shot
     out = Image.new("RGB", (shot.width + 2 * more, shot.height))
-    for edge, at in ((0, 0), (shot.width - 12, more + shot.width)):
-        strip = shot.crop((edge, 0, edge + 12, shot.height)).resize((1, max(2, shot.height // 40)), Image.BOX)
+    for strip, at in zip(strips, (0, more + shot.width)):
         out.paste(strip.resize((more, shot.height), Image.BICUBIC), (at, 0))
     out.paste(shot, (more, 0))
     return out
@@ -45,6 +51,7 @@ def widened(shot, shape):
 class Page:
     def __init__(self, brand, wide, high, ground="#ffffff"):
         self.brand, self.data, self.wide, self.high = brand, rec.load(brand), wide, high
+        self.together = ()                                           # phrases that stay on one line
         self.out = [f'<path d="M0 0H{wide}V{high}H0Z" fill="{ground}"/>']
         fonts = [rec.inside(brand, face["file"]) for face in self.data["type"]]
         self.bold, self.text = fonts[0], fonts[-1]
@@ -70,6 +77,8 @@ class Page:
 
     def lines(self, words, size, room, font=None):
         """As few lines as fit, then as even as they can be, so that no single word is left on the last one."""
+        for phrase in self.together:
+            words = words.replace(phrase, phrase.replace(" ", "\u00a0"))
         out = self._broken(words, size, room, font)
         while len(out) > 1:
             closer = self._broken(words, size, room := room * 0.97, font)

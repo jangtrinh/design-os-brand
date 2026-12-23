@@ -1,10 +1,6 @@
 {
  "scene": "stage/family.json",
- "crop": [
-  0,
-  0.06,
-  1
- ],
+ "crop": null,
  "pattern": {
   "file": "screen/post-1.svg",
   "crop": [
@@ -20,12 +16,7 @@
   "paper"
  ],
  "front": {
-  "file": "screen/cover.svg",
-  "crop": [
-   79,
-   6,
-   85
-  ]
+  "scene": "stage/cham.json"
  },
  "leave": [
   "jar-label"
@@ -49,7 +40,7 @@
   {
    "scene": "stage/coi.json",
    "name": "Cối Chấm",
-   "line": "Cối thủy tinh vát cạnh. Lật nắp đỏ lại là có đĩa chấm."
+   "line": "Cối thủy tinh, đổ đầy bằng túi 120 g. Nhấc nắp đỏ ra là có đĩa chấm."
   },
   {
    "scene": "stage/bags.json",
@@ -77,8 +68,32 @@
  "open": [
   "Chưa món nào được làm thật. Mọi ảnh là ảnh dựng từ file in và bản vẽ.",
   "Khay tám mảnh có bẻ gọn mà màng vẫn kín không: rủi ro lớn nhất, phải làm khuôn thử.",
+  "Khay nhựa nặng khoảng 35 g cho 120 g muối: cần tìm vật liệu ít nhựa hơn.",
+  "Màng, kính và tre cần lớp mực trắng lót: bản lót đã tách riêng, xưởng xác nhận thứ tự in.",
   "Lực xé, độ kín của túi và hạn dùng cần thử với màng thật. Giới hạn in đang mượn của nhãn dán.",
   "Men đỏ chạm thức ăn phải qua kiểm nghiệm. Kính, gốm và tre theo số của xưởng.",
-  "Số dinh dưỡng và công thức 36% là số giả định. Nắp cối không kín hơi, muối để lâu có thể vón."
+  "Số dinh dưỡng và công thức 36% là số giả định. Nắp cối không kín hơi, muối để lâu có thể vón. Lau đáy nắp trước khi đậy lại."
+ ],
+ "drawings": [
+  {
+   "file": "bemanh24/tray.svg",
+   "name": "Khay Bẻ Mảnh",
+   "size": "Tám ngăn, sâu 10,4 đến 14,7 mm, tấm dày 0,6 mm"
+  },
+  {
+   "file": "coi/bowl-drawing.svg",
+   "name": "Cối và nắp",
+   "size": "Miệng 94 mm, cao 65 mm khi đậy"
+  },
+  {
+   "file": "mam/tray-drawing.svg",
+   "name": "Mâm năm đĩa",
+   "size": "Khe 3 mm, dày 16 mm sau nung"
+  },
+  {
+   "file": "que/picks-drawing.svg",
+   "name": "Tấm que tre",
+   "size": "147 × 163 × 2 mm"
+  }
  ]
 }

@@ -71,7 +71,7 @@ def card(pct, folder):
                    ("nutrition", ["Trong 100 g (số liệu giả định): năng lượng", f"{kind['energy']} kcal, chất đạm {kind['protein']} g, carbohydrat {kind['carbs']} g,",
                                   f"đường tổng số 11 g, chất béo {kind['fat']} g,", f"natri {kind['sodium']} mg"]),
                    (None, ["Mẫu thử của design-os-brand, không phải hàng bán"])])
-    entry = surface(f"slab{pct}-card", folder, f"Thẻ treo của Bẻ mảnh {pct}%, hai mặt", size, MARK_WIDE,
+    entry = surface(f"slab{pct}-card", folder, f"Thẻ treo Bẻ mảnh {pct}%: mặt trước và mặt sau", size, MARK_WIDE,
                     label={"market": "VN", "goods": "food", "net_amount": 120, "net_unit": "g", "nutrition": "shown", "units": {"count": 8, "each": 15}})
     record(entry, {"floods": [{"panels": list(faces), "colour": "paper"}], "items": items.list})
     return {"front": [8 - left, 8 + top], "back_x": 8 + right - left + 12 + right, "outline": slab.ring(outline), "hole": slab.ring(hole), "outline_hinge": CARD_LINE}
@@ -104,7 +104,7 @@ def film(pct, folder):
     items.mark("job-tag", 8 + 4 + 15, 17, 30)
     items.words("job-tag", 44, 19.5, 4.2, f"{pct}%", "stone")
     behind = scene(folder, f"slab{pct}-film-print.svg", under, faces, width, height)
-    record(surface(f"slab{pct}-film", folder, f"Màng in dán trên tám khay, {pct}% ớt", size, 30, material="adhesive-label", process="gravure"),
+    record(surface(f"slab{pct}-film", folder, f"Màng in Bẻ mảnh {pct}%: dán trên tám khay", size, 30, material="adhesive-label", process="gravure"),
            {"scenes": [behind], "items": items.list})
     printed = unary_union([g for g, _ in under])
     save(folder / f"slab{pct}-film-white-plate.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}mm" height="{height:g}mm">'

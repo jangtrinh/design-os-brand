@@ -37,6 +37,8 @@ def test_only_a_much_narrower_picture_gets_more_table(studio):
     assert wide.crop((40, 0, 440, 300)).tobytes() == shot.tobytes()
     near = Image.new("RGB", (450, 300))
     assert studio[1].widened(near, 1.6) is near
+    shot.paste("#c08040", (380, 60, 400, 90))                     # a stick that runs out of the picture
+    assert studio[1].widened(shot, 1.6) is shot
 
 
 def test_the_book_has_a_page_for_each_object_and_stops_at_an_old_picture(studio, tmp_path):
@@ -116,3 +118,31 @@ def test_only_the_lines_on_the_page_are_named(studio, monkeypatch):
 def test_a_mixed_ink_names_the_nearest_process_colour(studio):
     salt = studio[1].Page(BRAND.parent / "cham-pha", 2400, 1800)
     assert "C5 M93 Y95" in salt.mix("chilli")
+
+
+def test_the_screen_page_keeps_its_margins(studio):
+    made = studio[0].Book(BRAND)
+    made.screens()
+    boxes = [[float(part.split(f'{side}="')[1].split('"')[0]) for side in ("x", "y", "width", "height")] for part in made.pages[-1].out if part.startswith("<image")]
+    edge = studio[0].SIDE
+    assert len(boxes) == 5 and all(x >= edge - 1 and x + w <= studio[0].W - edge + 1 and y + h <= studio[0].H - edge + 1 for x, y, w, h in boxes)
+
+
+def test_the_maker_gets_the_measured_drawings_two_to_a_page(studio):
+    made = studio[0].Book(BRAND)
+    made.plan["drawings"] = [{"file": "mark/master.svg", "name": f"Piece {n}", "size": f"{n} mm"} for n in range(3)]
+    said, say = [], studio[1].Page.say
+    studio[1].Page.say = lambda self, x, y, words, *rest, **more: (said.append(words), say(self, x, y, words, *rest, **more))
+    try:
+        made.drawings()
+    finally:
+        studio[1].Page.say = say
+    assert len(made.pages) == 2 and said.count(made.words["drawings"]) == 1 and {"Piece 0", "Piece 2", "2 mm"} <= set(said)
+
+
+def test_a_phrase_that_belongs_together_is_not_broken(studio):
+    page = studio[1].Page(BRAND, 100, 100)
+    words, room = "one range of motion two three four", page.width("range of motion", 40, page.text) + 1
+    assert not any("range of motion" in line for line in page.lines(words, 40, room))
+    page.together = ["range of motion"]
+    assert "range\u00a0of\u00a0motion" in page.lines(words, 40, room)

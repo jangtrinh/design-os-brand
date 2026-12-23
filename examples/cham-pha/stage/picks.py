@@ -2,16 +2,17 @@
 import json
 import random
 import sys
-from math import cos, pi, radians, sin
+from math import asin, cos, pi, radians, sin
 from pathlib import Path
 
+from mathutils import Matrix, Vector
+
 sys.path.insert(0, str(Path(__file__).parent))
+import fruit  # noqa: E402
 import parts  # noqa: E402
 
-ARC = [(8 + 26.5 * cos(radians(a)), 26.5 * sin(radians(a))) for a in range(226, 133, -4)]      # the round back of the fruit
-WEDGE = [*ARC, (12, 14), (26, 7.5), (37, 2.5), (37, -2.5), (26, -7.5), (12, -14)]
-THICK = 12
-
+INTO, DEEP = 17, 11          # how far the pick goes into the wedge, and how far from its inner edge
+DIPPED = 19                  # how much of the wedge went into the salt
 
 def bamboo(name, colour, tilt):
     """pale bamboo: long fibres of two tones along the shafts, a few dark vessels"""
@@ -36,34 +37,14 @@ def bamboo(name, colour, tilt):
     return made
 
 
-def guava(item):
-    """a wedge lying on its cut face: green skin, pale flesh, the ring of small seeds, the thin end dipped"""
-    skin = studio.material("guava skin", colour="#8fae4e", rough=0.42, coat=0.2, grain=1.0, grain_mm=1.4)  # noqa: F821
-    flesh = studio.material("guava flesh", colour="#f6eecb", rough=0.3, grain=1.0, grain_mm=1.6, coat=0.3, Subsurface_Weight=0.5, Subsurface_Scale=0.02)  # noqa: F821
-    pith = studio.material("guava pith", colour="#cfdc8e", rough=0.4, grain=0.8, grain_mm=1.0)  # noqa: F821
-    core = studio.material("guava core", colour="#f1e6b6", rough=0.4, grain=0.9, grain_mm=0.9)  # noqa: F821
-    seed = studio.material("guava seed", colour="#d9bf7c", rough=0.3, coat=0.4)  # noqa: F821
-    made = [parts.block("wedge", WEDGE, 0.05, THICK, flesh, bevel=2.2, segments=4)]
-    rind = [(8 + 28.4 * cos(radians(a)), 28.4 * sin(radians(a))) for a in range(227, 132, -4)]
-    rind += [(8 + 24.6 * cos(radians(a)), 24.6 * sin(radians(a))) for a in range(133, 228, 4)]
-    made.append(parts.block("rind", rind, 0.02, THICK + 0.3, skin, bevel=1.2))
-    pale = [(8 + 24.7 * cos(radians(a)), 24.7 * sin(radians(a))) for a in range(227, 132, -4)]
-    pale += [(8 + 22.6 * cos(radians(a)), 22.6 * sin(radians(a))) for a in range(133, 228, 4)]
-    made.append(parts.block("pith", pale, THICK - 0.4, THICK + 0.1, pith, bevel=0.2))
-    rng = random.Random(5)
-    lumpy = lambda a, rx, ry: (-7 + rx * cos(a) * rng.uniform(0.82, 1.1), ry * sin(a) * rng.uniform(0.82, 1.1))
-    made.append(parts.block("seed room", [lumpy(i * pi / 14, 9.0, 11.5) for i in range(28)], THICK - 0.3, THICK + 0.04, core, bevel=0.05))
-    placed = []
-    while len(placed) < 17:
-        a, r = rng.uniform(0, 2 * pi), rng.uniform(0.25, 0.85)
-        x, y = -7 + 8.0 * r * cos(a), 10.0 * r * sin(a)
-        if any((x - u) ** 2 + (y - v) ** 2 < 6.5 for u, v in placed):
-            continue
-        placed.append((x, y))
-        lean = rng.uniform(0, pi)
-        pip = [(x + 1.15 * cos(b) * cos(lean) - 0.85 * sin(b) * sin(lean), y + 1.15 * cos(b) * sin(lean) + 0.85 * sin(b) * cos(lean)) for b in (k * pi / 5 for k in range(10))]
-        made.append(parts.block("seed", pip, THICK - 0.3, THICK + rng.uniform(0.25, 0.5), seed, bevel=0.4))
-    return made
+class Held(parts.Salt):
+    """salt that also sticks to wet fruit"""
+
+    def stick(self, place, up, fine, plain=False):
+        """a grain on a slope that looks along `up`; `plain` leaves the red flakes out"""
+        out = self.grain((0, 0, 0), tilt=0.25, scale=self.rng.uniform(0.4, 0.65) if fine else self.rng.uniform(0.6, 0.9), kinds=self.pale if plain else None)
+        out.matrix_world = Matrix.Translation(Vector(place) * parts.MM) @ Vector((0, 0, 1)).rotation_difference(up).to_matrix().to_4x4() @ out.matrix_world
+        return out
 
 
 def make(item, plan):
@@ -82,35 +63,38 @@ def make(item, plan):
         flat, faces = parts.triangles(piece["ring"], piece["holes"])
         parts.thing("print", [(x, y, t + 0.06) for x, y in flat], faces, [white], uvs=[uv(x, y) for x, y in flat])
 
-    # the pick that has left the card: its tip goes into the wedge, the head stays in the hand's reach
-    spot, turn = item["served"], radians(item["served_turn"])
-    pick = lay(g["pick"], "served pick", 0.03, bamboo("bamboo pick", "#dcb574", 0))
-
-    def settle(things, x, y, angle):
-        from mathutils import Matrix, Vector
-        move = Matrix.Translation(Vector((x, y, 0)) * parts.MM) @ Matrix.Rotation(angle, 4, "Z")
-        for one in things:
-            one.matrix_world = move @ one.matrix_world
-
+    # the pick that has left the card, drawn along x with its point at 0: its head lies on the table, its point is held up by the fruit
+    pick = [lay(g["pick"], "served pick", 0, bamboo("bamboo pick", "#dcb574", 0))]
     paint = studio.material("white ink on the pick", colour="#f4f1ea", rough=0.34, coat=0.15, grain=0.3, grain_mm=0.8)  # noqa: F821
-    painted = []
     for piece in g["pick_ink"]:
         flat, faces = parts.triangles(piece["ring"], piece["holes"])
-        painted.append(parts.thing("pick print", [(x, y, t + 0.06) for x, y in flat], faces, [paint]))
-    settle([pick, *painted], spot[0], spot[1], turn)
-    tip = (cos(turn), sin(turn))
-    at = spot[0] + tip[0] * 8, spot[1] + tip[1] * 8          # the wedge covers the last 26 mm of the pick
-    # the pick runs towards the skin's far side: the wedge is turned so that its skin takes the pick and the thin end points on
-    wedge = guava(item)
-    settle(wedge, at[0], at[1], turn)
-    salt = parts.Salt(studio, 0.24, seed=21)  # noqa: F821
-    for _ in range(420):
-        u = salt.rng.random() ** 0.6
-        x = 16 + u * 21
-        half = 2.5 + (37 - x) * (9.5 / 29)
-        y = salt.rng.uniform(-half, half) * 0.92
-        p = (at[0] + x * cos(turn) - y * sin(turn), at[1] + x * sin(turn) + y * cos(turn), THICK + 0.3)
-        salt.grain(p, tilt=0.25, scale=salt.rng.uniform(0.55, 0.9))
-    far = at[0] + 36 * cos(turn), at[1] + 36 * sin(turn)
-    salt.spill((far[0] + 9, far[1] - 3), 12, 70)
-    salt.spill((far[0] + 1, far[1] - 12), 16, 24)
+        pick.append(parts.thing("pick print", [(x, y, t + 0.06) for x, y in flat], faces, [paint]))
+    ring = g["pick"]["ring"]
+    head = min(x for x, _ in ring)
+    middle = Vector((0, DEEP * cos(fruit.HALF), DEEP * sin(fruit.HALF)))          # the wedge lies on one cut face, the other one looks at the camera
+    lean = asin((middle.z - t / 2) / -head)
+    up = Matrix.Translation(Vector((head * (1 - cos(lean)), 0, -head * sin(lean) + 0.03)) * parts.MM) @ Matrix.Rotation(-lean, 4, "Y")
+
+    lie = Matrix.Translation(Vector((fruit.LONG - INTO, -middle.y, 0.3)) * parts.MM) @ Matrix.Rotation(pi / 2 + fruit.HALF, 4, "X") @ Matrix.Rotation(pi, 4, "Z")
+
+    def over(place):
+        """how far a place is from the dipped end; what lies on the table or just above it holds no salt, a red flake there reads as a drop"""
+        return place.x if (lie.to_3x3() @ place).z > 1.5 else -9
+
+    salt, rng = Held(studio, 0.24, seed=21), random.Random(12)  # noqa: F821
+    wet = fruit.beads(studio, 12, random.Random(2361), 24, sides=(-1,))  # noqa: F821
+    juice = wet[0].data.materials[0].node_tree.nodes          # from this far a sharp glint is smaller than a pixel, and a drop shows by its shade
+    juice["Principled BSDF"].inputs["Roughness"].default_value = 0.1
+    juice["Transparent BSDF"].inputs["Color"].default_value = (0.5, 0.53, 0.42, 1)
+    for one in wet:
+        one.matrix_world = one.matrix_world @ Matrix.Diagonal((1.2, 1.2, 1.7, 1))
+    wedge = [*fruit.guava(studio), *fruit.dipped(salt, over, rng, DIPPED, per_mm2=1.15), *wet]  # noqa: F821
+
+    spot, turn = item["served"], radians(item["served_turn"])
+    move = Matrix.Translation(Vector((*spot, 0)) * parts.MM) @ Matrix.Rotation(turn, 4, "Z")
+    for things, own in ((pick, up), (wedge, lie)):
+        for one in things:
+            one.matrix_world = move @ own @ one.matrix_world
+    far = move @ (Vector((fruit.LONG - INTO, 0, 0)) * parts.MM) / parts.MM
+    salt.spill((far.x + 7, far.y - 4), 12, 70, kinds=salt.pale[:2])
+    salt.spill((far.x + 2, far.y - 7), 10, 24, kinds=salt.pale[:2])

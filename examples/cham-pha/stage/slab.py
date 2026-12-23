@@ -110,7 +110,7 @@ def make(item, plan):
             c = Vector(move(o.x, o.y, 0))
             for p in (cell["tip"], well[0], well[len(well) // 2]):
                 q = c + (Vector(move(*p, 0)) - c) * 1.14
-                salt.spill((q.x, q.y), 8, 20)
+                salt.spill((q.x, q.y), 8, 20, kinds=salt.pale[:2])          # a coloured speck alone on the table reads as a drop
 
     if item.get("only") is not None:
         return

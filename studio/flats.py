@@ -1,4 +1,4 @@
-"""The page of the brand book with the flat print files: the artwork under its cutting form, its name and its size."""
+"""The pages of the brand book for the people who make things: the flat print files under their cutting forms, and the measured drawings."""
 
 
 def short(data, surface):
@@ -33,3 +33,15 @@ def draw(page, room, words, rows, titled, across=3, down=2):
     if titled:
         page.say(side, 190, words["flat"], 76, page.bold)
         page.say(side + page.width(words["flat"], 76, page.bold) + 60, 190, f"{words['cut']} {words['fold'] if folds else ''}".strip(), 32)
+
+
+def drawings(page, room, words, rows, titled):
+    full, tall, side = room
+    wide, high = (full - 2 * side - 80) / 2, tall - 270 - 230
+    for n, row in enumerate(rows):
+        x = side + n * (wide + 80)
+        page.held(row["file"], x, 270, wide, high)
+        page.tell(x, page.tell(x, tall - 150, row["name"], 40, wide, 52, page.bold), row["size"], 32, wide, 42, ink=page.soft)
+    if titled:
+        page.say(side, 190, words["drawings"], 76, page.bold)
+        page.say(side + page.width(words["drawings"], 76, page.bold) + 60, 190, words["units"], 32)

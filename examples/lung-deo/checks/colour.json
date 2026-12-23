@@ -2,7 +2,7 @@
   "check": "colour",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "6e77ba0733d404e6b719da371a28ef151340ce21bb8c81500b15a920ff5eea3a",
+  "sections_sha256": "75a5fe133f5a35cd3b071e4e34782e29b9d30a5f3af9d644482b58149a942ca5",
   "files": [],
   "result": {
     "ok": true,
@@ -34,6 +34,30 @@
               0.2585
             ],
             "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
           },
           {
             "role": "leaf",
@@ -179,6 +203,30 @@
             "difference": 0.23
           },
           {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
             "role": "leaf",
             "name": "Xanh lá chè",
             "srgb": [
@@ -322,6 +370,30 @@
             "difference": 0.23
           },
           {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
             "role": "leaf",
             "name": "Xanh lá chè",
             "srgb": [
@@ -417,6 +489,1175 @@
         "state": "measured",
         "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
         "condition": "ISO coated, offset 4 màu",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "levels-box",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "ISO coated, offset 4 màu",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "levels-strip",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "ISO coated, offset 4 màu",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "levels-strip-back",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "ISO coated, offset 4 màu",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "sachet-bag",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "Tạm theo bìa tráng, offset 4 màu; chưa xác nhận cho giấy ghép màng",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "sachet-tag",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "ISO coated, offset 4 màu và 1 mực pha",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "coasters",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "ISO coated, offset 4 màu",
+        "limits": {
+          "colour_difference": {
+            "id": "colour-difference",
+            "value": 5.0,
+            "basis": "owner-decision",
+            "evidence": [
+              "proof-tolerance-fogra-mediawedge"
+            ]
+          },
+          "total_ink": {
+            "id": "total-ink-coated-board-offset",
+            "value": 280.0,
+            "basis": "printer-practice",
+            "evidence": [
+              "tac-gpi-cartons",
+              "tac-pso-coated-v3"
+            ]
+          }
+        }
+      },
+      {
+        "surface": "refill-bag",
+        "material": "coated-board",
+        "colours": [
+          {
+            "role": "pine",
+            "name": "Xanh thông",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2588
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.23
+          },
+          {
+            "role": "pine-ink",
+            "name": "Xanh mực pha",
+            "srgb": [
+              0.1373,
+              0.3176,
+              0.2627
+            ],
+            "cmyk": [
+              90,
+              45,
+              75,
+              45
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 255,
+            "printed_srgb": [
+              0.1354,
+              0.319,
+              0.2585
+            ],
+            "difference": 0.6,
+            "spot": "Lung Deo Pine"
+          },
+          {
+            "role": "leaf",
+            "name": "Xanh lá chè",
+            "srgb": [
+              0.3294,
+              0.6431,
+              0.298
+            ],
+            "cmyk": [
+              72,
+              10,
+              90,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 172,
+            "printed_srgb": [
+              0.3297,
+              0.6428,
+              0.2999
+            ],
+            "difference": 0.09
+          },
+          {
+            "role": "bud",
+            "name": "Xanh búp non",
+            "srgb": [
+              0.7137,
+              0.8118,
+              0.2941
+            ],
+            "cmyk": [
+              38,
+              0,
+              85,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 123,
+            "printed_srgb": [
+              0.7119,
+              0.8102,
+              0.2928
+            ],
+            "difference": 0.11
+          },
+          {
+            "role": "black",
+            "name": "Đen một mực",
+            "srgb": [
+              0.1686,
+              0.1647,
+              0.1608
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              100
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 100,
+            "printed_srgb": [
+              0.1682,
+              0.1662,
+              0.1607
+            ],
+            "difference": 0.48
+          },
+          {
+            "role": "paper",
+            "name": "Trắng giấy",
+            "srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "cmyk": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ink_chosen_by": "owner",
+            "total_ink": 0,
+            "printed_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "difference": 0.0
+          }
+        ],
+        "state": "measured",
+        "profile": "Coated FOGRA39 (ISO 12647-2:2004)",
+        "condition": "Tạm theo bìa tráng, offset 4 màu và 1 mực pha; chưa xác nhận cho giấy ghép màng",
         "limits": {
           "colour_difference": {
             "id": "colour-difference",

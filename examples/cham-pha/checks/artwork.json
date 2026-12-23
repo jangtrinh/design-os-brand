@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "49ab257c16be22ccc5d01a330693ac2f63a9e87f929d82d51f127debdc46f6db",
+  "sections_sha256": "0974c0705f7014405ca44ba634729bbb8741497c1eeea541e80f55c582d11be8",
   "files": [
     {
       "path": "mark/master.svg",
@@ -66,19 +66,19 @@
     },
     {
       "path": "tui/pouch-dieline.svg",
-      "sha256": "e5751ef0136f4c4799fdc924db873442b4a7361cfd82d7e642bc7b314215ba17"
+      "sha256": "5e341f65d1e80eae6fe1c5405d10c64a936fac9d28dd911db17b397600eb3641"
     },
     {
       "path": "tui/pouch-artwork.svg",
-      "sha256": "49e1e1156ca213023c309454668e88689c44313684c3f140b29972f307beecaf"
+      "sha256": "5c214552fd8dc0811634c2c13f7851bafb7ef7e9ab997dfa42b97fc162d01955"
     },
     {
       "path": "tui/sachet-dieline.svg",
-      "sha256": "3130c2fb07a6f27ed1727abc664df316a316f204f867f77901b33ffc6665ea40"
+      "sha256": "01107e36e535ff281736707d858de47312e68aa912c0ef8716d95d8a04114c64"
     },
     {
       "path": "tui/sachet-artwork.svg",
-      "sha256": "1599abc4a96a452510a05e7e7379655ec4990a0ac259f4b7e312c4acab52ab61"
+      "sha256": "d13394130d47929cfa2f11b318239b0e500cc93ec651b73c95e72c73dd96ca58"
     },
     {
       "path": "que/picks-dieline.svg",

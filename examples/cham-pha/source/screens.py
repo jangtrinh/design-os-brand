@@ -2,7 +2,7 @@
 
     python source/screens.py [FOLDER]        writes screen/ in the brand folder, or the folder named
 
-Every shape is the outline of a real piece: the eight pieces of the slab, one of them with its film, the lid of the bowl used as a dish.
+Every shape is the outline of a real piece: the eight pieces of the slab, and one of them through all three posts: broken off, peeled, dipped into.
 """
 import math
 import subprocess
@@ -10,23 +10,22 @@ import sys
 from pathlib import Path
 from random import Random
 
-from shapely import affinity
-from shapely.geometry import LineString, Polygon, box
+from shapely import affinity, minimum_bounding_circle, minimum_bounding_radius
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
-import coi
 import slab
 from design_os_brand import compose, svg as reader, typeface
 from draw import flake
 from sheet import BRAND, INK, RED, WHITE, path_of
 
 BOLD, TEXT = BRAND / "fonts/BricolageGrotesque-Bold.ttf", BRAND / "fonts/BricolageGrotesque-Regular.ttf"
-GROUND, SHADE, RED_SHADE, DEEP = "#f4ece2", "#dfd2c2", "#b62618", "#b5261a"
+GROUND, SHADE, RED_SHADE = "#f4ece2", "#dfd2c2", "#b62618"
 SALT, CRYSTAL, SEED = "#fdf8f2", "#cfc2b8", "#dfa93a"
-FLESH, SKIN = "#f2f3dc", "#9dba5c"
+HEART, FLESH, UNDER, SKIN = "#f7efcf", "#f2f3dc", "#d9e4a8", "#8fb24a"
 WIDE, HIGH = 108.0, 135.0
-SLICE = [(-13, -19), (-17, -10), (-18.5, 0), (-17, 10), (-13, 19), (37, 2.5), (37, -2.5)]        # a wedge of guava, its thin end dipped
+PIECE = 1                    # the piece that the three posts follow
 
 
 class Picture:
@@ -86,10 +85,16 @@ def pieces(page, k, turn, at, apart, reds=(0, 6), pulled=None, shade=SHADE):
             page.salt(put(slab.FIT[i]["well"]), 4.4 * k, seed=20 + i)
 
 
+def placed(i, k, turn, at):
+    """where a shape of piece `i` lands when the piece lies with its middle at `at`"""
+    c = slab.CELLS[i].centroid
+    return lambda shape: affinity.translate(affinity.rotate(affinity.scale(affinity.translate(shape, -c.x, -c.y), k, k, origin=(0, 0)), turn, origin=(0, 0)), *at)
+
+
 def peeled(page, i, k, turn, at, share):
     """One piece with its film folded back from the tab. The film left on it dulls the salt; the bare part does not."""
     cell, f = slab.CELLS[i], slab.FIT[i]
-    c, (nx, ny) = cell.centroid, f["dirn"]
+    (nx, ny) = f["dirn"]
     along = [(x - f["tip"][0]) * nx + (y - f["tip"][1]) * ny for x, y in cell.exterior.coords]
     s = max(along) * share
     p = (f["tip"][0] + nx * s, f["tip"][1] + ny * s)
@@ -99,8 +104,7 @@ def peeled(page, i, k, turn, at, share):
     d = 2 * (p[0] * nx + p[1] * ny)
     flap = affinity.affine_transform(film.intersection(bare), [1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, d * nx, d * ny])
 
-    def put(shape):
-        return affinity.translate(affinity.rotate(affinity.scale(affinity.translate(shape, -c.x, -c.y), k, k, origin=(0, 0)), turn, origin=(0, 0)), *at)
+    put = placed(i, k, turn, at)
     whole = put(unary_union([tray, film.difference(bare)]))
     page.draw(affinity.translate(whole, 5 * k, -7 * k), RED_SHADE)
     page.draw(whole, WHITE)
@@ -110,38 +114,46 @@ def peeled(page, i, k, turn, at, share):
     page.draw(put(flap), "#f6f2ec", 0.92)
 
 
-def dish(page, k, turn, at):
-    """The lid turned over, seen from above, with salt in its ring and a slice of guava just dipped."""
-    put = lambda shape: affinity.translate(affinity.rotate(affinity.scale(shape, -k, k, origin=(0, 0)), turn, origin=(0, 0)), *at)
-    lid, ring, well = put(coi.LID), put(coi.RINGO), put(coi.DISH)
-    page.draw(affinity.translate(lid, 4 * k, -6 * k), SHADE)
-    page.draw(lid, RED)
-    page.draw(affinity.translate(ring, 1.8 * k, -2.8 * k), DEEP)
-    page.draw(ring, "#e2402e")
-    page.draw(well, DEEP)
-    page.salt(well.buffer(-0.8 * k), 4.4 * k, seed=8)
+def bare(page, i, k, turn, at):
+    """The same piece with its film gone: the white tray and its salt."""
+    put = placed(i, k, turn, at)
+    whole = put(slab.tray_outline(i))
+    page.draw(affinity.translate(whole, 5 * k, -7 * k), SHADE)
+    page.draw(whole, WHITE)
+    page.salt(put(slab.FIT[i]["well"]), 4.4 * k, seed=31)
 
 
-def fruit(page, k, turn, tip):
-    """A slice of guava, its thin end at `tip`."""
-    put = lambda shape: affinity.translate(affinity.rotate(affinity.scale(affinity.translate(shape, -37, 0), k, k, origin=(0, 0)), turn, origin=(0, 0)), *tip)
-    whole = slab.rounded(Polygon(SLICE), 1.6)
-    page.draw(affinity.translate(put(whole), 3 * k, -4.5 * k), INK, 0.16)
+def fruit(page, k, turn, tip, dipped=17, long=62, half=27):
+    """A slice of guava with its thin end at `tip`: skin, pale flesh, the soft middle with its seeds, and the end that holds the salt."""
+    put = lambda shape: affinity.translate(affinity.rotate(affinity.scale(shape, k, k, origin=(0, 0)), turn, origin=(0, 0)), *tip)
+
+    def wedge(far, near=0.0):
+        arc = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for r, turns in ((far, range(-half, half + 1, 3)), (near, range(half, -half - 1, -3))) for a in turns]
+        return Polygon(arc).buffer(0)
+    whole = slab.rounded(wedge(long, 3), 1.6)
+    page.draw(affinity.translate(put(whole), 4 * k, -5.6 * k), INK, 0.16)
     page.draw(put(whole), SKIN)
-    page.draw(put(whole.intersection(affinity.translate(whole, 3.4, 0))), FLESH)
-    page.salt(put(slab.rounded(whole.intersection(box(15, -30, 60, 30)).buffer(-0.5), 0.4)), 2.6 * k, seed=5)
+    for far, ink in ((long - 2.6, UNDER), (long - 5, FLESH), (long * 0.6, HEART)):
+        page.draw(put(whole.intersection(wedge(far))), ink)
+    rng = Random(4)
+    for far, share in ((23, 0.1), (24, -0.62), (28, 0.6), (31.5, -0.2), (33, -0.72), (34, 0.24)):
+        a = math.radians(half * share)
+        page.draw(put(affinity.translate(affinity.rotate(affinity.scale(Point(0, 0).buffer(1), 1.7, 1.15), math.degrees(a) + rng.uniform(-25, 25)), far * math.cos(a), far * math.sin(a))), "#d9b867")
+    page.salt(put(slab.rounded(wedge(dipped, 3.4).intersection(whole.buffer(-0.7)), 0.4)), 2.7 * k, seed=5)
 
 
-def avatar():
-    """The letter of the mark that carries two flakes of chilli."""
+def avatar(reach=37.0):
+    """The name on two lines, all from the outlines of the mark, as large as a round crop allows."""
     page, drawn = Picture(80, 80, GROUND), reader.read(BRAND / "mark/master.svg").shapes
-    letter = drawn[2]
-    flakes = [s for s in drawn if s.fill == RED and s.area.centroid.x < letter.area.bounds[2] + 30][:2]
-    group = [letter, *flakes]
-    x0, y0, x1, y1 = unary_union([s.area for s in group]).bounds
-    k = 50 / max(x1 - x0, y1 - y0)
-    for s in group:
-        page.out.append(f'<path transform="translate({40 - k * (x0 + x1) / 2:.3f} {40 - k * (y0 + y1) / 2:.3f}) scale({k:.5f})" d="{compose.path_of(s.area)}" fill="{s.fill}"/>')
+    space = (drawn[3].area.bounds[2] + drawn[4].area.bounds[0]) / 2          # the gap between the two words
+    lines = [[s for s in drawn if (s.area.centroid.x > space) == low] for low in (False, True)]
+    left = [min(s.area.bounds[0] for s in line) for line in lines]
+    down = 1.32 * (drawn[1].area.bounds[3] - drawn[1].area.bounds[1])          # line to line, against the height of the h
+    moved = [(affinity.translate(s.area, -left[n], n * down), s.fill) for n, line in enumerate(lines) for s in line]
+    whole = unary_union([shape for shape, _ in moved])
+    middle, k = minimum_bounding_circle(whole).centroid, reach / minimum_bounding_radius(whole)
+    for shape, fill in moved:
+        page.out.append(f'<path transform="translate({40 - k * middle.x:.3f} {40 - k * middle.y:.3f}) scale({k:.5f})" d="{compose.path_of(shape)}" fill="{fill}"/>')
     return page
 
 
@@ -156,10 +168,10 @@ def cover():
 
 def posts():
     one, two, three = Picture(WIDE, HIGH, GROUND), Picture(WIDE, HIGH, RED), Picture(WIDE, HIGH, GROUND)
-    pieces(one, 0.55, -8, (38, 38), 0.03, pulled={1: (34, 6, -20)})
-    peeled(two, 5, 1.12, 10, (54, 44), 0.5)
-    dish(three, 1.0, 160, (52, 29))
-    fruit(three, 0.95, -128, (57, 35))
+    pieces(one, 0.55, -8, (38, 38), 0.03, pulled={PIECE: (34, 6, -20)})
+    peeled(two, PIECE, 1.04, 58, (50, 42), 0.5)
+    bare(three, PIECE, 1.04, 58, (50, 42))
+    fruit(three, 0.86, 62, (50, 36))
     for page, big, small, ink in ((one, "Bẻ", "một mảnh 15 g", INK), (two, "Bóc", "miếng màng", WHITE), (three, "Chấm", "một miếng", INK)):
         page.say(big, 9, 31, 27, BOLD, ink)
         page.say(small, 9.6, 42, 6.4, TEXT, ink)

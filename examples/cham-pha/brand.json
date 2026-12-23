@@ -184,7 +184,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "slab24-card",
-      "object": "Thẻ treo của Bẻ mảnh 24%, hai mặt",
+      "object": "Thẻ treo Bẻ mảnh 24%: mặt trước và mặt sau",
       "material": "coated-board",
       "process": "offset",
       "mark_width_mm": 68,
@@ -218,7 +218,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "slab24-film",
-      "object": "Màng in dán trên tám khay, 24% ớt",
+      "object": "Màng in Bẻ mảnh 24%: dán trên tám khay",
       "material": "adhesive-label",
       "process": "gravure",
       "mark_width_mm": 30,
@@ -241,7 +241,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "slab36-card",
-      "object": "Thẻ treo của Bẻ mảnh 36%, hai mặt",
+      "object": "Thẻ treo Bẻ mảnh 36%: mặt trước và mặt sau",
       "material": "coated-board",
       "process": "offset",
       "mark_width_mm": 68,
@@ -275,7 +275,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "slab36-film",
-      "object": "Màng in dán trên tám khay, 36% ớt",
+      "object": "Màng in Bẻ mảnh 36%: dán trên tám khay",
       "material": "adhesive-label",
       "process": "gravure",
       "mark_width_mm": 30,
@@ -298,7 +298,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "bowl-enamel",
-      "object": "Đề can nung: tên trên mảng men trắng của cối thủy tinh",
+      "object": "Đề can nung cối thủy tinh: tên trên mảng men trắng",
       "material": "adhesive-label",
       "process": "digital",
       "mark_width_mm": 36,
@@ -321,7 +321,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "pouch",
-      "object": "Màng túi đổ đầy 120 g, hai mặt",
+      "object": "Túi 120 g: tấm trước và tấm sau",
       "material": "adhesive-label",
       "process": "gravure",
       "mark_width_mm": 50,
@@ -351,7 +351,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "sachet",
-      "object": "Màng gói mảnh 8 g, hai mặt",
+      "object": "Gói 8 g: tấm trước và tấm sau",
       "material": "adhesive-label",
       "process": "gravure",
       "mark_width_mm": 32,
@@ -381,7 +381,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "picks",
-      "object": "Thẻ que tre, in mực trắng một mặt (giới hạn mượn của nhãn dán; tre chưa có số)",
+      "object": "Tấm que tre: in trắng, chừa phần que (giới hạn mượn của nhãn dán; tre chưa có số)",
       "material": "adhesive-label",
       "process": "digital",
       "mark_width_mm": 60,
@@ -404,7 +404,7 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "tray-transfer",
-      "object": "Đề can nung: tên trên một mảnh mâm (giới hạn mượn của nhãn dán; gốm chưa có số)",
+      "object": "Đề can nung mâm ghép: tên trên một mảnh (giới hạn mượn của nhãn dán; gốm chưa có số)",
       "material": "adhesive-label",
       "process": "digital",
       "mark_width_mm": 50,

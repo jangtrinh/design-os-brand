@@ -10,6 +10,8 @@ It reads the brand record and BRAND/board/board.json, the file of the brand page
     front     the first page: a drawing, written like "pattern", or {"scene": ..., "crop": optional}
     open      what nobody has tested yet, one plain sentence each
     leave     optional, print files that are not part of this range, such as an older pack: their surface ids
+    drawings  optional, what a maker needs beside the print files: [{"file": a measured drawing, "name": ..., "size": ...}]
+    together  optional, words that never part at the end of a line: ["range of motion"]
     white     optional, {"ground": a colour role, "line": ...}: the mark all in white on that colour
 
 A picture that no longer shows the print files stops the book.
@@ -27,12 +29,12 @@ from page import LETTERS, Page, hex_of, on_white, rec
 
 W, H, SIDE, PHOTO = 2400, 1800, 130, 1500
 WORDS = {
-    "vi": {"who": "Cho ai", "proof": "Bằng chứng", "never": "Không làm", "seed": "Cảm hứng", "free": "Khoảng trống quanh logo bằng {0}% chiều cao logo",
+    "vi": {"who": "Cho ai", "proof": "Vì sao tin", "never": "Không làm", "seed": "Cảm hứng", "free": "Khoảng trống quanh logo bằng {0}% chiều cao logo",
            "least": "Trên màn hình không nhỏ hơn {0} px chiều ngang", "ratio": "chữ {0} trên {1}, tương phản {2}", "flat": "File in",
-           "draft": "bản nháp", "final": "bản đã duyệt", "none": "chưa có file in", "folded": "gấp xong {0}", "cut": "Nét hồng: cắt.", "fold": "Nét xanh đứt: gấp.", "open": "Còn phải thử", "avoid": "Tránh"},
+           "draft": "bản nháp", "final": "bản đã duyệt", "none": "chưa có file in", "folded": "gấp xong {0}", "cut": "Nét hồng: cắt.", "fold": "Nét xanh đứt: gấp.", "drawings": "Bản vẽ cho xưởng", "units": "Đơn vị mm.", "open": "Còn phải thử", "avoid": "Tránh"},
     "en": {"who": "For", "proof": "Proof", "never": "Never", "seed": "Where it comes from", "free": "Free space round the mark: {0}% of its height",
            "least": "On a screen no narrower than {0} px", "ratio": "{0} text on {1}, contrast {2}", "flat": "Print files",
-           "draft": "draft", "final": "approved", "none": "no print file yet", "folded": "{0} when folded", "cut": "Pink: cut.", "fold": "Blue dashes: fold.", "open": "Still to be tested", "avoid": "Avoid"},
+           "draft": "draft", "final": "approved", "none": "no print file yet", "folded": "{0} when folded", "cut": "Pink: cut.", "fold": "Blue dashes: fold.", "drawings": "Drawings for the maker", "units": "All sizes in mm.", "open": "Still to be tested", "avoid": "Avoid"},
 }
 
 
@@ -54,6 +56,7 @@ class Book:
 
     def page(self, ground="#ffffff"):
         page = Page(self.brand, W, H, ground)
+        page.together = self.plan.get("together", ())
         self.pages.append(page)
         return page
 
@@ -168,7 +171,7 @@ class Book:
         for n, shot in enumerate(shots[2:5]):
             page.photo(shot, SIDE + n * (wide + 50), SIDE, wide, wide * 1.25)
         y = SIDE + wide * 1.25 + 70
-        high = H - SIDE - y
+        high = (W - 2 * SIDE - 50) / (1 + 1640 / 624)          # the avatar and the cover together are as wide as the posts
         page.photo(shots[0], SIDE, y, high, high)
         page.photo(shots[1], SIDE + high + 50, y, high * 1640 / 624, high)
 
@@ -176,6 +179,11 @@ class Book:
         rows = [s for s in self.data["surfaces"] if "artwork" in s and "dieline" in s and s["id"] not in self.plan.get("leave", [])]
         for first in range(0, len(rows), most):
             flats.draw(self.page(on_white(Page(self.brand, 1, 1).ink, 0.09)), (W, H, SIDE), self.words, rows[first:first + most], first == 0)
+
+    def drawings(self, most=2):
+        rows = self.plan.get("drawings", [])
+        for first in range(0, len(rows), most):
+            flats.drawings(self.page(), (W, H, SIDE), self.words, rows[first:first + most], first == 0)
 
     def still_open(self):
         page, y = self.page(), 470
@@ -187,7 +195,7 @@ class Book:
         self.cover(), self.why(), self.mark(), self.inks(), self.letters(), self.rules()
         for one in self.plan["objects"]:
             self.item(one)
-        self.screens(), self.flats(), self.still_open()
+        self.screens(), self.flats(), self.drawings(), self.still_open()
         for n, page in enumerate(self.pages[1:], 2):
             page.say(W - SIDE - page.width(str(n), 28, page.text), H - 60, str(n), 28, ink="#ffffff" if n == 5 else page.soft)
         return self.pages

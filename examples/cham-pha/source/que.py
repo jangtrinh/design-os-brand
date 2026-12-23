@@ -105,7 +105,7 @@ def build(folder):
     p = move(Point(WORDS_AT))
     items.words("card", p.x, p.y, WORDS_EM, "8 que tre")
     behind = scene(folder, "picks-print.svg", under, faces, width, height)
-    record(surface("picks", folder, "Thẻ que tre, in mực trắng một mặt (giới hạn mượn của nhãn dán; tre chưa có số)", size, MARK_WIDE, material="adhesive-label", process="digital"),
+    record(surface("picks", folder, "Tấm que tre: in trắng, chừa phần que (giới hạn mượn của nhãn dán; tre chưa có số)", size, MARK_WIDE, material="adhesive-label", process="digital"),
            {"scenes": [behind], "items": items.list})
     page = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}mm" height="{height:g}mm">'
     save(folder / "picks-white-plate.svg", page + f'<path d="{path_of(under[0][0])}" fill="#000000" fill-rule="evenodd"/></svg>\n')

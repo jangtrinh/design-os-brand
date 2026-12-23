@@ -2,11 +2,15 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "6751f93701ce579f1df436993a77a03bb7af28d72b2445acf1e86de6c27cf21f",
+  "sections_sha256": "7e84e5cb9f22391596ee953988f5c2d71f2c1d2bfe519c8695b53eed941e6cac",
   "files": [
     {
       "path": "mark/master.svg",
       "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
+    },
+    {
+      "path": "mark/one-ink.svg",
+      "sha256": "bf7728690c17ede69d87ecca12a1efc2060b774346010ff3ca5cad419e1eef30"
     }
   ],
   "result": {
@@ -163,6 +167,118 @@
         "form": "master",
         "thinnest_part_mm": 0.736,
         "narrowest_gap_mm": 0.576,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "sachet-bag",
+        "material": "coated-board",
+        "mark_width_mm": 58,
+        "form": "master",
+        "thinnest_part_mm": 0.688,
+        "narrowest_gap_mm": 0.539,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "sachet-tag",
+        "material": "coated-board",
+        "mark_width_mm": 25,
+        "form": "one-ink",
+        "thinnest_part_mm": 0.297,
+        "narrowest_gap_mm": 0.232,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "coasters",
+        "material": "coated-board",
+        "mark_width_mm": 58,
+        "form": "master",
+        "thinnest_part_mm": 0.688,
+        "narrowest_gap_mm": 0.539,
+        "limits": {
+          "part": {
+            "id": "smallest-part-coated-board-offset",
+            "value": 0.1524,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-positive-gpi"
+            ]
+          },
+          "gap": {
+            "id": "smallest-gap-coated-board-offset",
+            "value": 0.2286,
+            "basis": "printer-practice",
+            "evidence": [
+              "carton-line-reversed-gpi",
+              "min-line-reversed-quad"
+            ]
+          }
+        },
+        "findings": []
+      },
+      {
+        "surface": "refill-bag",
+        "material": "coated-board",
+        "mark_width_mm": 38,
+        "form": "one-ink",
+        "thinnest_part_mm": 0.451,
+        "narrowest_gap_mm": 0.353,
         "limits": {
           "part": {
             "id": "smallest-part-coated-board-offset",

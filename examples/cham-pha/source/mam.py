@@ -1,4 +1,4 @@
-"""Mâm ghép: five glazed places that join into one chip; the one pulled out is red. Plan, section, and the fired transfer of the mark.
+"""Mâm ghép: five glazed places cut from one chip with one even joint; the one lifted out is red. Plan, section, and the fired transfer of the mark.
 
     python source/mam.py            writes mam/ and the surface tray-transfer
     python source/mam.py --prove    plants one fault per check and shows that each is caught
@@ -8,7 +8,7 @@ import random
 import sys
 
 from shapely import affinity
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import polylabel, unary_union
 
 import slab
@@ -16,7 +16,7 @@ from bemanh import text
 from sheet import BRAND, INK, MARK_TALL, Items, checked, dieline, path_of, proven, record, save, surface
 
 GAP, TH, RIM, DISH_DEEP, WELL_DEEP = 3.0, 16, 6, 1.8, 9      # joint, thickness, rim, depth of the flat and of the well
-PULL = (4, -45, 17)                                          # the place pulled out, which way (degrees), how far (mm)
+PULL = (4, 56, -78, -10)                                     # the place lifted out: how far right, how far up (mm), turned by (degrees)
 RED_PLACE = PULL[0]
 MARK_PLACE, MARK_WIDE, MARK_X, MARK_Y, MARK_TURN = 0, 50, -5.7, 21.6, -14
 PLACE = [[(-3.8, -115.7), (-138.8, -104.2), (-119.0, 63.9), (-50.2, -21.7)],
@@ -24,7 +24,8 @@ PLACE = [[(-3.8, -115.7), (-138.8, -104.2), (-119.0, 63.9), (-50.2, -21.7)],
          [(0.8, 128.7), (100.5, 119.0), (107.1, 90.2), (47.9, 31.1), (-11.5, -6.6), (-4.9, 16.8)],
          [(107.1, 90.2), (142.7, -64.5), (130.1, -73.6), (73.1, -23.5), (13.4, 9.2), (47.9, 31.1)],
          [(130.1, -73.6), (64.6, -121.5), (-3.8, -115.7), (-28.2, -66.3), (-11.5, -6.6), (13.4, 9.2), (73.1, -23.5)]]
-TILE = [slab.rounded(Polygon(p).buffer(-GAP / 2, join_style=2), 2.6) for p in PLACE]
+CUT = [Polygon(p).buffer(-GAP / 2, join_style=2) for p in PLACE]          # half the joint off every side
+TILE = [slab.rounded(p, 2.6) for p in CUT]
 
 
 def flake(seed, size=29):
@@ -58,9 +59,18 @@ def mark_frame(grow=0.0):
     return affinity.translate(g, c.x + MARK_X, c.y + MARK_Y)
 
 
-def pulled(i, far=PULL[2]):
-    a = math.radians(PULL[1])
-    return affinity.translate(TILE[i], far * math.cos(a), far * math.sin(a)) if i == PULL[0] else TILE[i]
+def pulled(share=1.0):
+    """the red place, lifted out by a share of its whole way"""
+    _, right, up, turn = PULL
+    return affinity.translate(affinity.rotate(TILE[RED_PLACE], turn * share), right * share, up * share)
+
+
+def even(tiles, gap, play=0.05):
+    """one joint everywhere: grown by a hair less than half of it no two places meet, grown by a hair more they close to the whole chip without a slot"""
+    whole = unary_union([Polygon(p) for p in PLACE])
+    less, more = ([t.buffer(gap / 2 + d, join_style=2) for t in tiles] for d in (-play, play))
+    apart = all(a.intersection(b).area < 1e-6 for i, a in enumerate(less) for b in less[:i])
+    return apart and whole.difference(unary_union(more)).area < 1e-6
 
 
 def drawing(folder):
@@ -73,7 +83,8 @@ def drawing(folder):
     for i, tile in enumerate(TILE):
         out += [draw(tile, at, 0.5), draw(DISH[i], at, 0.25), draw(WELL[i], at, 0.35)]
         c = tile.representative_point()
-        out.append(text(at[0] + c.x, at[1] - c.y - (WELL[i].bounds[3] - c.y) - 4, str(i + 1), 6, "middle"))
+        above = i != MARK_PLACE          # the name stands above that well, so its number goes below
+        out.append(text(at[0] + c.x, at[1] - (WELL[i].bounds[3] + 4 if above else WELL[i].bounds[1] - 9), str(i + 1), 6, "middle"))
     out.append(draw(mark_frame(), at, 0.2, "#d8301f", "2 1.5"))
     y = WELL[MARK_PLACE].centroid.y
     cut = LineString([(-200, y), (200, y)])
@@ -89,7 +100,7 @@ def drawing(folder):
     tall = [round(g.bounds[3] - g.bounds[1]) for g in TILE]
     out += [text(20, 14, "Mâm ghép, tỉ lệ 1:1, mm. Gốm: mặt men, cạnh vỡ để mộc. Kích thước sau nung; thợ tính độ co.", 4.4),
             text(20, 308, "Năm mảnh (rộng × cao): " + "; ".join(f"{i + 1}: {w} × {h}" for i, (w, h) in enumerate(zip(wide, tall))), 3.4),
-            text(20, 314, f"Khe {GAP:g}. Mảnh {RED_PLACE + 1} (mảnh kéo ra) men đỏ, bốn mảnh men trắng. Ô nét đứt đỏ: đề can nung, rộng {MARK_WIDE}.", 3.4),
+            text(20, 314, f"Cắt từ một hình, khe {GAP:g} đều ở mọi cạnh (độ lệch sau nung: thợ gốm xác nhận). Mảnh {RED_PLACE + 1} men đỏ, bốn mảnh men trắng. Ô nét đứt đỏ: đề can nung, rộng {MARK_WIDE}.", 3.4),
             text(20, base + 12, f"Mặt cắt mảnh {MARK_PLACE + 1}, tỉ lệ 2:1: dày {TH}, gờ {RIM}, lòng sâu {str(DISH_DEEP).replace('.', ',')}, hốc muối sâu {WELL_DEEP}.", 3.4)]
     save(folder / "tray-drawing.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 382" width="320mm" height="382mm"><path d="M0 0H320V382H0Z" fill="#ffffff"/>' + "".join(out) + "</svg>\n")
 
@@ -99,28 +110,27 @@ def transfer(folder):
     size, width, height, faces = dieline(folder / "tray-transfer-dieline.svg", {"transfer": box(8, 8, 8 + wide, 8 + tall)})
     items = Items(faces)
     items.mark("transfer", 8 + wide / 2, 8 + tall / 2, MARK_WIDE)
-    record(surface("tray-transfer", folder, "Đề can nung: tên trên một mảnh mâm (giới hạn mượn của nhãn dán; gốm chưa có số)", size, MARK_WIDE,
+    record(surface("tray-transfer", folder, "Đề can nung mâm ghép: tên trên một mảnh (giới hạn mượn của nhãn dán; gốm chưa có số)", size, MARK_WIDE,
                    material="adhesive-label", process="digital"), {"items": items.list})
     return {"centre": [8 + wide / 2, 8 + tall / 2], "page": [width, height], "size": [wide, tall]}
 
 
 def geometry(folder, sheet):
     c = mark_frame().centroid
-    a = math.radians(PULL[1])
-    save(folder / "geometry.json", {"thick": TH, "dish_deep": DISH_DEEP, "well_deep": WELL_DEEP, "red": RED_PLACE, "pull": [PULL[0], PULL[2] * math.cos(a), PULL[2] * math.sin(a)],
+    save(folder / "geometry.json", {"thick": TH, "dish_deep": DISH_DEEP, "well_deep": WELL_DEEP, "red": RED_PLACE, "pull": PULL[1:],
                                     "places": [{"tile": slab.ring(t), "dish": slab.ring(d), "well": slab.ring(w)} for t, d, w in zip(TILE, DISH, WELL)],
                                     "mark": {"at": [c.x, c.y], "turn": MARK_TURN, "place": MARK_PLACE, **sheet}})
 
 
 def prove():
-    apart = lambda gap: min(a.distance(b) for i, a in enumerate(TILE) for b in TILE[:i]) >= gap
+    slipped = [*CUT[:2], affinity.translate(CUT[2], 0.6, 0), *CUT[3:]]
     inside = lambda grow: all(d.buffer(-1.2).contains(w.buffer(grow)) for d, w in zip(DISH, WELL))
     flat = lambda grow: DISH[MARK_PLACE].buffer(-1.2).contains(mark_frame(grow)) and not mark_frame(grow).intersects(WELL[MARK_PLACE])
-    free = lambda far: not any(pulled(PULL[0], far).intersects(TILE[i]) for i in range(5) if i != PULL[0])
-    return proven([("the places keep the joint between them", apart(GAP - 0.05), apart(8)),
+    free = lambda share: min(pulled(share).distance(TILE[i]) for i in range(5) if i != RED_PLACE) >= 25
+    return proven([(f"the five places come from one shape with one joint of {GAP:g} mm", even(CUT, GAP), even(slipped, GAP)),
                    ("every well lies inside the flat of its place", inside(0), inside(14)),
                    ("the mark lies on flat glaze, clear of the well", flat(0), flat(14)),
-                   ("the pulled place clears the other four", free(PULL[2]), free(-25))])
+                   ("the red place lies 25 mm or more from the other four", free(1), free(0.5))])
 
 
 if __name__ == "__main__":

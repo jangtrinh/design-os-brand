@@ -27,10 +27,23 @@ def edge_gap(p, ring):
     return out
 
 
-def triangles(outline, holes=(), step=0.0):
-    """points and faces of a flat outline with holes, faces looking up; `step` adds a grid inside, for sheets that bend"""
+def inset(ring, by):
+    """the outline moved in by `by` mm, square to every side; outwards when negative"""
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
+    ring = [Vector(p) for i, p in enumerate(ring) if (Vector(p) - Vector(ring[i - 1])).length > 1e-4]
+    out = []
+    for i, p in enumerate(ring):
+        u, v = (p - ring[i - 1]).normalized(), (ring[(i + 1) % len(ring)] - p).normalized()
+        n = (Vector((-u.y, u.x)) + Vector((-v.y, v.x))).normalized() * (1 if area > 0 else -1)
+        out.append(tuple(p + n * by / max(0.5, abs(n.dot(Vector((-u.y, u.x)))))))
+    return out
+
+
+def triangles(outline, holes=(), step=0.0, lines=()):
+    """points and faces of a flat outline with holes, faces looking up; `step` adds a grid inside, for sheets that bend;
+    `lines` are rings that the faces keep to without a hole, so one sheet can change its material there"""
     points, edges = [], []
-    for ring in [outline, *holes]:
+    for ring in [outline, *holes, *lines]:
         start = len(points)
         dense = []
         for a, b in zip(ring, ring[1:] + ring[:1]):
@@ -45,7 +58,7 @@ def triangles(outline, holes=(), step=0.0):
             x = min(xs) + (step / 2 if row % 2 else 0)
             while x < max(xs):
                 if inside((x, y), outline) and edge_gap((x, y), outline) > step * 0.45 and all(
-                        not inside((x, y), h) and edge_gap((x, y), h) > step * 0.45 for h in holes):
+                        not inside((x, y), h) and edge_gap((x, y), h) > step * 0.45 for h in holes) and all(edge_gap((x, y), h) > step * 0.45 for h in lines):
                     points.append(Vector((x, y)))
                 x += step
             y, row = y + step * 0.87, row + 1
@@ -191,11 +204,12 @@ class Salt:
                 mesh.materials.append(mat)
                 meshes.append(mesh)
             self.kinds.append((weight, flat, meshes))
+        self.pale = [self.kinds[i] for i in (0, 1, 5)]          # without the flakes: red specks far from the heap would read as drops
         self.bed = studio.material("salt bed", colour="#f6f3ee", rough=0.65, grain=0.9, grain_mm=1.3)
 
-    def grain(self, place, tilt=0.6, scale=None):
-        rng = self.rng
-        kind = rng.choices(self.kinds, [k[0] for k in self.kinds])[0]
+    def grain(self, place, tilt=0.6, scale=None, kinds=None):
+        rng, kinds = self.rng, kinds or self.kinds
+        kind = rng.choices(kinds, [k[0] for k in kinds])[0]
         out = bpy.data.objects.new("salt grain", rng.choice(kind[2]))
         bpy.context.collection.objects.link(out)
         lean = tilt * (0.5 if kind[1] < 0.5 else 3.0)
@@ -234,10 +248,10 @@ class Salt:
                 if inside(q, ring):
                     self.grain(place(q.x, q.y, z), tilt=0.3, scale=rng.uniform(0.6, 0.9))
 
-    def spill(self, spot, spread, n, z=0.0):
+    def spill(self, spot, spread, n, z=0.0, kinds=None):
         for _ in range(n):
             r, a = spread * self.rng.random() ** 1.6, self.rng.uniform(0, 2 * pi)
-            self.grain((spot[0] + r * cos(a), spot[1] + r * sin(a), z + 0.45), tilt=0.15)
+            self.grain((spot[0] + r * cos(a), spot[1] + r * sin(a), z + 0.45), tilt=0.15, kinds=kinds)
 
 
 def block(name, ring, z0, z1, mat, bevel=0.0, holes=(), segments=3):
@@ -260,11 +274,12 @@ def block(name, ring, z0, z1, mat, bevel=0.0, holes=(), segments=3):
     return out
 
 
-def glaze(studio, name, colour, rough=0.1, speck=None):
-    """fired glaze: glossy, a little uneven in tone and surface"""
-    made = studio.material(name, colour=colour, rough=rough, coat=0.6, grain=0.18, grain_mm=3.0)
+def glaze(studio, name, colour, rough=0.1, speck=None, coat=0.6, shine=0.5):
+    """fired glaze: glossy, a little uneven in tone and surface. The one white sky of the studio veils a deep colour; less `coat` and `shine` take the veil off"""
+    made = studio.material(name, colour=colour, rough=rough, coat=coat, grain=0.18, grain_mm=3.0)
     nodes, links = made.node_tree.nodes, made.node_tree.links
     base = nodes["Principled BSDF"]
+    base.inputs["Specular IOR Level"].default_value = shine
     where, noise, ramp = (nodes.new(f"ShaderNode{k}") for k in ("TexCoord", "TexNoise", "ValToRGB"))
     noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = 1 / (14 * MM), 4
     tone, (dark, light) = studio.linear(colour), ramp.color_ramp.elements
