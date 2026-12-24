@@ -40,6 +40,13 @@ def test_everything_a_printer_and_a_maker_need_is_in_the_folder(pack, brand, tmp
     assert "bản nháp, không đem in" in first and "logo, màu và chữ" in first and all(row in first for row in plan["open"])
 
 
+def test_a_surface_that_lives_only_on_screens_needs_no_print_file(pack, brand, tmp_path):
+    made = pack.Pack(brand, tmp_path)
+    made.data["surfaces"].append({"id": "phone", "object": "Màn hình", "material": "screen"})
+    made.prints()
+    assert not list(tmp_path.rglob("phone*")) and not any("phone" in note for note in made.notes)
+
+
 def test_the_large_render_is_found_by_what_it_shows(pack, tmp_path):
     shot = Image.linear_gradient("L").resize((400, 300)).convert("RGB")
     shot.resize((200, 150)).save(tmp_path / "small.jpg")

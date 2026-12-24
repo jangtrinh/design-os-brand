@@ -69,7 +69,7 @@ def _lines(value, deep=0):
 
 def _about(folder, data):
     rows = []
-    for one in data["surfaces"]:
+    for one in (s for s in data["surfaces"] if s["material"] != "screen"):
         size = " x ".join(f"{one['dieline']['size_mm'][k]:g}" for k in ("width", "depth", "height") if k in one["dieline"]["size_mm"])
         art = rec.inside(folder, one["artwork"]).read_text(encoding="utf-8")
         spots = sum("spot" in c and compose.hex_of(c["srgb"]) in art for c in data["colours"])
@@ -90,7 +90,7 @@ def _shown(folder, data, place):
     crowd = lambda shot: len(json.loads(shot.with_suffix(".json").read_text(encoding="utf-8"))["items"])
     name, pictures = data["identity"]["name"], sorted(gallery.current(folder), key=crowd, reverse=True)
     sheets = [s for s in data["surfaces"] if (folder / f"proof/{s['id']}.svg").is_file()]
-    press = list(dict.fromkeys(f"{s['process']} on {s['material']}" for s in data["surfaces"]))
+    press = list(dict.fromkeys(f"{s['process']} on {s['material']}" for s in data["surfaces"] if s["material"] != "screen"))
     links = ", ".join(f"[{flats.short(data, s)}]({place}/proof/{s['id']}.svg)" for s in sheets)
     rows = [f"### {name}", ""]
     more = ["<details>", f"<summary>{name}: the record, {len(sheets)} proof sheets and the posts</summary>", "", f"Printed by {'; '.join(press)}. [Record]({place}/brand.json). Proof sheets: {links}.", "", *_posts(folder, name), "</details>", ""]

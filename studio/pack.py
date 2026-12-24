@@ -81,7 +81,7 @@ class Pack:
     def prints(self):
         room = self.room("print")
         for surface in self.data["surfaces"]:
-            if surface["id"] in self.plan.get("leave", []):
+            if surface["material"] == "screen" or surface["id"] in self.plan.get("leave", []):
                 continue
             state, file = next(((state, f) for state, end in (("final", ""), ("draft", "-draft")) if (f := self.brand / f"print/{surface['id']}{end}.pdf").is_file()), (None, None))
             if not file:
