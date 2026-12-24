@@ -3,7 +3,7 @@
 ## Not released yet
 
 - A website in English and Vietnamese at <https://jangtrinh.github.io/design-os-brand/>: a tea box that folds from its own print sheet, how its mark was made,
-  the fifteen steps with words to copy, and both brands.
+  the fifteen steps with words to copy, both brands, and a film of about one minute in each language.
 
 ## 0.1.0, 2026-12-24
 

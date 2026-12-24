@@ -39,8 +39,8 @@ python3 scripts/site_pages.py
 Each one takes `--check`, which writes nothing and exits with 1 when a file is old.
 
 `scripts/site_assets.py` makes the pictures and the folding box on the website from the tea example. Run it after that example changes. It needs
-librsvg. The share pictures in `docs/assets/og-*.png` and `docs/assets/mark.json` are made outside this repository.
-`"film"` in `site/words.json` turns the film section on; its files stay out of the repository until then.
+librsvg. The film, the share pictures in `docs/assets/og-*.png` and `docs/assets/mark.json` are made outside this repository.
+`"film"` in `site/words.json` turns the film section on or off. When it is off, no film file may stay in `docs/assets`.
 
 ## Before you hand over
 

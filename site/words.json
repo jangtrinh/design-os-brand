@@ -1,5 +1,5 @@
 {
-  "film": false,
+  "film": true,
   "en": {
     "title": "design-os-brand: from a brief to a box a printer can make",
     "description": "A command line tool and AI agent skill for logos, labels and boxes. It measures the mark, the colours, Vietnamese type and the cut, and you approve each stage.",
