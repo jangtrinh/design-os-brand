@@ -1,8 +1,8 @@
 {
   "$description": "Lưng Đèo",
   "colour": {
-    "$type": "color",
     "pine": {
+      "$type": "color",
       "$description": "Xanh thông",
       "$value": {
         "colorSpace": "srgb",
@@ -26,6 +26,7 @@
       }
     },
     "pine-ink": {
+      "$type": "color",
       "$description": "Xanh mực pha",
       "$value": {
         "colorSpace": "srgb",
@@ -50,6 +51,7 @@
       }
     },
     "leaf": {
+      "$type": "color",
       "$description": "Xanh lá chè",
       "$value": {
         "colorSpace": "srgb",
@@ -73,6 +75,7 @@
       }
     },
     "bud": {
+      "$type": "color",
       "$description": "Xanh búp non",
       "$value": {
         "colorSpace": "srgb",
@@ -96,6 +99,7 @@
       }
     },
     "black": {
+      "$type": "color",
       "$description": "Đen một mực",
       "$value": {
         "colorSpace": "srgb",
@@ -119,6 +123,7 @@
       }
     },
     "paper": {
+      "$type": "color",
       "$description": "Trắng giấy",
       "$value": {
         "colorSpace": "srgb",
@@ -143,31 +148,36 @@
     }
   },
   "pair": {
-    "$type": "color",
     "pine-on-paper": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.pine}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.paper}"
       }
     },
     "black-on-paper": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.black}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.paper}"
       }
     },
     "paper-on-pine": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.paper}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.pine}"
       }
     }

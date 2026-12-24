@@ -23,6 +23,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "studio")]
 import board  # noqa: E402
 import flats  # noqa: E402
 import gallery  # noqa: E402
+import workflow  # noqa: E402
 from design_os_brand import assemble, compose, contract, record as rec  # noqa: E402
 
 SKILL = ROOT / "skills/es-brand-identity"
@@ -148,7 +149,7 @@ def expected():
     made[front] = _block(front.read_text(encoding="utf-8"), "examples", [row for _, rows in sorted(shown) for row in rows])
     text = _block(thanks.read_text(encoding="utf-8"), "fonts", list(dict.fromkeys(_fonts())))
     made[thanks] = made[SKILL / thanks.name] = _block(text, "sources", _sources())
-    return made
+    return {**made, **workflow.made(SKILL)}
 
 
 def main(argv=None):

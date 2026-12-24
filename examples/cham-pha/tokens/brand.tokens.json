@@ -1,8 +1,8 @@
 {
   "$description": "Chấm Phá",
   "colour": {
-    "$type": "color",
     "chilli": {
+      "$type": "color",
       "$description": "Đỏ ớt",
       "$value": {
         "colorSpace": "srgb",
@@ -27,6 +27,7 @@
       }
     },
     "stone": {
+      "$type": "color",
       "$description": "Đen cối",
       "$value": {
         "colorSpace": "srgb",
@@ -51,6 +52,7 @@
       }
     },
     "paper": {
+      "$type": "color",
       "$description": "Trắng nhãn",
       "$value": {
         "colorSpace": "srgb",
@@ -74,6 +76,7 @@
       }
     },
     "cream": {
+      "$type": "color",
       "$description": "Kem, chỉ màn hình",
       "$value": {
         "colorSpace": "srgb",
@@ -87,6 +90,7 @@
       }
     },
     "crack": {
+      "$type": "color",
       "$description": "Xám vết nứt",
       "$value": {
         "colorSpace": "srgb",
@@ -112,49 +116,58 @@
     }
   },
   "pair": {
-    "$type": "color",
     "stone-on-paper": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.stone}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.paper}"
       }
     },
     "chilli-on-paper": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.chilli}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.paper}"
       }
     },
     "paper-on-chilli": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.paper}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.chilli}"
       }
     },
     "stone-on-cream": {
       "$description": "For text",
       "front": {
+        "$type": "color",
         "$value": "{colour.stone}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.cream}"
       }
     },
     "chilli-on-cream": {
       "$description": "For graphic",
       "front": {
+        "$type": "color",
         "$value": "{colour.chilli}"
       },
       "back": {
+        "$type": "color",
         "$value": "{colour.cream}"
       }
     }

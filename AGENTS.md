@@ -10,6 +10,7 @@ Read `.project-agent.md` first. It holds the runtime, the port and the rules for
 | `src/design_os_brand/data/limits.json` | Every number a check uses. Made from the pack, never edited |
 | `knowledge/` | The knowledge pack: limits, claims, quotes, sources |
 | `examples/` | Finished brands, invented. Each `brand.json` is found by looking, so no test or script names one |
+| `docs/workflow.json` | The way from A to Z with its prompts. `workflow.md`, `docs/quy-trinh-a-z.md` and both maps are made from it |
 | `studio/` | Product pictures in Blender, from the same dieline and artwork. Its README has the scene format |
 | `skills/es-brand-identity/` | The skill. The only source for the bundles |
 | `bundles/` and the three marketplace files | Copies for each host. Never edited |

@@ -11,10 +11,21 @@ the label shows what the law asks. An owner approves the rest, in their own word
 | Part | What you get |
 | --- | --- |
 | The tool | `design-os-brand`: one record, checks in millimetres, dielines, proof sheets and print files |
+| The way from A to Z | [Fifteen steps](skills/es-brand-identity/workflow.md), each with the words you say to your agent. [Bản tiếng Việt](docs/quy-trinh-a-z.md) |
 | The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
 | The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, each number with its source |
 | The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
 | Two finished brands | Every file in [examples](examples), and the hand-over folders on the [release page](https://github.com/jangtrinh/design-os-brand/releases) |
+
+## From A to Z
+
+Copy the words of a step, fill in the square brackets, and send them to your agent. To run all of it with one message:
+
+```text
+Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at the six approvals.
+```
+
+![Fifteen steps from a brief to a hand-over, and which DESIGN:OS repository helps at each step](docs/workflow-map.svg)
 
 ## Examples
 

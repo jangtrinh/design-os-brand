@@ -39,6 +39,9 @@
 - Six sheets show how the three moving tea boxes are glued: the flat blank with its parts named, each step, the free play, and a list to tick on
   the first white sample. The numbers come from the dielines. A drawing with its own title gets the whole page of the book.
 - The tea tag is 44 × 43 mm, near the size of a usual tag, and still lets the bag down 14 mm.
+- The way from a brief to a hand-over in fifteen steps, in English and Vietnamese: the words to say, what the agent runs, what you get, when a step
+  is done, what only the owner decides, and which DESIGN:OS repository helps. A map shows it on one page.
+- Each colour in the token file carries its own type, so the `design-os` CLI can turn it into CSS.
 - A colour can be marked `screen_only`. It has no ink, it is left off the proof sheet, and artwork that uses it cannot leave as a print file.
 - `studio/pack.py` passes over surfaces that live only on screens. Before, it stopped and asked for their print file.
 

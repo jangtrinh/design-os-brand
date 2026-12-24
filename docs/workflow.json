@@ -1,0 +1,635 @@
+{
+ "phases": {
+  "learn": {
+   "en": "Understand",
+   "vi": "Hiểu"
+  },
+  "identity": {
+   "en": "Identity",
+   "vi": "Nhận diện"
+  },
+  "pack": {
+   "en": "The pack",
+   "vi": "Bao bì"
+  },
+  "hand": {
+   "en": "Hand over",
+   "vi": "Bàn giao"
+  },
+  "change": {
+   "en": "Change",
+   "vi": "Sửa"
+  }
+ },
+ "start": {
+  "en": "Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at the six approvals.",
+  "vi": "Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở sáu chỗ cần tôi duyệt."
+ },
+ "steps": [
+  {
+   "phase": "learn",
+   "title": {
+    "en": "Set up",
+    "vi": "Cài đặt"
+   },
+   "say": {
+    "en": "Install design-os-brand and design-os-origami from github.com/jangtrinh, and the es-brand-identity skill for the agent I am using. Check the Lưng Đèo example. Then tell me what works and what is still missing on this machine. Ask before you install any other program.",
+    "vi": "Cài design-os-brand và design-os-origami từ github.com/jangtrinh, cùng skill es-brand-identity cho AI tôi đang dùng. Chạy kiểm ví dụ Lưng Đèo. Rồi báo tôi cái gì chạy được, cái gì máy này còn thiếu. Muốn cài thêm chương trình khác thì hỏi tôi trước."
+   },
+   "do": {
+    "en": "Follow Install in the README. Run `design-os-brand -C examples/lung-deo validate`, then `design-os-brand profiles`.",
+    "vi": "Làm theo phần Install trong README. Chạy `design-os-brand -C examples/lung-deo validate`, rồi `design-os-brand profiles`."
+   },
+   "makes": {
+    "en": "A tool that runs",
+    "vi": "Công cụ chạy được"
+   },
+   "done": {
+    "en": "`validate` prints `ok`. Missing programs are named: librsvg, Poppler, Blender, a press profile.",
+    "vi": "`validate` in ra `ok`. Chương trình nào thiếu thì được gọi tên: librsvg, Poppler, Blender, hồ sơ màu của máy in."
+   },
+   "you": {
+    "en": "What may be installed",
+    "vi": "Cho cài thêm gì"
+   },
+   "with": [
+    "brand",
+    "origami"
+   ]
+  },
+  {
+   "phase": "learn",
+   "title": {
+    "en": "The brief",
+    "vi": "Mở hồ sơ thương hiệu"
+   },
+   "say": {
+    "en": "Use es-brand-identity and follow workflow.md from step 2. I want a brand for [what], called [name, or no name yet]. It sells to [who], in [where], for about [price]. What is truly different: [one fact]. Ask me at most five questions about what is missing, each with a few choices. Write down what I do not know yet as unknown. Do not make it up.",
+    "vi": "Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm thương hiệu cho [món gì], tên [tên, hoặc chưa có]. Bán cho [ai], ở [đâu], giá khoảng [bao nhiêu]. Điều khác biệt có thật: [một điều]. Hỏi tôi tối đa năm câu còn thiếu, mỗi câu kèm vài lựa chọn. Cái gì tôi chưa biết thì ghi là chưa biết, đừng bịa."
+   },
+   "do": {
+    "en": "Run `design-os-brand -C BRAND init`, write `foundation` into the record, then run `design-os-brand -C BRAND status`.",
+    "vi": "Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, rồi chạy `design-os-brand -C BRAND status`."
+   },
+   "makes": {
+    "en": "`brand.json`: audience, promise, proof, character, what it refuses",
+    "vi": "`brand.json`: khách, lời hứa, bằng chứng, tính cách, điều từ chối"
+   },
+   "done": {
+    "en": "Each proof is a fact that can be checked, and `status` names the next step.",
+    "vi": "Mỗi bằng chứng là một điều kiểm được, và `status` chỉ ra bước kế."
+   },
+   "you": {
+    "en": "Is this my brand, in my words?",
+    "vi": "Đây có đúng là thương hiệu của tôi, bằng lời của tôi?"
+   },
+   "with": [
+    "brand"
+   ],
+   "gate": "foundation"
+  },
+  {
+   "phase": "learn",
+   "title": {
+    "en": "The shelf and the name",
+    "vi": "Kệ hàng và cái tên"
+   },
+   "say": {
+    "en": "Before you draw, send two workers out separately. One looks at ten products that stand beside mine and says which habit they share. One checks the name [name]: read aloud, read without its marks, read with one wrong mark, and who already uses it. Every finding has a link. If nothing was found, say so.",
+    "vi": "Trước khi vẽ, cử hai người đi tìm hiểu riêng. Một người xem mười sản phẩm đứng cạnh món của tôi và nói chúng có chung thói quen gì. Một người soát tên [tên]: đọc lớn, bỏ dấu, đọc sai một dấu, và ai đang dùng rồi. Ý nào cũng kèm đường dẫn. Không tìm thấy thì nói không tìm thấy."
+   },
+   "do": {
+    "en": "Follow [concepts.md](concepts.md), parts 1 and 4, and [the guide on names](references/name-and-mark-screening.md).",
+    "vi": "Làm theo concepts.md, phần 1 và 4, cùng tài liệu soát tên trong bộ skill."
+   },
+   "makes": {
+    "en": "Notes with links in `refs/`",
+    "vi": "Ghi chép kèm đường dẫn trong `refs/`"
+   },
+   "done": {
+    "en": "The bad readings of the name are listed, or it says that none was found. This is screening, not legal clearance.",
+    "vi": "Có danh sách cách đọc xấu của tên, hoặc ghi rõ là không thấy. Đây là soát sơ bộ, không phải tư vấn pháp lý."
+   },
+   "you": {
+    "en": "Keep the name, or change it",
+    "vi": "Giữ tên hay đổi tên"
+   },
+   "with": [
+    "brand",
+    "knowledge"
+   ]
+  },
+  {
+   "phase": "learn",
+   "title": {
+    "en": "Taste",
+    "vi": "Gu"
+   },
+   "say": {
+    "en": "Here are five things I like and two I dislike: [pictures or links]. For each one, ask me what exactly I like. Then write my taste in three to five sentences that somebody could disagree with, and read them back to me.",
+    "vi": "Đây là năm thứ tôi thích và hai thứ tôi ghét: [ảnh hoặc đường dẫn]. Với từng cái, hỏi tôi thích đúng điểm nào. Rồi viết gu của tôi thành ba đến năm câu mà người khác có thể cãi lại, và đọc lại cho tôi sửa."
+   },
+   "do": {
+    "en": "Write `taste` into the record: `heroes` with the reason for each, one `lane`, and the `vetoes`. Keep the files in `refs/`.",
+    "vi": "Ghi phần `taste` vào hồ sơ: `heroes` kèm lý do từng cái, một `lane`, và các `vetoes`. Ảnh để trong `refs/`."
+   },
+   "makes": {
+    "en": "`taste` in `brand.json`",
+    "vi": "`taste` trong `brand.json`"
+   },
+   "done": {
+    "en": "Each reason names something you can see. The words modern and premium are not reasons.",
+    "vi": "Lý do nào cũng chỉ vào thứ nhìn thấy được. Hiện đại hay cao cấp không phải lý do."
+   },
+   "you": {
+    "en": "Is this my taste?",
+    "vi": "Đây có đúng gu của tôi?"
+   },
+   "with": [
+    "brand"
+   ],
+   "gate": "taste"
+  },
+  {
+   "phase": "identity",
+   "title": {
+    "en": "The mark",
+    "vi": "Logo"
+   },
+   "say": {
+    "en": "Give me three ideas for the mark that differ in kind, in one ink, not refined yet. Show each one to two people who know nothing: no name, no story, upright, mirrored, upside down, turned and small. If one person sees something crude or unlucky, drop the idea and do not repair it. Show me the ones that are left, side by side, with what the strangers said.",
+    "vi": "Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt. Đưa từng cái cho hai người không biết gì xem: không tên, không câu chuyện, xem thẳng, lật, ngược, xoay và thu nhỏ. Có một người thấy thô tục hay xui là bỏ luôn ý đó, đừng chỉnh. Cho tôi xem các ý còn lại cạnh nhau, kèm lời người lạ nói."
+   },
+   "do": {
+    "en": "Run `design-os-brand -C BRAND look --out FOLDER` and send only the picture for strangers. Then `design-os-brand -C BRAND mark` at the size on the pack.",
+    "vi": "Chạy `design-os-brand -C BRAND look --out FOLDER`, chỉ gửi tấm hình dành cho người lạ. Rồi `design-os-brand -C BRAND mark` ở đúng cỡ in trên bao bì."
+   },
+   "makes": {
+    "en": "`mark/master.svg`, `checks/mark.svg`",
+    "vi": "`mark/master.svg`, `checks/mark.svg`"
+   },
+   "done": {
+    "en": "`mark` passes at the printed width, and no stranger read it as something crude.",
+    "vi": "`mark` đạt ở cỡ in thật, và không người lạ nào đọc ra thứ thô tục."
+   },
+   "you": {
+    "en": "Which mark",
+    "vi": "Chọn logo nào"
+   },
+   "with": [
+    "brand",
+    "knowledge"
+   ],
+   "gate": "mark"
+  },
+  {
+   "phase": "identity",
+   "title": {
+    "en": "Colour and letters",
+    "vi": "Màu và chữ"
+   },
+   "say": {
+    "en": "Take the colours from one picture: [a place, the product, a material]. No colour from outside that family unless a stranger can see why. Choose two typefaces that draw ẫ ữ ợ Ằ well and that I may use in print. Show me each colour on the screen beside the same colour after printing.",
+    "vi": "Lấy màu từ một bức ảnh: [một nơi, món hàng, một chất liệu]. Không thêm màu ngoài họ đó, trừ khi người lạ nhìn là hiểu vì sao. Chọn hai phông vẽ đẹp các chữ ẫ ữ ợ Ằ và tôi được phép dùng để in. Cho tôi xem từng màu trên màn hình cạnh màu đó sau khi in."
+   },
+   "do": {
+    "en": "Fill in `colours`, `pairs` and `type`. Run `design-os-brand -C BRAND colour` and `design-os-brand -C BRAND type`.",
+    "vi": "Điền `colours`, `pairs` và `type`. Chạy `design-os-brand -C BRAND colour` và `design-os-brand -C BRAND type`."
+   },
+   "makes": {
+    "en": "`colours`, `pairs`, `type`; the fonts with their licences",
+    "vi": "`colours`, `pairs`, `type`; phông chữ kèm giấy phép"
+   },
+   "done": {
+    "en": "Both checks pass, or a colour the press cannot mix got its own spot ink.",
+    "vi": "Cả hai phép kiểm đạt, hoặc màu nào máy in không pha được thì có mực pha riêng."
+   },
+   "you": {
+    "en": "The colours, the letters, and how many inks to pay for",
+    "vi": "Màu, chữ, và trả tiền cho mấy mực"
+   },
+   "with": [
+    "brand",
+    "knowledge"
+   ],
+   "gate": "system"
+  },
+  {
+   "phase": "pack",
+   "title": {
+    "en": "The form of the pack",
+    "vi": "Dạng bao bì"
+   },
+   "say": {
+    "en": "Do not draw a box yet. Send two workers out: one for the form, how it opens, what I see first, what it becomes when it is empty. One for the pattern. Real examples, with links. Then show me three options on the folded pack, side by side, each with the four answers from concepts.md. A plain box with a colour band does not count.",
+    "vi": "Khoan vẽ hộp. Cử hai người đi tìm: một người tìm dạng, mở ra sao, thấy gì trước, dùng xong thành cái gì. Một người tìm họa tiết. Ví dụ có thật, kèm đường dẫn. Rồi cho tôi ba phương án trên bao bì đã gấp, đặt cạnh nhau, mỗi cái trả lời bốn câu trong concepts.md. Hộp chữ nhật có dải màu thì không tính."
+   },
+   "do": {
+    "en": "Follow [concepts.md](concepts.md), parts 1 and 2. One brand folder for each option, then `design-os-brand -C OPTION compose` and `design-os-brand -C OPTION proof`.",
+    "vi": "Làm theo concepts.md, phần 1 và 2. Mỗi phương án một thư mục, rồi `design-os-brand -C OPTION compose` và `design-os-brand -C OPTION proof`."
+   },
+   "makes": {
+    "en": "Three folded options on one picture",
+    "vi": "Ba phương án đã gấp trên một hình"
+   },
+   "done": {
+    "en": "The options differ in how they open, not only in colour.",
+    "vi": "Các phương án khác nhau ở cách mở, không chỉ ở màu."
+   },
+   "you": {
+    "en": "Which one, or all of them",
+    "vi": "Chọn cái nào, hay làm hết"
+   },
+   "with": [
+    "brand",
+    "origami"
+   ]
+  },
+  {
+   "phase": "pack",
+   "title": {
+    "en": "Dieline and artwork",
+    "vi": "Khuôn bế và bản vẽ in"
+   },
+   "say": {
+    "en": "Make option [number]. It holds [weight or size], printed by [printer, process, board]. Draw the dieline and fold it step by step on the computer first. Then place the mark, the words and the pattern. If two sheets run through each other or a white side shows, correct the dieline. Do not hide it in the picture.",
+    "vi": "Làm phương án [số]. Bên trong đựng [khối lượng hoặc cỡ], in ở [xưởng, kiểu in, loại giấy]. Vẽ khuôn bế và gấp thử từng bước trên máy trước. Rồi mới đặt logo, chữ và họa tiết. Nếu hai tờ giấy đâm vào nhau hay lộ mặt trắng thì sửa khuôn, đừng che bằng hình."
+   },
+   "do": {
+    "en": "Run `design-os-brand -C BRAND box`, or draw it by hand with the style `drawn` and its `poses`. Then `design-os-brand -C BRAND compose` and `design-os-brand -C BRAND check`.",
+    "vi": "Chạy `design-os-brand -C BRAND box`, hoặc vẽ tay với kiểu `drawn` và các `poses`. Rồi `design-os-brand -C BRAND compose` và `design-os-brand -C BRAND check`."
+   },
+   "makes": {
+    "en": "`dieline.svg`, `layout.json`, `artwork.svg` for each pack",
+    "vi": "`dieline.svg`, `layout.json`, `artwork.svg` cho từng món"
+   },
+   "done": {
+    "en": "`artwork` has no finding: bleed, folds, glue, smallest text, room round the mark.",
+    "vi": "`artwork` không còn lỗi: tràn màu, nếp gấp, chỗ dán, chữ nhỏ nhất, khoảng trống quanh logo."
+   },
+   "you": {
+    "en": "The printer, the board and the size",
+    "vi": "Xưởng in, loại giấy và cỡ"
+   },
+   "with": [
+    "brand",
+    "origami",
+    "knowledge"
+   ]
+  },
+  {
+   "phase": "pack",
+   "title": {
+    "en": "Label and words",
+    "vi": "Nhãn và câu chữ"
+   },
+   "say": {
+    "en": "Write the words on the pack the way people here really speak. Show everything the Vietnamese label rules ask for [kind of goods]. If I have not given you something, such as the address, the declaration number or the shelf life, leave a named blank. Do not fill in a likely value. Check the Vietnamese, then give me the words on one page to read.",
+    "vi": "Viết chữ trên bao bì theo cách người mình nói thật. Đủ các mục luật nhãn Việt Nam đòi cho [loại hàng]. Cái gì tôi chưa đưa, như địa chỉ, số công bố, hạn dùng, thì chừa ô trống có tên. Đừng điền số nghe hợp lý. Soát tiếng Việt xong thì đưa tôi toàn bộ câu chữ trên một trang để đọc."
+   },
+   "do": {
+    "en": "Follow [the guide on food labels](references/vietnam-food-label.md) and fill in `label`. From a checkout of design-os-vietnamese, run `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.",
+    "vi": "Làm theo tài liệu nhãn thực phẩm trong bộ skill và điền phần `label`. Trong thư mục design-os-vietnamese, chạy `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`."
+   },
+   "makes": {
+    "en": "The words on one page, and the `label` part of the record",
+    "vi": "Câu chữ trên một trang, và phần `label` của hồ sơ"
+   },
+   "done": {
+    "en": "No `label-missing` line is left, and every blank has a name. Another country needs its own research first.",
+    "vi": "Không còn dòng `label-missing`, và ô trống nào cũng có tên. Bán ở nước khác thì phải tìm luật nước đó trước."
+   },
+   "you": {
+    "en": "Is every word true?",
+    "vi": "Câu nào cũng đúng sự thật chưa?"
+   },
+   "with": [
+    "brand",
+    "vietnamese",
+    "knowledge"
+   ]
+  },
+  {
+   "phase": "pack",
+   "title": {
+    "en": "Proof and approval",
+    "vi": "Phiếu thử và duyệt"
+   },
+   "say": {
+    "en": "Show me the proof sheet of each pack, with the three numbers that come closest to their limit. Say plainly what nobody has tested yet. Do not approve anything for me.",
+    "vi": "Cho tôi xem phiếu thử của từng món, kèm ba con số sát giới hạn nhất. Nói thẳng cái gì chưa ai thử. Đừng duyệt giùm tôi."
+   },
+   "do": {
+    "en": "Run `design-os-brand -C BRAND proof`, then `design-os-brand -C BRAND status`. When the owner answers, record the answer word for word with `design-os-brand -C BRAND approve`.",
+    "vi": "Chạy `design-os-brand -C BRAND proof`, rồi `design-os-brand -C BRAND status`. Khi chủ thương hiệu trả lời, ghi lại nguyên văn bằng `design-os-brand -C BRAND approve`."
+   },
+   "makes": {
+    "en": "A sheet for each pack in `proof/`",
+    "vi": "Mỗi món một phiếu trong `proof/`"
+   },
+   "done": {
+    "en": "The owner said yes in their own words, or the gate still waits. A changed file opens the gate again.",
+    "vi": "Chủ thương hiệu đồng ý bằng lời của mình, hoặc cửa duyệt vẫn chờ. File đổi thì cửa duyệt mở lại."
+   },
+   "you": {
+    "en": "Approve the pack, or say what is wrong",
+    "vi": "Duyệt bao bì, hoặc nói chỗ chưa được"
+   },
+   "with": [
+    "brand"
+   ],
+   "gate": "packaging"
+  },
+  {
+   "phase": "hand",
+   "title": {
+    "en": "Pictures and strangers",
+    "vi": "Ảnh món hàng và người lạ"
+   },
+   "say": {
+    "en": "Make the pictures from the print files themselves: one table, morning light, the same light for the whole range. Then blur every word and ask four people what is inside. If fewer than three get it right, or one of them says medicine, bait or pet food, find the cause and make it again.",
+    "vi": "Dựng ảnh từ chính file in: một mặt bàn, nắng sáng, cả bộ chung một kiểu sáng. Rồi làm mờ hết chữ và hỏi bốn người bên trong là gì. Dưới ba người đoán đúng, hoặc có người nói thuốc, mồi hay đồ cho thú, thì tìm nguyên nhân rồi làm lại."
+   },
+   "do": {
+    "en": "From the checkout: `python studio/export.py BRAND SCENE.json OUT`, then Blender with `studio/stage.py`. The rule is L15 in [look.md](look.md).",
+    "vi": "Trong thư mục công cụ: `python studio/export.py BRAND SCENE.json OUT`, rồi Blender với `studio/stage.py`. Luật nằm ở mục L15 trong look.md."
+   },
+   "makes": {
+    "en": "Pictures in `stage/`",
+    "vi": "Ảnh trong `stage/`"
+   },
+   "done": {
+    "en": "Three of four strangers name the right kind of goods first. The caption says it is a computer picture.",
+    "vi": "Ba trong bốn người lạ đoán đúng loại hàng ngay lần đầu. Chú thích ghi rõ là ảnh dựng trên máy."
+   },
+   "you": {
+    "en": "Which pictures may go out",
+    "vi": "Ảnh nào được đăng"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "hand",
+   "title": {
+    "en": "The file for the printer",
+    "vi": "File cho xưởng in"
+   },
+   "say": {
+    "en": "Make a draft print file so the printer can look at it. Make the final one only after I approve the pack. Add one page for the printer: inks, board, size, where to glue, and what they must confirm.",
+    "vi": "Xuất file in nháp để xưởng xem trước. Chỉ xuất bản chính sau khi tôi duyệt bao bì. Kèm một trang cho xưởng: mực, giấy, cỡ, chỗ dán, và điều họ phải xác nhận."
+   },
+   "do": {
+    "en": "Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`.",
+    "vi": "Chạy `design-os-brand -C BRAND print --draft`, rồi `design-os-brand -C BRAND look --out FOLDER`. Duyệt xong thì `design-os-brand -C BRAND print`."
+   },
+   "makes": {
+    "en": "A PDF for each pack in `print/`",
+    "vi": "Mỗi món một PDF trong `print/`"
+   },
+   "done": {
+    "en": "L1 to L5 pass. The printer's own proof and one sample cut from the real board come next.",
+    "vi": "L1 đến L5 đạt. Việc kế tiếp là bản in thử của xưởng và một mẫu cắt từ giấy thật."
+   },
+   "you": {
+    "en": "When it goes to the printer",
+    "vi": "Khi nào gửi xưởng"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "hand",
+   "title": {
+    "en": "Screens and web colours",
+    "vi": "Màn hình và màu cho web"
+   },
+   "say": {
+    "en": "Make an avatar, a cover and three posts from the same drawings as the pack. Then give me the colours and letters as a file for the website.",
+    "vi": "Làm ảnh đại diện, ảnh bìa và ba bài đăng từ cùng bản vẽ với bao bì. Rồi xuất màu và chữ thành file cho web."
+   },
+   "do": {
+    "en": "Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`. Use the names that end in `-hex`.",
+    "vi": "Chạy `design-os-brand -C BRAND tokens`, rồi `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`. Dùng các tên kết thúc bằng `-hex`."
+   },
+   "makes": {
+    "en": "`screen/`, `tokens/brand.tokens.json`",
+    "vi": "`screen/`, `tokens/brand.tokens.json`"
+   },
+   "done": {
+    "en": "The `tokens` check passes, and the avatar is readable at 40 pixels.",
+    "vi": "Phép kiểm `tokens` đạt, và ảnh đại diện vẫn đọc được ở cỡ 40 điểm ảnh."
+   },
+   "you": {
+    "en": "What to post, and where",
+    "vi": "Đăng gì, ở đâu"
+   },
+   "with": [
+    "brand",
+    "cli"
+   ]
+  },
+  {
+   "phase": "hand",
+   "title": {
+    "en": "Page, book and folder",
+    "vi": "Tờ tổng quan, sổ, thư mục bàn giao"
+   },
+   "say": {
+    "en": "Put the whole brand on one page, make the brand book, and pack everything a printer, a maker and I need into one folder. The first page of the folder says what is still a draft, what waits for me, and what nobody has tested.",
+    "vi": "Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói mọi thứ xưởng in, thợ và tôi cần vào một thư mục. Trang đầu thư mục ghi rõ cái gì còn nháp, cái gì chờ tôi, cái gì chưa ai thử."
+   },
+   "do": {
+    "en": "From the checkout: `python studio/board.py BRAND family.png`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Then `design-os-brand -C BRAND validate`.",
+    "vi": "Trong thư mục công cụ: `python studio/board.py BRAND family.png`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Rồi `design-os-brand -C BRAND validate`."
+   },
+   "makes": {
+    "en": "One page, one book, one folder with check sums",
+    "vi": "Một tờ, một cuốn sổ, một thư mục có mã kiểm"
+   },
+   "done": {
+    "en": "`validate` prints `ok`, and the list of gates that still wait is on the first page.",
+    "vi": "`validate` in ra `ok`, và trang đầu có danh sách cửa duyệt còn chờ."
+   },
+   "you": {
+    "en": "Release the brand",
+    "vi": "Cho phát hành"
+   },
+   "with": [
+    "brand"
+   ],
+   "gate": "release"
+  },
+  {
+   "phase": "change",
+   "title": {
+    "en": "Changes",
+    "vi": "Sửa về sau"
+   },
+   "say": {
+    "en": "Change [what] to [what] because [reason]. First tell me which approvals this opens again. Then change the source, make everything that follows from it again, and show me before and after.",
+    "vi": "Đổi [cái gì] thành [cái gì] vì [lý do]. Trước hết nói tôi biết việc này mở lại phần duyệt nào. Rồi sửa từ nguồn, dựng lại mọi thứ đi theo, và cho tôi xem trước với sau."
+   },
+   "do": {
+    "en": "Change the record, the layout or the drawing, never the result. Run `design-os-brand -C BRAND status`, then `design-os-brand -C BRAND validate`.",
+    "vi": "Sửa hồ sơ, bố cục hoặc bản vẽ, không sửa file kết quả. Chạy `design-os-brand -C BRAND status`, rồi `design-os-brand -C BRAND validate`."
+   },
+   "makes": {
+    "en": "The same files, made again",
+    "vi": "Vẫn các file đó, dựng lại"
+   },
+   "done": {
+    "en": "`validate` prints `ok`, and no old picture or proof is left.",
+    "vi": "`validate` in ra `ok`, không còn ảnh hay phiếu thử cũ."
+   },
+   "you": {
+    "en": "Approve again what has changed",
+    "vi": "Duyệt lại phần đã đổi"
+   },
+   "with": [
+    "brand"
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "say": {
+    "en": "It looks like [something I do not want]. Drop this idea and bring another one. Do not adjust its colour or proportions.",
+    "vi": "Nhìn giống [thứ tôi không muốn]. Bỏ ý này, làm ý khác. Đừng chỉnh màu hay tỉ lệ."
+   },
+   "when": {
+    "en": "A shape that reads badly",
+    "vi": "Hình bị đọc ra thứ xấu"
+   }
+  },
+  {
+   "say": {
+    "en": "This colour does not belong. Where is it in the picture we started from? If it is not there, take it out and show me two patterns in the colours we have.",
+    "vi": "Màu này lạc. Trong bức ảnh gốc nó nằm ở đâu? Không có thì bỏ, và cho tôi xem hai họa tiết trong họ màu đang có."
+   },
+   "when": {
+    "en": "A colour that feels wrong",
+    "vi": "Màu nhìn không hợp"
+   }
+  },
+  {
+   "say": {
+    "en": "Not creative enough. Find three real things first, with links. Say what each one does well. Then draw again.",
+    "vi": "Chưa đủ sáng tạo. Đi tìm ba thứ có thật trước, kèm đường dẫn. Nói mỗi cái hay ở đâu. Rồi mới vẽ lại."
+   },
+   "when": {
+    "en": "A pack that looks like every other",
+    "vi": "Bao bì nhìn như mọi bao bì khác"
+   }
+  },
+  {
+   "say": {
+    "en": "Keep what I approved. Change only [this]. Show me the difference.",
+    "vi": "Giữ nguyên phần tôi đã duyệt. Chỉ sửa [chỗ này]. Cho tôi xem khác nhau chỗ nào."
+   },
+   "when": {
+    "en": "One thing is wrong, the rest is good",
+    "vi": "Chỉ một chỗ sai, còn lại tốt"
+   }
+  },
+  {
+   "say": {
+    "en": "Go on without asking. Stop only when I must approve something, when it costs money, or when it leaves this machine. Write down each choice you made for me.",
+    "vi": "Làm tiếp, đừng hỏi. Chỉ dừng khi cần tôi duyệt, khi tốn tiền, hoặc khi có gì gửi ra khỏi máy này. Ghi lại từng chỗ bạn chọn giúp tôi."
+   },
+   "when": {
+    "en": "You want speed, not questions",
+    "vi": "Muốn nhanh, không muốn bị hỏi"
+   }
+  }
+ ],
+ "repos": [
+  {
+   "id": "brand",
+   "name": "design-os-brand",
+   "state": "used",
+   "does": {
+    "en": "The record, the checks, proof sheets, print files, pictures and the book",
+    "vi": "Hồ sơ, phép kiểm, phiếu thử, file in, ảnh và sổ"
+   }
+  },
+  {
+   "id": "origami",
+   "name": "design-os-origami",
+   "state": "used",
+   "does": {
+    "en": "Draws the dieline of a folding box in millimetres",
+    "vi": "Vẽ khuôn bế hộp giấy theo milimét"
+   }
+  },
+  {
+   "id": "knowledge",
+   "name": "design-os-knowledge-builder",
+   "state": "used",
+   "does": {
+    "en": "Made the eight guides: every number has a source. You need it only for a new market or a new material",
+    "vi": "Làm ra tám tài liệu hướng dẫn, số nào cũng có nguồn. Chỉ cần khi thêm thị trường hay chất liệu mới"
+   }
+  },
+  {
+   "id": "vietnamese",
+   "name": "design-os-vietnamese",
+   "state": "used",
+   "does": {
+    "en": "Checks the Vietnamese on the pack",
+    "vi": "Soát tiếng Việt trên bao bì"
+   }
+  },
+  {
+   "id": "cli",
+   "name": "design-os",
+   "state": "used",
+   "does": {
+    "en": "Turns the brand's colours into CSS for a website",
+    "vi": "Đổi màu thương hiệu thành CSS cho web"
+   }
+  },
+  {
+   "id": "figma",
+   "name": "design-os-figma-plugin",
+   "state": "next",
+   "does": {
+    "en": "Lets your agent bring the mark and colours into the Figma file you have open",
+    "vi": "Cho AI đưa logo và màu vào file Figma đang mở"
+   },
+   "step": 13
+  },
+  {
+   "id": "studio",
+   "name": "design-os-studio",
+   "state": "next",
+   "does": {
+    "en": "Draws screens for the brand without Figma",
+    "vi": "Vẽ màn hình cho thương hiệu, không cần Figma"
+   },
+   "step": 13
+  },
+  {
+   "id": "motion",
+   "name": "design-os-svg-animation",
+   "state": "next",
+   "does": {
+    "en": "Makes the mark move",
+    "vi": "Làm logo chuyển động"
+   },
+   "step": 13
+  },
+  {
+   "id": "page",
+   "name": "design-os-github-page",
+   "state": "next",
+   "does": {
+    "en": "Builds a website for the brand",
+    "vi": "Dựng trang web cho thương hiệu"
+   },
+   "step": 14
+  }
+ ]
+}

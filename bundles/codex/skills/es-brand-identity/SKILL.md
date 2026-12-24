@@ -9,6 +9,7 @@ metadata:
 
 One record, `brand.json`, holds the brand. The tool measures what can be measured. An owner approves the rest, in their own words.
 The work goes round: Concept → Build → Check → Hand over → Adjust.
+For a whole brand, follow [workflow.md](workflow.md): fifteen steps, what the owner says at each one, and where you must stop.
 
 The commands need the design-os-brand package: a checkout (`--repo-root PATH`) or an installed copy. This folder alone holds only guidance,
 the three commands and [tool.py](tool.py), which finds the package.
