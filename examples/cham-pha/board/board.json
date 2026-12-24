@@ -2,18 +2,19 @@
  "scene": "stage/family.json",
  "crop": null,
  "pattern": {
-  "file": "screen/post-1.svg",
+  "file": "screen/cover.svg",
   "crop": [
+   74,
    0,
-   60,
-   108
+   90
   ]
  },
  "sample": "Muối ớt",
  "inks": [
   "chilli",
   "stone",
-  "paper"
+  "paper",
+  "crack"
  ],
  "front": {
   "scene": "stage/cham.json"
@@ -23,39 +24,39 @@
  ],
  "objects": [
   {
-   "scene": "stage/family.json",
-   "name": "Cả bếp",
-   "line": "Món nào cũng ghép từ nhiều mảnh. Lấy ra từng mảnh mà dùng."
-  },
-  {
-   "scene": "stage/hero.json",
-   "name": "Bẻ Mảnh 24%",
-   "line": "Tám mảnh, mỗi mảnh 15 g: mảnh nhỏ thì khay sâu hơn. Bẻ một mảnh, bóc màng, chấm."
-  },
-  {
-   "scene": "stage/hero36.json",
-   "name": "Bẻ Mảnh 36%",
-   "line": "Nhiều ớt hơn thì thêm một mảnh đỏ. Đếm là biết."
-  },
-  {
    "scene": "stage/coi.json",
    "name": "Cối Chấm",
-   "line": "Cối thủy tinh, đổ đầy bằng túi 120 g. Nhấc nắp đỏ ra là có đĩa chấm."
+   "line": "Cối thủy tinh 120 g, nhìn thấy từng hạt muối. Nhấc nắp đỏ, đặt xuống là có đĩa chấm."
   },
   {
    "scene": "stage/bags.json",
    "name": "Túi và Gói",
-   "line": "Túi 120 g đổ đầy cối, gói 8 g mang theo. Xé ở góc đỏ."
+   "line": "Túi 120 g để đổ đầy cối, gói 8 g mang theo. Xé ở góc đỏ. Đếm mảnh đỏ ra phần trăm ớt."
   },
   {
    "scene": "stage/picks.json",
    "name": "Que Mảnh",
-   "line": "Tám que tre liền một tấm. Bẻ que ra, xiên trái cây."
+   "line": "Tám que tre liền một tấm. Bẻ que nào trước cũng được, rồi xiên trái cây."
   },
   {
    "scene": "stage/mam.json",
    "name": "Mâm Ghép",
-   "line": "Năm đĩa khít thành một mâm. Mỗi người nhấc một đĩa về chỗ mình."
+   "line": "Năm đĩa nông khít thành một mâm. Mỗi người nhấc một đĩa về chỗ mình."
+  },
+  {
+   "scene": "stage/cham.json",
+   "name": "Chấm",
+   "line": "Xiên một miếng ổi, chấm vào nắp cối."
+  },
+  {
+   "scene": "stage/family.json",
+   "name": "Cả bếp",
+   "line": "Món nào cũng ghép từ nhiều mảnh. Nền trắng, vài mảnh đỏ."
+  },
+  {
+   "scene": "stage/y-tuong.json",
+   "name": "Bẻ Mảnh (ý tưởng)",
+   "line": "Bẻ một mảnh, chấm luôn. Chưa vào bộ: đứng một mình, người lạ đoán là thịt khô."
   }
  ],
  "screens": [
@@ -67,33 +68,37 @@
  ],
  "open": [
   "Chưa món nào được làm thật. Mọi ảnh là ảnh dựng từ file in và bản vẽ.",
-  "Khay tám mảnh có bẻ gọn mà màng vẫn kín không: rủi ro lớn nhất, phải làm khuôn thử.",
-  "Khay nhựa nặng khoảng 35 g cho 120 g muối: cần tìm vật liệu ít nhựa hơn.",
-  "Màng, kính và tre cần lớp mực trắng lót: bản lót đã tách riêng, xưởng xác nhận thứ tự in.",
-  "Lực xé, độ kín của túi và hạn dùng cần thử với màng thật. Giới hạn in đang mượn của nhãn dán.",
-  "Men đỏ chạm thức ăn phải qua kiểm nghiệm. Kính, gốm và tre theo số của xưởng.",
-  "Số dinh dưỡng và công thức 36% là số giả định. Nắp cối không kín hơi, muối để lâu có thể vón. Lau đáy nắp trước khi đậy lại."
+  "Nắp cối không kín hơi, muối ẩm có thể vón. Lau đáy nắp trước khi đậy lại.",
+  "Men và thủy tinh chạm thức ăn phải có kết quả thử thôi nhiễm trước khi bán.",
+  "Nắp cối là đĩa để hở: khi vận chuyển cần một lớp che lòng đĩa, chưa thiết kế.",
+  "Túi nhiều cạnh có cắt và hàn được với giá hợp lý không: nhà làm màng trả lời. Túi xé rồi không đóng lại được.",
+  "Que tre chạm thức ăn cần một lớp gói sạch, chưa thiết kế. Chỗ tre hẹp nhất 3,6 mm, chưa cắt thử.",
+  "Công thức và số dinh dưỡng là số giả định, chưa kiểm nghiệm.",
+  "Cối mới chỉ có tên. Nhãn đủ thông tin 150 × 50 mm vẽ cho hũ tròn, chưa vừa cối tám cạnh.",
+  "Chưa có mã vạch: công ty thật mang mã số của mình tới."
  ],
  "drawings": [
   {
-   "file": "bemanh24/tray.svg",
-   "name": "Khay Bẻ Mảnh",
-   "size": "Tám ngăn, sâu 10,4 đến 14,7 mm, tấm dày 0,6 mm"
-  },
-  {
    "file": "coi/bowl-drawing.svg",
    "name": "Cối và nắp",
-   "size": "Miệng 94 mm, cao 65 mm khi đậy"
+   "size": "Miệng 93 mm, nắp 95 mm, cao 68 mm khi đậy"
   },
   {
    "file": "mam/tray-drawing.svg",
    "name": "Mâm năm đĩa",
-   "size": "Khe 3 mm, dày 16 mm sau nung"
+   "size": "277 × 251 mm, khe 3 mm, dày 16 mm, lòng sâu 6 mm"
   },
   {
    "file": "que/picks-drawing.svg",
    "name": "Tấm que tre",
    "size": "147 × 163 × 2 mm"
   }
+ ],
+ "together": [
+  "150 × 50 mm",
+  "3,6 mm",
+  "120 g",
+  "8 g",
+  "chưa thiết kế"
  ]
 }

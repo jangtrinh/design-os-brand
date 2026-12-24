@@ -6,24 +6,24 @@
     "back"
    ],
    "file": "tui/pouch-print.svg",
-   "x": 0.0,
+   "x": -2.009,
    "y": -2.011,
-   "width": 263.813
+   "width": 266.878
   }
  ],
  "items": [
   {
    "panel": "front",
    "kind": "mark",
-   "x": 24.523,
-   "y": 20.019,
-   "width": 50
+   "x": 32.783,
+   "y": 18.172,
+   "width": 48
   },
   {
    "panel": "front",
    "kind": "text",
-   "x": 24.523,
-   "y": 47.108,
+   "x": 32.283,
+   "y": 47.441,
    "size_mm": 8.3,
    "font": "display",
    "colour": "stone",
@@ -35,8 +35,8 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 71.874,
-   "y": 47.108,
+   "x": 79.634,
+   "y": 47.441,
    "size_mm": 8.2,
    "font": "display",
    "colour": "stone",
@@ -48,8 +48,8 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 21.758,
-   "y": 69.131,
+   "x": 21.519,
+   "y": 68.264,
    "size_mm": 8.1,
    "font": "display",
    "colour": "paper",
@@ -61,8 +61,8 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 21.758,
-   "y": 75.111,
+   "x": 21.519,
+   "y": 74.244,
    "size_mm": 6.5,
    "font": "display",
    "colour": "paper",
@@ -74,8 +74,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 33.0,
+   "x": 62.149,
+   "y": 31.841,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -90,14 +90,14 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 41.8,
+   "x": 62.149,
+   "y": 40.641,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
    "lines": [
     "Bảo quản: nơi khô mát,",
-    "đậy kín sau khi mở"
+    "mở rồi thì cất trong hũ kín"
    ],
    "leading": 1.3,
    "align": "middle",
@@ -106,8 +106,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 50.6,
+   "x": 62.149,
+   "y": 49.441,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -121,23 +121,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 55.5,
-   "size_mm": 3.0,
-   "font": "label",
-   "colour": "stone",
-   "lines": [
-    "Ngày sản xuất: in trên mép hàn"
-   ],
-   "leading": 1.3,
-   "align": "middle",
-   "label": "made-on"
-  },
-  {
-   "panel": "back",
-   "kind": "text",
-   "x": 60.892,
-   "y": 60.4,
+   "x": 62.149,
+   "y": 54.341,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -152,8 +137,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 69.2,
+   "x": 62.149,
+   "y": 63.141,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -169,8 +154,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 81.9,
+   "x": 62.149,
+   "y": 75.841,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -184,8 +169,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 86.8,
+   "x": 62.149,
+   "y": 80.741,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -202,8 +187,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 60.892,
-   "y": 103.4,
+   "x": 62.149,
+   "y": 97.341,
    "size_mm": 3.0,
    "font": "label",
    "colour": "stone",
@@ -212,6 +197,21 @@
    ],
    "leading": 1.3,
    "align": "middle"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 62.149,
+   "y": 102.241,
+   "size_mm": 3.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Ngày sản xuất: in dưới dòng này"
+   ],
+   "leading": 1.3,
+   "align": "middle",
+   "label": "made-on"
   }
  ]
 }

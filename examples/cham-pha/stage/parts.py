@@ -1,10 +1,8 @@
-"""Shared Blender parts for this brand: cut sheets, walls, films and dry pounded salt. Millimetres."""
-import random
+"""Shared Blender parts for this brand: cut sheets, walls, films. Millimetres."""
 from math import cos, pi, sin
 
-import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt, intersect_point_line
 
 MM = 0.01
@@ -36,6 +34,24 @@ def inset(ring, by):
         u, v = (p - ring[i - 1]).normalized(), (ring[(i + 1) % len(ring)] - p).normalized()
         n = (Vector((-u.y, u.x)) + Vector((-v.y, v.x))).normalized() * (1 if area > 0 else -1)
         out.append(tuple(p + n * by / max(0.5, abs(n.dot(Vector((-u.y, u.x)))))))
+    return out
+
+
+def around(ring, steps):
+    """how far an outline lies from the middle, along `steps` rays"""
+    out = []
+    for k in range(steps):
+        d = Vector((cos(2 * pi * k / steps), sin(2 * pi * k / steps)))
+        far = 0.0
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            u, v = Vector(a), Vector(b) - Vector(a)
+            under = d.x * v.y - d.y * v.x
+            if abs(under) < 1e-12:
+                continue
+            r, t = (u.x * v.y - u.y * v.x) / under, (u.x * d.y - u.y * d.x) / under
+            if r > 0 and -1e-9 <= t <= 1 + 1e-9:
+                far = max(far, r)
+        out.append(far)
     return out
 
 
@@ -165,93 +181,6 @@ def clear(name, tint=(0.97, 0.98, 0.98), rough=0.08, sheen=1.0, wrinkle=0.35, wr
         last = more.outputs[0]
     links.new(last, nodes["Material Output"].inputs["Surface"])
     return made
-
-
-def _rock(rng, size, flat):
-    """one broken grain: the hull of a few points"""
-    bm = bmesh.new()
-    for _ in range(9):
-        a, b = rng.uniform(0, 2 * pi), rng.uniform(-1, 1)
-        r = rng.uniform(0.7, 1.0) * size / 2
-        q = (1 - b * b) ** 0.5
-        bm.verts.new((r * q * cos(a) * MM, r * q * sin(a) * rng.uniform(0.7, 1) * MM, r * b * flat * MM))
-    bmesh.ops.convex_hull(bm, input=bm.verts)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new("grain")
-    bm.to_mesh(mesh)
-    bm.free()
-    return mesh
-
-
-class Salt:
-    """dry pounded chilli salt: white crystals, separate red flakes, a few yellow seeds"""
-
-    def __init__(self, studio, share=0.24, seed=7):
-        self.rng = random.Random(seed)
-        more = share / 0.24
-        white = studio.material("crystal", colour="#ffffff", rough=0.14, Transmission_Weight=0.22, IOR=1.5)
-        chalk = studio.material("salt white", colour="#fdfcf9", rough=0.38)
-        reds = [studio.material(f"flake {c}", colour=c, rough=0.45) for c in ("#c4230f", "#9d1608", "#e0511c")]
-        seed_ = studio.material("seed", colour="#dcae45", rough=0.5)
-        kinds = [(46, 2.0, 0.75, white, 6), (30, 1.5, 0.8, chalk, 5), (8 * more, 4.0, 0.22, reds[0], 4), (5 * more, 3.0, 0.25, reds[1], 3),
-                 (4 * more, 2.2, 0.3, reds[2], 3), (1.6, 2.4, 0.3, seed_, 2)]
-        self.kinds = []
-        for weight, size, flat, mat, count in kinds:
-            meshes = []
-            for _ in range(count):
-                mesh = _rock(self.rng, size, flat)
-                mesh.materials.append(mat)
-                meshes.append(mesh)
-            self.kinds.append((weight, flat, meshes))
-        self.pale = [self.kinds[i] for i in (0, 1, 5)]          # without the flakes: red specks far from the heap would read as drops
-        self.bed = studio.material("salt bed", colour="#f6f3ee", rough=0.65, grain=0.9, grain_mm=1.3)
-
-    def grain(self, place, tilt=0.6, scale=None, kinds=None):
-        rng, kinds = self.rng, kinds or self.kinds
-        kind = rng.choices(kinds, [k[0] for k in kinds])[0]
-        out = bpy.data.objects.new("salt grain", rng.choice(kind[2]))
-        bpy.context.collection.objects.link(out)
-        lean = tilt * (0.5 if kind[1] < 0.5 else 3.0)
-        turn = Matrix.Rotation(rng.uniform(0, 2 * pi), 4, "Z") @ Matrix.Rotation(rng.uniform(-lean, lean), 4, "X") @ Matrix.Rotation(rng.uniform(-lean, lean), 4, "Y")
-        out.matrix_world = Matrix.Translation(Vector(place) * MM) @ turn @ Matrix.Scale(scale or rng.uniform(0.65, 1.2), 4)
-        return out
-
-    def fill(self, ring, low, high, place, per_mm2=0.95, walls_seen=True):
-        """salt lying in a dish: `ring` its outline, `low` the floor, `high` the surface; `place` maps (x, y, z) to space"""
-        rng = self.rng
-        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
-        flat, faces = triangles(ring, step=1.6)
-        heights = [high - 1.5 + rng.uniform(-0.5, 0.5) - (1.0 if edge_gap(p, ring) < 0.5 else 0) for p in flat]
-        thing("salt bed", [place(x, y, z) for (x, y), z in zip(flat, heights)], faces, [self.bed])
-        area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))) / 2
-        want, have, tries = int(area * per_mm2), 0, 0
-        while have < want and tries < want * 20:
-            tries += 1
-            p = (rng.uniform(min(xs), max(xs)), rng.uniform(min(ys), max(ys)))
-            if not inside(p, ring) or edge_gap(p, ring) < 1.2:
-                continue
-            have += 1
-            self.grain(place(*p, high - 0.9 - abs(rng.gauss(0, 0.6))))
-        if not walls_seen:
-            return
-        for a, b in zip(ring, ring[1:] + ring[:1]):          # grains against the wall, seen through a clear cup
-            along = (Vector(b) - Vector(a)).length
-            if along < 0.01:
-                continue
-            n = Vector((-(b[1] - a[1]), b[0] - a[0])).normalized()
-            if not inside(Vector(a).lerp(Vector(b), 0.5) + n, ring):
-                n = -n
-            for _ in range(int(along * max(0, high - low) * 0.22)):
-                z = rng.uniform(low + 1.6, high - 1)          # the wall leans in towards the floor
-                q = Vector(a).lerp(Vector(b), rng.random()) + n * (rng.uniform(1.0, 1.6) + (high - z) * 0.17)
-                if inside(q, ring):
-                    self.grain(place(q.x, q.y, z), tilt=0.3, scale=rng.uniform(0.6, 0.9))
-
-    def spill(self, spot, spread, n, z=0.0, kinds=None):
-        for _ in range(n):
-            r, a = spread * self.rng.random() ** 1.6, self.rng.uniform(0, 2 * pi)
-            self.grain((spot[0] + r * cos(a), spot[1] + r * sin(a), z + 0.45), tilt=0.15, kinds=kinds)
 
 
 def block(name, ring, z0, z1, mat, bevel=0.0, holes=(), segments=3):

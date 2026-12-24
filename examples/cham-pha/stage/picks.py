@@ -8,11 +8,13 @@ from pathlib import Path
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
+import crushed  # noqa: E402
 import fruit  # noqa: E402
 import parts  # noqa: E402
 
 INTO, DEEP = 17, 11          # how far the pick goes into the wedge, and how far from its inner edge
 DIPPED = 19                  # how much of the wedge went into the salt
+
 
 def bamboo(name, colour, tilt):
     """pale bamboo: long fibres of two tones along the shafts, a few dark vessels"""
@@ -35,16 +37,6 @@ def bamboo(name, colour, tilt):
     links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
     links.new(ramp.outputs["Color"], base.inputs["Base Color"])
     return made
-
-
-class Held(parts.Salt):
-    """salt that also sticks to wet fruit"""
-
-    def stick(self, place, up, fine, plain=False):
-        """a grain on a slope that looks along `up`; `plain` leaves the red flakes out"""
-        out = self.grain((0, 0, 0), tilt=0.25, scale=self.rng.uniform(0.4, 0.65) if fine else self.rng.uniform(0.6, 0.9), kinds=self.pale if plain else None)
-        out.matrix_world = Matrix.Translation(Vector(place) * parts.MM) @ Vector((0, 0, 1)).rotation_difference(up).to_matrix().to_4x4() @ out.matrix_world
-        return out
 
 
 def make(item, plan):
@@ -79,16 +71,16 @@ def make(item, plan):
 
     def over(place):
         """how far a place is from the dipped end; what lies on the table or just above it holds no salt, a red flake there reads as a drop"""
-        return place.x if (lie.to_3x3() @ place).z > 1.5 else -9
+        return place.x if (lie.to_3x3() @ place).z > 3.2 else -9
 
-    salt, rng = Held(studio, 0.24, seed=21), random.Random(12)  # noqa: F821
+    salt, rng = crushed.Salt(studio, 0.24, seed=21), random.Random(12)  # noqa: F821
     wet = fruit.beads(studio, 12, random.Random(2361), 24, sides=(-1,))  # noqa: F821
     juice = wet[0].data.materials[0].node_tree.nodes          # from this far a sharp glint is smaller than a pixel, and a drop shows by its shade
     juice["Principled BSDF"].inputs["Roughness"].default_value = 0.1
     juice["Transparent BSDF"].inputs["Color"].default_value = (0.5, 0.53, 0.42, 1)
     for one in wet:
         one.matrix_world = one.matrix_world @ Matrix.Diagonal((1.2, 1.2, 1.7, 1))
-    wedge = [*fruit.guava(studio), *fruit.dipped(salt, over, rng, DIPPED, per_mm2=1.15), *wet]  # noqa: F821
+    wedge = [*fruit.guava(studio), *fruit.dipped(salt, over, rng, DIPPED, per_mm2=2.6), *wet]  # noqa: F821
 
     spot, turn = item["served"], radians(item["served_turn"])
     move = Matrix.Translation(Vector((*spot, 0)) * parts.MM) @ Matrix.Rotation(turn, 4, "Z")
@@ -96,5 +88,5 @@ def make(item, plan):
         for one in things:
             one.matrix_world = move @ own @ one.matrix_world
     far = move @ (Vector((fruit.LONG - INTO, 0, 0)) * parts.MM) / parts.MM
-    salt.spill((far.x + 7, far.y - 4), 12, 70, kinds=salt.pale[:2])
-    salt.spill((far.x + 2, far.y - 7), 10, 24, kinds=salt.pale[:2])
+    salt.spill((far.x + 7, far.y - 4), 12, 130)
+    salt.spill((far.x + 2, far.y - 7), 10, 50)

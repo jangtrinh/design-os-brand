@@ -39,6 +39,7 @@
 - Six sheets show how the three moving tea boxes are glued: the flat blank with its parts named, each step, the free play, and a list to tick on
   the first white sample. The numbers come from the dielines. A drawing with its own title gets the whole page of the book.
 - The tea tag is 44 × 43 mm, near the size of a usual tag, and still lets the bag down 14 mm.
+- A colour can be marked `screen_only`. It has no ink, it is left off the proof sheet, and artwork that uses it cannot leave as a print file.
 - `studio/pack.py` passes over surfaces that live only on screens. Before, it stopped and asked for their print file.
 
 Known gaps:

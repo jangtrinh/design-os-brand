@@ -22,7 +22,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | foundation | audience, promise, proof, character, what the brand refuses |
 | taste | hero references, one chosen lane, vetoes |
 | mark | master SVG path, other forms of it, minimum size on screen, clear space |
-| colours | role, name, sRGB components, optional ink mix or spot ink |
+| colours | role, name, sRGB components, optional ink mix or spot ink, or `screen_only` for a colour that is never printed |
 | pairs | which colour stands on which, and for what use |
 | type | family, font file, licence, languages proved |
 | surfaces | each real object: material, process, mark width, mark form, press profile, dieline, layout, artwork, positions, label facts, the printer's own limits |

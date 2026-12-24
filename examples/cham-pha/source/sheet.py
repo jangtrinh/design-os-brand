@@ -4,20 +4,40 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import shapely
-from shapely.geometry import LineString, Point, Polygon
+from shapely import affinity
+from shapely.geometry import LineString
 from shapely.ops import polygonize, unary_union
 
-from design_os_brand import artwork, compose, dieline as tools, record as rec
+from design_os_brand import artwork, compose, dieline as tools, record as rec, svg as drawing, typeface
 
 BRAND = Path(__file__).resolve().parents[1]
 RED, INK, WHITE = "#d8301f", "#2b2523", "#ffffff"
 MARK_BOX = [float(v) for v in (BRAND / "mark/master.svg").read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0].split()]
 MARK_TALL = MARK_BOX[3] / MARK_BOX[2]
+PAIRS = [{"front": "paper", "back": "chilli", "use": "text"}]
+
+
+def ink_of(role):
+    """The colour of the record as a drawing writes it."""
+    data = json.loads((BRAND / "brand.json").read_text(encoding="utf-8"))
+    return next(compose.hex_of(c["srgb"]) for c in data["colours"] if c["role"] == role)
+
+
+def letters(words, size, font="Bold"):
+    """The words as a shape, y down, the baseline at 0 and the first letter at 0."""
+    line = typeface.outline(BRAND / f"fonts/BricolageGrotesque-{font}.ttf", words, size)
+    page = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="{line.d}" fill="#000000"/></svg>'
+    return unary_union([s.area for s in drawing.read_text(page).shapes])
 
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def flip(x0, y0, mirrored=False):
+    """design mm to sheet mm; the sheet has y down, the back of a piece is seen from behind"""
+    return lambda g: affinity.affine_transform(g, [-1 if mirrored else 1, 0, 0, -1, x0, y0])
 
 
 def rings_of(g):
@@ -79,6 +99,14 @@ def scene(folder, name, shapes, panels, width, height):
     return {"panels": list(panels), "file": f"{folder.name}/{name}", "x": round(left - first[0], 3), "y": round(top - first[1], 3), "width": round(right - left, 3)}
 
 
+def white_plate(path, ink, clear, width, height, choke=0.2):
+    """The white under all ink on clear film; white words are this white seen through the ink. It stops `choke` short of every clear place,
+    so a small shift between two inks shows no white line there."""
+    white = ink.difference(clear.buffer(choke, join_style=2))
+    save(path, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}mm" height="{height:g}mm">'
+               f'<path d="{path_of(white)}" fill="#000000" fill-rule="evenodd"/></svg>\n')
+
+
 class Items:
     """the words and marks of a layout, given in sheet mm"""
 
@@ -96,13 +124,13 @@ class Items:
         self.list.append({"panel": panel, "kind": "mark", "x": round(x - wide / 2 - left, 3), "y": round(y - wide * MARK_TALL / 2 - top, 3), "width": wide, **more})
 
 
-def surface(ident, folder, said, size, mark_wide, material="coated-board", process="offset", label=None):
+def surface(ident, folder, said, size, mark_wide, material="coated-board", process="offset", label=None, form=None):
     first = json.loads((BRAND / "brand.json").read_text(encoding="utf-8"))["surfaces"][0]["press"]
     press = {**first, "condition": f"{process}, điều kiện in chưa chốt với nhà in"}
     out = {"press": press, "id": ident, "object": said, "material": material, "process": process, "mark_width_mm": mark_wide,
            "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": size, "svg": f"{folder.name}/{ident}-dieline.svg"},
            "layout": f"{folder.name}/{ident}-layout.json", "artwork": f"{folder.name}/{ident}-artwork.svg"}
-    return {**out, "label": label} if label else out
+    return {**out, **({"mark_form": form} if form else {}), **({"label": label} if label else {})}
 
 
 def record(entry, layout):
@@ -111,9 +139,7 @@ def record(entry, layout):
     data = json.loads((BRAND / "brand.json").read_text(encoding="utf-8"))
     known = [s["id"] for s in data["surfaces"]]
     data["surfaces"] = [entry if s["id"] == entry["id"] else s for s in data["surfaces"]] + ([] if entry["id"] in known else [entry])
-    pair = {"front": "paper", "back": "chilli", "use": "text"}
-    if pair not in data["pairs"]:
-        data["pairs"].append(pair)
+    data["pairs"] += [p for p in PAIRS if p not in data["pairs"]]
     rec.save(BRAND, data)
     compose.write(BRAND, entry["id"])
 

@@ -6,7 +6,7 @@
       "vi"
     ],
     "category": "Gia vị đóng gói",
-    "offer": "Muối ớt giã, 120 g chia tám mảnh 15 g",
+    "offer": "Muối ớt giã: cối thủy tinh 120 g, túi 120 g, gói 8 g",
     "owners": [
       "Jang"
     ]
@@ -55,7 +55,19 @@
     "clear_space": {
       "share_of_height": 0.2
     },
-    "min_width_px": 88
+    "min_width_px": 88,
+    "forms": [
+      {
+        "id": "two-lines",
+        "file": "mark/two-lines.svg",
+        "use": "Tên hai dòng, chỉ cho ảnh đại diện và chỗ vuông"
+      },
+      {
+        "id": "one-ink",
+        "file": "mark/one-ink.svg",
+        "use": "Một mực: in trắng khi tên nằm trên nền đỏ"
+      }
+    ]
   },
   "colours": [
     {
@@ -104,6 +116,32 @@
         0,
         0
       ]
+    },
+    {
+      "role": "cream",
+      "name": "Kem, chỉ màn hình",
+      "srgb": [
+        0.9569,
+        0.9255,
+        0.8863
+      ],
+      "screen_only": true
+    },
+    {
+      "role": "crack",
+      "name": "Xám vết nứt",
+      "srgb": [
+        0.8,
+        0.765,
+        0.725
+      ],
+      "spot": "Cham Pha Grey",
+      "cmyk": [
+        17,
+        18,
+        22,
+        5
+      ]
     }
   ],
   "pairs": [
@@ -121,6 +159,16 @@
       "front": "paper",
       "back": "chilli",
       "use": "text"
+    },
+    {
+      "front": "stone",
+      "back": "cream",
+      "use": "text"
+    },
+    {
+      "front": "chilli",
+      "back": "cream",
+      "use": "graphic"
     }
   ],
   "type": [
@@ -151,7 +199,7 @@
       "object": "Nhãn hũ muối ớt 120 g",
       "material": "adhesive-label",
       "process": "flexo",
-      "mark_width_mm": 49,
+      "mark_width_mm": 48,
       "press": {
         "condition": "flexo, 2 mực pha",
         "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
@@ -179,120 +227,6 @@
     },
     {
       "press": {
-        "condition": "offset, điều kiện in chưa chốt với nhà in",
-        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
-        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
-      },
-      "id": "slab24-card",
-      "object": "Thẻ treo Bẻ mảnh 24%: mặt trước và mặt sau",
-      "material": "coated-board",
-      "process": "offset",
-      "mark_width_mm": 68,
-      "dieline": {
-        "generator": "design-os-brand",
-        "style": "drawn",
-        "size_mm": {
-          "width": 409.1,
-          "height": 91.74
-        },
-        "svg": "bemanh24/slab24-card-dieline.svg"
-      },
-      "layout": "bemanh24/slab24-card-layout.json",
-      "artwork": "bemanh24/slab24-card-artwork.svg",
-      "label": {
-        "market": "VN",
-        "goods": "food",
-        "net_amount": 120,
-        "net_unit": "g",
-        "nutrition": "shown",
-        "units": {
-          "count": 8,
-          "each": 15
-        }
-      }
-    },
-    {
-      "press": {
-        "condition": "gravure, điều kiện in chưa chốt với nhà in",
-        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
-        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
-      },
-      "id": "slab24-film",
-      "object": "Màng in Bẻ mảnh 24%: dán trên tám khay",
-      "material": "adhesive-label",
-      "process": "gravure",
-      "mark_width_mm": 30,
-      "dieline": {
-        "generator": "design-os-brand",
-        "style": "drawn",
-        "size_mm": {
-          "width": 202.17,
-          "height": 166.58
-        },
-        "svg": "bemanh24/slab24-film-dieline.svg"
-      },
-      "layout": "bemanh24/slab24-film-layout.json",
-      "artwork": "bemanh24/slab24-film-artwork.svg"
-    },
-    {
-      "press": {
-        "condition": "offset, điều kiện in chưa chốt với nhà in",
-        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
-        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
-      },
-      "id": "slab36-card",
-      "object": "Thẻ treo Bẻ mảnh 36%: mặt trước và mặt sau",
-      "material": "coated-board",
-      "process": "offset",
-      "mark_width_mm": 68,
-      "dieline": {
-        "generator": "design-os-brand",
-        "style": "drawn",
-        "size_mm": {
-          "width": 409.1,
-          "height": 91.74
-        },
-        "svg": "bemanh36/slab36-card-dieline.svg"
-      },
-      "layout": "bemanh36/slab36-card-layout.json",
-      "artwork": "bemanh36/slab36-card-artwork.svg",
-      "label": {
-        "market": "VN",
-        "goods": "food",
-        "net_amount": 120,
-        "net_unit": "g",
-        "nutrition": "shown",
-        "units": {
-          "count": 8,
-          "each": 15
-        }
-      }
-    },
-    {
-      "press": {
-        "condition": "gravure, điều kiện in chưa chốt với nhà in",
-        "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
-        "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
-      },
-      "id": "slab36-film",
-      "object": "Màng in Bẻ mảnh 36%: dán trên tám khay",
-      "material": "adhesive-label",
-      "process": "gravure",
-      "mark_width_mm": 30,
-      "dieline": {
-        "generator": "design-os-brand",
-        "style": "drawn",
-        "size_mm": {
-          "width": 202.17,
-          "height": 166.58
-        },
-        "svg": "bemanh36/slab36-film-dieline.svg"
-      },
-      "layout": "bemanh36/slab36-film-layout.json",
-      "artwork": "bemanh36/slab36-film-artwork.svg"
-    },
-    {
-      "press": {
         "condition": "digital, điều kiện in chưa chốt với nhà in",
         "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)",
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
@@ -301,13 +235,13 @@
       "object": "Đề can nung cối thủy tinh: tên trên mảng men trắng",
       "material": "adhesive-label",
       "process": "digital",
-      "mark_width_mm": 36,
+      "mark_width_mm": 34,
       "dieline": {
         "generator": "design-os-brand",
         "style": "drawn",
         "size_mm": {
-          "width": 47.49,
-          "height": 23.46
+          "width": 43.06,
+          "height": 22.95
         },
         "svg": "coi/bowl-enamel-dieline.svg"
       },
@@ -324,13 +258,13 @@
       "object": "Túi 120 g: tấm trước và tấm sau",
       "material": "adhesive-label",
       "process": "gravure",
-      "mark_width_mm": 50,
+      "mark_width_mm": 48,
       "dieline": {
         "generator": "design-os-brand",
         "style": "drawn",
         "size_mm": {
-          "width": 263.81,
-          "height": 140.07
+          "width": 262.86,
+          "height": 138.43
         },
         "svg": "tui/pouch-dieline.svg"
       },
@@ -354,13 +288,13 @@
       "object": "Gói 8 g: tấm trước và tấm sau",
       "material": "adhesive-label",
       "process": "gravure",
-      "mark_width_mm": 32,
+      "mark_width_mm": 30,
       "dieline": {
         "generator": "design-os-brand",
         "style": "drawn",
         "size_mm": {
-          "width": 173.61,
-          "height": 90.13
+          "width": 173.11,
+          "height": 89.26
         },
         "svg": "tui/sachet-dieline.svg"
       },
@@ -381,10 +315,10 @@
         "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"
       },
       "id": "picks",
-      "object": "Tấm que tre: in trắng, chừa phần que (giới hạn mượn của nhãn dán; tre chưa có số)",
+      "object": "Tấm que tre: mực trắng lót và hai mực pha, chừa phần que (giới hạn mượn của nhãn dán; tre chưa có số)",
       "material": "adhesive-label",
       "process": "digital",
-      "mark_width_mm": 60,
+      "mark_width_mm": 56,
       "dieline": {
         "generator": "design-os-brand",
         "style": "drawn",
@@ -413,7 +347,7 @@
         "style": "drawn",
         "size_mm": {
           "width": 58.0,
-          "height": 23.68
+          "height": 26.06
         },
         "svg": "mam/tray-transfer-dieline.svg"
       },
@@ -424,13 +358,13 @@
   "rules": [
     {
       "id": "marks-are-flakes",
-      "statement": "Các dấu của tên luôn là mảnh ớt màu đỏ, không thay bằng dấu của phông chữ",
+      "statement": "Các dấu của tên luôn là mảnh ớt màu đỏ, không thay bằng dấu của phông chữ. Trên nền đỏ thì cả tên in trắng",
       "basis": "proposed",
       "owner": "Jang"
     },
     {
       "id": "count-the-red",
-      "statement": "Trên khay, túi và gói, mỗi mảnh đỏ lớn là 12% ớt, kể cả góc xé",
+      "statement": "Trên túi và gói, mỗi mảnh đỏ lớn là 12% ớt, kể cả góc xé",
       "basis": "proposed",
       "owner": "Jang"
     },

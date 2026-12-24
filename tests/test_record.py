@@ -53,6 +53,7 @@ def test_broken_record_names_the_field(brand, edit, change, field):
     (lambda d: d["surfaces"].append(dict(d["surfaces"][0])), "id 'tea-box' is used twice"),
     (lambda d: d["type"][0].update(languages=["en"]), "no font covers 'vi'"),
     (lambda d: d["rules"][0].update(basis="source"), "needs evidence"),
+    (lambda d: d["colours"][0].update(screen_only=True, spot="Gold"), "a colour that is never printed has no ink"),
 ])
 def test_parts_must_agree_with_each_other(brand, edit, change, words):
     edit(brand, change)

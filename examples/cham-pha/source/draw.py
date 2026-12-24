@@ -12,6 +12,7 @@ from design_os_brand import typeface
 HERE = Path(__file__).parents[1]
 CHILLI, STONE = "#d8301f", "#2b2523"
 WIDE, HIGH, BLEED = 154, 54, 2
+LINES = 1.32                                   # line to line on two lines, against the height of the h
 
 
 def chip(middle, points):
@@ -23,8 +24,9 @@ HAT = ((-20.5, 6.5), (-18, -0.5), (-3, -11.5), (2.6, -11), (18.5, -1), (21, 5.5)
 RISING = ((17.5, -10), (9, -11.2), (-14.5, 2), (-13.2, 8.2), (2.5, 5.6))
 
 
-def mark():
-    """The tone marks of the name are broken flakes of chilli, the same flakes that lie at the foot of the label."""
+def letters():
+    """Every letter and every tone mark of the name: outline, how far right it stands, colour. The tone marks are broken flakes of chilli,
+    the same flakes that lie at the foot of the label."""
     from design_os_brand import compose, svg
     font, size = HERE / "fonts/Boldonse-Regular.ttf", 60
     parts, at, bowls = [], 0, []
@@ -41,15 +43,41 @@ def mark():
                              ((left + right) / 2, middle + half * 0.8)])
             path = compose.path_of(shape.difference(mouth))
         if path:
-            parts.append(f'<path d="{path}" transform="translate({at:.3f} 0)" fill="{STONE}"/>')
+            parts.append((path, at, STONE))
         at += line.width * (0.8 if piece == " " else 1)
     (x, top), (last, _) = bowls
-    flakes = [((x - 3, top - 11.5), HAT), ((x + 36, top - 21), RISING), ((last, top - 14), RISING)]
-    parts += [f'<path d="{chip(middle, shape)}" fill="{CHILLI}"/>' for middle, shape in flakes]
-    low = max(typeface.outline(font, "p", size).bounds[3], 0)
-    left = typeface.outline(font, "c", size).bounds[0]
-    up = min(middle[1] + y for middle, shape in flakes for _, y in shape)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left:.2f} {up:.2f} {at - left - 1.2:.2f} {low - up:.2f}">{"".join(parts)}</svg>\n')
+    # the acute of the first a stands on its roof: its weight over the middle of the letter, not over the m beside it
+    for middle, shape in (((x - 3, top - 11.5), HAT), ((x + 1, top - 36), RISING), ((last, top - 14), RISING)):
+        parts.append((chip(middle, shape), 0, CHILLI))
+    return parts
+
+
+def page(parts):
+    """A drawing cut to its own edges. parts: [(outline, right, down, colour)]"""
+    from design_os_brand import svg
+    body = "".join(f'<path d="{d}" transform="translate({x:.3f} {y:.3f})" fill="{ink}"/>' for d, x, y, ink in parts)
+    left, top, right, low = unary_union([s.area for s in svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">{body}</svg>').shapes]).bounds
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left:.2f} {top:.2f} {right - left:.2f} {low - top:.2f}">{body}</svg>\n'
+
+
+def areas(parts):
+    from design_os_brand import svg
+    return [s.area for s in svg.read_text(page(parts)).shapes]
+
+
+def forms():
+    """The name, the name in one ink, and the name on two lines."""
+    from design_os_brand import compose
+    one = [(d, x, 0, ink) for d, x, ink in letters()]
+    solid = areas(one)
+    # one ink on a solid ground: the hairline slots inside the letter a would fill up in print, so they are drawn shut
+    shut = unary_union(solid).buffer(0.5, 16).buffer(-0.5, 16).simplify(0.01)
+    gap = (solid[3].bounds[2] + solid[4].bounds[0]) / 2                        # between the two words
+    line = [int(shape.centroid.x > gap) for shape in solid]
+    left = [min(shape.bounds[0] for shape, n in zip(solid, line) if n == row) for row in (0, 1)]
+    down = LINES * (solid[1].bounds[3] - solid[1].bounds[1])
+    two = [(d, x - left[n], n * down, ink) for (d, x, _, ink), n in zip(one, line)]
+    return {"master": page(one), "one-ink": page([(compose.path_of(shut), 0, 0, STONE)]), "two-lines": page(two)}
 
 
 def flake(rng, x, y, size):
@@ -90,7 +118,8 @@ def crushed(keep, seed=7, gap=0.55):
 
 
 if __name__ == "__main__":
-    (HERE / "mark/master.svg").write_text(mark(), encoding="utf-8")
+    for name, drawing in forms().items():
+        (HERE / f"mark/{name}.svg").write_text(drawing, encoding="utf-8")
     # the places the words need, in the pattern's own millimetres: two text columns and the middle
     keep = unary_union([box(0, 0, 50, 40.5), box(104, 0, 154, 40.5), box(50, 0, 104, 42.5)])
     (HERE / "label/crushed.svg").write_text(crushed(keep), encoding="utf-8")

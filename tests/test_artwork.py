@@ -4,7 +4,7 @@ import pytest
 from shapely.geometry import box as square
 
 from boxes import BODY, MASTER, WASH, box, fixed_limits, kinds, lay, redraw  # noqa: F401
-from design_os_brand import artwork, compose, record as rec
+from design_os_brand import artwork, colour, compose, record as rec
 
 
 def test_good_artwork_passes(box):
@@ -99,6 +99,16 @@ def test_colour_that_is_not_in_the_record(box):
     lay(box)
     redraw(box, 'fill="#ffffff"', 'fill="#fffffe"')
     assert kinds(artwork.check(box)) == ["colour"]
+
+
+def test_a_colour_for_screens_only_has_no_ink_and_stops_a_print_file(box):
+    data = rec.load(box)
+    data["colours"].append({"role": "cream", "name": "Cream", "srgb": [244 / 255, 236 / 255, 226 / 255], "screen_only": True})
+    rec.save(box, data)
+    assert "cream" not in colour.inks(data, data["surfaces"][0])
+    assert lay(box)["ok"]
+    result = lay(box, floods=[{"panels": BODY, "colour": "cream"}])
+    assert any(f["kind"] == "colour" and "screens only" in f["advice"] for f in result["findings"])
 
 
 def test_reversed_mark_keeps_its_shape(box):

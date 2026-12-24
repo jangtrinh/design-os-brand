@@ -23,7 +23,7 @@ def brand(tmp_path):
 
 
 def test_a_name_becomes_a_file_name_that_every_system_reads(pack):
-    assert pack.plain("Đề can: Bẻ Mảnh 24%") == "de-can-be-manh-24"
+    assert pack.plain("Đề can: Túi 24%") == "de-can-tui-24"
 
 
 def test_everything_a_printer_and_a_maker_need_is_in_the_folder(pack, brand, tmp_path):

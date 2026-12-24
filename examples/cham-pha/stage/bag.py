@@ -1,5 +1,5 @@
 """A filled film bag lying on its back, torn open: one printed front film with clear places in its print, one body of salt under it,
-the red corner torn clean off and lying apart, and salt running out of the opening it left."""
+and the red corner torn clean off and lying apart."""
 import json
 import sys
 from math import cos, exp, pi, radians, sin
@@ -9,6 +9,7 @@ import numpy as np
 from mathutils import Vector, noise
 
 sys.path.insert(0, str(Path(__file__).parent))
+import crushed  # noqa: E402
 import parts  # noqa: E402
 
 soft = lambda t: (lambda k: k * k * (3 - 2 * k))(min(1.0, max(0.0, t)))
@@ -41,7 +42,6 @@ class Film:
         xs, ys = [p[0] for p in g["rest"]], [p[1] for p in g["rest"]]
         self.x0, self.y0 = min(xs) - 3, min(ys) - 3
         nx, ny = int(max(xs) - self.x0) + 5, int(max(ys) - self.y0) + 5
-        brow = max(p[1] for ring in [*g["windows"], *g["red"]] for p in ring)
         free, push, lip = np.zeros((nx, ny), bool), np.zeros((nx, ny)), np.zeros((nx, ny))
         for i in range(nx):
             for j in range(ny):
@@ -49,7 +49,7 @@ class Film:
                 if self.out(p) > 0:
                     lip[i, j] = self.lens(p)
                 elif parts.inside(p, g["inner"]):
-                    free[i, j], push[i, j] = True, head + (1 - head) * soft((brow + 6 - p[1]) / 26)
+                    free[i, j], push[i, j] = True, head + (1 - head) * soft((g["brow"] + 6 - p[1]) / 26)
         full, open_ = np.zeros((nx, ny)), lip.copy()
         for _ in range(4000):
             for field, load in ((full, push), (open_, 0)):
@@ -58,6 +58,26 @@ class Film:
                 field[free] = (near + load)[free]
         full = (full / full.max()) ** 0.62
         self.high = self.thick * full + self.gape * open_
+        self.level(free)
+
+    def level(self, free):
+        """the film lies as one plane under the name and the goods name, so no letter is swollen; around it the plane runs out into the rest"""
+        there = [(i, j) for i, j in np.argwhere(free) if self.named(self.x0 + i, self.y0 + j) == 1]
+        put = np.array([(i, j, 1) for i, j in there], float)
+        high = np.array([self.high[i, j] for i, j in there])
+        plane = np.linalg.lstsq(put, high, rcond=None)[0]
+        plane[:2] *= 0.3          # nearly level, so it faces the camera as the table does
+        plane[2] = high.mean() - (put[:, :2] @ plane[:2]).mean()
+        for i, j in np.argwhere(free):
+            near = self.named(self.x0 + i, self.y0 + j) * soft(-self.out((self.x0 + i, self.y0 + j)) / 9)          # the lip keeps its own shape
+            if near:
+                self.high[i, j] += near * (max(1.0, plane @ (i, j, 1)) - self.high[i, j])
+
+    def named(self, x, y, run=11.0):
+        """1 where the name stands, 0 from `run` away from it"""
+        left, low, right, top = self.g["name"]
+        far = Vector((max(left - x, 0, x - right), max(low - y, 0, y - top))).length
+        return soft(1 - max(0.0, far - 1) / run)
 
     def base(self, x, y):
         i, j = x - self.x0, y - self.y0
@@ -83,10 +103,11 @@ class Film:
         far, at = self.edge(x, y)
         past = far - self.g["seal"]
         pucker = noise.noise(Vector((at / 4.6, past / 40, 2.2))) + 0.5 * noise.noise(Vector((at / 2.3, past / 30, 5.1)))
-        pucker *= 1.5 * soft(past / 5) * exp(-max(0.0, past) / 14)
+        pucker *= 2.3 * soft(past / 5) * exp(-max(0.0, past) / 17)
         lumps = noise.noise(Vector((x / 9, y / 9, 0.3))) * 0.8 * soft(past / 12)
-        wave = 0.25 * noise.noise(Vector((at / 13, 0.5, 7.0))) + 0.25 if past < 0 else 0.25
-        return 0.3 + wave + max(0.0, high + (pucker + lumps) * min(1.0, high / 3))
+        calm = 1 - 0.85 * self.named(x, y)
+        wave = 0.25 + 0.75 * noise.noise(Vector((at / 15, 0.5, 7.0))) ** 2 * soft(1 - past / 6)          # a weld never lies quite flat
+        return 0.3 + wave + max(0.0, high + (pucker + lumps) * calm * min(1.0, high / 3))
 
     def lip(self, x, y, curl=5.0):
         """place of the front film in space; at the opening it draws back a little, as film does when it lifts"""
@@ -96,7 +117,7 @@ class Film:
     def tear(self, t):
         """the torn line: never quite straight"""
         far = t * self.long
-        jag = (0.75 * noise.noise(Vector((far / 6.5, 0.2, 1.1))) + 0.45 * noise.noise(Vector((far / 1.7, 4.0, 2.7)))) * min(1.0, 6 * t, 6 * (1 - t))
+        jag = (0.55 * noise.noise(Vector((far / 6.5, 0.2, 1.1))) + 0.16 * noise.noise(Vector((far / 1.7, 4.0, 2.7)))) * min(1.0, 6 * t, 6 * (1 - t))
         return self.a + self.along * far + self.n * jag
 
 
@@ -121,7 +142,7 @@ def welded(made, seal):
     edge.attribute_name = "edge"
     scale.operation, scale.inputs[1].default_value = "MULTIPLY", 2 * pi / 1.25
     wave.operation, gate.operation, gate.inputs[1].default_value, both.operation = "SINE", "LESS_THAN", seal - 0.7, "MULTIPLY"
-    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.5, 0.12 * parts.MM
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.3, 0.08 * parts.MM
     links.new(edge.outputs["Fac"], scale.inputs[0])
     links.new(scale.outputs[0], wave.inputs[0])
     links.new(edge.outputs["Fac"], gate.inputs[0])
@@ -148,10 +169,10 @@ def make(item, plan):
     world = lambda x, y, z: (x - cx, y - cy, z)          # the studio then places the item by its "at" and "turn"
     uv = parts.sheet_uv(art, *g["front"])
 
-    face = welded(parts.printed(studio, f"{name} film", art, rough=0.22, coat=0.6, back="#f1efea", grain=0), seal)  # noqa: F821
+    face = welded(parts.printed(studio, f"{name} film", art, rough=0.72, coat=0.0, back="#f1efea", grain=0), seal)  # noqa: F821
     plain = studio.material(f"{name} inside", colour="#f4f2ee", rough=0.4)  # noqa: F821
     pale = studio.material(f"{name} stretched film", colour="#fbf6f0", rough=0.6)  # noqa: F821
-    window = parts.clear(f"{name} window", sheen=2.2, rough=0.12, wrinkle=0.25, wrinkle_mm=11)
+    window = parts.clear(f"{name} window", sheen=0.55, rough=0.34, wrinkle=0.18, wrinkle_mm=11)          # matt film: a gloss over red salt looks like meat in a vacuum pack
 
     # one film: print and clear places are the same sheet, so the surface runs on without a step
     flat, faces = parts.triangles(rest, step=1.3, lines=g["windows"])
@@ -168,7 +189,7 @@ def make(item, plan):
         count, points = 90, []
         for k in range(count + 1):
             p = film.tear(k / count)
-            q = p + film.n * side * (0.55 + 0.5 * abs(noise.noise(Vector((k / 5, seed, 0.7)))))
+            q = p + film.n * side * (0.35 + 0.3 * abs(noise.noise(Vector((k / 5, seed, 0.7)))))
             points += [place(p.x, p.y), place(q.x, q.y)]
         parts.thing("torn edge", points, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(count)], [mat], smooth=True)
     raised = lambda p: (p[0], p[1], p[2] + 0.07)
@@ -176,63 +197,30 @@ def make(item, plan):
     ribbon(lambda x, y: raised(world(x, y, 0.12)), -1, pale, 2.0)
 
     # one body of salt right under the film; it runs on beneath the white print and shows wherever the film is clear
-    salt = parts.Salt(studio, g["share"], seed=item.get("seed", 3))  # noqa: F821
+    salt = crushed.Salt(studio, g["share"], seed=item.get("seed", 3))  # noqa: F821
     rng = salt.rng
     under = lambda x, y, deep: max(0.15, film(x, y) - deep)
     flat, faces = parts.triangles(g["inner"], step=1.6)
     parts.thing("salt bed", [world(x, y, under(x, y, 1.5)) for x, y in flat], faces, [salt.bed], smooth=True)
     for w in g["windows"]:
         xs, ys = [p[0] for p in w], [p[1] for p in w]
-        for _ in range(int((max(xs) - min(xs) + 5) * (max(ys) - min(ys) + 5) * 1.7)):
+        for _ in range(int((max(xs) - min(xs) + 5) * (max(ys) - min(ys) + 5) * 3.4)):
             p = (rng.uniform(min(xs) - 2.5, max(xs) + 2.5), rng.uniform(min(ys) - 2.5, max(ys) + 2.5))
-            if (parts.inside(p, w) or parts.edge_gap(p, w) < 1.6 and film(*p) > 3.5) and parts.inside(p, g["inner"]):
+            within = parts.inside(p, w)
+            if (within or parts.edge_gap(p, w) < 1.0 and film(*p) > 3.5) and parts.inside(p, g["inner"]):
                 full = min(1.0, film(*p) / 4)          # near a weld the film comes down on the salt: small grains only, lying flat
-                clear = parts.inside(p, w) and (film(*p) > 4 or parts.edge_gap(p, w) > 1.8)          # elsewhere a red flake or a seed could come through the white print
-                salt.grain(world(*p, under(*p, 0.75 + abs(rng.gauss(0, 0.45)))), tilt=0.22 * full, scale=rng.uniform(0.5, 0.85) * (0.45 + 0.55 * full),
-                           kinds=None if clear else salt.pale[:2])
-
-    if item.get("spill"):
-        pour(film, salt, world, g, **item["spill"])
-    off(film, corner, item["torn"], g, world, studio.material(f"{name} red film", image=art["file"], rough=0.26, coat=0.3), uv, ribbon, raised, pale)  # noqa: F821
-
-
-def pour(film, salt, world, g, way, reach, high, wide, grains, plain=0.0):
-    """salt that has run out between the two films: it comes from inside the opening, lies in a heap before it and thins out on the table.
-    Where the heap is lower than `plain` there are no red flakes: one alone reads as a drop"""
-    rng, a, lip = salt.rng, radians(way), 13
-    heading = film.n * cos(a) + film.along * sin(a)
-    across, start = Vector((-heading.y, heading.x)), film.a.lerp(film.b, 0.52) - heading * lip
-
-    def heap(far, side, p):
-        hill = high * exp(-(max(0.0, abs(far - lip - reach * 0.2) - 2) / (reach * 0.3)) ** 2 - (side / wide) ** 2)
-        return min(hill, max(0.0, film(p.x, p.y) - 1.4)) if film.out(p) < 0 else hill          # under the upper film while still in the bag
-
-    def held(p):
-        """on the table, or in the bag between its welds"""
-        return film.out(p) > 1.5 or film.lens(p) > 0.12 and parts.inside(p - film.n * max(0.0, film.out(p) + 1), g["inner"])
-    spots, count = [], 44
-    for i in range(count + 1):
-        for k in range(count + 1):
-            far, side = (lip + reach) * i / count, wide * 2.4 * (2 * k / count - 1)
-            p = start + heading * far + across * side
-            spots.append(world(p.x, p.y, heap(far, side, p) - 1.3 if held(p) else -2))          # its edge dives under the table and shows no rim
-    n = count + 1
-    faces = [(i * n + k, (i + 1) * n + k, (i + 1) * n + k + 1, i * n + k + 1) for i in range(count) for k in range(count)]
-    parts.thing("salt heap", spots, [f for f in faces if any(spots[i][2] > 0 for i in f)], [salt.bed], smooth=True)
-    loose = [(weight * (0.6 if n in (2, 3, 4) else 1), flat, meshes) for n, (weight, flat, meshes) in enumerate(salt.kinds)]   # flakes lie on top of a heap and look like more than they are
-    left = grains
+                clear = within and parts.edge_gap(p, w) > (1.2 if film(*p) > 4 else 1.8)          # at the rim of a window only small crystals, set lower: nothing may stand up under the print
+                salt.grain(world(*p, under(*p, 0.75 + abs(rng.gauss(0, 0.45)))), tilt=0.22 * full, scale=rng.uniform(0.7, 1.1) * (0.45 + 0.55 * full) * (1 if clear else 0.7),
+                           kinds=None if clear else ("fines",), roof=under(*p, 0.12 if clear else 0.75))
+    # the mouth that the torn corner has left: loose grains lie there too, a little back from the edge
+    left = int(film.long * 14 * 2.6)
     while left:
-        far = rng.uniform(0, lip + 6) if rng.random() < 0.3 else lip - 2 + rng.gammavariate(2.0, reach * 0.19)
-        side = rng.gauss(0, 1) * wide * (0.72 + 0.35 * max(0.0, far - lip) / reach)
-        p = start + heading * far + across * side
-        if not held(p):
-            continue
-        hill = heap(far, side, p)
-        away = (max(0.0, far - lip - 2) / (reach * 0.85)) ** 2 + (side / (wide * 1.7)) ** 2
-        thin = rng.random() < soft((away - 0.15) / 0.7) or hill < plain
-        salt.grain(world(p.x, p.y, 0.45 + max(0.0, hill - abs(rng.gauss(0, 0.4)))), tilt=0.15 + 0.2 * (hill > 1),
-                   scale=rng.uniform(0.5, 0.9) * (0.75 if thin else 1), kinds=salt.pale if thin else loose)
         left -= 1
+        p = film.a + film.along * rng.uniform(0, film.long) - film.n * rng.uniform(0.6, 14)
+        if film.lens(p) > 0.22 and parts.inside(p, g["inner"]):
+            salt.grain(world(*p, under(*p, 1.5) + rng.uniform(-0.2, 0.35)), tilt=0.4, scale=rng.uniform(0.7, 1.1), roof=under(*p, 0.35))
+
+    off(film, corner, item["torn"], g, world, studio.material(f"{name} red film", image=art["file"], rough=0.66, coat=0.0), uv, ribbon, raised, pale)  # noqa: F821
 
 
 def off(film, ring, torn, g, world, red, uv, ribbon, raised, pale):

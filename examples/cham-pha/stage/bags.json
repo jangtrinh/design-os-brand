@@ -1,12 +1,13 @@
 {
  "size": [2400, 1800],
  "table": "#f4ece2",
- "reach": 700,
- "camera": {"look": [14, -3, 0], "turn": 2, "tilt": 55, "away": 625, "lens": 85, "sharp": 11},
+ "reach": 760,
+ "camera": {"look": [10, -6, 0], "turn": 2, "tilt": 55, "away": 735, "lens": 85, "sharp": 14},
  "items": [
-  {"label": "pouch", "maker": "stage/bag.py", "geometry": "tui/pouch-geometry.json", "thick": 14, "gape": 14, "head": 0.08, "at": [-54, 12, 0], "turn": -20,
-   "torn": {"out": 58, "along": -30, "turn": -34}, "spill": {"way": 26, "reach": 36, "high": 6, "wide": 13, "grains": 2600}},
-  {"label": "sachet", "maker": "stage/bag.py", "geometry": "tui/sachet-geometry.json", "thick": 5, "gape": 8, "head": 0.2, "at": [58, -52, 0], "turn": -22, "seed": 9,
-   "torn": {"out": 36, "along": -20, "turn": -38}, "spill": {"way": 26, "reach": 24, "high": 3.4, "wide": 8.5, "grains": 1250}}
+  {"label": "pouch", "maker": "stage/bag.py", "geometry": "tui/pouch-geometry.json", "thick": 14, "gape": 14, "head": 0.08, "at": [-62, 8, 0], "turn": -14,
+   "torn": {"out": 13, "along": -7, "turn": -9}},
+  {"label": "sachet", "maker": "stage/bag.py", "geometry": "tui/sachet-geometry.json", "thick": 5, "gape": 8, "head": 0.2, "at": [52, -66, 0], "turn": -16, "seed": 9,
+   "torn": {"out": 9, "along": -5, "turn": -10}},
+  {"label": "bowl-enamel", "maker": "stage/dish.py", "geometry": "coi/geometry.json", "at": [92, 42, 0], "turn": 10, "part": 0.55, "heap_at": [-4, 2]}
  ]
 }

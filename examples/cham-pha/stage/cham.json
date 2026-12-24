@@ -1,84 +1,13 @@
 {
- "size": [
-  2400,
-  1800
- ],
+ "size": [2400, 1800],
  "table": "#f4ece2",
  "reach": 520,
- "camera": {
-  "look": [
-   6,
-   0,
-   16
-  ],
-  "turn": -6,
-  "tilt": 18,
-  "away": 385,
-  "lens": 85,
-  "sharp": 1.5,
-  "focus": 0.98
- },
+ "camera": {"look": [2, 0, 28], "turn": -6, "tilt": 24, "away": 400, "lens": 85, "sharp": 1.5, "focus": 0.98},
+ "one_light": true,
+ "sky": 0.5,
  "items": [
-  {
-   "label": "bowl-enamel",
-   "maker": "stage/cham.py",
-   "geometry": "coi/geometry.json",
-   "pick": "que/geometry.json",
-   "dish_turn": 12,
-   "heap": 2.5,
-   "tip": [
-    -20,
-    -5,
-    13.5
-   ],
-   "way": -18,
-   "rise": 30,
-   "roll": 4,
-   "dipped": 16,
-   "into": 17,
-   "low": 9,
-   "beads": 34,
-   "strewn": [
-    [
-     [
-      -36,
-      -22
-     ],
-     7,
-     16,
-     1
-    ],
-    [
-     [
-      -62,
-      -40
-     ],
-     12,
-     26,
-     0
-    ],
-    [
-     [
-      34,
-      -48
-     ],
-     9,
-     14,
-     0
-    ]
-   ]
-  },
-  {
-   "label": "bowl-enamel",
-   "maker": "stage/coi.py",
-   "geometry": "coi/geometry.json",
-   "lid": "away",
-   "at": [
-    -46,
-    170,
-    0
-   ],
-   "turn": -2
-  }
+  {"label": "bowl-enamel", "maker": "stage/cham.py", "geometry": "coi/geometry.json", "pick": "que/geometry.json", "dish_turn": 12, "tip": [-20, -4, 9], "way": -4,
+   "rise": 30, "roll": -8, "dipped": 15, "into": 17, "low": 9, "beads": 6},
+  {"label": "bowl-enamel", "maker": "stage/coi.py", "geometry": "coi/geometry.json", "lid": "away", "at": [-46, 170, 0], "turn": -2}
  ]
 }

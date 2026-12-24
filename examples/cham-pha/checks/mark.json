@@ -2,11 +2,19 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "bd2ba538fbab7e1441fa3e4b38cece40f86f10142290a474b6aff5e085675ad5",
+  "sections_sha256": "dba7fa823231eb53f871782895ab9034382746d6402dfbb72b6adcf773339c3a",
   "files": [
     {
       "path": "mark/master.svg",
-      "sha256": "61ba0d10f5c10e5d754a9b231c1ad7fbd044c0b1c5d3891e58c8d420a4d58d87"
+      "sha256": "cb81324af44e92f4a145f0e969a9bd765d9769f7ed1f6f4fd9717e74dbcfaddf"
+    },
+    {
+      "path": "mark/two-lines.svg",
+      "sha256": "25cc2cd7cf724a197500f7066696602f3c013f8329e53393fb944838e1a4a59a"
+    },
+    {
+      "path": "mark/one-ink.svg",
+      "sha256": "15be85ed1635109f07cb5467ec678ae327ec919313b9a9fc47ba7978022a41a7"
     }
   ],
   "result": {
@@ -19,10 +27,10 @@
       {
         "surface": "jar-label",
         "material": "adhesive-label",
-        "mark_width_mm": 49,
+        "mark_width_mm": 48,
         "form": "master",
-        "thinnest_part_mm": 0.858,
-        "narrowest_gap_mm": 0.618,
+        "thinnest_part_mm": 0.84,
+        "narrowest_gap_mm": 0.605,
         "limits": {
           "part": {
             "id": "smallest-part-adhesive-label-flexo",
@@ -46,122 +54,12 @@
         "findings": []
       },
       {
-        "surface": "slab24-card",
-        "material": "coated-board",
-        "mark_width_mm": 68,
-        "form": "master",
-        "thinnest_part_mm": 1.19,
-        "narrowest_gap_mm": 0.858,
-        "limits": {
-          "part": {
-            "id": "smallest-part-coated-board-offset",
-            "value": 0.1524,
-            "basis": "printer-practice",
-            "evidence": [
-              "carton-line-positive-gpi"
-            ]
-          },
-          "gap": {
-            "id": "smallest-gap-coated-board-offset",
-            "value": 0.2286,
-            "basis": "printer-practice",
-            "evidence": [
-              "carton-line-reversed-gpi",
-              "min-line-reversed-quad"
-            ]
-          }
-        },
-        "findings": []
-      },
-      {
-        "surface": "slab24-film",
-        "material": "adhesive-label",
-        "mark_width_mm": 30,
-        "form": "master",
-        "thinnest_part_mm": 0.525,
-        "narrowest_gap_mm": 0.378,
-        "limits": {
-          "part": {
-            "id": "smallest-part-adhesive-label",
-            "value": 0.1,
-            "basis": "printer-practice",
-            "evidence": [
-              "min-line-reversed-label-mcc"
-            ]
-          },
-          "gap": {
-            "id": "smallest-gap-adhesive-label",
-            "value": 0.25,
-            "basis": "printer-practice",
-            "evidence": [
-              "min-line-reversed-label-mcc"
-            ]
-          }
-        },
-        "findings": []
-      },
-      {
-        "surface": "slab36-card",
-        "material": "coated-board",
-        "mark_width_mm": 68,
-        "form": "master",
-        "thinnest_part_mm": 1.19,
-        "narrowest_gap_mm": 0.858,
-        "limits": {
-          "part": {
-            "id": "smallest-part-coated-board-offset",
-            "value": 0.1524,
-            "basis": "printer-practice",
-            "evidence": [
-              "carton-line-positive-gpi"
-            ]
-          },
-          "gap": {
-            "id": "smallest-gap-coated-board-offset",
-            "value": 0.2286,
-            "basis": "printer-practice",
-            "evidence": [
-              "carton-line-reversed-gpi",
-              "min-line-reversed-quad"
-            ]
-          }
-        },
-        "findings": []
-      },
-      {
-        "surface": "slab36-film",
-        "material": "adhesive-label",
-        "mark_width_mm": 30,
-        "form": "master",
-        "thinnest_part_mm": 0.525,
-        "narrowest_gap_mm": 0.378,
-        "limits": {
-          "part": {
-            "id": "smallest-part-adhesive-label",
-            "value": 0.1,
-            "basis": "printer-practice",
-            "evidence": [
-              "min-line-reversed-label-mcc"
-            ]
-          },
-          "gap": {
-            "id": "smallest-gap-adhesive-label",
-            "value": 0.25,
-            "basis": "printer-practice",
-            "evidence": [
-              "min-line-reversed-label-mcc"
-            ]
-          }
-        },
-        "findings": []
-      },
-      {
         "surface": "bowl-enamel",
         "material": "adhesive-label",
-        "mark_width_mm": 36,
+        "mark_width_mm": 34,
         "form": "master",
-        "thinnest_part_mm": 0.63,
-        "narrowest_gap_mm": 0.454,
+        "thinnest_part_mm": 0.595,
+        "narrowest_gap_mm": 0.429,
         "limits": {
           "part": {
             "id": "smallest-part-adhesive-label",
@@ -185,10 +83,10 @@
       {
         "surface": "pouch",
         "material": "adhesive-label",
-        "mark_width_mm": 50,
+        "mark_width_mm": 48,
         "form": "master",
-        "thinnest_part_mm": 0.875,
-        "narrowest_gap_mm": 0.631,
+        "thinnest_part_mm": 0.84,
+        "narrowest_gap_mm": 0.605,
         "limits": {
           "part": {
             "id": "smallest-part-adhesive-label",
@@ -212,10 +110,10 @@
       {
         "surface": "sachet",
         "material": "adhesive-label",
-        "mark_width_mm": 32,
+        "mark_width_mm": 30,
         "form": "master",
-        "thinnest_part_mm": 0.56,
-        "narrowest_gap_mm": 0.404,
+        "thinnest_part_mm": 0.525,
+        "narrowest_gap_mm": 0.378,
         "limits": {
           "part": {
             "id": "smallest-part-adhesive-label",
@@ -239,10 +137,10 @@
       {
         "surface": "picks",
         "material": "adhesive-label",
-        "mark_width_mm": 60,
+        "mark_width_mm": 56,
         "form": "master",
-        "thinnest_part_mm": 1.05,
-        "narrowest_gap_mm": 0.757,
+        "thinnest_part_mm": 0.98,
+        "narrowest_gap_mm": 0.706,
         "limits": {
           "part": {
             "id": "smallest-part-adhesive-label",

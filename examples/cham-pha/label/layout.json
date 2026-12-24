@@ -22,9 +22,9 @@
   {
    "panel": "front",
    "kind": "mark",
-   "x": 50.5,
-   "y": 5.2,
-   "width": 49
+   "x": 51,
+   "y": 4.2,
+   "width": 48
   },
   {
    "panel": "front",
@@ -89,7 +89,7 @@
    "font": "label",
    "colour": "stone",
    "lines": [
-    "Ngày sản xuất: in trên nắp"
+    "Ngày sản xuất: in dưới đáy"
    ],
    "leading": 1.36,
    "label": "made-on"
@@ -175,7 +175,7 @@
    "font": "label",
    "colour": "stone",
    "lines": [
-    "Bảo quản: nơi khô mát, đậy kín sau khi mở"
+    "Bảo quản: nơi khô mát, dùng xong đậy nắp"
    ],
    "leading": 1.36,
    "label": "storage"

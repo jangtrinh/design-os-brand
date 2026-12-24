@@ -1,4 +1,4 @@
-"""Mâm ghép on the table: five glazed stoneware places with bare broken edges, salt in each well, four closed up at their joint, the red one lifted out."""
+"""Mâm ghép on the table: five broad glazed stoneware plates with bare broken edges, a little salt on each, four closed up at their joint, the red one lifted out."""
 import json
 import random
 import sys
@@ -9,6 +9,8 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
+import crushed  # noqa: E402
+import lid  # noqa: E402
 import parts  # noqa: E402
 
 
@@ -36,34 +38,28 @@ def broken(name, ring, top, mat, seed):
 
 def make(item, plan):
     g = json.loads((Path(plan["brand"]) / item["geometry"]).read_text(encoding="utf-8"))
-    TH, deep, well_deep = g["thick"], g["dish_deep"], g["well_deep"]
+    TH, deep, run = g["thick"], g["deep"], g["run"]
     art = plan["art"]["tray-transfer"]
     clay = studio.material("sand clay", colour="#c8a87e", rough=0.9, grain=2.2, grain_mm=1.6)  # noqa: F821
     white = parts.glaze(studio, "tray white", "#fbf8f1", rough=0.11, speck="#8d7a5c")  # noqa: F821
     red = parts.glaze(studio, "tray red", "#c92a18", rough=0.09, coat=0.25, shine=0.3)  # noqa: F821
-    pooled = parts.glaze(studio, "tray white pooled", "#efe9da", rough=0.08)  # noqa: F821
-    salt = parts.Salt(studio, 0.24, seed=17)  # noqa: F821
+    salt = crushed.Salt(studio, 0.24, seed=17)  # noqa: F821
     for i, place in enumerate(g["places"]):
         before = set(bpy.data.objects)  # noqa: F821
         face = red if i == g["red"] else white
-        tile, dish, well = [tuple(p) for p in place["tile"]], [tuple(p) for p in place["dish"]], [tuple(p) for p in place["well"]]
+        tile, dish = [tuple(p) for p in place["tile"]], [tuple(p) for p in place["dish"]]
         edge = broken("break", tile, TH - 1.6, clay, 40 + i)
         lip = parts.inset(edge, 0.5)
         slope("glaze lip", edge, lip, TH - 1.6, TH - 0.45, face)
         slope("glaze edge", lip, parts.inset(edge, 1.6), TH - 0.45, TH, face)
         slope("rim", parts.inset(edge, 1.6), dish, TH, TH, face)
-        inner = parts.inset(dish, 2.2)
-        slope("dish step", dish, inner, TH, TH - deep, face)
-        floor = parts.inset(well, -0.9)
-        slope("dish floor", inner, floor, TH - deep, TH - deep, face)
-        slope("well lip", floor, well, TH - deep, TH - deep - 0.9, face)
-        bottom = parts.inset(well, 3.0)
-        slope("well wall", well, bottom, TH - deep - 0.9, TH - well_deep, face)
-        flat, faces = parts.triangles(bottom)
-        parts.thing("well bottom", [(x, y, TH - well_deep) for x, y in flat], faces, [face if i == g["red"] else pooled])
+        flat, faces = parts.triangles(dish, step=1.4)
+        fall = lambda p: (lambda t: t * t * (3 - 2 * t))(min(1.0, parts.edge_gap(p, dish) / run))
+        parts.thing("plate", [(*p, TH - deep * fall(p)) for p in flat], faces, [face], smooth=True)
         flat, faces = parts.triangles(tile)
         parts.thing("foot", [(x, y, 0.05) for x, y in flat], [f[::-1] for f in faces], [clay])
-        salt.fill(parts.inset(well, 1.3), TH - well_deep, TH - 2.6, lambda x, y, z: (x, y, z), per_mm2=0.8, walls_seen=False)
+        x, y, room = place["salt"]
+        lid.helping(salt, lambda *_: TH - deep, TH - deep, (0.34 * room, room * 0.78), lambda *p: p, at=(x, y))
         if i == g["mark"]["place"]:
             transfer(g["mark"], art, TH - deep + 0.06, face)
         if i == g["red"]:

@@ -97,7 +97,8 @@
           "name": { "$ref": "#/$defs/text" },
           "srgb": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
           "cmyk": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 100 } },
-          "spot": { "$ref": "#/$defs/text" }
+          "spot": { "$ref": "#/$defs/text" },
+          "screen_only": { "const": true }
         }
       }
     },

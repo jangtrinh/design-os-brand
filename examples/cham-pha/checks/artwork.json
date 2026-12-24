@@ -2,11 +2,19 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "0974c0705f7014405ca44ba634729bbb8741497c1eeea541e80f55c582d11be8",
+  "sections_sha256": "b4f0af5b8ec4b4097d4eec1279269e69edbf47bd5fa3252d5dfa3b18e065b0c6",
   "files": [
     {
       "path": "mark/master.svg",
-      "sha256": "61ba0d10f5c10e5d754a9b231c1ad7fbd044c0b1c5d3891e58c8d420a4d58d87"
+      "sha256": "cb81324af44e92f4a145f0e969a9bd765d9769f7ed1f6f4fd9717e74dbcfaddf"
+    },
+    {
+      "path": "mark/two-lines.svg",
+      "sha256": "25cc2cd7cf724a197500f7066696602f3c013f8329e53393fb944838e1a4a59a"
+    },
+    {
+      "path": "mark/one-ink.svg",
+      "sha256": "15be85ed1635109f07cb5467ec678ae327ec919313b9a9fc47ba7978022a41a7"
     },
     {
       "path": "fonts/BricolageGrotesque-Bold.ttf",
@@ -22,63 +30,31 @@
     },
     {
       "path": "label/artwork.svg",
-      "sha256": "3dbf089e81417e9fde023b51e26e40df83406291a61fdc247c73dfd567a4906a"
-    },
-    {
-      "path": "bemanh24/slab24-card-dieline.svg",
-      "sha256": "93a4330114f5a95903aed916cee16ba5e4dc494ee02c46b5bce3a9a9b2a0a078"
-    },
-    {
-      "path": "bemanh24/slab24-card-artwork.svg",
-      "sha256": "7077847d110089fd39674e31767077b03522c2247864a4447c1cce143698e5a4"
-    },
-    {
-      "path": "bemanh24/slab24-film-dieline.svg",
-      "sha256": "a02b07d0e03e9a9737b4f6d721d1b134fd927bd909fdd8e0261a9ba56ed8b2d8"
-    },
-    {
-      "path": "bemanh24/slab24-film-artwork.svg",
-      "sha256": "672cd2f38dde0c9bcd01c2673218a5ca1b538b46fb1d148f713fae7722698b53"
-    },
-    {
-      "path": "bemanh36/slab36-card-dieline.svg",
-      "sha256": "93a4330114f5a95903aed916cee16ba5e4dc494ee02c46b5bce3a9a9b2a0a078"
-    },
-    {
-      "path": "bemanh36/slab36-card-artwork.svg",
-      "sha256": "b7c7b7913a9c5843c213eb59fa890ac96a868039e4496d08db67ad510987f991"
-    },
-    {
-      "path": "bemanh36/slab36-film-dieline.svg",
-      "sha256": "a02b07d0e03e9a9737b4f6d721d1b134fd927bd909fdd8e0261a9ba56ed8b2d8"
-    },
-    {
-      "path": "bemanh36/slab36-film-artwork.svg",
-      "sha256": "11316700002fc8d17fba0cb3ada46bdd4004faccc4ca9f78b34784e82b6fd7a2"
+      "sha256": "4984fc1fefd0c7cd09f9b5b12a58ec8872ff0a69d38b9904ed54d2e89b5d40d5"
     },
     {
       "path": "coi/bowl-enamel-dieline.svg",
-      "sha256": "83c45b0f56e391828cd1ccce3f37444627b4691812eccf240aaad7db101ade8a"
+      "sha256": "a71657518140fbe4c1b70572525538135a2d4a6f5d6bbd6ca080d06688ae6409"
     },
     {
       "path": "coi/bowl-enamel-artwork.svg",
-      "sha256": "fa56d6e472ac2abbe20283fd0f740f88e247a7d479626e8d890d8f73ef7a08f5"
+      "sha256": "1f809adb45415207417a5913b93a0adb010be3951b9597f8439e271e2a5aec0b"
     },
     {
       "path": "tui/pouch-dieline.svg",
-      "sha256": "5e341f65d1e80eae6fe1c5405d10c64a936fac9d28dd911db17b397600eb3641"
+      "sha256": "79db94c8c687fb6998143394c581f3e06426357278bb98eb9e2945d42bf28b4c"
     },
     {
       "path": "tui/pouch-artwork.svg",
-      "sha256": "5c214552fd8dc0811634c2c13f7851bafb7ef7e9ab997dfa42b97fc162d01955"
+      "sha256": "8a143f399e8096433ba03e8c797e6458b1d99f959c65d00a9c0ff61b5f86acf0"
     },
     {
       "path": "tui/sachet-dieline.svg",
-      "sha256": "01107e36e535ff281736707d858de47312e68aa912c0ef8716d95d8a04114c64"
+      "sha256": "983a2ad8189c6a42a22dd7027c5305392dc50bcef62b266e5488415604ba09f4"
     },
     {
       "path": "tui/sachet-artwork.svg",
-      "sha256": "d13394130d47929cfa2f11b318239b0e500cc93ec651b73c95e72c73dd96ca58"
+      "sha256": "a81cff23eaa3f752ad3123017294ad02e44c533feabc0deb4ef4f8fd679bda39"
     },
     {
       "path": "que/picks-dieline.svg",
@@ -86,15 +62,15 @@
     },
     {
       "path": "que/picks-artwork.svg",
-      "sha256": "dc273488c8a3344c5b6b79c817bd49673c06d6f6fb3bce95fb09abdcc989e0fa"
+      "sha256": "9bea98840e3340a2f7102effe0e531b08b3e84d2ccb8d57b98648697661f7ca8"
     },
     {
       "path": "mam/tray-transfer-dieline.svg",
-      "sha256": "dd58c923230f6e54949a8f64843a77befff417ba937de5271b3ada16b99d6582"
+      "sha256": "f4b55d42cf5ff37840b2fd57b42a2b9b1460a3f6e60cc2c384030c64d919996a"
     },
     {
       "path": "mam/tray-transfer-artwork.svg",
-      "sha256": "ec83767c3795becf356b8356e8973196d177ae61858493a422cd319f5c2b53b7"
+      "sha256": "42fbb0a8e9cfd2dd67221cb22fce8da4482b8e97f32151e83bc22ea048472f40"
     }
   ],
   "result": {
@@ -112,81 +88,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 2.0,
-        "mark_width_mm": 49.000099500000005
-      },
-      {
-        "surface": "slab24-card",
-        "panels": [
-          "card-back",
-          "card-front"
-        ],
-        "closest": {
-          "text_pt": 7.37,
-          "text_limit_pt": 4.0,
-          "contrast": 15.09,
-          "contrast_limit": 4.5
-        },
-        "bleed_mm": 3.175,
-        "mark_width_mm": 67.9999914
-      },
-      {
-        "surface": "slab24-film",
-        "panels": [
-          "film-1",
-          "film-2",
-          "film-3",
-          "film-4",
-          "film-5",
-          "film-6",
-          "film-7",
-          "film-8",
-          "job-tag"
-        ],
-        "closest": {
-          "text_pt": 19.84,
-          "text_limit_pt": 6.0,
-          "contrast": 4.81,
-          "contrast_limit": 3.0
-        },
-        "bleed_mm": 2.0,
-        "mark_width_mm": 29.9998809
-      },
-      {
-        "surface": "slab36-card",
-        "panels": [
-          "card-back",
-          "card-front"
-        ],
-        "closest": {
-          "text_pt": 7.37,
-          "text_limit_pt": 4.0,
-          "contrast": 15.09,
-          "contrast_limit": 4.5
-        },
-        "bleed_mm": 3.175,
-        "mark_width_mm": 67.9999914
-      },
-      {
-        "surface": "slab36-film",
-        "panels": [
-          "film-1",
-          "film-2",
-          "film-3",
-          "film-4",
-          "film-5",
-          "film-6",
-          "film-7",
-          "film-8",
-          "job-tag"
-        ],
-        "closest": {
-          "text_pt": 19.84,
-          "text_limit_pt": 6.0,
-          "contrast": 4.81,
-          "contrast_limit": 3.0
-        },
-        "bleed_mm": 2.0,
-        "mark_width_mm": 29.9998809
+        "mark_width_mm": 48.00007080000001
       },
       {
         "surface": "bowl-enamel",
@@ -195,7 +97,7 @@
         ],
         "closest": null,
         "bleed_mm": 2.0,
-        "mark_width_mm": 36.0000531
+        "mark_width_mm": 33.99999569999999
       },
       {
         "surface": "pouch",
@@ -210,7 +112,7 @@
           "contrast_limit": 3.0
         },
         "bleed_mm": 2.0,
-        "mark_width_mm": 50.00012819999999
+        "mark_width_mm": 48.000070799999996
       },
       {
         "surface": "sachet",
@@ -225,7 +127,7 @@
           "contrast_limit": 3.0
         },
         "bleed_mm": 2.0,
-        "mark_width_mm": 31.9999383
+        "mark_width_mm": 29.999880899999997
       },
       {
         "surface": "picks",
@@ -239,7 +141,7 @@
           "contrast_limit": 3.0
         },
         "bleed_mm": 2.0,
-        "mark_width_mm": 60.00008849999999
+        "mark_width_mm": 55.9999737
       },
       {
         "surface": "tray-transfer",

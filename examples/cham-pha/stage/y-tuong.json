@@ -1,0 +1,11 @@
+{
+ "size": [2400, 1800],
+ "table": "#f4ece2",
+ "reach": 760,
+ "camera": {"look": [8, -22, 4], "turn": 7, "tilt": 52, "away": 790, "lens": 85, "sharp": 16},
+ "items": [
+  {"maker": "stage/idea.py", "geometry": "y-tuong/geometry.json", "at": [-14, 42, 0], "open": {"by": [44, -38], "turn": -18},
+   "fruit": [{"into": [9, -3, 11.5], "way": 184, "rise": 19.5, "roll": -122, "dipped": 13, "low": 5.0, "reach": 26},
+             {"at": [-46, -150], "way": 12}, {"at": [-6, -174], "way": -20}]}
+ ]
+}

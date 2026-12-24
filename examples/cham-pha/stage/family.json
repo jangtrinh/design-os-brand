@@ -1,19 +1,13 @@
 {
  "size": [2400, 1500],
  "table": "#f4ece2",
- "reach": 1500,
- "camera": {"look": [8, -98, 0], "turn": 0, "tilt": 44, "away": 1960, "lens": 85, "sharp": 22},
+ "reach": 1300,
+ "camera": {"look": [7, -16, 12], "turn": 0, "tilt": 33, "away": 1410, "lens": 85, "sharp": 22},
  "items": [
-  {"label": "slab36-card", "maker": "stage/slab.py", "geometry": "bemanh36/geometry.json", "at": [-292, 90, 0]},
-  {"label": "slab36-film"},
-  {"label": "bowl-enamel", "maker": "stage/coi.py", "geometry": "coi/geometry.json", "at": [-96, 52, 0], "turn": -4, "dish": [104, -92, 20]},
-  {"label": "picks", "maker": "stage/picks.py", "geometry": "que/geometry.json", "served": [22, -108], "served_turn": -8, "at": [298, 112, 0]},
-  {"label": "slab24-card", "maker": "stage/slab.py", "geometry": "bemanh24/geometry.json", "loose": {"index": 0, "by": [42, -24], "turn": 108, "s0": 48}, "at": [-240, -200, 0]},
-  {"label": "slab24-film"},
-  {"label": "pouch", "maker": "stage/bag.py", "geometry": "tui/pouch-geometry.json", "thick": 10, "gape": 11, "head": 0.05, "at": [64, 122, 0], "turn": -10,
-   "torn": {"out": 42, "along": -16, "turn": -26}, "spill": {"way": 26, "reach": 34, "high": 5, "wide": 13, "grains": 1300, "plain": 1.4}},
-  {"label": "sachet", "maker": "stage/bag.py", "geometry": "tui/sachet-geometry.json", "thick": 4.5, "gape": 7, "head": 0.1, "at": [-32, -318, 0], "turn": -10, "seed": 9,
-   "torn": {"out": 30, "along": -14, "turn": -30}, "spill": {"way": 26, "reach": 24, "high": 3.2, "wide": 8.5, "grains": 700, "plain": 1.2}},
-  {"label": "tray-transfer", "maker": "stage/mam.py", "geometry": "mam/geometry.json", "pull": [36, -78, -8], "at": [198, -196, 0]}
+  {"label": "bowl-enamel", "maker": "stage/coi.py", "geometry": "coi/geometry.json", "at": [-78, -180, 0], "turn": 8, "dish": [122, -9, 20]},
+  {"label": "pouch", "maker": "stage/bag.py", "geometry": "tui/pouch-geometry.json", "thick": 9, "gape": 12, "head": 0.08, "at": [-212, 62, 0], "turn": 14, "torn": {"out": 18, "along": -5, "turn": -9}},
+  {"label": "sachet", "maker": "stage/bag.py", "geometry": "tui/sachet-geometry.json", "thick": 5, "gape": 8, "head": 0.2, "at": [-216, -84, 0], "turn": -16, "seed": 9, "torn": {"out": 9, "along": -5, "turn": -10}},
+  {"label": "tray-transfer", "maker": "stage/mam.py", "geometry": "mam/geometry.json", "pull": [36, -78, -8], "at": [22, 190, 0], "turn": 0},
+  {"label": "picks", "maker": "stage/picks.py", "geometry": "que/geometry.json", "served": [4, -103], "served_turn": -8, "at": [206, -54, 0], "turn": -4}
  ]
 }

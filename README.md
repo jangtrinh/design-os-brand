@@ -59,18 +59,17 @@ Printed by offset on coated-board. [Record](examples/lung-deo/brand.json). Proof
 <p>
 <img src="examples/cham-pha/stage/family.jpg" height="190" alt="Chấm Phá, picture from the studio: Cả bếp">
 <img src="examples/cham-pha/stage/bags.jpg" height="190" alt="Chấm Phá, picture from the studio: Túi và Gói">
-<img src="examples/cham-pha/stage/cham.jpg" height="190" alt="Chấm Phá, picture from the studio: from its print file">
+<img src="examples/cham-pha/stage/cham.jpg" height="190" alt="Chấm Phá, picture from the studio: Chấm">
 <img src="examples/cham-pha/stage/coi.jpg" height="190" alt="Chấm Phá, picture from the studio: Cối Chấm">
-<img src="examples/cham-pha/stage/hero.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 24%">
-<img src="examples/cham-pha/stage/hero36.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 36%">
 <img src="examples/cham-pha/stage/mam.jpg" height="190" alt="Chấm Phá, picture from the studio: Mâm Ghép">
 <img src="examples/cham-pha/stage/picks.jpg" height="190" alt="Chấm Phá, picture from the studio: Que Mảnh">
+<img src="examples/cham-pha/stage/y-tuong.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh (ý tưởng)">
 </p>
 
 <details>
-<summary>Chấm Phá: the record, 10 proof sheets and the posts</summary>
+<summary>Chấm Phá: the record, 6 proof sheets and the posts</summary>
 
-Printed by flexo on adhesive-label; offset on coated-board; gravure on adhesive-label; digital on adhesive-label. [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg), [Thẻ treo Bẻ mảnh 24%: mặt trước và mặt sau](examples/cham-pha/proof/slab24-card.svg), [Màng in Bẻ mảnh 24%: dán trên tám khay](examples/cham-pha/proof/slab24-film.svg), [Thẻ treo Bẻ mảnh 36%: mặt trước và mặt sau](examples/cham-pha/proof/slab36-card.svg), [Màng in Bẻ mảnh 36%: dán trên tám khay](examples/cham-pha/proof/slab36-film.svg), [Đề can nung cối thủy tinh: tên trên mảng men trắng](examples/cham-pha/proof/bowl-enamel.svg), [Túi 120 g: tấm trước và tấm sau](examples/cham-pha/proof/pouch.svg), [Gói 8 g: tấm trước và tấm sau](examples/cham-pha/proof/sachet.svg), [Tấm que tre: in trắng](examples/cham-pha/proof/picks.svg), [Đề can nung mâm ghép: tên trên một mảnh](examples/cham-pha/proof/tray-transfer.svg).
+Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesive-label. [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg), [Đề can nung cối thủy tinh: tên trên mảng men trắng](examples/cham-pha/proof/bowl-enamel.svg), [Túi 120 g: tấm trước và tấm sau](examples/cham-pha/proof/pouch.svg), [Gói 8 g: tấm trước và tấm sau](examples/cham-pha/proof/sachet.svg), [Tấm que tre: mực trắng lót và hai mực pha](examples/cham-pha/proof/picks.svg), [Đề can nung mâm ghép: tên trên một mảnh](examples/cham-pha/proof/tray-transfer.svg).
 
 <p>
 <img src="examples/cham-pha/screen/post-1.png" width="32%" alt="Chấm Phá, post 1 of 3">

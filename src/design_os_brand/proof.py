@@ -66,8 +66,9 @@ def build(folder, surface_id):
     left, top, right, bottom = art.box.blank.bounds
     split = 222 if right - left < 2 * (bottom - top) else 276
     foot = max(_flat(sheet, art, found, words, split - 26), _folded(sheet, folder, surface, art, split))
-    beside = len(data["colours"]) * SWATCH + 16 + surface["mark_width_mm"] < 222 - EDGE
-    at = (EDGE + len(data["colours"]) * SWATCH + 16, foot + 12) if beside else (split, foot + 12)
+    shown = len(colour.printed(data)) * SWATCH
+    beside = shown + 16 + surface["mark_width_mm"] < 222 - EDGE
+    at = (EDGE + shown + 16, foot + 12) if beside else (split, foot + 12)
     drop = _mark(sheet, folder, data, surface, words, at)
     row = foot + 12 if beside else drop + 12
     _colours(sheet, data, rows["colour"], words, row)
@@ -161,11 +162,11 @@ def _bounds(drawing):
 
 
 def _colours(sheet, data, row, words, top):
-    count = len(data["colours"])
-    wide = min(SWATCH, 200 / count)
+    inked = colour.printed(data)
+    wide = min(SWATCH, 200 / len(inked))
     sheet.say(EDGE, top, 3, words["colours"], QUIET)
     printed, top = {c["role"]: c for c in row["colours"]}, top + 3
-    for n, one in enumerate(data["colours"]):
+    for n, one in enumerate(inked):
         x, seen, spot = EDGE + n * wide, printed.get(one["role"]), one.get("spot")
         half, screen = (wide - 4) / 2, hex_of(one["srgb"])
         right = screen if spot else hex_of(seen["printed_srgb"]) if seen else "#ffffff"

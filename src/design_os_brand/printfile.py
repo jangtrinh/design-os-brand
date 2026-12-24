@@ -18,7 +18,7 @@ def _builds(data, surface):
     known = profiles.by_hash(surface["press"]["profile_sha256"]) if "press" in surface else None
     press = colour.Press(known["path"]) if known else None
     found = {}
-    for row in data["colours"]:
+    for row in colour.printed(data):
         mix = row.get("cmyk") or (press.ink(row["srgb"]) if press else None)
         if mix is None:
             raise PrintError(f"no ink mix for {row['role']}: choose a press profile, or write `cmyk` for this colour")

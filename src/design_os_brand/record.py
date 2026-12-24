@@ -141,6 +141,9 @@ def _disagreements(data):
     found += _repeats(data.get("mark", {}).get("forms", []), "id", "/mark/forms")
     forms = {form["id"] for form in data.get("mark", {}).get("forms", [])}
     roles = {colour["role"] for colour in data.get("colours", [])}
+    for index, colour in enumerate(data.get("colours", [])):
+        if "screen_only" in colour and {"cmyk", "spot"} & set(colour):
+            found.append(f"/colours/{index}/screen_only: a colour that is never printed has no ink")
     for index, pair in enumerate(data.get("pairs", [])):
         for side in ("front", "back"):
             if pair[side] not in roles:

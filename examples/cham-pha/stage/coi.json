@@ -1,49 +1,10 @@
 {
- "size": [
-  2400,
-  1800
- ],
+ "size": [2400, 1800],
  "table": "#f4ece2",
  "reach": 620,
- "camera": {
-  "look": [
-   0,
-   18,
-   11
-  ],
-  "turn": 6,
-  "tilt": 26,
-  "away": 735,
-  "lens": 85,
-  "sharp": 14
- },
+ "camera": {"look": [0, 18, 11], "turn": 6, "tilt": 26, "away": 735, "lens": 85, "sharp": 14},
  "items": [
-  {
-   "label": "bowl-enamel",
-   "maker": "stage/coi.py",
-   "geometry": "coi/geometry.json",
-   "at": [
-    -84,
-    14,
-    0
-   ],
-   "turn": 14
-  },
-  {
-   "label": "bowl-enamel",
-   "maker": "stage/coi.py",
-   "geometry": "coi/geometry.json",
-   "at": [
-    52,
-    64,
-    0
-   ],
-   "turn": 8,
-   "dish": [
-    14,
-    -112,
-    20
-   ]
-  }
+  {"label": "bowl-enamel", "maker": "stage/coi.py", "geometry": "coi/geometry.json", "at": [-84, 14, 0], "turn": 14},
+  {"label": "bowl-enamel", "maker": "stage/coi.py", "geometry": "coi/geometry.json", "at": [52, 64, 0], "turn": 8, "dish": [14, -112, 20]}
  ]
 }

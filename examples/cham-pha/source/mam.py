@@ -1,54 +1,34 @@
-"""Mâm ghép: five glazed places cut from one chip with one even joint; the one lifted out is red. Plan, section, and the fired transfer of the mark.
+"""Mâm ghép: five glazed places cut from one chip with one even joint, broad and shallow; the one lifted out is red. Plan, section, and the fired transfer of the mark.
 
     python source/mam.py            writes mam/ and the surface tray-transfer
     python source/mam.py --prove    plants one fault per check and shows that each is caught
 """
-import math
-import random
 import sys
 
 from shapely import affinity
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import polylabel, unary_union
 
-import slab
-from bemanh import text
-from sheet import BRAND, INK, MARK_TALL, Items, checked, dieline, path_of, proven, record, save, surface
+import chip
+from drawing import Page, readable
+from sheet import BRAND, INK, MARK_TALL, RED, Items, checked, dieline, proven, record, save, surface
 
-GAP, TH, RIM, DISH_DEEP, WELL_DEEP = 3.0, 16, 6, 1.8, 9      # joint, thickness, rim, depth of the flat and of the well
+GAP, TH, RIM, DEEP, RUN = 3.0, 16, 6, 6, 8                   # joint, thickness, rim, depth of the plate, how far its side slopes in
+HELP = 18                                                    # radius of the ground a helping of salt needs
 PULL = (4, 56, -78, -10)                                     # the place lifted out: how far right, how far up (mm), turned by (degrees)
 RED_PLACE = PULL[0]
-MARK_PLACE, MARK_WIDE, MARK_X, MARK_Y, MARK_TURN = 0, 50, -5.7, 21.6, -14
+MARK_PLACE, MARK_WIDE, MARK_X, MARK_Y, MARK_TURN = 0, 50, -2, 7, -20
 PLACE = [[(-3.8, -115.7), (-138.8, -104.2), (-119.0, 63.9), (-50.2, -21.7)],
          [(-39.6, 132.7), (0.8, 128.7), (-4.9, 16.8), (-28.2, -66.3), (-50.2, -21.7), (-119.0, 63.9), (-117.7, 74.4)],
          [(0.8, 128.7), (100.5, 119.0), (107.1, 90.2), (47.9, 31.1), (-11.5, -6.6), (-4.9, 16.8)],
          [(107.1, 90.2), (142.7, -64.5), (130.1, -73.6), (73.1, -23.5), (13.4, 9.2), (47.9, 31.1)],
          [(130.1, -73.6), (64.6, -121.5), (-3.8, -115.7), (-28.2, -66.3), (-11.5, -6.6), (13.4, 9.2), (73.1, -23.5)]]
 CUT = [Polygon(p).buffer(-GAP / 2, join_style=2) for p in PLACE]          # half the joint off every side
-TILE = [slab.rounded(p, 2.6) for p in CUT]
+TILE = [chip.rounded(p, 2.6) for p in CUT]
 
 
-def flake(seed, size=29):
-    """a chip of five or six uneven sides"""
-    rng = random.Random(seed)
-    n, start, flat, turn = rng.choice((4, 5, 5, 6)), rng.random() * 2 * math.pi, 0.55 + 0.45 * rng.random(), rng.random() * math.pi
-    points = []
-    for i in range(n):
-        a, r = start + 2 * math.pi * (i + 0.5 * rng.random()) / n, size * (0.75 + 0.25 * rng.random())
-        u, v = r * math.cos(a), r * flat * math.sin(a)
-        points.append((u * math.cos(turn) - v * math.sin(turn), u * math.sin(turn) + v * math.cos(turn)))
-    return Polygon(points).convex_hull
-
-
-def well_of(tile, i):
-    q = polylabel(tile.buffer(-RIM - 4, join_style=2), 0.5)
-    g = flake(31 + i * 7)
-    g = affinity.translate(g, q.x - g.centroid.x, q.y - g.centroid.y).intersection(tile.buffer(-RIM - 5))
-    return slab.rounded(g, 3)
-
-
-WELL = [well_of(p, i) for i, p in enumerate(TILE)]
-DISH = [slab.rounded(p.buffer(-RIM, join_style=2), 5) for p in TILE]
+DISH = [chip.rounded(p.buffer(-RIM, join_style=2), 5) for p in TILE]          # where the side of the plate begins
+FLAT = [p.buffer(-RUN) for p in DISH]                                          # and where it has come down to the flat
 
 
 def mark_frame(grow=0.0):
@@ -57,6 +37,15 @@ def mark_frame(grow=0.0):
     w, h = MARK_WIDE + 2 * grow, MARK_WIDE * MARK_TALL + 2 * grow
     g = affinity.rotate(box(-w / 2, -h / 2, w / 2, h / 2), MARK_TURN, origin=(0, 0))
     return affinity.translate(g, c.x + MARK_X, c.y + MARK_Y)
+
+
+def helping(i, run=RUN, mark=3.0):
+    """where the salt lies on a plate: the middle of the widest free flat, `mark` mm clear of the name, and how far it may reach there"""
+    free = DISH[i].buffer(-run)
+    free = free.difference(mark_frame(mark)) if i == MARK_PLACE else free
+    free = max(getattr(free, "geoms", [free]), key=lambda g: g.area)
+    q = polylabel(free, 0.3)
+    return q, free.boundary.distance(q)
 
 
 def pulled(share=1.0):
@@ -73,36 +62,45 @@ def even(tiles, gap, play=0.05):
     return apart and whole.difference(unary_union(more)).area < 1e-6
 
 
-def drawing(folder):
-    def draw(g, at, w=0.35, colour=INK, dash=""):
-        g = affinity.affine_transform(g, [1, 0, 0, -1, at[0], at[1]])
-        extra = f' stroke-dasharray="{dash}"' if dash else ""
-        return f'<path d="{path_of(g)}" fill="none" stroke="{colour}" stroke-width="{w}"{extra}/>'
-    at = (160, 165)
-    out = []
+def fall(t):
+    """how far the side of a plate has come down at a share of its run: level at both ends"""
+    return t * t * (3 - 2 * t)
+
+
+def drawing():
+    """the five plates from above, a section through the one that carries the name, and the outer sizes"""
+    page, at = Page(344, 414), (176, 168)
+
+    def draw(g, w=0.35, colour=INK, dash=""):
+        page.line(affinity.affine_transform(g, [1, 0, 0, -1, at[0], at[1]]), w, colour, dash)
     for i, tile in enumerate(TILE):
-        out += [draw(tile, at, 0.5), draw(DISH[i], at, 0.25), draw(WELL[i], at, 0.35)]
-        c = tile.representative_point()
-        above = i != MARK_PLACE          # the name stands above that well, so its number goes below
-        out.append(text(at[0] + c.x, at[1] - (WELL[i].bounds[3] + 4 if above else WELL[i].bounds[1] - 9), str(i + 1), 6, "middle"))
-    out.append(draw(mark_frame(), at, 0.2, "#d8301f", "2 1.5"))
-    y = WELL[MARK_PLACE].centroid.y
+        draw(tile, 0.5)
+        draw(DISH[i], 0.25)
+        draw(FLAT[i], 0.2, dash="2 1.5")
+        q = helping(i)[0]
+        page.say(at[0] + q.x, at[1] - q.y + 2.5, str(i + 1), "middle", RED)
+    draw(mark_frame(), 0.25, RED, "2 1.5")
+    y = helping(MARK_PLACE)[0].y - 9
     cut = LineString([(-200, y), (200, y)])
-    out.append(f'<path d="M{at[0] - 150} {at[1] - y:.2f}H{at[0] - 20}" fill="none" stroke="{INK}" stroke-width="0.25" stroke-dasharray="6 2 1 2"/>')
-    outer, dish, well = (cut.intersection(g).bounds for g in (TILE[MARK_PLACE], DISH[MARK_PLACE], WELL[MARK_PLACE]))
-    k, base, left = 2.0, 356, 30
+    page.line([(at[0] - 152, at[1] - y), (at[0] - 134, at[1] - y)], 0.4, RED)
+    page.say(at[0] - 160, at[1] - y + 2.5, "A", "end", RED)
+    x0, y0, x1, y1 = unary_union(TILE).bounds
+    page.across(at[0] + x0, at[0] + x1, at[1] - y0 + 13, f"{x1 - x0:.0f}")
+    page.upright(at[0] + x0 - 9, at[1] - y1, at[1] - y0, f"{y1 - y0:.0f}", -1, 0.3)
+    page.say(12, 18, "Mâm Ghép. File gốc tỉ lệ 1:1, mm. Số đỏ: tên đĩa trên bản vẽ này.")
+    wide = [f"{i + 1}: {g.bounds[2] - g.bounds[0]:.0f} × {g.bounds[3] - g.bounds[1]:.0f}" for i, g in enumerate(TILE)]
+    low = page.list(12, at[1] - y0 + 27, ["Từng đĩa, rộng × cao: " + "; ".join(wide), f"Cắt từ một hình, khe {GAP:g} đều ở mọi cạnh. Độ lệch sau nung: thợ gốm xác nhận.",
+                                          f"Đĩa {RED_PLACE + 1} men đỏ, bốn đĩa men trắng; cạnh vỡ để mộc. Thợ tính độ co.", f"Nét đứt đen: lòng phẳng. Ô đỏ nét đứt: đề can nung, tên rộng {MARK_WIDE}."])
+    outer, dish = (cut.intersection(g).bounds for g in (TILE[MARK_PLACE], DISH[MARK_PLACE]))
+    k, left, base = 2.0, 24, low + 50
     px = lambda x: left + (x - outer[0]) * k
-    section = [(outer[0], 0), (outer[0], TH - 1.2), (outer[0] + 1.2, TH), (dish[0], TH), (dish[0] + 1.2, TH - DISH_DEEP), (well[0], TH - DISH_DEEP),
-               (well[0] + 2.5, TH - WELL_DEEP), (well[2] - 2.5, TH - WELL_DEEP), (well[2], TH - DISH_DEEP), (dish[2] - 1.2, TH - DISH_DEEP),
-               (dish[2], TH), (outer[2] - 1.2, TH), (outer[2], TH - 1.2), (outer[2], 0), (outer[0], 0)]
-    out.append(f'<path d="M{"L".join(f"{px(x):.2f} {base - z * k:.2f}" for x, z in section)}" fill="none" stroke="{INK}" stroke-width="0.5"/>')
-    wide = [round(g.bounds[2] - g.bounds[0]) for g in TILE]
-    tall = [round(g.bounds[3] - g.bounds[1]) for g in TILE]
-    out += [text(20, 14, "Mâm ghép, tỉ lệ 1:1, mm. Gốm: mặt men, cạnh vỡ để mộc. Kích thước sau nung; thợ tính độ co.", 4.4),
-            text(20, 308, "Năm mảnh (rộng × cao): " + "; ".join(f"{i + 1}: {w} × {h}" for i, (w, h) in enumerate(zip(wide, tall))), 3.4),
-            text(20, 314, f"Cắt từ một hình, khe {GAP:g} đều ở mọi cạnh (độ lệch sau nung: thợ gốm xác nhận). Mảnh {RED_PLACE + 1} men đỏ, bốn mảnh men trắng. Ô nét đứt đỏ: đề can nung, rộng {MARK_WIDE}.", 3.4),
-            text(20, base + 12, f"Mặt cắt mảnh {MARK_PLACE + 1}, tỉ lệ 2:1: dày {TH}, gờ {RIM}, lòng sâu {str(DISH_DEEP).replace('.', ',')}, hốc muối sâu {WELL_DEEP}.", 3.4)]
-    save(folder / "tray-drawing.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 382" width="320mm" height="382mm"><path d="M0 0H320V382H0Z" fill="#ffffff"/>' + "".join(out) + "</svg>\n")
+    page.say(12, low + 4, f"Mặt cắt A qua đĩa {MARK_PLACE + 1}, tỉ lệ 2:1. Gờ rộng {RIM}, lòng dốc thoải {RUN} rồi phẳng.")
+    side = [(RUN * n / 12, TH - DEEP * fall(n / 12)) for n in range(13)]
+    page.line([(px(x), base - z * k) for x, z in [(outer[0], 0), (outer[0], TH - 1.2), (outer[0] + 1.2, TH), *[(dish[0] + d, z) for d, z in side], *[(dish[2] - d, z) for d, z in side[::-1]],
+                                                  (outer[2] - 1.2, TH), (outer[2], TH - 1.2), (outer[2], 0), (outer[0], 0)]], 0.5)
+    page.upright(px(outer[2]) + 8, base - TH * k, base, f"dày {TH}")
+    page.upright(px((dish[0] + dish[2]) / 2), base - TH * k, base - (TH - DEEP) * k, f"sâu {DEEP}")
+    return page
 
 
 def transfer(folder):
@@ -117,27 +115,30 @@ def transfer(folder):
 
 def geometry(folder, sheet):
     c = mark_frame().centroid
-    save(folder / "geometry.json", {"thick": TH, "dish_deep": DISH_DEEP, "well_deep": WELL_DEEP, "red": RED_PLACE, "pull": PULL[1:],
-                                    "places": [{"tile": slab.ring(t), "dish": slab.ring(d), "well": slab.ring(w)} for t, d, w in zip(TILE, DISH, WELL)],
+    save(folder / "geometry.json", {"thick": TH, "deep": DEEP, "run": RUN, "red": RED_PLACE, "pull": PULL[1:],
+                                    "places": [{"tile": chip.ring(t), "dish": chip.ring(d), "salt": [round(q.x, 2), round(q.y, 2), round(min(r, 26), 2)]}
+                                               for t, d, (q, r) in zip(TILE, DISH, map(helping, range(5)))],
                                     "mark": {"at": [c.x, c.y], "turn": MARK_TURN, "place": MARK_PLACE, **sheet}})
 
 
 def prove():
     slipped = [*CUT[:2], affinity.translate(CUT[2], 0.6, 0), *CUT[3:]]
-    inside = lambda grow: all(d.buffer(-1.2).contains(w.buffer(grow)) for d, w in zip(DISH, WELL))
-    flat = lambda grow: DISH[MARK_PLACE].buffer(-1.2).contains(mark_frame(grow)) and not mark_frame(grow).intersects(WELL[MARK_PLACE])
+    room = lambda run: all(helping(i, run)[1] >= HELP for i in range(5))
+    q, _ = helping(MARK_PLACE)
+    flat = lambda grow: FLAT[MARK_PLACE].contains(mark_frame(grow)) and not mark_frame(grow).intersects(Point(q).buffer(HELP))
     free = lambda share: min(pulled(share).distance(TILE[i]) for i in range(5) if i != RED_PLACE) >= 25
     return proven([(f"the five places come from one shape with one joint of {GAP:g} mm", even(CUT, GAP), even(slipped, GAP)),
-                   ("every well lies inside the flat of its place", inside(0), inside(14)),
-                   ("the mark lies on flat glaze, clear of the well", flat(0), flat(14)),
-                   ("the red place lies 25 mm or more from the other four", free(1), free(0.5))])
+                   (f"on every plate a helping {2 * HELP} mm wide lies on the flat, clear of the name", room(RUN), room(RUN + 8)),
+                   ("the mark lies on the flat of its plate, clear of the salt", flat(1), flat(9)),
+                   ("the red place lies 25 mm or more from the other four", free(1), free(0.5)),
+                   ("no lettering on the drawing touches a line", *readable(drawing()))])
 
 
 if __name__ == "__main__":
     if "--prove" in sys.argv:
         raise SystemExit(0 if prove() else 1)
     folder = BRAND / "mam"
-    drawing(folder)
+    drawing().write(folder / "tray-drawing.svg")
     geometry(folder, transfer(folder))
-    print("wells", [[round(b - a) for a, b in zip(w.bounds[:2], w.bounds[2:])] for w in WELL])
-    checked("tray-transfer")
+    print("room for the salt, radius", [round(helping(i)[1], 1) for i in range(5)])
+    raise SystemExit(0 if checked("tray-transfer") else 1)

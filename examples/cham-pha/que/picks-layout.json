@@ -14,15 +14,15 @@
   {
    "panel": "card",
    "kind": "mark",
-   "x": 25.645,
-   "y": 24.283,
-   "width": 60
+   "x": 37.045,
+   "y": 22.376,
+   "width": 56
   },
   {
    "panel": "card",
    "kind": "text",
-   "x": 25.645,
-   "y": 54.389,
+   "x": 36.245,
+   "y": 54.189,
    "size_mm": 10.4,
    "font": "display",
    "colour": "stone",

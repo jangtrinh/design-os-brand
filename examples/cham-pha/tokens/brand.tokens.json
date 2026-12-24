@@ -72,6 +72,43 @@
           ]
         }
       }
+    },
+    "cream": {
+      "$description": "Kem, chỉ màn hình",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9255,
+          0.8863
+        ],
+        "alpha": 1,
+        "hex": "#f4ece2"
+      }
+    },
+    "crack": {
+      "$description": "Xám vết nứt",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8,
+          0.765,
+          0.725
+        ],
+        "alpha": 1,
+        "hex": "#ccc3b9"
+      },
+      "$extensions": {
+        "io.github.jangtrinh.design-os-brand": {
+          "cmyk": [
+            17,
+            18,
+            22,
+            5
+          ],
+          "spot": "Cham Pha Grey"
+        }
+      }
     }
   },
   "pair": {
@@ -101,6 +138,24 @@
       },
       "back": {
         "$value": "{colour.chilli}"
+      }
+    },
+    "stone-on-cream": {
+      "$description": "For text",
+      "front": {
+        "$value": "{colour.stone}"
+      },
+      "back": {
+        "$value": "{colour.cream}"
+      }
+    },
+    "chilli-on-cream": {
+      "$description": "For graphic",
+      "front": {
+        "$value": "{colour.chilli}"
+      },
+      "back": {
+        "$value": "{colour.cream}"
       }
     }
   },

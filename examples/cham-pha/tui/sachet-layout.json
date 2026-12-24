@@ -6,25 +6,25 @@
     "back"
    ],
    "file": "tui/sachet-print.svg",
-   "x": 0.0,
+   "x": -2.009,
    "y": -2.011,
-   "width": 173.613
+   "width": 177.125
   }
  ],
  "items": [
   {
    "panel": "front",
    "kind": "mark",
-   "x": 12.303,
-   "y": 13.631,
-   "width": 32
+   "x": 16.175,
+   "y": 12.719,
+   "width": 30
   },
   {
    "panel": "front",
    "kind": "text",
-   "x": 7.303,
-   "y": 35.448,
-   "size_mm": 9.7,
+   "x": 15.675,
+   "y": 34.987,
+   "size_mm": 9.2,
    "font": "display",
    "colour": "stone",
    "lines": [
@@ -35,9 +35,9 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 49.303,
-   "y": 47.848,
-   "size_mm": 9.6,
+   "x": 49.175,
+   "y": 47.387,
+   "size_mm": 9.0,
    "font": "display",
    "colour": "stone",
    "lines": [
@@ -48,9 +48,9 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 24.768,
-   "y": 49.429,
-   "size_mm": 9.5,
+   "x": 24.641,
+   "y": 48.968,
+   "size_mm": 9.0,
    "font": "display",
    "colour": "paper",
    "lines": [
@@ -61,8 +61,8 @@
   {
    "panel": "front",
    "kind": "text",
-   "x": 24.318,
-   "y": 55.961,
+   "x": 24.191,
+   "y": 55.5,
    "size_mm": 7.1,
    "font": "display",
    "colour": "paper",
@@ -74,8 +74,8 @@
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 23.091,
+   "x": 41.382,
+   "y": 20.387,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
@@ -83,61 +83,46 @@
     "Thành phần: muối 50%, ớt 36%,",
     "đường 8%, tỏi 6%"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "ingredients"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 28.241,
+   "x": 41.382,
+   "y": 26.087,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
    "lines": [
     "Bảo quản: nơi khô mát,",
-    "đậy kín sau khi mở"
+    "mở rồi thì dùng hết"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "storage"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 33.391,
+   "x": 41.382,
+   "y": 31.787,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
    "lines": [
     "Cảnh báo: rất mặn và cay, có tỏi"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "warnings"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 36.141,
-   "size_mm": 2.0,
-   "font": "label",
-   "colour": "stone",
-   "lines": [
-    "Ngày sản xuất: in trên mép hàn"
-   ],
-   "leading": 1.2,
-   "align": "middle",
-   "label": "made-on"
-  },
-  {
-   "panel": "back",
-   "kind": "text",
-   "x": 39.25,
-   "y": 38.891,
+   "x": 41.382,
+   "y": 34.887,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
@@ -145,15 +130,15 @@
     "Hạn sử dụng: 12 tháng",
     "kể từ ngày sản xuất"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "best-before"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 44.041,
+   "x": 41.382,
+   "y": 40.587,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
@@ -162,30 +147,30 @@
     "2 đường Ví Dụ, phường Mẫu,",
     "Việt Nam"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "responsible"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 51.591,
+   "x": 41.382,
+   "y": 48.887,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
    "lines": [
     "Sản xuất tại Việt Nam"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "origin"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 54.341,
+   "x": 41.382,
+   "y": 51.987,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
@@ -195,23 +180,38 @@
     "carbohydrat 26 g, đường 11 g,",
     "chất béo 5 g, natri 19 700 mg"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle",
    "label": "nutrition"
   },
   {
    "panel": "back",
    "kind": "text",
-   "x": 39.25,
-   "y": 64.291,
+   "x": 41.382,
+   "y": 62.887,
    "size_mm": 2.0,
    "font": "label",
    "colour": "stone",
    "lines": [
     "Mẫu thử, không phải hàng bán"
    ],
-   "leading": 1.2,
+   "leading": 1.3,
    "align": "middle"
+  },
+  {
+   "panel": "back",
+   "kind": "text",
+   "x": 41.382,
+   "y": 65.987,
+   "size_mm": 2.0,
+   "font": "label",
+   "colour": "stone",
+   "lines": [
+    "Ngày sản xuất: in dưới dòng này"
+   ],
+   "leading": 1.3,
+   "align": "middle",
+   "label": "made-on"
   }
  ]
 }
