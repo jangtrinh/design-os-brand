@@ -26,7 +26,8 @@ Do not use it for a legal opinion on a name, a mark or a label, or in place of a
    tuck box. A plain box with a flat colour band is not a proposal.
 4. Test the idea of the mark and the name on strangers before you refine it: items L6 and L7 in [look.md](look.md).
 
-Read [contract.md](contract.md) for every command, field and limit, and [rules.md](rules.md) before you draw.
+Read [contract.md](contract.md) for every command, field and limit, and [rules.md](rules.md) before you draw. Write a fact that nobody knows yet
+into `unknown`, and show it in the artwork as a named blank such as `[SHELF LIFE]`. Never fill in a likely value.
 
 ## 2. Build
 
@@ -77,13 +78,14 @@ Never open a gate for an owner. Never write their words. If nobody has answered,
 
 ## 5. Adjust
 
-Change the source, never the result: the record, the layout or the drawing. Then build and check again.
+Change the source, never the result: the record, the layout or the drawing. Then run `design-os-brand -C BRAND rebuild`. It makes everything that
+follows, in order, and stops at the first fault.
 
 | What goes wrong | Do this |
 | --- | --- |
 | `mark` finds a narrow gap | Open the gap in the drawing, or make the mark larger on that surface |
 | `colour` says the profile is not on this machine | Install the printer's profile, or name its folder in `DESIGN_OS_BRAND_PROFILES`. It is not a pass until then |
-| `artwork-current` or `proof-current` | Run the command it names. Do not edit the file |
+| `artwork-current` or `proof-current` | Run `rebuild`. Do not edit the file |
 | `artwork` finds `glue-misses` or `fold-crossing` | The blank is wrong, not the picture. Correct the panel width or the angle in the dieline |
 | `artwork` finds `text-inks` | Give that text a colour made of one ink |
 | `approvals` says changed | Show the owner what changed and ask again |

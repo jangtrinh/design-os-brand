@@ -127,3 +127,11 @@ def outline(path, text, size, spacing=0.0, weight=None):
             glyphs[order[info.codepoint]].draw(TransformPen(pen, move))
         x += position.x_advance * scale + spacing
     return Line(shapes.getCommands(), x - spacing, box.bounds or (0, 0, 0, 0))
+
+
+def drawing(path, text, weight=None, spacing=0.0):
+    """One line of words as an SVG file with shapes only, 100 units for the letter size."""
+    line = outline(path, text, 100, spacing, weight)
+    left, top, right, bottom = line.bounds
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left:.3f} {top:.3f} {right - left:.3f} {bottom - top:.3f}">'
+            f'<path d="{line.d}" fill="#000000"/></svg>\n')

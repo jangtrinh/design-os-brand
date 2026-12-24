@@ -4,8 +4,8 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (checks, compose, dieline, fold, gates, limits, mark, pictures, poses, printfile, profiles, proof, record as rec, svg,
-                             tokens, typeface, validation)
+from design_os_brand import (checks, compose, dieline, early, fold, gates, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
+                             record as rec, svg, tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
           fold.FoldError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
@@ -17,15 +17,18 @@ def _line(finding):
     return f"  {finding['kind']}: {facts}\n    {finding.get('advice', '')}".rstrip()
 
 
+def _told(name, result):
+    """One check in words: pass or fix, why it is not verified, and every finding."""
+    why = "" if result["ok"] or checks.findings(result) else "  not verified: " + "; ".join(
+        f"{r['surface']}, {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
+    return [f"{name}: {'pass' if result['ok'] else 'fix'}", *([why] if why else []), *map(_line, checks.findings(result))]
+
+
 def _check(args):
     data = checks.load(args.brand)
     names = [args.command] if args.command in checks.RUN else checks.ready(data)
     results = {name: checks.run_check(args.brand, name) for name in names}
-    lines = []
-    for name, result in results.items():
-        why = "" if result["ok"] or checks.findings(result) else "  not verified: " + "; ".join(
-            f"{r['surface']}, {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
-        lines += [f"{name}: {'pass' if result['ok'] else 'fix'}", *([why] if why else []), *map(_line, checks.findings(result))]
+    lines = [line for name, result in results.items() for line in _told(name, result)]
     skipped = [n for n in checks.RUN if n not in names] if args.command == "check" else []
     lines += [f"{name}: not run, the record has nothing for it yet" for name in skipped]
     return results, "\n".join(lines), 0 if results and all(r["ok"] for r in results.values()) else 1
@@ -35,18 +38,22 @@ def _status(args):
     rows = gates.status(args.brand)
     lines = [f"{row['gate']:<11} {row['state']:<9} {row['why']}".rstrip() for row in rows]
     waiting = next((row["gate"] for row in rows if row["state"] != "approved"), None)
-    if waiting:
+    empty = gates.empty(checks.load(args.brand), waiting) if waiting else []
+    if empty:
+        lines += ["", f"next: write this into {rec.FILE} first", *(f"  {line}" for line in empty)]
+    elif waiting:
         first = " ".join(f"`design-os-brand {name}`" for name in gates.CHECKS[waiting])
         lines += ["", f"next: {'run ' + first + ', then ' if first else ''}show the owner the {waiting} work and record their own words with",
                   f'  design-os-brand approve {waiting} --who NAME --words "..."']
-    return rows, "\n".join(lines), 0
+    left = validation.open_lines(args.brand)
+    return rows, "\n".join(lines + (["", "still open:", *(f"  {line}" for line in left)] if left else [])), 0
 
 
 def _surfaces(args, part):
     data = checks.load(args.brand)
     rows = [s for s in data.get("surfaces", []) if part in s and args.surface in (None, s["id"])]
     if not rows:
-        raise rec.RecordError(f"no surface{' ' + args.surface if args.surface else ''} with a {part} in {rec.FILE}")
+        raise rec.RecordError(f"no surface{' ' + args.surface if args.surface else ''} has `{part}` in {rec.FILE}")
     return rows
 
 
@@ -64,14 +71,31 @@ def _init(args):
 
 
 def _box(args):
-    made = []
-    for surface in _surfaces(args, "dieline"):
-        cut = surface["dieline"]
-        path = rec.inside(args.brand, cut["svg"])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(dieline.generate(cut["style"], cut["size_mm"]), encoding="utf-8")
-        made.append(str(path))
-    return made, "\n".join(f"wrote {p}" for p in made), 0
+    made = rebuild.boxes(args.brand, _surfaces(args, "dieline"))
+    lines = []
+    for path, ident, panels in made:
+        lines += [f"wrote {path}" if path else f"{ident}: drawn by hand, nothing written", "  panel, width x height in mm"]
+        lines += [f"  {name:<18} {wide:g} x {high:g}" for name, (wide, high, *_) in panels.items()]
+    return [{"file": str(path) if path else None, "surface": ident, "panels": panels} for path, ident, panels in made], "\n".join(lines), 0
+
+
+def _rebuild(args):
+    done = rebuild.run(args.brand)
+    lines = list(done["made"])
+    if done["stopped"]:
+        lines = lines[:-1] + _told(done["stopped"], done["result"]) + ["stopped here: fix the source, then run `design-os-brand rebuild` again"]
+    elif done["waiting"]:
+        lines += ["", "waiting for the owner:", *(f"  {line}" for line in done["waiting"])]
+    return done, "\n".join(lines), 1 if done["stopped"] else 0
+
+
+def _outline(args):
+    path = rec.inside(args.brand, args.out)
+    if path.exists():
+        raise rec.RecordError(f"{args.out} already exists")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(typeface.drawing(rec.inside(args.brand, args.font), args.text, args.weight, args.spacing), encoding="utf-8")
+    return str(path), f"wrote {path}\nThis is the start of a drawing, not a mark yet.", 0
 
 
 def _each(maker, part):
@@ -92,6 +116,9 @@ def _validate(args):
 
 
 def _look(args):
+    if not args.surface and not any("artwork" in s for s in checks.load(args.brand).get("surfaces", [])):
+        files = [str(path) for path in early.look(args.brand, args.out)]
+        return files, "\n".join([*(f"wrote {path}" for path in files), "nothing is measured here; run `design-os-brand check`"]), 0
     made, lines, good = {}, [], True
     for surface in _surfaces(args, "artwork"):
         sheet = Path(args.out) / f"{surface['id']}-look.png"
@@ -141,9 +168,16 @@ def parser():
                                   ("print", _print, "write the PDF for the printer")):
         add(name, function, about).add_argument("--surface", help="one surface only")
     subs.choices["print"].add_argument("--draft", action="store_true", help="before approval: writes a file marked as a draft")
-    seen = add("look", _look, "draw everything an eye must judge on one picture, and compare the print file with the artwork")
+    seen = add("look", _look, "draw everything an eye must judge, and compare the print file with the artwork; before there is artwork: the mark and the colours")
     seen.add_argument("--surface", help="one surface only")
     seen.add_argument("--out", required=True, help="folder for the picture")
+    add("rebuild", _rebuild, "after a change: dielines, artwork, checks, proof sheets, print files, in that order; stops at the first fault")
+    letters = add("outline", _outline, "turn words into an SVG drawing without a font, to start a mark from")
+    letters.add_argument("text")
+    letters.add_argument("--font", required=True, help="font file in the brand folder")
+    letters.add_argument("--out", required=True, help="new SVG file in the brand folder")
+    letters.add_argument("--weight", type=float, help="for a font with a weight axis")
+    letters.add_argument("--spacing", type=float, default=0, help="extra space between letters; 100 is the letter size")
     add("validate", _validate, "last check before a hand-over; changes nothing")
     yes = add("approve", _approve, "record an owner's approval in their own words")
     yes.add_argument("gate", choices=gates.GATES)

@@ -1,11 +1,11 @@
-<!-- sha256: 8a84d1899746ebe7d827084651895b176dd014e39d91c7d7d99740a012f8fa65 -->
+<!-- sha256: 1b1f91c3903d3195057c5f458283df1957567150bc732335a564fdb441e5b2cf -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "acd5f08a450f48292abf65664466d2839acbe8619d5c31bda26aa608f6038419",
+ "source_sha256": "bc0a8ba3f6f7480bbf5fc7d8af390cfef3bb0e9d50cbfbc657af9dd544f44556",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the six gates and the next step",
@@ -19,7 +19,9 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "compose [--surface SURFACE]": "build artwork from the layout",
   "proof [--surface SURFACE]": "make the sheet an owner approves from",
   "print [--surface SURFACE] [--draft]": "write the PDF for the printer",
-  "look [--surface SURFACE] --out OUT": "draw everything an eye must judge on one picture, and compare the print file with the artwork",
+  "look [--surface SURFACE] --out OUT": "draw everything an eye must judge, and compare the print file with the artwork; before there is artwork: the mark and the colours",
+  "rebuild": "after a change: dielines, artwork, checks, proof sheets, print files, in that order; stops at the first fault",
+  "outline TEXT --font FONT --out OUT [--weight WEIGHT] [--spacing SPACING]": "turn words into an SVG drawing without a font, to start a mark from",
   "validate": "last check before a hand-over; changes nothing",
   "approve foundation|taste|mark|system|packaging|release --who WHO --words WORDS [--file FILE ...]": "record an owner's approval in their own words",
   "profiles": "list the press profiles on this machine",
@@ -39,13 +41,21 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "release": ["tokens"]
  },
  "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["proof-current", "print-current"]],
- "mark.forms, one or more": {
-  "needs": ["id", "file", "use"]
+ "brand.json, part by part": {
+  "identity": {"name": "text", "languages": ["language code such as vi"], "category": "text", "offer": "text", "owners": ["text"]},
+  "foundation": {"audience": "text", "promise": "text", "proof": ["text"], "character": ["text"], "refuses": ["text"]},
+  "taste": {"heroes": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "why": "text", "source?": "text"}], "lane": {"name": "text", "why": "text"}, "vetoes": ["text"]},
+  "mark": {"kind": "wordmark|combination|integrated|symbol", "master": "file in the brand folder", "clear_space": {"share_of_height": "number"}, "min_width_px": "number", "forms?": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "use": "text"}]},
+  "colours": [{"role": "id: a-z, 0-9 and -", "name": "text", "srgb": "3 numbers, 0 to 1", "cmyk?": "4 numbers, 0 to 100", "spot?": "text", "screen_only?": "true"}],
+  "pairs": [{"front": "id: a-z, 0-9 and -", "back": "id: a-z, 0-9 and -", "use": "text|large-text|graphic"}],
+  "type": [{"role": "id: a-z, 0-9 and -", "family": "text", "file": "file in the brand folder", "licence": "text", "languages": ["language code such as vi"], "outlined_only?": "boolean"}],
+  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "id: a-z, 0-9 and -", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
+  "unknown": ["text"],
+  "rules": [{"id": "id: a-z, 0-9 and -", "statement": "text", "basis": "decided|measured|source|proposed", "owner": "text", "evidence?": "text"}]
  },
+ "a name with ? may be left out": "format and approvals are written by the tool only",
  "surface": {
-  "material": ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label", "screen"],
-  "process": ["offset", "flexo", "digital", "gravure"],
-  "dieline style": ["tuck-box", "tuck-123-bottom", "crash-lock-box", "flat-label", "drawn"],
+  "dieline style": ["tuck-box", "tuck-123-bottom", "flat-label", "drawn"],
   "dieline style drawn": "SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts to tear), GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside each panel",
   "mark_form": "the id of one of the mark's forms, for a surface where the master is too fine; without it the surface carries the master",
   "poses": "a JSON file with the positions a drawn pack opens through: {poses: [{name, turn, tilt, packs: [{id, surface, root, at, across, down, folds {panel: degrees}, hide, layer, layers, shades, inside}], shapes: [{points, fill, edge, shade, layer}], glued: [[pack:flap, pack:wall]], through: [[pack:panel, pack:panel]]}]}. 90 is a box corner with the print outside. `check artwork` folds every position and reports panels that cut through each other and flaps that miss their wall"
@@ -56,7 +66,10 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "items, kind mark": {"needs": ["kind", "panel", "width", "x", "y"], "may": ["recolour", "turn"]},
   "items, kind drawing": {"needs": ["file", "kind", "panel", "width", "x", "y"], "may": ["recolour", "turn"]},
   "items, kind text": {"needs": ["colour", "font", "kind", "lines", "panel", "size_mm", "x", "y"], "may": ["align", "label", "lang", "leading", "spacing", "turn", "weight"]},
-  "turn": "degrees, clockwise, from 0 up to 360; x and y stay the top left corner of what is seen, or the start of the baseline for text"
+  "turn": "degrees, clockwise, from 0 up to 360; x and y stay the top left corner of what is seen, or the start of the baseline for text",
+  "x and y": "mm from the top left corner of the panel named, x to the right and y down on the flat dieline; for a scene, of the first panel in `panels`. A drawing or a mark is placed by its own top left corner, text by its baseline. `box` prints the size of every panel",
+  "label, on a text item": {"product-name": "goods name", "responsible": "name and address of the responsible party", "origin": "origin", "net-quantity": "net quantity", "made-on": "manufacture date", "best-before": "expiry or best-before date", "ingredients": "ingredients", "warnings": "warnings", "storage": "use and storage instructions", "nutrition": "nutrition values"},
+  "a fact nobody has given": "write its name in square brackets, such as [SỐ CÔNG BỐ]. The proof sheet counts the blanks and the packaging gate waits for them"
  },
  "build spec": "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)",
  "limits": {

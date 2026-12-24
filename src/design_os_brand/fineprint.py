@@ -35,6 +35,17 @@ def under(grounds, point):
     return BARE
 
 
+def grounds(art, area):
+    """Every colour that a shape stands on, bare board included. A sliver under one part in a hundred does not count."""
+    left, found, least = area, [], area.area / 100
+    for shape in reversed(art.grounds):
+        part = left.intersection(shape.area)
+        if part.area > least:
+            found.append(shape.fill)
+        left = left.difference(shape.area)
+    return list(dict.fromkeys(found + ([BARE] if left.area > least or not found else [])))
+
+
 def check(data, surface, art, marks):
     from design_os_brand.compose import hex_of
     inks = Inks(data, surface, hex_of)
@@ -68,12 +79,13 @@ def _smallest(fill, inks, limit):
 
 
 def _read(shape, art, inks, limit):
-    """Size and contrast of one line of text, each beside the number it must reach."""
-    size, under = float(shape.data["size-mm"]) * PT, ground(art, shape.area)
-    fine = inks.one(shape.fill)
-    front, back = (inks.values.get(fill, [int(fill[i:i + 2], 16) / 255 for i in (1, 3, 5)]) for fill in (shape.fill, under))
-    return {"size": size, "smallest": _smallest(shape.fill, inks, limit), "fine": fine,
-            "contrast": colour.contrast(front, back), "under": under,
+    """Size and contrast of one line of text, each beside the number it must reach. Of several grounds the worst one counts."""
+    size, fine = float(shape.data["size-mm"]) * PT, inks.one(shape.fill)
+
+    def seen(fill):
+        return inks.values.get(fill, [int(fill[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+    contrast, under = min((colour.contrast(seen(shape.fill), seen(fill)), fill) for fill in grounds(art, shape.area))
+    return {"size": size, "smallest": _smallest(shape.fill, inks, limit), "fine": fine, "contrast": contrast, "under": under,
             "least": limit("print-contrast-large-text" if size >= LARGE_PT else "print-contrast-text")}
 
 

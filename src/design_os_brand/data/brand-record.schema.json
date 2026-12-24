@@ -145,6 +145,7 @@
           "object": { "$ref": "#/$defs/text" },
           "material": { "enum": ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label", "screen"] },
           "process": { "enum": ["offset", "flexo", "digital", "gravure"] },
+          "stock": { "$ref": "#/$defs/text" },
           "mark_width_mm": { "type": "number", "exclusiveMinimum": 0 },
           "mark_form": { "$ref": "#/$defs/id" },
           "press": {
@@ -219,6 +220,7 @@
         }
       }
     },
+    "unknown": { "$ref": "#/$defs/texts" },
     "rules": {
       "type": "array",
       "items": {

@@ -15,6 +15,7 @@ CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "
 # A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
 AT_MARK = ("id", "object", "material", "process", "mark_width_mm", "mark_form", "printer_limits")
 AT_SYSTEM = ("id", "material", "process", "press", "printer_limits")
+PICTURES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".pdf")
 SURFACE_FIELDS = {"mark": AT_MARK, "system": AT_SYSTEM, "colour": AT_SYSTEM}
 
 
@@ -139,17 +140,31 @@ def _require_receipt(folder, data, name):
         raise GateError(f"the {name} check is older than the files or values it read; run it again with {command}")
     if body["ok"] is not True:
         raise GateError(f"the {name} check failed; read checks/{name}.json, fix it, then run {command}")
+    left = [f"{row['surface']} {blank}" for row in body["result"].get("surfaces", []) for blank in row.get("blanks", [])]
+    if left:
+        raise GateError(f"{len(left)} blank(s) still hold the place of a fact: {', '.join(left)}; get the fact from the owner and write it in the layout")
+
+
+def empty(data, gate):
+    """What the record still lacks before this gate can be shown to an owner, one line for each part with its fields."""
+    shape = rec.schema()["properties"]
+    lines = [f"`{name}`{' for each one' if 'items' in shape[name] else ''}: {', '.join(shape[name].get('items', shape[name])['required'])}"
+             for name in SECTIONS[gate] if not data.get(name)]
+    if gate == "packaging" and not lines:
+        for surface in data["surfaces"]:
+            lack = [part for part in ("dieline", "artwork") if surface["material"] != "screen" and part not in surface]
+            lines += [f"surface {surface['id']} has no {' and no '.join(lack)}"] if lack else []
+    return lines
 
 
 def _require_content(data, gate):
-    missing = [name for name in SECTIONS[gate] if not data.get(name)]
+    missing = empty(data, gate)
     if missing:
-        raise GateError(f"the record has no {', '.join(missing)} yet; {gate} cannot be approved")
-    if gate == "packaging":
-        for surface in data["surfaces"]:
-            for part in ("dieline", "artwork"):
-                if surface["material"] != "screen" and part not in surface:
-                    raise GateError(f"surface {surface['id']} has no {part}")
+        raise GateError(f"{gate} cannot be approved yet; missing in {rec.FILE}: {'; '.join(missing)}")
+    if gate == "taste":
+        for hero in data["taste"]["heroes"]:
+            if not hero["file"].lower().endswith(PICTURES):
+                raise GateError(f"hero {hero['id']} is {hero['file']}; keep a picture of it, because taste is judged by eye")
     if gate == "release":
         for rule in data["rules"]:
             if rule["basis"] == "proposed":

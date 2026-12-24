@@ -11,7 +11,7 @@ from shapely import set_precision
 from shapely.geometry import LineString, Point
 from shapely.ops import polygonize, unary_union
 
-BOXES = ("tuck-box", "tuck-123-bottom", "crash-lock-box")
+BOXES = ("tuck-box", "tuck-123-bottom")
 FLAT = "flat-label"
 DRAWN = "drawn"
 STYLES = (*BOXES, FLAT, DRAWN)
@@ -119,7 +119,7 @@ def read(path, style, size):
         panels = _by_points(faces, root, size)
         folds = unary_union([folds, _lines(root, "PLEAT")])  # a pleat is folded like a crease, but a picture may run over it
     else:
-        panels = _label(faces, size) if style == FLAT else _name(faces, glue, size)
+        panels = _label(faces, size) if style == FLAT else _name(faces, glue, folds, size)
     box = tuple(float(v) for v in root.get("viewBox").split())
     return Dieline(box, panels, unary_union(list(panels.values())), cuts, folds, tears)
 
@@ -165,7 +165,7 @@ def _by_points(faces, root, size):
     return panels
 
 
-def _name(faces, glue, size):
+def _name(faces, glue, folds, size):
     wide = {"left": size["depth"], "front": size["width"], "right": size["depth"], "back": size["width"]}
     tall = [f for f in faces if _near(_size(f)[1], size["height"])]
     glued = [f for f in tall if f.intersects(glue.buffer(GRID))]
@@ -175,24 +175,31 @@ def _name(faces, glue, size):
     panels = {"glue": glued[0], **dict(zip(BODY, body))}
     rest = [f for f in faces if f not in glued and f not in body]
     for name in BODY:
-        _attached(panels, rest, name)
+        _attached(panels, rest, folds.buffer(2 * GRID), name)
     if rest:
         raise DielineError(f"{len(rest)} panel(s) of this box have no name")
+    if "lid" not in panels or not _near(_size(panels["lid"])[1], size["depth"]):
+        raise DielineError("nothing on this dieline closes the top of the box: it needs a flap as deep as the box, with its own tuck")
     return panels
 
 
-def _attached(panels, rest, name):
-    """Name the flaps above and below one body panel. A flap with its own tuck is the lid or the base."""
+def _attached(panels, rest, folds, name):
+    """Name the flaps above and below one body panel. A flap with its own tuck is the lid or the base.
+
+    Two flaps belong together when a fold joins them. Flaps that only lie side by side share a cut.
+    """
     body = panels[name]
     for side, edge in (("top", body.bounds[1]), ("bottom", body.bounds[3])):
         here = [f for f in rest if body.intersection(f).length > 1 and
                 abs((f.bounds[3] if side == "top" else f.bounds[1]) - edge) < 0.05]
         for number, flap in enumerate(sorted(here, key=lambda f: f.bounds[0])):
             rest.remove(flap)
-            beyond = [f for f in rest if flap.intersection(f).length > 1]
+            beyond = [f for f in rest if flap.intersection(f).intersection(folds).length > 1]
             closing = len(beyond) == 1 and _size(flap)[0] > 0.9 * _size(body)[0]
             title = {"top": "lid", "bottom": "base"}[side] if closing else f"{side}-{name}"
             title += f"-{number + 1}" if len(here) > 1 else ""
+            if title in panels:
+                raise DielineError(f"two panels of this box would be called {title}")
             panels[title] = flap
             for index, more in enumerate(beyond):
                 rest.remove(more)

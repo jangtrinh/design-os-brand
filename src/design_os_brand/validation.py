@@ -7,7 +7,7 @@ Offline. It changes nothing in the brand folder.
 import tempfile
 from pathlib import Path
 
-from design_os_brand import (checks, compose, dieline, fold, gates, limits, mark, poses, printfile, proof, record as rec, svg, tokens,
+from design_os_brand import (artwork, blanks, checks, compose, dieline, fold, gates, limits, mark, poses, printfile, proof, record as rec, svg, tokens,
                              typeface)
 
 NEEDED = ("mark", "colours", "pairs", "type", "surfaces")
@@ -137,13 +137,25 @@ STAGES = ({"record": _record}, {"files": _files},
 NAMES = tuple(name for stage in STAGES for name in stage)
 
 
+def open_lines(folder):
+    """What nobody has given yet: each unknown in the record, and the named blanks on each surface."""
+    data = rec.load(folder)
+    found = [f"unknown: {fact}" for fact in data.get("unknown", [])]
+    for surface in data.get("surfaces", []):
+        if {"artwork", "dieline"} <= set(surface) and rec.inside(folder, surface["artwork"]).is_file():
+            left = blanks.of(artwork.load(folder, surface))
+            found += [f"{surface['id']}: {', '.join(left)}"] if left else []
+    return found
+
+
 def judge(folder):
-    """What must be fixed, one `<check>: <what to fix>` per line; checks not judged yet; gates still waiting for an owner."""
+    """What must be fixed, one `<check>: <what to fix>` per line; checks not judged yet; gates still waiting for an owner; open facts."""
     for n, stage in enumerate(STAGES):
         found = [line for run in stage.values() for line in run(folder)]
         if found:
-            return {"problems": found, "not_judged": [name for later in STAGES[n + 1:] for name in later], "waiting": []}
-    return {"problems": [], "not_judged": [], "waiting": [r["gate"] for r in gates.status(folder) if r["state"] != "approved"]}
+            return {"problems": found, "not_judged": [name for later in STAGES[n + 1:] for name in later], "waiting": [], "open": []}
+    return {"problems": [], "not_judged": [], "waiting": [r["gate"] for r in gates.status(folder) if r["state"] != "approved"],
+            "open": open_lines(folder)}
 
 
 def words(result):
@@ -151,4 +163,5 @@ def words(result):
     if result["problems"]:
         left = result["not_judged"]
         return "\n".join(result["problems"] + ([f"not judged yet: {', '.join(left)}"] if left else []))
-    return "ok\nwaiting for the owner: " + (", ".join(result["waiting"]) or "nothing")
+    left = "\nstill open:\n  " + "\n  ".join(result["open"]) if result["open"] else ""
+    return "ok\nwaiting for the owner: " + (", ".join(result["waiting"]) or "nothing") + left

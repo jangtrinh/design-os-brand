@@ -33,10 +33,32 @@ def test_cut_and_fold_edges_are_known(tuck):
     assert front.boundary.intersection(tuck.cuts.buffer(0.02)).length == pytest.approx(80.23, abs=0.5)
 
 
-@pytest.mark.parametrize("name, style", [("tuck-123-bottom-90x60x130", "tuck-123-bottom"),
-                                         ("crash-lock-box-90x60x130", "crash-lock-box")])
-def test_other_boxes_with_the_same_order(name, style):
-    box = dieline.read(DATA / f"{name}.svg", style, TALL)
+def test_the_flaps_that_lie_side_by_side_are_not_one_lid():
+    """This file has four short flaps on top, each cut from the next. Two of them used to pass for a lid and its tuck."""
+    with pytest.raises(dieline.DielineError, match="two panels of this box would be called"):
+        dieline.read(DATA / "four-short-flaps-90x60x130.svg", "tuck-box", TALL)
+
+
+def test_a_lid_that_does_not_reach_the_other_side_is_refused(tmp_path):
+    good = (DATA / "tuck-box-80x45x120.svg").read_text(encoding="utf-8")
+    (tmp_path / "short.svg").write_text(good.replace('y1="30.00"', 'y1="45.00"').replace('y2="30.00"', 'y2="45.00"'), encoding="utf-8")
+    with pytest.raises(dieline.DielineError, match="nothing on this dieline closes the top"):
+        dieline.read(tmp_path / "short.svg", "tuck-box", TUCK)
+
+
+@pytest.mark.parametrize("size", [(60, 60, 90), (74, 74, 86), (90, 40, 120), (120, 50, 90)])
+@pytest.mark.parametrize("style", dieline.BOXES)
+def test_every_box_it_makes_has_a_lid_that_covers_the_top(style, size, tmp_path):
+    if not dieline.generator():
+        pytest.skip("design-os-origami is not installed here")
+    size = dict(zip(("width", "depth", "height"), size))
+    (tmp_path / "box.svg").write_text(dieline.generate(style, size), encoding="utf-8")
+    left, top, right, bottom = dieline.read(tmp_path / "box.svg", style, size).panels["lid"].bounds
+    assert right - left > size["width"] - dieline.ALLOWANCE_MM and bottom - top >= size["depth"]
+
+
+def test_the_box_with_a_locking_bottom_has_the_same_order():
+    box = dieline.read(DATA / "tuck-123-bottom-90x60x130.svg", "tuck-123-bottom", TALL)
     assert {"glue", "left", "front", "right", "back"} <= set(box.panels)
     widths = [round(box.panels[n].bounds[2] - box.panels[n].bounds[0]) for n in ("left", "front", "right", "back")]
     assert widths == [60, 90, 60, 90]

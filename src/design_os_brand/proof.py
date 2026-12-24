@@ -5,19 +5,19 @@ from design_os_brand import artwork, colour, dieline, folded, mark, poses, recor
 from design_os_brand.compose import find_surface, hex_of
 
 WIDE, EDGE = 420, 14
-INK, QUIET, LINE, BAD, GOOD = "#1c211e", "#5a635d", "#d3d9d5", "#b3141c", "#1d6b43"
+INK, QUIET, LINE, BAD, GOOD, WAIT = "#1c211e", "#5a635d", "#d3d9d5", "#b3141c", "#1d6b43", "#8a5200"
 CUT, FOLD, TEAR = "#d6007f", "#007fb8", "#c2570c"
 SWATCH = 34
 WORDS = {
     "vi": {"pass": "Đạt mọi phép kiểm", "fail": "chỗ phải sửa", "cut": "đường cắt", "fold": "đường gấp", "tear": "đường xé",
            "colours": "Màu: màn hình | bản in", "numbers": "Sát giới hạn nhất", "text": "Chữ nhỏ nhất", "tone": "Tương phản thấp nhất",
            "part": "Nét mảnh nhất của logo", "gap": "Khe hẹp nhất của logo", "ink": "Tổng mực cao nhất", "shift": "Lệch màu lớn nhất",
-           "least": "tối thiểu", "most": "tối đa", "note": "Bản xem thử, chưa phải bản in thử của nhà in.", "unknown": "chưa đo được",
+           "blank": "Đạt phép kiểm, còn {} ô trống", "least": "tối thiểu", "most": "tối đa", "note": "Bản xem thử, chưa phải bản in thử của nhà in.", "unknown": "chưa đo được",
            "spot": "mực pha", "off": "lệch", "mark": "Logo ở cỡ in trên bao bì"},
     "en": {"pass": "All checks pass", "fail": "to fix", "cut": "cut line", "fold": "fold line", "tear": "tear line",
            "colours": "Colour: screen | print", "numbers": "Closest to the limit", "text": "Smallest text", "tone": "Lowest contrast",
            "part": "Thinnest part of the mark", "gap": "Narrowest gap in the mark", "ink": "Most ink in one place", "shift": "Largest colour shift",
-           "least": "at least", "most": "at most", "note": "A proof for review. The printer's own proof is still needed.", "unknown": "not measured",
+           "blank": "Checks pass, {} blank(s) to fill", "least": "at least", "most": "at most", "note": "A proof for review. The printer's own proof is still needed.", "unknown": "not measured",
            "spot": "spot ink", "off": "shift", "mark": "The mark at its size on the pack"},
 }
 
@@ -62,7 +62,7 @@ def build(folder, surface_id):
     open_ones = [*shared, *rows["mark"]["findings"], *[f for f in results["colour"]["findings"] if f.get("surface") == surface_id], *found]
     art = artwork.load(folder, surface)
     source = rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8")
-    _head(sheet, data, surface, words, open_ones, rows["colour"]["state"] == "measured")
+    _head(sheet, data, surface, words, open_ones, rows["colour"]["state"] == "measured", len(rows["artwork"].get("blanks", [])))
     left, top, right, bottom = art.box.blank.bounds
     split = 222 if right - left < 2 * (bottom - top) else 276
     foot = max(_flat(sheet, art, found, words, split - 26), _folded(sheet, folder, surface, art, split))
@@ -78,16 +78,17 @@ def build(folder, surface_id):
             f'<defs><g id="art">{body}</g></defs><rect width="{WIDE}" height="{high:.1f}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
 
 
-def _head(sheet, data, surface, words, open_ones, measured):
+def _head(sheet, data, surface, words, open_ones, measured, blank):
     size = surface["dieline"]["size_mm"]
     sheet.say(EDGE, 21, 7.6, data["identity"]["name"])
     about = [surface["object"], " × ".join(sheet.number(size[k]) for k in ("width", "depth", "height") if k in size) + " mm"]
-    if "press" in surface:
-        about.append(surface["press"]["condition"])
+    about += [surface["stock"]] if "stock" in surface else []
+    about += [surface["press"]["condition"]] if "press" in surface else []
     sheet.say(EDGE, 28, 3.4, "   ".join(about), QUIET)
     fine = not open_ones and measured
     verdict = words["pass"] if fine else f"{len(open_ones)} {words['fail']}" if open_ones else words["unknown"]
-    sheet.say(WIDE - EDGE, 21, 5.4, verdict, GOOD if fine else BAD, 1)
+    waits = fine and blank
+    sheet.say(WIDE - EDGE, 21, 5.4, words["blank"].format(blank) if waits else verdict, WAIT if waits else GOOD if fine else BAD, 1)
     sheet.say(WIDE - EDGE, 28, 3.4, words["note"], QUIET, 1)
     sheet.add(f'<path d="M{EDGE} 33H{WIDE - EDGE}" stroke="{LINE}" stroke-width="0.3"/>')
 
@@ -193,6 +194,7 @@ def _numbers(sheet, data, rows, words, top):
     if mixed:
         table += [(words["ink"], max(c["total_ink"] for c in mixed), tone["limits"]["total_ink"]["value"], "%", -1),
                   (words["shift"], max(c["difference"] for c in mixed), tone["limits"]["colour_difference"]["value"], "", -1)]
+    table.sort(key=lambda row: row[1] / row[2] if row[4] > 0 else row[2] / row[1] if row[1] else 99)  # the closest one first
     sheet.say(222, top, 3, words["numbers"], QUIET)
     for n, (name, value, bound, unit, way) in enumerate(table):
         y = top + 7 + n * 7.6

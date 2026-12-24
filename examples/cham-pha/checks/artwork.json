@@ -88,6 +88,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 2.0,
+        "blanks": [],
         "mark_width_mm": 48.00007080000001
       },
       {
@@ -97,6 +98,7 @@
         ],
         "closest": null,
         "bleed_mm": 2.0,
+        "blanks": [],
         "mark_width_mm": 33.99999569999999
       },
       {
@@ -112,6 +114,7 @@
           "contrast_limit": 3.0
         },
         "bleed_mm": 2.0,
+        "blanks": [],
         "mark_width_mm": 48.000070799999996
       },
       {
@@ -127,6 +130,7 @@
           "contrast_limit": 3.0
         },
         "bleed_mm": 2.0,
+        "blanks": [],
         "mark_width_mm": 29.999880899999997
       },
       {
@@ -141,6 +145,7 @@
           "contrast_limit": 3.0
         },
         "bleed_mm": 2.0,
+        "blanks": [],
         "mark_width_mm": 55.9999737
       },
       {
@@ -150,6 +155,7 @@
         ],
         "closest": null,
         "bleed_mm": 2.0,
+        "blanks": [],
         "mark_width_mm": 50.00012819999999
       }
     ],

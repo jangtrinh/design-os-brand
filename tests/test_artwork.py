@@ -4,7 +4,7 @@ import pytest
 from shapely.geometry import box as square
 
 from boxes import BODY, MASTER, WASH, box, fixed_limits, kinds, lay, redraw  # noqa: F401
-from design_os_brand import artwork, colour, compose, record as rec
+from design_os_brand import artwork, bleed as edges, colour, compose, record as rec
 
 
 def test_good_artwork_passes(box):
@@ -206,6 +206,35 @@ def sheet(folder, bleed):
 def test_a_panel_with_folds_on_every_side_needs_no_bleed_of_its_own(box):
     def short(bleed):
         bag = sheet(box, bleed)
-        return {found["panel"] for found in artwork._bleed(bag, (bag.background, bag.background), 3)}
+        return {found["panel"] for found in edges.check(bag, (bag.background, bag.background), 3)}
     assert short(3.1) == set()
     assert len(short(1)) == 8 and "mid-front" not in short(1)
+
+
+def two_colours(folder, wide, over):
+    """A sheet with a slot from the top. Green covers the left side up to the slot, and `over` runs across the slot from the right."""
+    page, right = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 50 40">', 10 + wide
+    cut = [(0, 0), (10, 0), (10, 12), (right, 12), (right, 0), (40, 0), (40, 30), (0, 30), (0, 0)]
+    lines = "".join(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}"/>' for (a, b), (c, d) in zip(cut, cut[1:]))
+    (folder / "box/slot.svg").write_text(f'{page}<g id="CUT">{lines}</g><g id="NAMES"><circle id="front" cx="5" cy="20"/></g></svg>', encoding="utf-8")
+    whole = compose.path_of(square(0, 0, 40, 30).buffer(3.1, join_style="mitre"))
+    left = compose.path_of(square(-3.1, -3.1, 10, 33.1))
+    (folder / "box/slot-art.svg").write_text(
+        f'{page}<g id="background"><path d="{whole}" fill="{over}"/><path d="{left}" fill="#1a3326"/></g></svg>', encoding="utf-8")
+    art = artwork.load(folder, {**rec.load(folder)["surfaces"][0], "artwork": "box/slot-art.svg", "dieline": {
+        "generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 40, "height": 30}, "svg": "box/slot.svg"}})
+    return [(f["kind"], f["length_mm"]) for f in edges.check(art, (art.background, art.background), 3)]
+
+
+def test_a_picture_that_stops_on_the_cut_while_another_colour_runs_on(box):
+    """The flood behind it bled, so this used to pass. A crooked cut would show a sliver of the flood."""
+    (kind, length), = two_colours(box, 8, "#dd9933")
+    assert kind == "bleed" and length == pytest.approx(12, abs=0.5)
+
+
+def test_one_colour_on_both_sides_of_the_cut_is_a_bleed(box):
+    assert two_colours(box, 8, "#1a3326") == []
+
+
+def test_the_two_sides_of_a_narrow_slot_share_their_bleed(box):
+    assert two_colours(box, 2, "#dd9933") == []

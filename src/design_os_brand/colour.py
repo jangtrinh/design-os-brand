@@ -134,7 +134,7 @@ def _surface(data, surface):
         base = {"surface": surface["id"], "role": colour["role"]}
         if found["difference"] > apart["value"] and "spot" not in colour:
             findings.append({"kind": "colour-difference", **base, "measured": found["difference"], "limit": apart["value"],
-                             "advice": "the press cannot mix this colour; choose a nearer one or name a spot ink"})
+                             "advice": "the press cannot mix this colour; `printed_srgb` in checks/colour.json is the nearest it can reach. Take that one, or name a spot ink"})
         # a spot ink is one plate; its CMYK build is only a preview and never reaches the press
         if found["total_ink"] > most_ink["value"] and "spot" not in colour:
             findings.append({"kind": "total-ink", **base, "measured": found["total_ink"], "limit": most_ink["value"],

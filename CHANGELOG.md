@@ -4,7 +4,7 @@
 
 - One brand record with six gates. An approval is tied to the exact files and values, and a change reopens it.
 - Checks for the mark, colour, type, artwork and design tokens. Each limit comes from the knowledge pack, for each material and process.
-- Dielines for three folding boxes and a flat label, and for a form drawn by hand with named panels, openings and tear lines.
+- Dielines for two folding boxes and a flat label, and for a form drawn by hand with named panels, openings and tear lines.
 - A drawn pack is folded from its own dieline, in every position it opens through. Panels that cut through each other and flaps that miss
   their wall are findings, and the proof sheet shows the same positions.
 - The free space around the mark, a share of its height in the brand record, is measured on every pack: other elements and changes of ground colour both count.
@@ -44,6 +44,16 @@
 - Each colour in the token file carries its own type, so the `design-os` CLI can turn it into CSS.
 - A colour can be marked `screen_only`. It has no ink, it is left off the proof sheet, and artwork that uses it cannot leave as a print file.
 - `studio/pack.py` passes over surfaces that live only on screens. Before, it stopped and asked for their print file.
+- An agent that had never seen this repository followed the fifteen steps for an invented honey brand. What it had to guess, or what passed and
+  should not have, is repaired:
+  - A crash-lock box from design-os-origami has no lid that covers it. Such a box is refused now, and that form is no longer offered.
+  - A picture that stops exactly on the cut line, over another colour that runs on, is a bleed fault. It found one of 35 mm on the tea box that opens
+    in two halves, which is corrected.
+  - Text that crosses two colours is judged on the worse one.
+  - A blank such as `[SHELF LIFE]` is counted on the proof sheet and keeps the packaging gate shut. `unknown` in the record holds what nobody knows yet.
+  - `look` shows the mark and the colours before any pack exists. `outline` turns words into a drawing to start a mark from.
+  - `rebuild` carries a change through in the right order. `box` lists each panel with its size, and `status` names the fields that are still empty.
+  - The contract holds every field of the record, and says where positions are measured from.
 
 Known gaps:
 

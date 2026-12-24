@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from design_os_brand import cli, compose, dieline, gates, limits, validation
+from design_os_brand import cli, compose, dieline, gates, label, limits, record as rec, validation
 
 HERE = Path(__file__).parent
 FLOOD = ({"panels", "colour"}, set())
@@ -15,6 +15,9 @@ POSES = ("a JSON file with the positions a drawn pack opens through: {poses: [{n
          "through: [[pack:panel, pack:panel]]}]}. 90 is a box corner with the print outside. `check artwork` folds every position and reports "
          "panels that cut through each other and flaps that miss their wall")
 TURN = "degrees, clockwise, from 0 up to 360; x and y stay the top left corner of what is seen, or the start of the baseline for text"
+PLACE = ("mm from the top left corner of the panel named, x to the right and y down on the flat dieline; for a scene, of the first panel in `panels`. "
+         "A drawing or a mark is placed by its own top left corner, text by its baseline. `box` prints the size of every panel")
+BLANK = "write its name in square brackets, such as [SỐ CÔNG BỐ]. The proof sheet counts the blanks and the packaging gate waits for them"
 SPEC = "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)"
 
 
@@ -46,24 +49,43 @@ def _fields(pair):
 
 
 def _shape():
-    return json.loads((HERE / "data/brand-record.schema.json").read_text(encoding="utf-8"))["properties"]
+    return rec.schema()["properties"]
+
+
+def _told(rules):
+    """What one part of the record holds, in the shape in which it is written. A name that ends in ? may be left out."""
+    if "$ref" in rules:
+        name = rules["$ref"].rsplit("/", 1)[1]
+        return {"text": "text", "texts": ["text"], "id": "id: a-z, 0-9 and -", "path": "file in the brand folder", "sha256": "sha256"}[name]
+    if "enum" in rules or "const" in rules:
+        return "|".join(one if isinstance(one, str) else json.dumps(one) for one in rules.get("enum", [rules.get("const")]))
+    if rules["type"] == "object":
+        return {name if name in rules["required"] else f"{name}?": _told(part) for name, part in rules["properties"].items()}
+    if rules["type"] == "array":
+        one = _told(rules["items"])
+        return f"{rules['minItems']} numbers, {rules['items']['minimum']} to {rules['items']['maximum']}" if rules["items"].get("type") == "number" else [one]
+    return "language code such as vi" if "pattern" in rules else rules["type"]
+
+
+def _record():
+    return {name: _told(part) for name, part in _shape().items() if name not in ("format", "approvals")}
 
 
 def _surface():
-    fields = _shape()["surfaces"]["items"]["properties"]
-    return {"material": fields["material"]["enum"], "process": fields["process"]["enum"], "dieline style": list(dieline.STYLES),
-            "dieline style drawn": DRAWN, "mark_form": FORM, "poses": POSES}
+    return {"dieline style": list(dieline.STYLES), "dieline style drawn": DRAWN, "mark_form": FORM, "poses": POSES}
 
 
 def data():
     layout = {"floods": _fields(FLOOD), "scenes": _fields(compose.SCENE),
-              **{f"items, kind {kind}": _fields(pair) for kind, pair in compose.FIELDS.items()}, "turn": TURN}
+              **{f"items, kind {kind}": _fields(pair) for kind, pair in compose.FIELDS.items()}, "turn": TURN, "x and y": PLACE,
+              "label, on a text item": label.FIELDS, "a fact nobody has given": BLANK}
     return {"source_sha256": source_hash(),
             "commands: design-os-brand [-C FOLDER] [--json] ...": _commands(),
             "exit codes": {"0": "fine", "1": "something must be fixed", "2": "the command cannot run"},
             "checks an owner's gate waits for": {gate: list(gates.CHECKS[gate]) for gate in gates.GATES},
             "validate, in this order": [list(stage) for stage in validation.STAGES],
-            "mark.forms, one or more": {"needs": _shape()["mark"]["properties"]["forms"]["items"]["required"]},
+            "brand.json, part by part": _record(),
+            "a name with ? may be left out": "format and approvals are written by the tool only",
             "surface": _surface(), "layout file": layout, "build spec": SPEC,
             "limits": {key: float(row["value"]) for key, row in limits.table().items()}}
 

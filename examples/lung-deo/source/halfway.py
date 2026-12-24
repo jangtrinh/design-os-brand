@@ -605,8 +605,9 @@ def landscape(panels):
 
     # the tucks show as a thin line beside the cut: one colour, that of the wall next to them
     for start, way, ink in ((W + RIGHT_HIGH, 1, LEAF), (-H - TOP_WIDE, -1, BUD)):
-        along = sorted((start + way * 6, start + way * (SLOPE - 10)))
         for y0, y1 in ((-30, SIDE), (D - SIDE, D + 30)):
+            first = LOCK_AT + SHOULDER / 2 + 5.5 if way < 0 and y0 > 0 else 6          # that tuck is shorter: it leaves room for the tongue
+            along = sorted((start + way * first, start + way * (SLOPE - 10)))
             put(box(along[0], y0, along[1], y1), ink)
 
     # ---- the low half: front, right and back are one mountain, seen from the side. Its ridge is the edge of the triangles

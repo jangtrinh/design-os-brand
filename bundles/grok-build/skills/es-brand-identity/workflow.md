@@ -31,7 +31,7 @@ Install design-os-brand and design-os-origami from github.com/jangtrinh, and the
 
 - **The agent**: Follow Install in the README. Run `design-os-brand -C examples/lung-deo validate`, then `design-os-brand profiles`.
 - **You get**: A tool that runs
-- **Done when**: `validate` prints `ok`. Missing programs are named: librsvg, Poppler, Blender, a press profile.
+- **Done when**: `validate` prints `ok`. Missing programs are named: librsvg, Poppler, Blender, a press profile, and Node for step 13.
 - **You decide**: What may be installed
 - **Helped by**: design-os-brand, design-os-origami
 
@@ -47,7 +47,7 @@ Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm t
 Use es-brand-identity and follow workflow.md from step 2. I want a brand for [what], called [name, or no name yet]. It sells to [who], in [where], for about [price]. What is truly different: [one fact]. Ask me at most five questions about what is missing, each with a few choices. Write down what I do not know yet as unknown. Do not make it up.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND init`, write `foundation` into the record, then run `design-os-brand -C BRAND status`.
+- **The agent**: Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. [The contract](contract.md) has every field. Then run `design-os-brand -C BRAND status`.
 - **You get**: `brand.json`: audience, promise, proof, character, what it refuses
 - **Done when**: Each proof is a fact that can be checked, and `status` names the next step.
 - **You decide**: Is this my brand, in my words?
@@ -105,8 +105,8 @@ Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt.
 Give me three ideas for the mark that differ in kind, in one ink, not refined yet. Show each one to two people who know nothing: no name, no story, upright, mirrored, upside down, turned and small. If one person sees something crude or unlucky, drop the idea and do not repair it. Show me the ones that are left, side by side, with what the strangers said.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND look --out FOLDER` and send only the picture for strangers. Then `design-os-brand -C BRAND mark` at the size on the pack.
-- **You get**: `mark/master.svg`, `checks/mark.svg`
+- **The agent**: Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. Draw the mark as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`, and fill in `mark`. Run `design-os-brand -C BRAND look --out FOLDER` and send only `mark-strangers.png` to the strangers. Then run `design-os-brand -C BRAND mark`.
+- **You get**: `mark/master.svg`, `checks/mark.svg`, `mark-look.png`
 - **Done when**: `mark` passes at the printed width, and no stranger read it as something crude.
 - **You decide**: Which mark
 - **Approval**: `mark`
@@ -124,8 +124,8 @@ Lấy màu từ một bức ảnh: [một nơi, món hàng, một chất liệu]
 Take the colours from one picture: [a place, the product, a material]. No colour from outside that family unless a stranger can see why. Choose two typefaces that draw ẫ ữ ợ Ằ well and that I may use in print. Show me each colour on the screen beside the same colour after printing.
 ```
 
-- **The agent**: Fill in `colours`, `pairs` and `type`. Run `design-os-brand -C BRAND colour` and `design-os-brand -C BRAND type`.
-- **You get**: `colours`, `pairs`, `type`; the fonts with their licences
+- **The agent**: Fill in `colours`, `pairs` and `type`, and `press` for each surface from `design-os-brand profiles`. Run `design-os-brand -C BRAND colour` and `design-os-brand -C BRAND type`. Then show `colours-look.png` from `design-os-brand -C BRAND look --out FOLDER`.
+- **You get**: `colours`, `pairs`, `type`; the fonts with their licences; `colours-look.png`
 - **Done when**: Both checks pass, or a colour the press cannot mix got its own spot ink.
 - **You decide**: The colours, the letters, and how many inks to pay for
 - **Approval**: `system`
@@ -163,7 +163,7 @@ Làm phương án [số]. Bên trong đựng [khối lượng hoặc cỡ], in �
 Make option [number]. It holds [weight or size], printed by [printer, process, board]. Draw the dieline and fold it step by step on the computer first. Then place the mark, the words and the pattern. If two sheets run through each other or a white side shows, correct the dieline. Do not hide it in the picture.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND box`, or draw it by hand with the style `drawn` and its `poses`. Then `design-os-brand -C BRAND compose` and `design-os-brand -C BRAND check`.
+- **The agent**: Run `design-os-brand -C BRAND box`: it lists every panel with its size. Or draw the form by hand with the style `drawn` and its `poses`. Write `layout.json` with positions in mm from the top left corner of a panel. Then `design-os-brand -C BRAND compose` and `design-os-brand -C BRAND check`.
 - **You get**: `dieline.svg`, `layout.json`, `artwork.svg` for each pack
 - **Done when**: `artwork` has no finding: bleed, folds, glue, smallest text, room round the mark.
 - **You decide**: The printer, the board and the size
@@ -183,7 +183,7 @@ Write the words on the pack the way people here really speak. Show everything th
 
 - **The agent**: Follow [the guide on food labels](references/vietnam-food-label.md) and fill in `label`. From a checkout of design-os-vietnamese, run `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.
 - **You get**: The words on one page, and the `label` part of the record
-- **Done when**: No `label-missing` line is left, and every blank has a name. Another country needs its own research first.
+- **Done when**: No `label-missing` line is left. Each blank has a name in square brackets, `design-os-brand -C BRAND validate` lists it, and the final print file waits for it. Another country needs its own research first.
 - **You decide**: Is every word true?
 - **Helped by**: design-os-brand, design-os-vietnamese, design-os-knowledge-builder
 
@@ -238,7 +238,7 @@ Xuất file in nháp để xưởng xem trước. Chỉ xuất bản chính sau 
 Make a draft print file so the printer can look at it. Make the final one only after I approve the pack. Add one page for the printer: inks, board, size, where to glue, and what they must confirm.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`.
+- **The agent**: Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`. In a checkout, `python3 studio/pack.py BRAND OUT` puts the files and a first page for the printer in one folder.
 - **You get**: A PDF for each pack in `print/`
 - **Done when**: L1 to L5 pass. The printer's own proof and one sample cut from the real board come next.
 - **You decide**: When it goes to the printer
@@ -256,7 +256,7 @@ Làm ảnh đại diện, ảnh bìa và ba bài đăng từ cùng bản vẽ v�
 Make an avatar, a cover and three posts from the same drawings as the pack. Then give me the colours and letters as a file for the website.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`. Use the names that end in `-hex`.
+- **The agent**: Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, which needs Node. Use the names that end in `-hex`.
 - **You get**: `screen/`, `tokens/brand.tokens.json`
 - **Done when**: The `tokens` check passes, and the avatar is readable at 40 pixels.
 - **You decide**: What to post, and where
@@ -295,7 +295,7 @@ Put the whole brand on one page, make the brand book, and pack everything a prin
 Change [what] to [what] because [reason]. First tell me which approvals this opens again. Then change the source, make everything that follows from it again, and show me before and after.
 ```
 
-- **The agent**: Change the record, the layout or the drawing, never the result. Run `design-os-brand -C BRAND status`, then `design-os-brand -C BRAND validate`.
+- **The agent**: Change the record, the layout or the drawing, never the result. `design-os-brand -C BRAND status` names the approvals that opened again. Run `design-os-brand -C BRAND rebuild`: it makes everything that follows and stops at the first fault. After a new box size, move the positions in the layout and widen the pictures first. Then `design-os-brand -C BRAND validate`.
 - **You get**: The same files, made again
 - **Done when**: `validate` prints `ok`, and no old picture or proof is left.
 - **You decide**: Approve again what has changed

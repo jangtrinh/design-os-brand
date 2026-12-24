@@ -50,7 +50,7 @@
     },
     {
       "path": "halfway/artwork.svg",
-      "sha256": "4167425619c8f844c42a7e3231b9689b9bc1f189f69f5e6c41a299dd5c766cb6"
+      "sha256": "4ca431bbb0f6850e252b0c8de07703708350543360c6c3a298e41d70d274e8f9"
     },
     {
       "path": "halfway/poses.json",
@@ -153,6 +153,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 62.00007174000001
       },
       {
@@ -173,6 +174,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 58.000078620000004
       },
       {
@@ -194,6 +196,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 45.99992087999999
       },
       {
@@ -212,6 +215,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 62.00007174000001
       },
       {
@@ -227,6 +231,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 62.00007173999995
       },
       {
@@ -236,6 +241,7 @@
         ],
         "closest": null,
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 62.00007174000001
       },
       {
@@ -251,6 +257,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 58.00007862000001
       },
       {
@@ -260,6 +267,7 @@
         ],
         "closest": null,
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 24.999956999999995
       },
       {
@@ -278,6 +286,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 58.00007862000001
       },
       {
@@ -294,6 +303,7 @@
           "contrast_limit": 4.5
         },
         "bleed_mm": 3.175,
+        "blanks": [],
         "mark_width_mm": 37.99993463999999
       }
     ],

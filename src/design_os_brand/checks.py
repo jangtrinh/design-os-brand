@@ -32,7 +32,8 @@ def run_check(folder, name):
     data = load(folder)
     missing = [part for part in NEEDS[name] if not data.get(part)]
     if missing:
-        raise rec.RecordError(f"the {name} check needs {', '.join(missing)} in {rec.FILE}")
+        plan = "; write down what will be printed: id, object, material, process, mark_width_mm. The dieline can wait" if "surfaces" in missing else ""
+        raise rec.RecordError(f"the {name} check needs {', '.join(missing)} in {rec.FILE}{plan}")
     if name == "artwork" and not any("artwork" in s for s in data["surfaces"]):
         raise rec.RecordError("no surface has artwork yet; run `design-os-brand compose`")
     if name == "tokens":

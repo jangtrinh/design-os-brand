@@ -238,3 +238,19 @@ def test_another_printing_process_makes_earlier_results_stale(brand, name):
     before = gates.view(data, sections, name)
     data["surfaces"][0]["process"] = "flexo"
     assert gates.view(data, sections, name) != before
+
+
+def test_taste_needs_a_picture_not_a_note_about_one(brand, edit):
+    gates.approve(brand, "foundation", "Jang", "Đúng rồi")
+    (brand / "refs/hero.md").write_text("a jar I like", encoding="utf-8")
+    edit(brand, lambda d: d["taste"]["heroes"][0].update(file="refs/hero.md"))
+    with pytest.raises(gates.GateError, match="keep a picture of it"):
+        gates.approve(brand, "taste", "Jang", "Đúng gu tôi")
+
+
+def test_an_empty_part_is_named_with_its_fields(brand, edit):
+    edit(brand, lambda d: d.pop("foundation"))
+    line, = gates.empty(rec.load(brand), "foundation")
+    assert line == "`foundation`: audience, promise, proof, character, refuses"
+    with pytest.raises(gates.GateError, match="audience, promise"):
+        gates.approve(brand, "foundation", "Jang", "Đúng rồi")

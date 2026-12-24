@@ -32,7 +32,7 @@ A plain box with a flat colour band is not a proposal. Each option answers these
 
 Words, drawings and the mark can stand at any angle: `turn` takes degrees, clockwise, from 0 up to 360.
 
-The tool makes three folding boxes and a flat label by itself: `tuck-box`, `tuck-123-bottom`, `crash-lock-box` and `flat-label`.
+The tool makes two folding boxes and a flat label by itself: `tuck-box`, `tuck-123-bottom` with a bottom that locks, and `flat-label`.
 Any other form can be drawn by hand: save its cut lines, creases, pleats and glue areas as layers, put one named point in each panel,
 and use the style `drawn`. All artwork checks work on it. Then list the positions it opens through in the file named by `poses`: shut,
 half open, open, and seen from behind. The tool folds each one on the lines you drew, so the picture is the blank and not a wish.

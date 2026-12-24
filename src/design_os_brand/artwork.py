@@ -3,10 +3,9 @@ from dataclasses import dataclass
 
 from shapely.affinity import affine_transform, rotate
 from shapely.geometry import Point, Polygon, box
-from shapely.ops import linemerge, unary_union
-from shapely.prepared import prep
+from shapely.ops import unary_union
 
-from design_os_brand import clearspace, colour, dieline, fineprint, label, limits, poses, record as rec, svg, typeface
+from design_os_brand import blanks, bleed, clearspace, colour, dieline, fineprint, label, limits, poses, record as rec, svg, typeface
 from design_os_brand.compose import hex_of
 from design_os_brand.mark import visible_by_colour
 
@@ -70,7 +69,7 @@ def _surface(folder, data, surface):
         found.append({"kind": "colour", "colour": fill, "advice": f"this colour {why}"})
     found += _safe(art, limit)
     printed = _printed(art, fineprint.Inks(data, surface, hex_of))
-    found += _bleed(art, printed, limit("bleed"))
+    found += bleed.check(art, printed, limit("bleed"))
     if art.box.glue:
         found += [*_glue(art, printed, limit("glue-ink-overlap")), *_wrap(art)]
     found += _text(folder, data, art)
@@ -81,6 +80,7 @@ def _surface(folder, data, surface):
     found += fineprint.check(data, surface, art, marks)
     found += label.check(folder, data, surface, art)
     row["closest"], row["bleed_mm"] = fineprint.closest(data, surface, art), limit("bleed")
+    row["blanks"] = blanks.of(art)
     row["mark_width_mm"] = min((m["width"] for m in marks), default=None)
     if not marks:
         found.append({"kind": "no-mark", "advice": "no panel carries the mark"})
@@ -131,53 +131,6 @@ def _printed(art, inks):
     return _solid(shown), _solid(drawn)
 
 
-def _short(ink, panel, edge, reach, allowed):
-    """Length of edge where ink inside the panel does not carry on across it. `allowed` is where ink is needed."""
-    shown, drawn = (prep(area.buffer(SLACK)) for area in ink)
-    needed, worst = prep(allowed), 0.0
-    for line in _lines(linemerge(edge) if edge.geom_type == "MultiLineString" else edge):
-        inked = run = longest = 0.0
-        for number in range(int(line.length / STEP) + 1):
-            p, across = _step_out(line, panel, min((number + 0.5) * STEP, line.length - 0.01))
-            if shown.contains(Point(p.x - across[0] * 0.05, p.y - across[1] * 0.05)) and number < int(line.length / STEP):
-                steps = [Point(p.x + across[0] * d, p.y + across[1] * d) for d in (0.05, reach / 2, reach - 0.05)]
-                inked += STEP
-                run = run + STEP if any(needed.contains(s) and not drawn.contains(s) for s in steps) else 0.0
-                longest = max(longest, run)
-                continue
-            # an ink edge that crosses the line at a slope leaves a short run, no longer than the bleed itself
-            if longest > min(reach, inked * 0.9):
-                worst = max(worst, longest)
-            inked = run = longest = 0.0
-    return worst
-
-
-def _step_out(line, panel, at):
-    """A point on the edge and the direction that leaves the panel there."""
-    p, q = line.interpolate(at), line.interpolate(at + 0.01)
-    long = p.distance(q)
-    across = ((q.y - p.y) / long, -(q.x - p.x) / long)
-    if panel.contains(Point(p.x + across[0] * 0.05, p.y + across[1] * 0.05)):
-        across = (-across[0], -across[1])
-    return p, across
-
-
-def _lines(edge):
-    return [part for part in getattr(edge, "geoms", [edge]) if part.geom_type in ("LineString", "LinearRing") and not part.is_empty]
-
-
-def _bleed(art, printed, bleed):
-    """Where ink reaches a cut edge, it must run on past it, or a crooked cut leaves a white edge."""
-    outside = box(*art.box.blank.buffer(bleed + 1).bounds).difference(art.box.blank)
-    for name, panel in art.box.panels.items():
-        if name in art.box.glue:
-            continue
-        short = _short(printed, panel, panel.boundary.intersection(art.box.cuts.buffer(SLACK)), bleed, outside)
-        if short:
-            yield {"kind": "bleed", "panel": name, "limit_mm": bleed, "length_mm": round(short, 1),
-                   "advice": f"the ink must run {bleed:g} mm past the cut line"}
-
-
 def _glue(art, printed, onto):
     for flap in art.box.glue:
         yield from _flap(art, printed, onto, flap)
@@ -194,7 +147,7 @@ def _flap(art, printed, onto, flap):
     for name, panel in art.box.panels.items():
         seam = panel.intersection(glue)
         if name not in art.box.glue and seam.length > 1:
-            short = _short(printed, panel, seam, onto, glue)
+            short = bleed.short(printed, panel, seam, onto, glue)
             if short:
                 yield {"kind": "glue-seam", "panel": name, "limit_mm": onto, "length_mm": round(short, 1),
                        "advice": f"the ink must run {onto:g} mm onto the glue flap, or a white line shows at the corner"}

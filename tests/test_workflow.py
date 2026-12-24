@@ -56,4 +56,4 @@ def test_the_front_page_and_the_skill_lead_to_it():
     page = (ROOT / "docs/quy-trinh-a-z.md").read_text(encoding="utf-8")
     for link in re.findall(r"\]\((?!http)([^)#]+)\)", page):
         assert (ROOT / "docs" / link).exists(), link
-    assert all(step["say"]["vi"] in page for step in STEPS) and not re.search(r"/Users/|/home/|/private/", page)
+    assert all(step["say"]["vi"] in page for step in STEPS) and not re.search(r"/(Users|home|private)/", page)

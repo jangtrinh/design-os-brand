@@ -8,6 +8,9 @@ Run `python3 look.py BRAND --out FOLDER`. For each surface it writes two picture
 
 A surface that uses another form of the mark gets two rows in one ink: that form first, then the master. Each one needs L6.
 
+Before a pack is drawn, the same command shows the mark and the colours alone: `mark-look.png`, `mark-strangers.png` and `colours-look.png`.
+Use them for L6, L7 and L12, and to let the owner see each colour after printing. L1 to L5 need a print file, so they are not measured yet.
+
 ## Measured by look.py
 
 One failed item gives exit code 1.

@@ -25,7 +25,8 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | colours | role, name, sRGB components, optional ink mix or spot ink, or `screen_only` for a colour that is never printed |
 | pairs | which colour stands on which, and for what use |
 | type | family, font file, licence, languages proved |
-| surfaces | each real object: material, process, mark width, mark form, press profile, dieline, layout, artwork, positions, label facts, the printer's own limits |
+| surfaces | each real object: material, process, board weight, mark width, mark form, press profile, dieline, layout, artwork, positions, label facts, the printer's own limits |
+| unknown | facts nobody has given yet, so nobody mistakes them for forgotten ones |
 | rules | statement, basis (`decided`, `measured`, `source`, `proposed`), owner, evidence |
 | approvals | gate, who, when, their words, SHA-256 of each approved file |
 
@@ -65,6 +66,15 @@ An item can stand at any angle: `turn` is in degrees, clockwise, from 0 up to 36
 A mark can have other forms in `mark.forms`, such as a coarser drawing for small sizes, and a surface that names one in `mark_form` is checked,
 shown and printed with it, while the mark approval covers every form.
 
+A picture that stops exactly on the cut line, while another colour runs on past it, is a bleed fault: a crooked cut shows a sliver of that
+colour. Text is judged against every colour it stands on, and the worst one counts.
+
+A fact that nobody has given stays in the artwork as a named blank in square brackets. The proof sheet counts the blanks, `validate` lists them,
+and the packaging gate, and so the final print file, waits until they are filled.
+
+`rebuild` makes everything that follows from a change, in this order: dielines, artwork, checks, proof sheets, print files. It stops at the first
+fault, before any proof is made from a wrong file. It never writes an approval.
+
 ## Label
 
 `label` on a surface turns on the check for food and drink made and sold in Vietnam: required fields, language, letter height, net quantity
@@ -86,6 +96,9 @@ named as not judged.
 It draws the print file with Poppler and the artwork with librsvg, in the same inks, and measures the area where they differ.
 A second picture holds the bare mark, and the form this surface uses, for people who do not know the brand.
 
+Before there is any artwork, `look` shows what can be judged already: the mark at each planned size, the bare mark for strangers, and each
+colour on a screen beside the same colour after printing. Nothing is measured there.
+
 ## Server
 
 `design-os-brand-mcp --workspace FOLDER` offers status, check, compose, proof, draft print, validate and limits over standard input and output.
@@ -98,6 +111,7 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | BR-01 | `init` writes a record that passes the schema; a broken record fails and names the field |
 | BR-02 | Changing one byte of an approved file reopens its gate and all later gates |
 | BR-03 | `approve` refuses without the approver's own words, and refuses files that do not exist |
+| BR-04 | An empty part is named with its fields by `status`, and a blank in the artwork keeps the packaging gate shut |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |
@@ -108,8 +122,10 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | PK-01 | The dieline is made or drawn as named panels; its size and file are in the record |
 | PK-02 | Artwork outside the bleed, inside a glue area or across the safe margin fails, with the panel named |
 | PK-03 | The proof sheet shows the flat artwork on the dieline and the folded pack from the same file |
+| PK-06 | A box whose lid does not cover its opening is refused, and so is one where two panels would have the same name |
 | PK-05 | A drawn pack is folded from its own dieline in every position; one panel of the wrong width is found |
 | PK-04 | A print file that lost one shape, or shows it in another ink, fails L2 |
+| QA-05 | `rebuild` after a change gives a brand that passes `validate`, and a planted fault stops it before the proof |
 | QA-01 | Every number used by a check links to a claim in `knowledge/`; a test fails when one does not |
 | QA-02 | `validate` and `look` run offline; each check has one deliberately broken input |
 | QA-03 | Two examples run end to end; a different runtime reviews the result |

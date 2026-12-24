@@ -63,3 +63,16 @@ def test_text_in_several_inks_without_a_sourced_size_asks_for_one_ink(box, monke
     recolour(box, "ink", cmyk=[60, 20, 50, 60])
     finding, = [f for f in lay(box, items=[MARK, words(8)])["findings"] if f["kind"] == "text-inks"]
     assert "one ink" in finding["advice"]
+
+
+def test_text_that_crosses_two_colours_is_judged_on_the_worse_one(box):
+    """Its middle stands on the light one, so this used to pass."""
+    def cross(at):
+        (box / "box/band.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 20"><rect width="10" height="20" fill="#1a3326"/></svg>', encoding="utf-8")
+        band = {"panels": ["front"], "file": "box/band.svg", "x": at, "y": 48, "width": 10}
+        return lay(box, scenes=[band], items=[MARK, words(6, text="Trà Mây")])
+    assert kinds(cross(60)) == []
+    result = cross(39)
+    finding, = result["findings"]
+    assert finding["kind"] == "contrast" and finding["measured"] == 1
+    assert result["surfaces"][0]["closest"]["contrast"] == 1

@@ -27,13 +27,13 @@ def pytest_collection_modifyitems(config, items):
 def complete(folder):
     """A record with every section, and one small file behind each path."""
     data = rec.new_record(NAME, ["vi", "en"], "Packaged tea", "Loose tea in paper boxes", ["Jang"])
-    for path in ["refs/hero.txt", "mark/master.svg", "fonts/body.ttf", "box/dieline.svg", "box/artwork.svg"]:
+    for path in ["refs/hero.png", "mark/master.svg", "fonts/body.ttf", "box/dieline.svg", "box/artwork.svg"]:
         target = folder / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(f"first version of {path}", encoding="utf-8")
     data["foundation"] = {"audience": "People who brew at work", "promise": "Tea that needs no skill",
                           "proof": ["One leaf grade"], "character": ["calm"], "refuses": ["health claims"]}
-    data["taste"] = {"heroes": [{"id": "hero-1", "file": "refs/hero.txt", "why": "one solid shape"}],
+    data["taste"] = {"heroes": [{"id": "hero-1", "file": "refs/hero.png", "why": "one solid shape"}],
                      "lane": {"name": "Solid shape", "why": "prints on kraft"}, "vetoes": ["hairlines"]}
     data["mark"] = {"kind": "combination", "master": "mark/master.svg",
                     "clear_space": {"share_of_height": 0.5}, "min_width_px": 24}
