@@ -90,6 +90,7 @@ def test_the_printer_gets_a_page_of_their_own(pack, brand, tmp_path):
     assert all(f"`{s['id']}-draft.pdf`. BẢN NHÁP" in said for s in left) and said.count("- Mực:") == len(left) == said.count("- Cỡ tờ phẳng:")
     spots = {c["name"] for c in made.data["colours"] if "spot" in c}
     assert any(f"{name}: mực pha" in said for name in spots) and "Dieline" in said and "Xưởng xác nhận giúp" in said
+    assert "Vật liệu: chưa chọn; các phép kiểm dùng giới hạn của nhãn dán" in said              # a bamboo pick is not a label
 
 
 def test_no_pictures_are_promised_when_there_are_none(pack, brand, tmp_path):
