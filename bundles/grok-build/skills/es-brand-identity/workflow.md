@@ -47,7 +47,7 @@ Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm t
 Use es-brand-identity and follow workflow.md from step 2. I want a brand for [what], called [name, or no name yet]. It sells to [who], in [where], for about [price]. What is truly different: [one fact]. Ask me at most five questions about what is missing, each with a few choices. Write down what I do not know yet as unknown. Do not make it up.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. [The contract](contract.md) has every field. Then run `design-os-brand -C BRAND status`.
+- **The agent**: Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. [The contract](contract.md) has every field. A field that must be filled and has no answer yet gets a blank such as [CHARACTER], and the gate waits for it. Then run `design-os-brand -C BRAND status`.
 - **You get**: `brand.json`: audience, promise, proof, character, what it refuses
 - **Done when**: Each proof is a fact that can be checked, and `status` names the next step.
 - **You decide**: Is this my brand, in my words?
@@ -84,7 +84,7 @@ Before you draw, send two workers out separately. One looks at ten products that
 Here are five things I like and two I dislike: [pictures or links]. For each one, ask me what exactly I like. Then write my taste in three to five sentences that somebody could disagree with, and read them back to me.
 ```
 
-- **The agent**: Write `taste` into the record: `heroes` with the reason for each, one `lane`, and the `vetoes`. Keep the files in `refs/`.
+- **The agent**: Write `taste` into the record: `heroes` with the reason for each, one `lane`, and the `vetoes`. Each hero is a picture in `refs/`, so find one for anything the owner only described. Keep the sentences in `refs/taste.md`.
 - **You get**: `taste` in `brand.json`
 - **Done when**: Each reason names something you can see. The words modern and premium are not reasons.
 - **You decide**: Is this my taste?
@@ -105,8 +105,8 @@ Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt.
 Give me three ideas for the mark that differ in kind, in one ink, not refined yet. Show each one to two people who know nothing: no name, no story, upright, mirrored, upside down, turned and small. If one person sees something crude or unlucky, drop the idea and do not repair it. Show me the ones that are left, side by side, with what the strangers said.
 ```
 
-- **The agent**: Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. Draw the mark as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`, and fill in `mark`. Run `design-os-brand -C BRAND look --out FOLDER` and send only `mark-strangers.png` to the strangers. Then run `design-os-brand -C BRAND mark`.
-- **You get**: `mark/master.svg`, `checks/mark.svg`, `mark-look.png`
+- **The agent**: Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. Draw each idea as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`. Run `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` shows them together, and each stranger gets one picture whose name ends in `-strangers.png`. Fill in `mark` with the chosen one, then run `design-os-brand -C BRAND mark`.
+- **You get**: `mark/master.svg`, `checks/mark.svg`, `ideas-look.png`
 - **Done when**: `mark` passes at the printed width, and no stranger read it as something crude.
 - **You decide**: Which mark
 - **Approval**: `mark`
@@ -145,7 +145,7 @@ Khoan vẽ hộp. Cử hai người đi tìm: một người tìm dạng, mở r
 Do not draw a box yet. Send two workers out: one for the form, how it opens, what I see first, what it becomes when it is empty. One for the pattern. Real examples, with links. Then show me three options on the folded pack, side by side, each with the four answers from concepts.md. A plain box with a colour band does not count.
 ```
 
-- **The agent**: Follow [concepts.md](concepts.md), parts 1 and 2. One brand folder for each option, then `design-os-brand -C OPTION compose` and `design-os-brand -C OPTION proof`.
+- **The agent**: Follow [concepts.md](concepts.md), parts 1 and 2. Write each option into `surfaces` under its own `id` and draw it as in step 8, roughly. Then `design-os-brand -C BRAND compose` and `design-os-brand -C BRAND look --out FOLDER`: `packs-look.png` shows the folded options side by side at one scale. Take out the ones that are dropped.
 - **You get**: Three folded options on one picture
 - **Done when**: The options differ in how they open, not only in colour.
 - **You decide**: Which one, or all of them
@@ -165,7 +165,7 @@ Make option [number]. It holds [weight or size], printed by [printer, process, b
 
 - **The agent**: Run `design-os-brand -C BRAND box`: it lists every panel with its size. Or draw the form by hand with the style `drawn` and its `poses`. Write `layout.json` with positions in mm from the top left corner of a panel. Then `design-os-brand -C BRAND compose` and `design-os-brand -C BRAND check`.
 - **You get**: `dieline.svg`, `layout.json`, `artwork.svg` for each pack
-- **Done when**: `artwork` has no finding: bleed, folds, glue, smallest text, room round the mark.
+- **Done when**: `artwork` has no finding: bleed, folds, glue, smallest text, room round the mark. Somebody looked at every face of the folded pack, because the tool does not know which way is up.
 - **You decide**: The printer, the board and the size
 - **Helped by**: design-os-brand, design-os-origami, design-os-knowledge-builder
 
@@ -181,7 +181,7 @@ Viết chữ trên bao bì theo cách người mình nói thật. Đủ các m�
 Write the words on the pack the way people here really speak. Show everything the Vietnamese label rules ask for [kind of goods]. If I have not given you something, such as the address, the declaration number or the shelf life, leave a named blank. Do not fill in a likely value. Check the Vietnamese, then give me the words on one page to read.
 ```
 
-- **The agent**: Follow [the guide on food labels](references/vietnam-food-label.md) and fill in `label`. From a checkout of design-os-vietnamese, run `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.
+- **The agent**: Follow [the guide on food labels](references/vietnam-food-label.md) and fill in `label`. Another amount on the pack, such as one serving, goes into `other_amounts`; any amount that is not named there is a fault. From a checkout of design-os-vietnamese, run `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.
 - **You get**: The words on one page, and the `label` part of the record
 - **Done when**: No `label-missing` line is left. Each blank has a name in square brackets, `design-os-brand -C BRAND validate` lists it, and the final print file waits for it. Another country needs its own research first.
 - **You decide**: Is every word true?
@@ -238,7 +238,7 @@ Xuất file in nháp để xưởng xem trước. Chỉ xuất bản chính sau 
 Make a draft print file so the printer can look at it. Make the final one only after I approve the pack. Add one page for the printer: inks, board, size, where to glue, and what they must confirm.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`. In a checkout, `python3 studio/pack.py BRAND OUT` puts the files and a first page for the printer in one folder.
+- **The agent**: Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`. In a checkout, `python3 studio/pack.py BRAND OUT` puts them in one folder with everything else and writes the page for the printer. It needs the page and the book of step 14 first.
 - **You get**: A PDF for each pack in `print/`
 - **Done when**: L1 to L5 pass. The printer's own proof and one sample cut from the real board come next.
 - **You decide**: When it goes to the printer
@@ -256,7 +256,7 @@ Làm ảnh đại diện, ảnh bìa và ba bài đăng từ cùng bản vẽ v�
 Make an avatar, a cover and three posts from the same drawings as the pack. Then give me the colours and letters as a file for the website.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, which needs Node. Use the names that end in `-hex`.
+- **The agent**: Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, which needs Node. Use the names that end in `-hex`. Without Node, copy those values from the token file by hand and say so.
 - **You get**: `screen/`, `tokens/brand.tokens.json`
 - **Done when**: The `tokens` check passes, and the avatar is readable at 40 pixels.
 - **You decide**: What to post, and where
@@ -274,7 +274,7 @@ Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói m�
 Put the whole brand on one page, make the brand book, and pack everything a printer, a maker and I need into one folder. The first page of the folder says what is still a draft, what waits for me, and what nobody has tested.
 ```
 
-- **The agent**: From the checkout: `python studio/board.py BRAND family.png`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Then `design-os-brand -C BRAND validate`.
+- **The agent**: Write `BRAND/board/board.json`; `python studio/board.py --help` and `python studio/book.py --help` list its keys. Without studio pictures leave `scene` out, and the page draws the packs. From the checkout: `python studio/board.py BRAND`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Then `design-os-brand -C BRAND validate`.
 - **You get**: One page, one book, one folder with check sums
 - **Done when**: `validate` prints `ok`, and the list of gates that still wait is on the first page.
 - **You decide**: Release the brand
@@ -295,7 +295,7 @@ Put the whole brand on one page, make the brand book, and pack everything a prin
 Change [what] to [what] because [reason]. First tell me which approvals this opens again. Then change the source, make everything that follows from it again, and show me before and after.
 ```
 
-- **The agent**: Change the record, the layout or the drawing, never the result. `design-os-brand -C BRAND status` names the approvals that opened again. Run `design-os-brand -C BRAND rebuild`: it makes everything that follows and stops at the first fault. After a new box size, move the positions in the layout and widen the pictures first. Then `design-os-brand -C BRAND validate`.
+- **The agent**: Change the record, the layout or the drawing, never the result. [The contract](contract.md) says which part of the record opens which approval again, and `design-os-brand -C BRAND status` names them after the change. Run `design-os-brand -C BRAND rebuild`: it makes everything that follows and stops at the first fault. After a new box size, move the positions in the layout and widen the pictures first. Then `design-os-brand -C BRAND validate`.
 - **You get**: The same files, made again
 - **Done when**: `validate` prints `ok`, and no old picture or proof is left.
 - **You decide**: Approve again what has changed

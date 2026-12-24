@@ -10,6 +10,8 @@ A surface that uses another form of the mark gets two rows in one ink: that form
 
 Before a pack is drawn, the same command shows the mark and the colours alone: `mark-look.png`, `mark-strangers.png` and `colours-look.png`.
 Use them for L6, L7 and L12, and to let the owner see each colour after printing. L1 to L5 need a print file, so they are not measured yet.
+To compare ideas before one of them is the mark, add `--idea FILE` for each: `ideas-look.png` shows them all, and each one gets its own picture for
+strangers. With two packs or more, `packs-look.png` shows them folded, side by side, at one scale.
 
 ## Measured by look.py
 
@@ -34,7 +36,7 @@ Open the pictures at full size. Write one sentence for each item, and say who lo
 | L8 The pack is an idea | No research with real references came first, or the options were not shown side by side on the folded object, or the result is a plain box with a flat colour band |
 | L9 One colour family | A colour from outside the picture's own family needs a reason a stranger can see. Without one, it goes |
 | L10 The front at arm's length | Who made it, what it is and how much is inside cannot be read in one look |
-| L11 Every corner | The pattern stops, jumps or repeats badly at a fold, at the seam or at the top, or a panel looks forgotten |
+| L11 Every corner | The pattern stops, jumps or repeats badly at a fold, at the seam or at the top, or a panel looks forgotten or stands upside down. No check knows which way is up |
 | L12 The mark when small | A gap closes, a mark on a letter is lost, or the shape becomes something else at its smallest screen size |
 | L13 The letters | A Vietnamese mark touches a letter or the line above, a word breaks badly, or the text is crowded |
 | L14 The movement | For a drawn pack: a stranger who sees the positions cannot say what a hand does first, or no sample was cut from the real board and the hand-over does not say so |

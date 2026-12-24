@@ -54,9 +54,21 @@
   - `look` shows the mark and the colours before any pack exists. `outline` turns words into a drawing to start a mark from.
   - `rebuild` carries a change through in the right order. `box` lists each panel with its size, and `status` names the fields that are still empty.
   - The contract holds every field of the record, and says where positions are measured from.
+- A second agent, new to the repository too, followed the steps for an invented candy brand and changed its weight at the end. Repaired after it:
+  - An old amount on a face that is not the label, `200 g` on a pack of 250 g, passed. Every amount is compared now.
+  - A blank in the record counted as an answer. It is listed, and its gate stays shut.
+  - A surface that is planned and not drawn yet stopped `check` with an error of the program. It is named as not verified.
+  - `look --idea` compares ideas for a mark before one is chosen, and `packs-look.png` puts folded packs side by side.
+  - The page, the book and the folder work without studio pictures, tell everything that is missing at once, and leave nothing half made.
+  - The folder has a page for the printer: size, material, inks, glue, bleed, blanks, and what the printer must confirm.
+  - A wrong size gives both numbers, each limit in the contract has its unit, and the proof sheet shows the height of the net quantity.
 
 Known gaps:
 
+- No check knows which way is up. A face that stands upside down on the folded pack must be found by eye.
+- An ingredient that is praised on the pack must state its share by law. The label guide says so, and no check looks for it.
+- A draft print file says that it is a draft in its name and its title, not on the page.
+- No printer has made any of these packs yet. The installs for Codex, Gemini CLI and Grok Build have not been tried on those hosts.
 - The knowledge pack passed an outside review on a second runtime, but its stopping gate still says DEEPEN: saturation is not reached, and the
   builder's live re-check cannot read PDF sources, so all 26 PDF captures count as not found again. Two
   Vietnamese office pages did not answer either. The quotes do match the captured files.

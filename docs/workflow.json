@@ -68,8 +68,8 @@
     "vi": "Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm thương hiệu cho [món gì], tên [tên, hoặc chưa có]. Bán cho [ai], ở [đâu], giá khoảng [bao nhiêu]. Điều khác biệt có thật: [một điều]. Hỏi tôi tối đa năm câu còn thiếu, mỗi câu kèm vài lựa chọn. Cái gì tôi chưa biết thì ghi là chưa biết, đừng bịa."
    },
    "do": {
-    "en": "Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. [The contract](contract.md) has every field. Then run `design-os-brand -C BRAND status`.",
-    "vi": "Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, điều chưa ai biết thì liệt kê ở `unknown`. [Bảng trường](../skills/es-brand-identity/contract.md) có đủ tên từng trường. Rồi chạy `design-os-brand -C BRAND status`."
+    "en": "Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. [The contract](contract.md) has every field. A field that must be filled and has no answer yet gets a blank such as [CHARACTER], and the gate waits for it. Then run `design-os-brand -C BRAND status`.",
+    "vi": "Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, điều chưa ai biết thì liệt kê ở `unknown`. [Bảng trường](../skills/es-brand-identity/contract.md) có đủ tên từng trường. Trường bắt buộc mà chưa có câu trả lời thì ghi ô trống như [TÍNH CÁCH], cửa duyệt sẽ chờ nó. Rồi chạy `design-os-brand -C BRAND status`."
    },
    "makes": {
     "en": "`brand.json`: audience, promise, proof, character, what it refuses",
@@ -130,8 +130,8 @@
     "vi": "Đây là năm thứ tôi thích và hai thứ tôi ghét: [ảnh hoặc đường dẫn]. Với từng cái, hỏi tôi thích đúng điểm nào. Rồi viết gu của tôi thành ba đến năm câu mà người khác có thể cãi lại, và đọc lại cho tôi sửa."
    },
    "do": {
-    "en": "Write `taste` into the record: `heroes` with the reason for each, one `lane`, and the `vetoes`. Keep the files in `refs/`.",
-    "vi": "Ghi phần `taste` vào hồ sơ: `heroes` kèm lý do từng cái, một `lane`, và các `vetoes`. Ảnh để trong `refs/`."
+    "en": "Write `taste` into the record: `heroes` with the reason for each, one `lane`, and the `vetoes`. Each hero is a picture in `refs/`, so find one for anything the owner only described. Keep the sentences in `refs/taste.md`.",
+    "vi": "Ghi phần `taste` vào hồ sơ: `heroes` kèm lý do từng cái, một `lane`, và các `vetoes`. Mỗi hero là một tấm ảnh trong `refs/`, chủ thương hiệu chỉ tả bằng lời thì tìm ảnh cho đúng. Các câu về gu để trong `refs/taste.md`."
    },
    "makes": {
     "en": "`taste` in `brand.json`",
@@ -161,12 +161,12 @@
     "vi": "Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt. Đưa từng cái cho hai người không biết gì xem: không tên, không câu chuyện, xem thẳng, lật, ngược, xoay và thu nhỏ. Có một người thấy thô tục hay xui là bỏ luôn ý đó, đừng chỉnh. Cho tôi xem các ý còn lại cạnh nhau, kèm lời người lạ nói."
    },
    "do": {
-    "en": "Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. Draw the mark as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`, and fill in `mark`. Run `design-os-brand -C BRAND look --out FOLDER` and send only `mark-strangers.png` to the strangers. Then run `design-os-brand -C BRAND mark`.",
-    "vi": "Ghi vào `surfaces` những gì sẽ in: `id`, `object`, `material`, `process`, `mark_width_mm`. Khuôn bế để sau. Vẽ logo bằng hình SVG, hoặc lấy chữ làm điểm đầu với `design-os-brand -C BRAND outline`, rồi điền `mark`. Chạy `design-os-brand -C BRAND look --out FOLDER`, chỉ gửi `mark-strangers.png` cho người lạ. Rồi chạy `design-os-brand -C BRAND mark`."
+    "en": "Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. Draw each idea as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`. Run `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` shows them together, and each stranger gets one picture whose name ends in `-strangers.png`. Fill in `mark` with the chosen one, then run `design-os-brand -C BRAND mark`.",
+    "vi": "Ghi vào `surfaces` những gì sẽ in: `id`, `object`, `material`, `process`, `mark_width_mm`. Khuôn bế để sau. Vẽ từng ý bằng hình SVG, hoặc lấy chữ làm điểm đầu với `design-os-brand -C BRAND outline`. Chạy `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` đặt các ý cạnh nhau, còn mỗi người lạ nhận một tấm có tên kết thúc bằng `-strangers.png`. Điền `mark` theo ý được chọn, rồi chạy `design-os-brand -C BRAND mark`."
    },
    "makes": {
-    "en": "`mark/master.svg`, `checks/mark.svg`, `mark-look.png`",
-    "vi": "`mark/master.svg`, `checks/mark.svg`, `mark-look.png`"
+    "en": "`mark/master.svg`, `checks/mark.svg`, `ideas-look.png`",
+    "vi": "`mark/master.svg`, `checks/mark.svg`, `ideas-look.png`"
    },
    "done": {
     "en": "`mark` passes at the printed width, and no stranger read it as something crude.",
@@ -225,8 +225,8 @@
     "vi": "Khoan vẽ hộp. Cử hai người đi tìm: một người tìm dạng, mở ra sao, thấy gì trước, dùng xong thành cái gì. Một người tìm họa tiết. Ví dụ có thật, kèm đường dẫn. Rồi cho tôi ba phương án trên bao bì đã gấp, đặt cạnh nhau, mỗi cái trả lời bốn câu trong concepts.md. Hộp chữ nhật có dải màu thì không tính."
    },
    "do": {
-    "en": "Follow [concepts.md](concepts.md), parts 1 and 2. One brand folder for each option, then `design-os-brand -C OPTION compose` and `design-os-brand -C OPTION proof`.",
-    "vi": "Làm theo concepts.md, phần 1 và 2. Mỗi phương án một thư mục, rồi `design-os-brand -C OPTION compose` và `design-os-brand -C OPTION proof`."
+    "en": "Follow [concepts.md](concepts.md), parts 1 and 2. Write each option into `surfaces` under its own `id` and draw it as in step 8, roughly. Then `design-os-brand -C BRAND compose` and `design-os-brand -C BRAND look --out FOLDER`: `packs-look.png` shows the folded options side by side at one scale. Take out the ones that are dropped.",
+    "vi": "Làm theo concepts.md, phần 1 và 2. Ghi mỗi phương án vào `surfaces` với một `id` riêng rồi vẽ phác như bước 8. Sau đó `design-os-brand -C BRAND compose` và `design-os-brand -C BRAND look --out FOLDER`: `packs-look.png` đặt các phương án đã gấp cạnh nhau, cùng một tỉ lệ. Phương án bị loại thì gỡ ra."
    },
    "makes": {
     "en": "Three folded options on one picture",
@@ -264,8 +264,8 @@
     "vi": "`dieline.svg`, `layout.json`, `artwork.svg` cho từng món"
    },
    "done": {
-    "en": "`artwork` has no finding: bleed, folds, glue, smallest text, room round the mark.",
-    "vi": "`artwork` không còn lỗi: tràn màu, nếp gấp, chỗ dán, chữ nhỏ nhất, khoảng trống quanh logo."
+    "en": "`artwork` has no finding: bleed, folds, glue, smallest text, room round the mark. Somebody looked at every face of the folded pack, because the tool does not know which way is up.",
+    "vi": "`artwork` không còn lỗi: tràn màu, nếp gấp, chỗ dán, chữ nhỏ nhất, khoảng trống quanh logo. Có người đã nhìn từng mặt của hộp đã gấp, vì công cụ không biết mặt nào đang lộn ngược."
    },
    "you": {
     "en": "The printer, the board and the size",
@@ -288,8 +288,8 @@
     "vi": "Viết chữ trên bao bì theo cách người mình nói thật. Đủ các mục luật nhãn Việt Nam đòi cho [loại hàng]. Cái gì tôi chưa đưa, như địa chỉ, số công bố, hạn dùng, thì chừa ô trống có tên. Đừng điền số nghe hợp lý. Soát tiếng Việt xong thì đưa tôi toàn bộ câu chữ trên một trang để đọc."
    },
    "do": {
-    "en": "Follow [the guide on food labels](references/vietnam-food-label.md) and fill in `label`. From a checkout of design-os-vietnamese, run `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.",
-    "vi": "Làm theo tài liệu nhãn thực phẩm trong bộ skill và điền phần `label`. Trong thư mục design-os-vietnamese, chạy `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`."
+    "en": "Follow [the guide on food labels](references/vietnam-food-label.md) and fill in `label`. Another amount on the pack, such as one serving, goes into `other_amounts`; any amount that is not named there is a fault. From a checkout of design-os-vietnamese, run `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.",
+    "vi": "Làm theo tài liệu nhãn thực phẩm trong bộ skill và điền phần `label`. Con số khác trên bao bì, như một khẩu phần, thì ghi vào `other_amounts`; số nào không ghi ở đó sẽ bị báo lỗi. Trong thư mục design-os-vietnamese, chạy `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`."
    },
    "makes": {
     "en": "The words on one page, and the `label` part of the record",
@@ -381,8 +381,8 @@
     "vi": "Xuất file in nháp để xưởng xem trước. Chỉ xuất bản chính sau khi tôi duyệt bao bì. Kèm một trang cho xưởng: mực, giấy, cỡ, chỗ dán, và điều họ phải xác nhận."
    },
    "do": {
-    "en": "Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`. In a checkout, `python3 studio/pack.py BRAND OUT` puts the files and a first page for the printer in one folder.",
-    "vi": "Chạy `design-os-brand -C BRAND print --draft`, rồi `design-os-brand -C BRAND look --out FOLDER`. Duyệt xong thì `design-os-brand -C BRAND print`. Trong thư mục mã nguồn, `python3 studio/pack.py BRAND OUT` gom file và trang đầu cho xưởng vào một thư mục."
+    "en": "Run `design-os-brand -C BRAND print --draft`, then `design-os-brand -C BRAND look --out FOLDER`. After the approval, `design-os-brand -C BRAND print`. In a checkout, `python3 studio/pack.py BRAND OUT` puts them in one folder with everything else and writes the page for the printer. It needs the page and the book of step 14 first.",
+    "vi": "Chạy `design-os-brand -C BRAND print --draft`, rồi `design-os-brand -C BRAND look --out FOLDER`. Duyệt xong thì `design-os-brand -C BRAND print`. Trong thư mục mã nguồn, `python3 studio/pack.py BRAND OUT` gom tất cả vào một thư mục và viết luôn trang cho xưởng. Lệnh này cần tờ tổng quan ở bước 14 trước."
    },
    "makes": {
     "en": "A PDF for each pack in `print/`",
@@ -411,8 +411,8 @@
     "vi": "Làm ảnh đại diện, ảnh bìa và ba bài đăng từ cùng bản vẽ với bao bì. Rồi xuất màu và chữ thành file cho web."
    },
    "do": {
-    "en": "Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, which needs Node. Use the names that end in `-hex`.",
-    "vi": "Chạy `design-os-brand -C BRAND tokens`, rồi `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, lệnh này cần Node. Dùng các tên kết thúc bằng `-hex`."
+    "en": "Run `design-os-brand -C BRAND tokens`, then `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, which needs Node. Use the names that end in `-hex`. Without Node, copy those values from the token file by hand and say so.",
+    "vi": "Chạy `design-os-brand -C BRAND tokens`, rồi `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, lệnh này cần Node. Dùng các tên kết thúc bằng `-hex`. Không có Node thì chép tay các giá trị đó từ file token và nói rõ là chép tay."
    },
    "makes": {
     "en": "`screen/`, `tokens/brand.tokens.json`",
@@ -442,8 +442,8 @@
     "vi": "Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói mọi thứ xưởng in, thợ và tôi cần vào một thư mục. Trang đầu thư mục ghi rõ cái gì còn nháp, cái gì chờ tôi, cái gì chưa ai thử."
    },
    "do": {
-    "en": "From the checkout: `python studio/board.py BRAND family.png`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Then `design-os-brand -C BRAND validate`.",
-    "vi": "Trong thư mục công cụ: `python studio/board.py BRAND family.png`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Rồi `design-os-brand -C BRAND validate`."
+    "en": "Write `BRAND/board/board.json`; `python studio/board.py --help` and `python studio/book.py --help` list its keys. Without studio pictures leave `scene` out, and the page draws the packs. From the checkout: `python studio/board.py BRAND`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Then `design-os-brand -C BRAND validate`.",
+    "vi": "Viết `BRAND/board/board.json`; `python studio/board.py --help` và `python studio/book.py --help` liệt kê các mục cần có. Chưa có ảnh studio thì bỏ `scene`, tờ tổng quan sẽ vẽ các món. Trong thư mục công cụ: `python studio/board.py BRAND`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Rồi `design-os-brand -C BRAND validate`."
    },
    "makes": {
     "en": "One page, one book, one folder with check sums",
@@ -473,8 +473,8 @@
     "vi": "Đổi [cái gì] thành [cái gì] vì [lý do]. Trước hết nói tôi biết việc này mở lại phần duyệt nào. Rồi sửa từ nguồn, dựng lại mọi thứ đi theo, và cho tôi xem trước với sau."
    },
    "do": {
-    "en": "Change the record, the layout or the drawing, never the result. `design-os-brand -C BRAND status` names the approvals that opened again. Run `design-os-brand -C BRAND rebuild`: it makes everything that follows and stops at the first fault. After a new box size, move the positions in the layout and widen the pictures first. Then `design-os-brand -C BRAND validate`.",
-    "vi": "Sửa hồ sơ, bố cục hoặc bản vẽ, không sửa file kết quả. `design-os-brand -C BRAND status` nói phần duyệt nào mở lại. Chạy `design-os-brand -C BRAND rebuild`: dựng lại mọi thứ đi theo, dừng ở lỗi đầu tiên. Đổi cỡ hộp thì phải dời vị trí trong bố cục và nới hình trước. Rồi `design-os-brand -C BRAND validate`."
+    "en": "Change the record, the layout or the drawing, never the result. [The contract](contract.md) says which part of the record opens which approval again, and `design-os-brand -C BRAND status` names them after the change. Run `design-os-brand -C BRAND rebuild`: it makes everything that follows and stops at the first fault. After a new box size, move the positions in the layout and widen the pictures first. Then `design-os-brand -C BRAND validate`.",
+    "vi": "Sửa hồ sơ, bố cục hoặc bản vẽ, không sửa file kết quả. [Bảng trường](../skills/es-brand-identity/contract.md) ghi phần nào của hồ sơ mở lại cửa duyệt nào, và `design-os-brand -C BRAND status` gọi tên chúng sau khi sửa. Chạy `design-os-brand -C BRAND rebuild`: dựng lại mọi thứ đi theo, dừng ở lỗi đầu tiên. Đổi cỡ hộp thì phải dời vị trí trong bố cục và nới hình trước. Rồi `design-os-brand -C BRAND validate`."
    },
    "makes": {
     "en": "The same files, made again",

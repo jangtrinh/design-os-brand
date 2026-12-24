@@ -233,7 +233,10 @@
         "net_amount": 50,
         "net_unit": "g",
         "nutrition": "exempt",
-        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng",
+        "other_amounts": [
+          "3 g"
+        ]
       },
       "layout": "box/layout.json",
       "artwork": "box/artwork.svg"
@@ -264,7 +267,10 @@
         "net_amount": 50,
         "net_unit": "g",
         "nutrition": "exempt",
-        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng",
+        "other_amounts": [
+          "3 g"
+        ]
       },
       "layout": "climb/layout.json",
       "artwork": "climb/artwork.svg",
@@ -300,7 +306,10 @@
         "units": {
           "count": 2,
           "each": 25
-        }
+        },
+        "other_amounts": [
+          "3 g"
+        ]
       },
       "layout": "halfway/layout.json",
       "artwork": "halfway/artwork.svg",
@@ -336,7 +345,10 @@
         "units": {
           "count": 15,
           "each": 3
-        }
+        },
+        "other_amounts": [
+          "3 g"
+        ]
       },
       "layout": "levels/layout.json",
       "artwork": "levels/artwork.svg",
@@ -495,7 +507,10 @@
         "net_amount": 50,
         "net_unit": "g",
         "nutrition": "exempt",
-        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng"
+        "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng",
+        "other_amounts": [
+          "3 g"
+        ]
       },
       "layout": "refill/layout.json",
       "artwork": "refill/artwork.svg",

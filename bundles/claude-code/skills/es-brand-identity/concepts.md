@@ -19,7 +19,7 @@ References are for learning how something works. Do not copy a living brand's dr
 
 ## 2. Offer choices on the folded object
 
-Make one brand folder per option. Run `compose` and `proof` in each, then put the folded views side by side.
+Write each option into the record as its own surface. Run `compose`, then `look`: `packs-look.png` puts the folded options side by side.
 A flat swatch hides the folds, the top and the back, where most ideas fail.
 Show at least two forms before you settle on a plain tuck box.
 

@@ -70,7 +70,10 @@ A picture that stops exactly on the cut line, while another colour runs on past 
 colour. Text is judged against every colour it stands on, and the worst one counts.
 
 A fact that nobody has given stays in the artwork as a named blank in square brackets. The proof sheet counts the blanks, `validate` lists them,
-and the packaging gate, and so the final print file, waits until they are filled.
+and the packaging gate, and so the final print file, waits until they are filled. A blank in the record itself keeps the gate of that part shut.
+
+A surface that is planned and not drawn yet is named by `check` as not verified. It stops nothing and passes nothing.
+No check knows which way is up on a panel. An eye looks for that on the folded picture.
 
 `rebuild` makes everything that follows from a change, in this order: dielines, artwork, checks, proof sheets, print files. It stops at the first
 fault, before any proof is made from a wrong file. It never writes an approval.
@@ -79,12 +82,14 @@ fault, before any proof is made from a wrong file. It never writes an approval.
 
 `label` on a surface turns on the check for food and drink made and sold in Vietnam: required fields, language, letter height, net quantity
 and dates. It is screening, not legal advice. Imported goods need another label.
+Every amount in the unit of the net quantity is compared, on every face. One that means something else, such as a serving, is named in `other_amounts`.
+An ingredient that is praised on the pack must state its share. That rule is in the label guide and not in the check.
 
 ## Print file
 
 The PDF has exact inks, spot inks by name, black text that overprints when small, a trim box, a bleed box, and the cut, fold and tear lines on
 their own spot inks. It is not a PDF/X file. A final file needs the packaging gate. `--draft` writes one before that, and says so in its
-name and title.
+name and title, not on the page.
 
 ## Hand-over
 

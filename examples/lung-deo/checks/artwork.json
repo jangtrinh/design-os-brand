@@ -2,7 +2,7 @@
   "check": "artwork",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "2a2ec04c0d49cf2af03dea5dcc015cb2083831b0a634bf12c971ca56b8033a88",
+  "sections_sha256": "59ed6731866e5ff392bef2802510feac893f9222473b31f9ceebdd183229ecc1",
   "files": [
     {
       "path": "mark/master.svg",
@@ -150,7 +150,9 @@
           "text_pt": 8.5,
           "text_limit_pt": 8.0,
           "contrast": 9.02,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 7.88,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 3.175,
         "blanks": [],
@@ -171,7 +173,9 @@
           "text_pt": 8.5,
           "text_limit_pt": 8.0,
           "contrast": 9.02,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 5.3,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 3.175,
         "blanks": [],
@@ -193,7 +197,9 @@
           "text_pt": 8.22,
           "text_limit_pt": 8.0,
           "contrast": 9.02,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 7.88,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 3.175,
         "blanks": [],
@@ -212,7 +218,9 @@
           "text_pt": 8.5,
           "text_limit_pt": 8.0,
           "contrast": 9.02,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 7.88,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 3.175,
         "blanks": [],
@@ -239,7 +247,7 @@
         "panels": [
           "step-2"
         ],
-        "closest": null,
+        "closest": {},
         "bleed_mm": 3.175,
         "blanks": [],
         "mark_width_mm": 62.00007174000001
@@ -254,7 +262,9 @@
           "text_pt": 6.8,
           "text_limit_pt": 4.0,
           "contrast": 9.02,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 8.58,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 3.175,
         "blanks": [],
@@ -265,7 +275,7 @@
         "panels": [
           "card"
         ],
-        "closest": null,
+        "closest": {},
         "bleed_mm": 3.175,
         "blanks": [],
         "mark_width_mm": 24.999956999999995
@@ -300,7 +310,9 @@
           "text_pt": 12.47,
           "text_limit_pt": 8.0,
           "contrast": 9.02,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 7.3,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 3.175,
         "blanks": [],

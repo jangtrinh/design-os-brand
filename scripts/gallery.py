@@ -83,6 +83,9 @@ def keep(folder, scene, picture):
 
 
 if __name__ == "__main__":
+    if set(sys.argv[1:]) & {"-h", "--help"}:
+        print(__doc__)
+        raise SystemExit(0)
     if len(sys.argv) != 4:
         raise SystemExit(__doc__)
     brand = Path(sys.argv[1]).resolve()

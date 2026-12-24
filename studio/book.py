@@ -6,8 +6,9 @@
 It reads the brand record and BRAND/board/board.json, the file of the brand page, with more keys:
 
     objects   [{"scene": a scene with a kept picture, "name": ..., "line": one sentence, "crop": optional}]
-    screens   pictures in the brand folder: the avatar, the cover, then the posts
-    front     the first page: a drawing, written like "pattern", or {"scene": ..., "crop": optional}
+              an empty list until there are studio pictures
+    screens   optional, pictures in the brand folder: the avatar, the cover, then the posts
+    front     optional, the first page: a drawing, written like "pattern", or {"scene": ..., "crop": optional}; without it, every pack as a drawing
     open      what nobody has tested yet, one plain sentence each
     leave     optional, print files that are not part of this range, such as an older pack: their surface ids
     drawings  optional, what a maker needs beside the print files: [{"file": a measured drawing, "name": ..., "size": ...}]
@@ -18,7 +19,6 @@ It reads the brand record and BRAND/board/board.json, the file of the brand page
 A picture that no longer shows the print files stops the book.
 """
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -26,8 +26,8 @@ from PIL import Image
 
 import flats
 from design_os_brand.colour import lab_of
-from board import kept, plan_of
-from page import LETTERS, Page, hex_of, on_white, rec
+from board import kept, plan_of, range_of
+from page import LETTERS, Page, hex_of, needs, on_white, rec
 
 W, H, SIDE, PHOTO = 2400, 1800, 130, 1500
 WORDS = {
@@ -54,6 +54,7 @@ class Book:
     def __init__(self, brand):
         self.brand, self.plan, self.pages = brand, plan_of(brand), []
         self.data = rec.load(brand)
+        needs.stop(brand, self.data, self.plan, "book")
         self.words = WORDS["vi" if self.data["identity"]["languages"][0] == "vi" else "en"]
 
     def page(self, ground="#ffffff"):
@@ -63,8 +64,11 @@ class Book:
         return page
 
     def cover(self):
-        page, front = self.page(), self.plan["front"]
-        if "scene" in front:
+        page, front = self.page(), self.plan.get("front")
+        if not front:
+            with tempfile.TemporaryDirectory() as room:
+                page.whole(range_of(self.brand, room), SIDE, 70, W - 2 * SIDE, 860)
+        elif "scene" in front:
             page.photo(kept(self.brand, front["scene"]), 0, 0, W, 960, front.get("crop"))
         else:
             page.part(front["file"], front["crop"], 0, 0, W, 960)
@@ -196,9 +200,11 @@ class Book:
 
     def build(self):
         self.cover(), self.why(), self.mark(), self.inks(), self.letters(), self.rules()
-        for one in self.plan["objects"]:
+        for one in self.plan.get("objects", []):
             self.item(one)
-        self.screens(), self.flats(), self.drawings(), self.still_open()
+        if self.plan.get("screens"):
+            self.screens()
+        self.flats(), self.drawings(), self.still_open()
         for n, page in enumerate(self.pages[1:], 2):
             page.say(W - SIDE - page.width(str(n), 28, page.text), H - 60, str(n), 28, ink="#ffffff" if n == 5 else page.soft)
         return self.pages
@@ -215,6 +221,4 @@ def main(brand, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit(__doc__)
-    print("wrote {} with {} pages".format(*main(*sys.argv[1:])))
+    print("wrote {} with {} pages".format(*main(*needs.words(__doc__, 2, 2))))

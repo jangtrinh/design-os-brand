@@ -46,3 +46,25 @@ def test_the_packaging_gate_waits_for_every_blank(open_box, monkeypatch):
 @pytest.mark.parametrize("text, found", [("[HẠN DÙNG]", 1), ("50 g", 0), ("a [b] và [c]", 2), ("[", 0)])
 def test_what_counts_as_a_blank(text, found):
     assert len(blanks.BLANK.findall(text)) == found
+
+
+def test_a_blank_in_the_record_is_told_and_keeps_its_gate_shut(box, monkeypatch):
+    lay(box)
+    monkeypatch.setattr(gates, "CHECKS", {gate: [] for gate in gates.GATES})
+    data = rec.load(box)
+    data["foundation"]["character"] = ["[CHƯA NÓI]"]
+    rec.save(box, data)
+    assert validation.open_lines(box) == ["brand.json: [CHƯA NÓI]"]
+    with pytest.raises(gates.GateError, match="CHƯA NÓI"):
+        gates.approve(box, "foundation", "Jang", "Duyệt")
+    data["foundation"]["character"] = ["điềm tĩnh"]
+    rec.save(box, data)
+    assert gates.approve(box, "foundation", "Jang", "Duyệt")["gate"] == "foundation"
+
+
+def test_a_hero_that_is_not_a_picture_is_told(box):
+    lay(box)
+    data = rec.load(box)
+    data["taste"]["heroes"][0]["file"] = "refs/gu.md"
+    rec.save(box, data)
+    assert validation.open_lines(box) == ["taste: hero hero-1 is refs/gu.md, not a picture"]

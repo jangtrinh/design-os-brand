@@ -10,12 +10,12 @@ CUT, FOLD, TEAR = "#d6007f", "#007fb8", "#c2570c"
 SWATCH = 34
 WORDS = {
     "vi": {"pass": "Đạt mọi phép kiểm", "fail": "chỗ phải sửa", "cut": "đường cắt", "fold": "đường gấp", "tear": "đường xé",
-           "colours": "Màu: màn hình | bản in", "numbers": "Sát giới hạn nhất", "text": "Chữ nhỏ nhất", "tone": "Tương phản thấp nhất",
+           "colours": "Màu: màn hình | bản in", "numbers": "Sát giới hạn nhất", "text": "Chữ nhỏ nhất", "net": "Chữ khối lượng tịnh", "tone": "Tương phản thấp nhất",
            "part": "Nét mảnh nhất của logo", "gap": "Khe hẹp nhất của logo", "ink": "Tổng mực cao nhất", "shift": "Lệch màu lớn nhất",
            "blank": "Đạt phép kiểm, còn {} ô trống", "least": "tối thiểu", "most": "tối đa", "note": "Bản xem thử, chưa phải bản in thử của nhà in.", "unknown": "chưa đo được",
            "spot": "mực pha", "off": "lệch", "mark": "Logo ở cỡ in trên bao bì"},
     "en": {"pass": "All checks pass", "fail": "to fix", "cut": "cut line", "fold": "fold line", "tear": "tear line",
-           "colours": "Colour: screen | print", "numbers": "Closest to the limit", "text": "Smallest text", "tone": "Lowest contrast",
+           "colours": "Colour: screen | print", "numbers": "Closest to the limit", "text": "Smallest text", "net": "Letters of the net quantity", "tone": "Lowest contrast",
            "part": "Thinnest part of the mark", "gap": "Narrowest gap in the mark", "ink": "Most ink in one place", "shift": "Largest colour shift",
            "blank": "Checks pass, {} blank(s) to fill", "least": "at least", "most": "at most", "note": "A proof for review. The printer's own proof is still needed.", "unknown": "not measured",
            "spot": "spot ink", "off": "shift", "mark": "The mark at its size on the pack"},
@@ -73,9 +73,8 @@ def build(folder, surface_id):
     row = foot + 12 if beside else drop + 12
     _colours(sheet, data, rows["colour"], words, row)
     high = max(row + 40, drop, _numbers(sheet, data, rows, words, row)) + EDGE
-    body = source[source.index(">", source.index("<svg")) + 1:source.rindex("</svg>")]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {high:.1f}" width="{WIDE}mm" height="{high:.1f}mm">'
-            f'<defs><g id="art">{body}</g></defs><rect width="{WIDE}" height="{high:.1f}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
+            f'<defs><g id="art">{_inner(source)}</g></defs><rect width="{WIDE}" height="{high:.1f}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
 
 
 def _head(sheet, data, surface, words, open_ones, measured, blank):
@@ -125,17 +124,8 @@ def _strokes(lines):
 
 def _folded(sheet, folder, surface, art, start):
     """The pack from the same artwork: a box from two sides, or a label around a jar. Returns where it ends on the sheet."""
-    cut, room = surface["dieline"], WIDE - EDGE - start
-    if "poses" in surface:
-        drawing, wide, high = poses.row(folder, surface["poses"], drawn={surface["id"]: "art"})
-        k = min(room / wide, 132 / high, 2)
-        sheet.add(f'<g transform="translate({start + (room - wide * k) / 2:.3f} 42) scale({k:.5f})">{drawing}</g>')
-        return 42 + high * k
-    if cut["style"] in dieline.BOXES:
-        views = [folded.view(art.box, cut["size_mm"], side) for side in ("front", "back")]
-    elif "around_mm" in cut:
-        views = [folded.around(art.box, cut["around_mm"])]
-    else:
+    views, room = _views(folder, surface, art), WIDE - EDGE - start
+    if not views:
         return 0
     wide, high = sum(b[2] - b[0] for _, b in views) + 12 * (len(views) - 1), max(b[3] - b[1] for _, b in views)
     k = min(room / wide, 132 / high, 2)
@@ -146,6 +136,36 @@ def _folded(sheet, folder, surface, art, start):
     return 42 + high * k
 
 
+def _views(folder, surface, art):
+    """Drawings of the finished pack in millimetres, each with its bounds. They use the artwork through the id `art`."""
+    cut = surface["dieline"]
+    if "poses" in surface:
+        drawing, wide, high = poses.row(folder, surface["poses"], drawn={surface["id"]: "art"})
+        return [(drawing, (0, 0, wide, high))]
+    if cut["style"] in dieline.BOXES:
+        return [folded.view(art.box, cut["size_mm"], side) for side in ("front", "back")]
+    return [folded.around(art.box, cut["around_mm"])] if "around_mm" in cut else []
+
+
+def standing(folder, surface):
+    """The finished pack alone, as an SVG with its width and height in millimetres. None for a form that has no folded view."""
+    art = artwork.load(folder, surface)
+    views, x, parts = _views(folder, surface, art), 0.0, []
+    if not views:
+        return None
+    high = max(b[3] - b[1] for _, b in views)
+    for drawn, b in views:
+        parts.append(f'<g transform="translate({x - b[0]:.3f} {high - b[3]:.3f})">{drawn}</g>')
+        x += b[2] - b[0] + 12
+    source = rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x - 12:.3f} {high:.3f}"><defs><g id="art">{_inner(source)}</g></defs>'
+            f'{"".join(parts)}</svg>\n', x - 12, high)
+
+
+def _inner(source):
+    return source[source.index(">", source.index("<svg")) + 1:source.rindex("</svg>")]
+
+
 def _mark(sheet, folder, data, surface, words, at):
     """The form this surface uses, at the size it has on the pack, never enlarged."""
     drawing = rec.inside(folder, rec.mark_file(data, surface))
@@ -153,7 +173,7 @@ def _mark(sheet, folder, data, surface, words, at):
     k = surface["mark_width_mm"] / (high - low)
     sheet.say(at[0], at[1], 3, words["mark"], QUIET)
     sheet.add(f'<g transform="translate({at[0] - low * k:.3f} {at[1] + 5 - up * k:.3f}) scale({k:.5f})">'
-              f'{text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")]}</g>')
+              f'{_inner(text)}</g>')
     return at[1] + 5 + (down - up) * k
 
 
@@ -185,7 +205,9 @@ def _numbers(sheet, data, rows, words, top):
     """What came closest to its limit, one line each: the name, the measured number, the limit, and a bar between them."""
     near, tone, limit = rows["artwork"].get("closest"), rows["colour"], rows["mark"]["limits"]
     table = []
-    if near:
+    if near and "net_mm" in near:
+        table += [(words["net"], near["net_mm"], near["net_limit_mm"], "mm", 1)]
+    if near and "text_pt" in near:
         table += [(words["text"], near["text_pt"], near["text_limit_pt"], "pt", 1), (words["tone"], near["contrast"], near["contrast_limit"], ": 1", 1)]
     table += [(words["part"], rows["mark"]["thinnest_part_mm"], limit["part"]["value"], "mm", 1)]
     if rows["mark"]["narrowest_gap_mm"] is not None:

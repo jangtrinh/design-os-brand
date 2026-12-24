@@ -1,6 +1,7 @@
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -157,3 +158,59 @@ def test_a_phrase_that_belongs_together_is_not_broken(studio):
     assert not any("range of motion" in line for line in page.lines(words, 40, room))
     page.together = ["range of motion"]
     assert "range\u00a0of\u00a0motion" in page.lines(words, 40, room)
+
+
+def bare(folder):
+    """A brand whose studio was never opened: no scene, no picture of an object, no screen set."""
+    shutil.copytree(BRAND, folder)
+    path = folder / "board/board.json"
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    kept = {key: plan[key] for key in ("inks", "pattern", "sample", "open")}
+    path.write_text(json.dumps(kept, ensure_ascii=False), encoding="utf-8")
+    data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
+    data["surfaces"] = data["surfaces"][:1]
+    (folder / "brand.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return folder
+
+
+def test_a_brand_without_studio_pictures_gets_its_page_and_its_book(studio, tmp_path):
+    import board
+    folder = bare(tmp_path / "bare")
+    shot, _ = board.main(folder)
+    with Image.open(shot) as seen:
+        photo = seen.convert("RGB").crop((0, 0, seen.width, seen.height // 2))
+    assert len(photo.getcolors(1 << 24)) > 50 and board.current(folder) == shot
+    assert len(studio[0].Book(folder).build()) == 6 + 1 + 1                          # no object, no screen set, one page of print files, what is open
+    art = folder / json.loads((folder / "brand.json").read_text())["surfaces"][0]["artwork"]
+    art.write_text(art.read_text(encoding="utf-8").replace("</svg>", "<!-- moved --></svg>"), encoding="utf-8")
+    assert board.current(folder) is None
+
+
+def test_everything_that_is_missing_is_told_at_once(studio, tmp_path):
+    folder = bare(tmp_path / "bare")
+    data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
+    data["taste"]["heroes"][0]["file"], role = "refs/gu.md", data["colours"][0].pop("cmyk") and data["colours"][0]["role"]
+    del data["rules"]
+    (folder / "refs").mkdir(exist_ok=True)
+    (folder / "refs/gu.md").write_text("words", encoding="utf-8")
+    (folder / "brand.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    (folder / "board/board.json").write_text(json.dumps({"inks": [role], "screens": ["screen/none.png"]}), encoding="utf-8")
+    with pytest.raises(SystemExit) as stop:
+        studio[0].Book(folder)
+    said = str(stop.value)
+    for part in ("`rules`", "`pattern`", "`sample`", "`open`", f"colour {role} has no `cmyk`", "refs/gu.md", "screen/none.png", "the avatar and the cover"):
+        assert part in said
+
+
+def test_a_photo_can_be_the_first_hero(studio, tmp_path):
+    folder = bare(tmp_path / "bare")
+    Image.new("RGB", (80, 40), "#aa0000").save(folder / "photo.png")
+    page = studio[1].Page(folder, 400, 300)
+    assert page.held("photo.png", 0, 0, 200, 200) == (200, 100) and "data:image/png" in page.out[-1]
+
+
+@pytest.mark.parametrize("name", ["board", "book", "pack"])
+def test_help_is_an_answer(name):
+    done = subprocess.run([sys.executable, str(ROOT / f"studio/{name}.py"), "--help"], capture_output=True, text=True)
+    assert done.returncode == 0 and "BRAND" in done.stdout
+    assert subprocess.run([sys.executable, str(ROOT / f"studio/{name}.py")], capture_output=True).returncode == 1

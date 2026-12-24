@@ -14,6 +14,8 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
 from design_os_brand import dieline, record as rec, typeface  # noqa: E402
 
+import needs  # noqa: E402
+
 LETTERS = {"vi": ("ĂÂĐÊÔƠƯ ăâđêôơư 0123456789", "Chỗ nghỉ giữa ngõ, gió vẫn thổi nhẹ"),
            "en": ("ABCDEFGHJKM abcdefghjkm 0123456789", "Quick wizards jump over the lazy fox")}
 MIX = {"vi": ("Mực pha riêng, gần với {0}", "Giấy để trắng", " và "), "en": ("Its own mixed ink, near {0}", "Bare paper", " and ")}
@@ -113,6 +115,9 @@ class Page:
 
     @staticmethod
     def box(file):
+        if file.suffix.lower() in needs.PHOTOS:
+            with Image.open(file) as shot:
+                return [0.0, 0.0, float(shot.width), float(shot.height)]
         found = file.read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0]
         return [float(v) for v in found.replace(",", " ").split()]
 
@@ -120,11 +125,17 @@ class Page:
         """A drawing of the brand, or a part of it. The file goes in whole, so nothing is drawn again. `white` prints it all in white."""
         file = rec.inside(self.brand, name)
         left, top, w, h = self.box(file)
-        words = file.read_text(encoding="utf-8")
-        words = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', 'fill="#ffffff"', words) if white else words
-        body, view = base64.b64encode(words.encode()).decode(), view or (left, top, w, h)
+        kind, held, view = "svg+xml", file.read_bytes(), view or (left, top, w, h)
+        if file.suffix.lower() in needs.PHOTOS:
+            with Image.open(file) as shot:
+                room, kind = io.BytesIO(), "png"
+                shot.convert("RGBA").save(room, "PNG")
+                held = room.getvalue()
+        elif white:
+            held = re.sub(rb'fill="#[0-9a-fA-F]{3,6}"', b'fill="#ffffff"', held)
+        body = base64.b64encode(held).decode()
         self.out.append(f'<svg x="{x:.2f}" y="{y:.2f}" width="{wide:.2f}" height="{tall:.2f}" viewBox="{" ".join(f"{v:.3f}" for v in view)}">'
-                        f'<image x="{left}" y="{top}" width="{w}" height="{h}" href="data:image/svg+xml;base64,{body}"/></svg>')
+                        f'<image x="{left}" y="{top}" width="{w}" height="{h}" href="data:image/{kind};base64,{body}"/></svg>')
 
     def part(self, name, crop, x, y, wide, tall):
         """`crop` is left, top and width in the units of the drawing."""
@@ -165,6 +176,13 @@ class Page:
         self.out.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{wide:.1f}" height="{tall:.1f}" preserveAspectRatio="none" '
                         f'href="data:image/jpeg;base64,{base64.b64encode(room.getvalue()).decode()}"/>')
 
+    def whole(self, file, x, y, wide, tall):
+        """A picture as large as it fits, all of it, in the middle of the room."""
+        with Image.open(file) as shot:
+            k = min(wide / shot.width, tall / shot.height)
+            w, h = shot.width * k, shot.height * k
+        self.photo(file, x + (wide - w) / 2, y + (tall - h) / 2, w, h, (0, 0, 1))
+
     def mark(self, x, y, wide, tall, shown=True):
         """The mark in the free space that belongs to it. `shown` draws the edge of that space."""
         name, share = self.data["mark"]["master"], self.data["mark"]["clear_space"]["share_of_height"]
@@ -184,7 +202,7 @@ class Page:
     def families(self, full=False):
         """The names of the letters. `full` keeps the weight and says what each is for."""
         if full:
-            return [(face["family"], USES[self.language][face["role"]]) for face in self.data["type"]]
+            return [(face["family"], USES[self.language].get(face["role"], face["role"])) for face in self.data["type"]]
         names = dict.fromkeys(face["family"].replace(" Bold", "").replace(" Medium", "") for face in self.data["type"])
         return MIX[self.language][2].join(names)
 

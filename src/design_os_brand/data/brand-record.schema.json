@@ -201,6 +201,7 @@
               "goods": { "enum": ["food", "drink"] },
               "net_amount": { "type": "number", "exclusiveMinimum": 0 },
               "net_unit": { "enum": ["g", "ml"] },
+              "other_amounts": { "$ref": "#/$defs/texts" },
               "units": {
                 "type": "object",
                 "additionalProperties": false,

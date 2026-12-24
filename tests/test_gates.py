@@ -215,6 +215,15 @@ class TestReceipts:
         with pytest.raises(gates.GateError, match="run it again"):
             gates.approve(brand, "mark", "Jang", "ok")
 
+    def test_a_file_that_comes_later_makes_the_receipt_old(self, brand):
+        approve_all(brand, "taste")
+        body = (brand / "mark/master.svg").read_text(encoding="utf-8")
+        (brand / "mark/master.svg").unlink()
+        self.receipt(brand)
+        (brand / "mark/master.svg").write_text(body, encoding="utf-8")
+        with pytest.raises(gates.GateError, match="run it again"):
+            gates.approve(brand, "mark", "Jang", "ok")
+
     def test_receipt_for_other_record_values(self, brand, edit):
         approve_all(brand, "taste")
         self.receipt(brand)

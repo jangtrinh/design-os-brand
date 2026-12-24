@@ -31,8 +31,10 @@ def check(data, art, marks):
         rectangle, tall = frame(mark)
         need = share * tall
         own = {id(s) for s in mark["shapes"]}
-        others = unary_union([s.area for shapes in art.content.values() for s in shapes if id(s) not in own])
-        yield from _near(mark, "another element", rectangle.distance(others) if not others.is_empty else need, need)
+        others = [s for shapes in art.content.values() for s in shapes if id(s) not in own]
+        nearest = min(others, key=lambda s: rectangle.distance(s.area), default=None)
+        for found in _near(mark, "another element", rectangle.distance(nearest.area) if nearest else need, need):
+            yield {**found, **({"text": nearest.data["text"]} if "text" in nearest.data else {})}
         under = grounds(art.grounds, rectangle.buffer(need, join_style="mitre"))
         first = max(under, key=lambda ink: under[ink].intersection(rectangle).area)
         around = [area.difference(rectangle.buffer(SLACK)) for ink, area in under.items() if ink != first]

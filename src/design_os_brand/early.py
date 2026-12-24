@@ -1,11 +1,11 @@
-"""Pictures an owner can judge before any pack is drawn: the bare mark, and each colour on a screen beside the same colour after printing."""
+"""Pictures an owner chooses from: ideas for a mark, the bare mark, each colour beside itself after printing, and finished packs beside each other."""
 import shutil
 import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from design_os_brand import colour, pictures, record as rec
+from design_os_brand import artwork, colour, pictures, proof, record as rec
 from design_os_brand.compose import hex_of
 
 QUIET, LINE = "#5a635d", "#d3d9d5"
@@ -17,11 +17,72 @@ def look(folder, out):
     data, out = rec.load(folder), Path(out)
     if not data.get("mark") and not data.get("colours"):
         raise pictures.LookError(f"nothing to look at yet; write `mark` or `colours` into {rec.FILE} first")
-    if data.get("mark") and not shutil.which("rsvg-convert"):
-        raise pictures.LookError("not on this machine: rsvg-convert (librsvg)")
+    if data.get("mark"):
+        _needs_librsvg()
     out.mkdir(parents=True, exist_ok=True)
     made = _mark(folder, data, out) if data.get("mark") else []
     return made + ([_colours(folder, data, out)] if data.get("colours") else [])
+
+
+def _needs_librsvg():
+    if not shutil.which("rsvg-convert"):
+        raise pictures.LookError("not on this machine: rsvg-convert (librsvg)")
+
+
+def ideas(folder, files, out):
+    """Drawings that may become the mark, one row each, and one picture without words for each. The record does not need to name them."""
+    _needs_librsvg()
+    data, out, names = rec.load(folder), Path(out), [Path(file).stem for file in files]
+    if len(set(names)) < len(names):
+        raise pictures.LookError("two of these drawings have the same file name; the pictures for strangers would overwrite each other")
+    out.mkdir(parents=True, exist_ok=True)
+    font, made = _font(folder, data, 24), []
+    with tempfile.TemporaryDirectory() as room:
+        rows = [pictures._strangers([pictures._one_ink(rec.inside(folder, file), Path(room), 1000)]) for file in files]
+    sheet = Image.new("RGB", (pictures.WIDE, sum(row.height + 70 for row, _ in rows) + 60), "white")
+    pen, y = ImageDraw.Draw(sheet), 24
+    for (row, _), name in zip(rows, names):
+        pen.text((pictures.EDGE, y), name, font=font, fill=QUIET)
+        sheet.paste(row, (0, y + 40))
+        y += row.height + 70
+        row.save(out / f"{name}-strangers.png")
+        made.append(out / f"{name}-strangers.png")
+    sheet.save(out / "ideas-look.png")
+    return [out / "ideas-look.png", *made]
+
+
+def packs(folder, out, least=2, names=True):
+    """Every finished pack beside the others, at one scale, folded from its own dieline with its own artwork. None when fewer than `least` stand."""
+    data, room = rec.load(folder), Path(out)
+    drawn = [(s, proof.standing(folder, s)) for s in data["surfaces"] if s["material"] != "screen" and not artwork.lacks(folder, s)]
+    drawn = [(surface, *view) for surface, view in drawn if view]
+    if len(drawn) < least:
+        return None
+    _needs_librsvg()
+    room.mkdir(parents=True, exist_ok=True)
+    font, page, gap = _font(folder, data, 28), 3000 - 2 * pictures.EDGE, 90
+    scale, rows = min(6.0, *(page / wide for _, _, wide, _ in drawn)), [[]]
+    for one in drawn:
+        if rows[-1] and sum(w * scale + gap for _, _, w, _ in rows[-1]) + one[2] * scale > page:
+            rows.append([])
+        rows[-1].append(one)
+    sheet = Image.new("RGB", (3000, round(sum(max(h for *_, h in row) * scale + 150 for row in rows)) + 40), "white")
+    pen, y = ImageDraw.Draw(sheet), 40.0
+    with tempfile.TemporaryDirectory() as name:
+        for row in rows:
+            foot, x = y + max(h for *_, h in row) * scale, float(pictures.EDGE)
+            if not names:
+                x = (sheet.width - sum(w * scale for _, _, w, _ in row) - gap * (len(row) - 1)) / 2
+            for surface, source, wide, high in row:
+                (Path(name) / "pack.svg").write_text(source, encoding="utf-8")
+                picture = pictures._svg(Path(name) / "pack.svg", Path(name) / "pack.png", wide * scale)
+                sheet.paste(picture, (round(x), round(foot) - picture.height))
+                name_of = surface["id"] if names else ""
+                pen.text((x, foot + 24), name_of, font=font, fill=pictures.INK)
+                x += max(wide * scale, pen.textlength(name_of, font=font)) + gap
+            y = foot + 150
+    sheet.save(room / "packs-look.png")
+    return room / "packs-look.png"
 
 
 def _font(folder, data, size):

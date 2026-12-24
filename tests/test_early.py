@@ -5,7 +5,7 @@ import shutil
 import pytest
 from PIL import Image
 
-from design_os_brand import cli, dieline, record as rec, svg, validation
+from design_os_brand import cli, dieline, early, record as rec, svg, validation
 from shipped import BOX, LABEL, change, copy, needs_press, surface_of
 
 
@@ -107,3 +107,56 @@ def test_a_name_becomes_shapes_without_a_font(tmp_path, capsys):
     shape, = svg.read(folder / "mark/start.svg").shapes
     assert shape.area.area > 0 and "<text" not in (folder / "mark/start.svg").read_text(encoding="utf-8")
     assert run(folder, *words) == 2 and "already exists" in capsys.readouterr().err
+
+
+@needs_press
+def test_a_planned_surface_does_not_stop_the_others_and_is_never_a_pass(tmp_path, capsys):
+    """The guide says that the dieline can wait. This used to end in a traceback."""
+    folder = copy(LABEL, tmp_path)
+
+    def plan(data):
+        data["surfaces"] = [data["surfaces"][0], {k: data["surfaces"][0][k] for k in ("object", "material", "process", "mark_width_mm", "press")} | {"id": "seal"}]
+    change(folder, rec.FILE, plan)
+    assert run(folder, "check") == 0
+    assert "not verified: seal, no dieline and no artwork yet" in capsys.readouterr().out
+    assert run(folder, "rebuild") == 0
+    assert validation.judge(folder)["problems"] == ["artwork: seal: no dieline and no artwork yet"]
+
+
+@needs_press
+def test_artwork_that_is_named_and_not_made_yet_is_told(tmp_path, capsys):
+    folder = copy(LABEL, tmp_path)
+    change(folder, rec.FILE, lambda d: d.update(surfaces=d["surfaces"][:2]))
+    second = rec.load(folder)["surfaces"][1]
+    (folder / second["artwork"]).unlink()
+    assert run(folder, "check") == 0
+    assert f"not verified: {second['id']}, no file {second['artwork']} yet" in capsys.readouterr().out
+    assert run(folder, "proof", "--surface", second["id"]) == 2 and "`compose` makes the artwork" in capsys.readouterr().err
+
+
+def test_ideas_for_a_mark_are_shown_before_one_is_chosen(tmp_path, has_rsvg, capsys):
+    folder = young(copy(LABEL, tmp_path))
+    master = next((folder / "mark").glob("*.svg"))
+    shutil.copy(master, folder / "mark/other.svg")
+    words = ["look", "--idea", f"mark/{master.name}", "--idea", "mark/other.svg", "--out", str(tmp_path / "out")]
+    assert run(folder, *words) == 0
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted(["ideas-look.png", f"{master.stem}-strangers.png", "other-strangers.png"])
+    (folder / "more").mkdir()
+    shutil.copy(master, folder / "more/other.svg")
+    assert run(folder, *words, "--idea", "more/other.svg") == 2 and "same file name" in capsys.readouterr().err
+
+
+@needs_press
+def test_packs_stand_side_by_side_at_one_scale(tmp_path, has_rsvg):
+    folder = copy(BOX, tmp_path)
+
+    def two(data):
+        data["surfaces"] = [next(s for s in data["surfaces"] if s["dieline"]["style"] == "tuck-box")]
+        data["surfaces"].append({**data["surfaces"][0], "id": "twin"})
+    change(folder, rec.FILE, two)
+    with Image.open(early.packs(folder, tmp_path / "out")) as seen:
+        shot = seen.convert("L").point(lambda v: 255 if v < 250 else 0)
+    left, right = (shot.crop((x, 0, x + shot.width // 2, shot.height)).getbbox() for x in (0, shot.width // 2))
+    assert left and right
+    change(folder, rec.FILE, lambda d: d["surfaces"].pop())
+    assert early.packs(folder, tmp_path / "one") is None and early.packs(folder, tmp_path / "one", least=1).is_file()

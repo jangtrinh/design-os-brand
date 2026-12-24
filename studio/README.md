@@ -36,6 +36,9 @@ All of it is read from the record. `python studio/board.py --help` lists the key
 python studio/board.py BRAND family.png
 ```
 
+A brand without studio pictures leaves `scene` out of `board.json`. The page and the book then show every pack as a drawing, folded from its dieline.
+What is still missing is told in one list.
+
 The front page drops this one too when the range, a colour or a rule changes.
 
 ## The brand book

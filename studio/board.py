@@ -6,8 +6,8 @@
 It reads BRAND/board/board.json and writes board.jpg beside it. Every word, colour and shape comes from the brand record and its files.
 Name the full-size picture when you have it; without one the kept picture of the scene is used.
 
-    scene     the scene of the picture, such as stage/family.json
-    crop      left, top and width of the part to show, as shares of the picture's width
+    scene     optional, the scene of the picture, such as stage/family.json; without it the page shows each pack as a drawing, folded from its dieline
+    crop      left, top and width of the part to show, as shares of the picture's width; goes with `scene`
     pattern   {"file": a drawing in the brand folder, "crop": [left, top, width] in its own units}
     sample    a word or two to set large
     inks      colour roles, in order
@@ -16,14 +16,15 @@ import hashlib
 import io
 import json
 import subprocess
-import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
 
-from page import LETTERS, Page, hex_of, rec
+from page import LETTERS, Page, hex_of, needs, rec
 
 import gallery
+from design_os_brand import artwork, early, proof
 
 W, H, PHOTO, SIDE = 2400, 1740, 1130, 72
 COLUMNS = (470, 700, 460, 434)                   # mark, inks, letters, pattern with the rules
@@ -61,16 +62,37 @@ def rules(page, x, wide, pattern):
 
 
 def plan_of(brand):
-    return json.loads((brand / "board/board.json").read_text(encoding="utf-8"))
+    path = brand / "board/board.json"
+    if not path.is_file():
+        raise SystemExit(f"cannot run: {path} is not there yet. `python studio/board.py --help` and `python studio/book.py --help` list its keys, "
+                         "and examples/lung-deo/board/board.json is a full one")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def digest(brand):
     """What the page shows. An approval in the record does not make it old; another colour or rule does."""
-    plan, data = {key: plan_of(brand)[key] for key in READ}, rec.load(brand)
+    whole, data = plan_of(brand), rec.load(brand)
+    plan = {key: whole[key] for key in READ if key in whole}
     files = [data["mark"]["master"], plan["pattern"]["file"], *(face["file"] for face in data["type"])]
     said = json.dumps([plan, *(data[key] for key in ("identity", "colours", "type", "rules"))], ensure_ascii=False, sort_keys=True)
-    parts = [said.encode(), *(rec.inside(brand, name).read_bytes() for name in files), gallery.digest(brand, rec.inside(brand, plan["scene"])).encode()]
+    parts = [said.encode(), *(rec.inside(brand, name).read_bytes() for name in files), _shown(brand, data, plan).encode()]
     return hashlib.sha256(b"".join(hashlib.sha256(part).digest() for part in parts)).hexdigest()
+
+
+def _shown(brand, data, plan):
+    """What the picture shows: the files of its scene, or the packs that are drawn."""
+    if "scene" in plan:
+        return gallery.digest(brand, rec.inside(brand, plan["scene"]))
+    packs = [proof.standing(brand, s) for s in data["surfaces"] if s["material"] != "screen" and not artwork.lacks(brand, s)]
+    return "".join(pack[0] for pack in packs if pack)
+
+
+def range_of(brand, room):
+    """Every finished pack as a drawing, for a page that has no studio picture yet."""
+    shot = early.packs(brand, room, least=1, names=False)
+    if not shot:
+        raise SystemExit("cannot run: no pack is drawn yet, and board/board.json names no `scene`")
+    return shot
 
 
 def current(brand):
@@ -93,7 +115,12 @@ def kept(brand, name):
 def main(brand, picture=None):
     brand = Path(brand).resolve()
     plan, page = plan_of(brand), Page(brand, W, H)
-    page.photo(Path(picture) if picture else kept(brand, plan["scene"]), 0, 0, W, PHOTO, plan["crop"])
+    needs.stop(brand, page.data, plan, "page")
+    if picture or "scene" in plan:
+        page.photo(Path(picture) if picture else kept(brand, plan["scene"]), 0, 0, W, PHOTO, plan.get("crop"))
+    else:
+        with tempfile.TemporaryDirectory() as room:
+            page.whole(range_of(brand, room), SIDE, SIDE, W - 2 * SIDE, PHOTO - 2 * SIDE)
     gap = (W - 2 * SIDE - sum(COLUMNS)) / (len(COLUMNS) - 1)
     at = [SIDE + sum(COLUMNS[:n]) + n * gap for n in range(len(COLUMNS))]
     page.mark(at[0], TOP, COLUMNS[0], TALL)
@@ -109,6 +136,4 @@ def main(brand, picture=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3) or sys.argv[1] in ("-h", "--help"):
-        raise SystemExit(__doc__)
-    print(f"wrote {main(*sys.argv[1:])[0]}")
+    print(f"wrote {main(*needs.words(__doc__, 1, 2))[0]}")

@@ -85,7 +85,9 @@
           "text_pt": 6.24,
           "text_limit_pt": 6.0,
           "contrast": 4.81,
-          "contrast_limit": 4.5
+          "contrast_limit": 4.5,
+          "net_mm": 3.56,
+          "net_limit_mm": 3.0
         },
         "bleed_mm": 2.0,
         "blanks": [],
@@ -96,7 +98,7 @@
         "panels": [
           "patch"
         ],
-        "closest": null,
+        "closest": {},
         "bleed_mm": 2.0,
         "blanks": [],
         "mark_width_mm": 33.99999569999999
@@ -111,7 +113,9 @@
           "text_pt": 8.5,
           "text_limit_pt": 3.0,
           "contrast": 4.81,
-          "contrast_limit": 3.0
+          "contrast_limit": 3.0,
+          "net_mm": 5.41,
+          "net_limit_mm": 3.0
         },
         "bleed_mm": 2.0,
         "blanks": [],
@@ -127,7 +131,9 @@
           "text_pt": 5.67,
           "text_limit_pt": 3.0,
           "contrast": 4.81,
-          "contrast_limit": 3.0
+          "contrast_limit": 3.0,
+          "net_mm": 6.23,
+          "net_limit_mm": 2.0
         },
         "bleed_mm": 2.0,
         "blanks": [],
@@ -153,7 +159,7 @@
         "panels": [
           "transfer"
         ],
-        "closest": null,
+        "closest": {},
         "bleed_mm": 2.0,
         "blanks": [],
         "mark_width_mm": 50.00012819999999

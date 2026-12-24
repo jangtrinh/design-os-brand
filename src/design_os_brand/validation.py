@@ -141,8 +141,12 @@ def open_lines(folder):
     """What nobody has given yet: each unknown in the record, and the named blanks on each surface."""
     data = rec.load(folder)
     found = [f"unknown: {fact}" for fact in data.get("unknown", [])]
+    left = blanks.in_record({name: part for name, part in data.items() if name not in ("unknown", "approvals")})
+    found += [f"{rec.FILE}: {', '.join(left)}"] if left else []
+    found += [f"taste: hero {hero['id']} is {hero['file']}, not a picture" for hero in data.get("taste", {}).get("heroes", [])
+              if not hero["file"].lower().endswith(gates.PICTURES)]
     for surface in data.get("surfaces", []):
-        if {"artwork", "dieline"} <= set(surface) and rec.inside(folder, surface["artwork"]).is_file():
+        if not artwork.lacks(folder, surface):
             left = blanks.of(artwork.load(folder, surface))
             found += [f"{surface['id']}: {', '.join(left)}"] if left else []
     return found

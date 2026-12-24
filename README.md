@@ -156,7 +156,8 @@ python studio/pack.py BRAND OUT PICTURES
 
 The book holds the why, the mark, inks, letters, rules, every pack, the screen set, the flat print files and the drawings for the maker. Its last
 page says what nobody has tested yet. The folder holds the book and every file behind it, and its first page says what is still a draft.
-The [studio guide](studio/README.md) shows how the pictures are made. Only the pictures need Blender.
+The [studio guide](studio/README.md) shows how the pictures are made. Only the pictures need Blender. Without them, the page and the book show each
+pack as a drawing, folded from its dieline. The print files come with a page for the printer: inks, board, size, glue and what to confirm.
 
 ## Use with your AI agent
 

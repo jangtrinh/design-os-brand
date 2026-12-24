@@ -115,3 +115,22 @@ def test_flat_label_without_a_glue_flap(box):
     assert artwork.load(box, data["surfaces"][0]).background.bounds == pytest.approx((7, 7, 73, 53))
     with pytest.raises(compose.LayoutError, match="no panel back"):
         lay(box, floods=[{"panels": ["back"], "colour": "paper"}])
+
+
+OLD = {"panel": "right", "kind": "text", "x": 5, "y": 20, "size_mm": 3, "font": "body", "colour": "ink", "lines": ["200 g, trà xanh"]}
+
+
+def test_an_old_amount_on_another_face_is_found(label):
+    """After a change from 200 g to 250 g a face that is not the label kept the old number, and every check passed."""
+    finding, = label(extra=[OLD])["findings"]
+    assert (finding["kind"], finding["panel"], finding["text"]) == ("label-other-amount", "right", "200 g") and "50 g" in finding["advice"]
+
+
+@pytest.mark.parametrize("words, facts", [("50 g", {}), ("0,05 kg", {}), ("150 ml nước", {}), ("3 g mỗi tách", {"other_amounts": ["3 g"]})])
+def test_an_amount_that_is_right_or_explained_passes(label, words, facts):
+    assert "label-other-amount" not in kinds(label(facts=facts, extra=[{**OLD, "lines": [words]}]))
+
+
+def test_the_height_of_the_net_quantity_is_a_number_for_the_proof(label):
+    near = label()["surfaces"][0]["closest"]
+    assert near["net_limit_mm"] == 2 and 2 <= near["net_mm"] < 3.2

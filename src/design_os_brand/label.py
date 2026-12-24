@@ -29,10 +29,30 @@ def check(folder, data, surface, art):
     for line in lines:
         if line["lang"] == "vi":
             own.setdefault(line["label"], []).append(line)
-    found = [*_present(facts, own, lines), *_sizes(own, lines), *_dates(own)]
+    plain = [(panel, s.data["text"]) for panel, shapes in art.content.items() for s in shapes if s.data.get("text") and not s.data.get("label")]
+    found = [*_present(facts, own, lines), *_sizes(own, lines), *_dates(own), *_others(facts, plain)]
     if "net-quantity" in own:
         found += [*_quantity(facts, own["net-quantity"], fonts), *_units(facts, own["net-quantity"])]
     return found
+
+
+def closest(folder, data, surface, art):
+    """How high the lowest letter of the net quantity is, and how high it must be. Nothing when the pack does not state it."""
+    facts, fonts = surface.get("label"), {f["role"]: rec.inside(folder, f["file"]) for f in data["type"]}
+    lines = [s.data for shapes in art.content.values() for s in shapes if s.data.get("label") == "net-quantity" and s.data["lang"] == "vi"]
+    found = _tallest(facts, lines, fonts) if facts else None
+    return {"net_mm": round(found[0], 2), "net_limit_mm": _least(facts)} if found else {}
+
+
+def _least(facts):
+    step = next(name for top, name in STEPS if facts["net_amount"] <= top)
+    return limits.pick(f"net-quantity-height-{step}")["value"]
+
+
+def _tallest(facts, lines, fonts):
+    """The largest place that states the right amount: the height of its lowest letter, the words, and the line."""
+    right = [(m, line) for line in lines for m in AMOUNT.finditer(line["text"]) if _base(m) == (facts["net_amount"], facts["net_unit"])]
+    return max(((_lowest(m.group(0), line, fonts), m, line) for m, line in right), key=lambda row: row[0], default=None)
 
 
 def _height(font, note):
@@ -85,15 +105,12 @@ def _quantity(facts, lines, fonts):
     text = " ".join(line["text"] for line in lines)
     if VAGUE.search(text):
         yield {"kind": "label-quantity-words", "text": text, "advice": "a net quantity may not say about or minimum"}
-    written = [(m, line) for line in lines for m in AMOUNT.finditer(line["text"])]
-    right = [(m, line) for m, line in written if _base(m) == (facts["net_amount"], facts["net_unit"])]
-    if not right:
+    found, least = _tallest(facts, lines, fonts), _least(facts)
+    if not found:
         yield {"kind": "label-quantity", "text": text,
                "advice": f"the label must state {facts['net_amount']:g} {facts['net_unit']}, as in the record"}
         return
-    step = next(name for top, name in STEPS if facts["net_amount"] <= top)
-    least = limits.pick(f"net-quantity-height-{step}")["value"]
-    height, match, line = max(((_lowest(match.group(0), line, fonts), match, line) for match, line in right), key=lambda row: row[0])
+    height, match, line = found
     if height < least - 0.005:
         yield {"kind": "label-quantity-height", "panel": line["panel"], "text": match.group(0), "measured_mm": round(height, 2),
                "limit_mm": least, "advice": "every letter and digit of the net quantity must reach this height"}
@@ -103,6 +120,17 @@ def _lowest(words, line, fonts):
     weight = float(line["weight"]) if line["weight"] else None
     boxes = [typeface.outline(fonts[line["font"]], letter, float(line["size-mm"]), weight=weight).bounds for letter in words if letter.isalnum()]
     return min(b[3] - b[1] for b in boxes)
+
+
+def _others(facts, lines):
+    """Another amount in the same unit, on a face that is not the label, is an old net quantity until the record says what it is."""
+    known = {(facts["net_amount"], facts["net_unit"]), (facts.get("units", {}).get("each"), facts["net_unit"])}
+    known |= {_base(m) for words in facts.get("other_amounts", []) for m in AMOUNT.finditer(words)}
+    for panel, text in lines:
+        for match in AMOUNT.finditer(text):
+            if _base(match) not in known and _base(match)[1] == facts["net_unit"]:
+                yield {"kind": "label-other-amount", "panel": panel, "text": match.group(0), "advice": f"the net quantity is {facts['net_amount']:g} "
+                       f"{facts['net_unit']}; correct this one, or name it in label.other_amounts when it means something else, such as one serving"}
 
 
 def _units(facts, lines):

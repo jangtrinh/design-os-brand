@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (checks, compose, dieline, early, fold, gates, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
+from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
                              record as rec, svg, tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
@@ -18,10 +18,9 @@ def _line(finding):
 
 
 def _told(name, result):
-    """One check in words: pass or fix, why it is not verified, and every finding."""
-    why = "" if result["ok"] or checks.findings(result) else "  not verified: " + "; ".join(
-        f"{r['surface']}, {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
-    return [f"{name}: {'pass' if result['ok'] else 'fix'}", *([why] if why else []), *map(_line, checks.findings(result))]
+    """One check in words: pass or fix, what it could not judge, and every finding."""
+    why = "; ".join(f"{r['surface']}, {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
+    return [f"{name}: {'pass' if result['ok'] else 'fix'}", *([f"  not verified: {why}"] if why else []), *map(_line, checks.findings(result))]
 
 
 def _check(args):
@@ -39,8 +38,11 @@ def _status(args):
     lines = [f"{row['gate']:<11} {row['state']:<9} {row['why']}".rstrip() for row in rows]
     waiting = next((row["gate"] for row in rows if row["state"] != "approved"), None)
     empty = gates.empty(checks.load(args.brand), waiting) if waiting else []
+    unsaid = blanks.in_record(gates.view(checks.load(args.brand), gates.SECTIONS[waiting], waiting)) if waiting else []
     if empty:
         lines += ["", f"next: write this into {rec.FILE} first", *(f"  {line}" for line in empty)]
+    elif unsaid:
+        lines += ["", f"next: ask the owner, and write the answer into {rec.FILE} in place of {', '.join(unsaid)}"]
     elif waiting:
         first = " ".join(f"`design-os-brand {name}`" for name in gates.CHECKS[waiting])
         lines += ["", f"next: {'run ' + first + ', then ' if first else ''}show the owner the {waiting} work and record their own words with",
@@ -116,6 +118,9 @@ def _validate(args):
 
 
 def _look(args):
+    if args.idea:
+        files = [str(path) for path in early.ideas(args.brand, args.idea, args.out)]
+        return files, "\n".join([*(f"wrote {path}" for path in files), "send each stranger one picture that ends in -strangers.png, and no word with it"]), 0
     if not args.surface and not any("artwork" in s for s in checks.load(args.brand).get("surfaces", [])):
         files = [str(path) for path in early.look(args.brand, args.out)]
         return files, "\n".join([*(f"wrote {path}" for path in files), "nothing is measured here; run `design-os-brand check`"]), 0
@@ -125,7 +130,8 @@ def _look(args):
         made[surface["id"]] = rows = pictures.look(args.brand, surface["id"], sheet)
         good &= all(ok for _, ok, _ in rows)
         lines += [f"{item} {'pass' if ok else 'fix'}: {words}" for item, ok, words in rows] + [f"wrote {sheet}", f"wrote {sheet.with_name(surface['id'] + '-strangers.png')}"]
-    return made, "\n".join(lines), 0 if good else 1
+    beside = None if args.surface else early.packs(args.brand, args.out)
+    return made, "\n".join(lines + ([f"wrote {beside}"] if beside else [])), 0 if good else 1
 
 
 def _approve(args):
@@ -170,6 +176,7 @@ def parser():
     subs.choices["print"].add_argument("--draft", action="store_true", help="before approval: writes a file marked as a draft")
     seen = add("look", _look, "draw everything an eye must judge, and compare the print file with the artwork; before there is artwork: the mark and the colours")
     seen.add_argument("--surface", help="one surface only")
+    seen.add_argument("--idea", action="append", metavar="FILE", help="an SVG that may become the mark; repeat it to see several beside each other")
     seen.add_argument("--out", required=True, help="folder for the picture")
     add("rebuild", _rebuild, "after a change: dielines, artwork, checks, proof sheets, print files, in that order; stops at the first fault")
     letters = add("outline", _outline, "turn words into an SVG drawing without a font, to start a mark from")

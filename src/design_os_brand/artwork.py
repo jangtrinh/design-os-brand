@@ -25,7 +25,18 @@ class Art:
     loose: list
 
 
+def lacks(folder, surface):
+    """What a planned surface still needs before it can be read: a dieline, its artwork, or the files the record names for them."""
+    found = [f"no {part}" for part in ("dieline", "artwork") if part not in surface]
+    named = [surface["dieline"]["svg"]] if "dieline" in surface else []
+    named += [surface["artwork"]] if "artwork" in surface else []
+    return found + [f"no file {name}" for name in named if not rec.inside(folder, name).is_file()]
+
+
 def load(folder, surface):
+    missing = lacks(folder, surface)
+    if missing:
+        raise rec.RecordError(f"surface {surface['id']} has {' and '.join(missing)} yet; `box` makes a dieline and `compose` makes the artwork")
     cut = surface["dieline"]
     box = dieline.read(rec.inside(folder, cut["svg"]), cut["style"], cut["size_mm"])
     drawing = svg.read(rec.inside(folder, surface["artwork"]))
@@ -42,15 +53,16 @@ def load(folder, surface):
 
 
 def check(folder, only=None):
-    """Every printed surface of the brand, or one of them."""
+    """Every printed surface of the brand, or one of them. One that is planned and not drawn yet is named, and no pass covers it."""
     data = rec.load(folder)
     rows, findings = [], []
     for surface in data["surfaces"]:
         if surface["material"] != "screen" and only in (None, surface["id"]):
-            row, found = _surface(folder, data, surface)
+            lack = lacks(folder, surface)
+            row, found = ({"surface": surface["id"], "why": f"{' and '.join(lack)} yet"}, []) if lack else _surface(folder, data, surface)
             rows.append(row)
             findings += [{"surface": surface["id"], **f} for f in found]
-    return {"ok": not findings, "surfaces": rows, "findings": findings}
+    return {"ok": not findings and any("why" not in row for row in rows), "surfaces": rows, "findings": findings}
 
 
 def _surface(folder, data, surface):
@@ -79,7 +91,7 @@ def _surface(folder, data, surface):
     found += clearspace.check(data, art, marks)
     found += fineprint.check(data, surface, art, marks)
     found += label.check(folder, data, surface, art)
-    row["closest"], row["bleed_mm"] = fineprint.closest(data, surface, art), limit("bleed")
+    row["closest"], row["bleed_mm"] = {**(fineprint.closest(data, surface, art) or {}), **label.closest(folder, data, surface, art)}, limit("bleed")
     row["blanks"] = blanks.of(art)
     row["mark_width_mm"] = min((m["width"] for m in marks), default=None)
     if not marks:

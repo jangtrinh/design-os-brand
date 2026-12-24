@@ -129,13 +129,17 @@ def _size(face):
     return right - left, bottom - top
 
 
+def _said(faces):
+    return "0 x 0" if not faces else " x ".join(f"{round(v, 1):g}" for v in _size(unary_union(faces)))
+
+
 def _near(value, wanted):
     return -0.1 <= value - wanted <= ALLOWANCE_MM
 
 
 def _label(faces, size):
     if len(faces) != 1 or [round(v, 1) for v in _size(faces[0])] != [round(size["width"], 1), round(size["height"], 1)]:
-        raise DielineError("the label in the file does not match the size in the record")
+        raise DielineError(f"the label in the file is {_said(faces)} mm and the record says {size['width']:g} x {size['height']:g} mm in size_mm")
     return {"front": faces[0]}
 
 
@@ -161,7 +165,8 @@ def _by_points(faces, root, size):
     if len(points) != len(panels) + len(open_) or not panels:
         raise DielineError("a name lies outside every closed panel; close the cut lines or move the name")
     if [round(v, 1) for v in _size(unary_union(faces))] != [round(size["width"], 1), round(size["height"], 1)]:
-        raise DielineError("the drawn form does not match the size in the record")
+        raise DielineError(f"the drawn form is {_said(faces)} mm and the record says {size['width']:g} x {size['height']:g} mm in size_mm; "
+                           "that is the flat form from cut line to cut line, without the empty margin of the file")
     return panels
 
 

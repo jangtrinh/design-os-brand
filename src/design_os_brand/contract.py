@@ -8,16 +8,22 @@ from design_os_brand import cli, compose, dieline, gates, label, limits, record 
 
 HERE = Path(__file__).parent
 FLOOD = ({"panels", "colour"}, set())
-DRAWN = "SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts to tear), GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside each panel"
+DRAWN = ("SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts to tear), GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside "
+         "each panel. A glue flap is a panel called `glue` or `glue-...`; the outline in GLUE is only for the reader. size_mm is the flat form from "
+         "cut line to cut line, without the empty margin of the file. examples/lung-deo/climb holds a whole one")
 FORM = "the id of one of the mark's forms, for a surface where the master is too fine; without it the surface carries the master"
 POSES = ("a JSON file with the positions a drawn pack opens through: {poses: [{name, turn, tilt, packs: [{id, surface, root, at, across, down, "
          "folds {panel: degrees}, hide, layer, layers, shades, inside}], shapes: [{points, fill, edge, shade, layer}], glued: [[pack:flap, pack:wall]], "
-         "through: [[pack:panel, pack:panel]]}]}. 90 is a box corner with the print outside. `check artwork` folds every position and reports "
+         "through: [[pack:panel, pack:panel]]}]}. Space is (across, away from you, up) in mm. root is the panel that stays put, at is its top left corner, "
+         "across and down are the ways its x and y run, each of length 1. folds names each panel that is turned and how far from the one it hangs on: 0 is flat, "
+         "90 a box corner with the print outside, a minus sign the other way; a panel left out stays flat. turn and tilt move the viewer. `check artwork` folds every position and reports "
          "panels that cut through each other and flaps that miss their wall")
 TURN = "degrees, clockwise, from 0 up to 360; x and y stay the top left corner of what is seen, or the start of the baseline for text"
 PLACE = ("mm from the top left corner of the panel named, x to the right and y down on the flat dieline; for a scene, of the first panel in `panels`. "
-         "A drawing or a mark is placed by its own top left corner, text by its baseline. `box` prints the size of every panel")
+         "A drawing or a mark is placed by its own top left corner, text by its baseline; size_mm of text is its font size. A drawing may hold filled "
+         "shapes only, no strokes. `box` prints the size of every panel, and a flat label has one panel, front. examples/lung-deo/box/layout.json is a whole layout")
 BLANK = "write its name in square brackets, such as [SỐ CÔNG BỐ]. The proof sheet counts the blanks and the packaging gate waits for them"
+WAYS = {"at-least": "at least", "at-most": "at most", "equal": "exactly"}
 SPEC = "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)"
 
 
@@ -82,12 +88,13 @@ def data():
     return {"source_sha256": source_hash(),
             "commands: design-os-brand [-C FOLDER] [--json] ...": _commands(),
             "exit codes": {"0": "fine", "1": "something must be fixed", "2": "the command cannot run"},
-            "checks an owner's gate waits for": {gate: list(gates.CHECKS[gate]) for gate in gates.GATES},
+            "an owner's gate": {gate: {"waits for": list(gates.CHECKS[gate]), "opens again when these parts change, or a file they name": gates.SECTIONS[gate]}
+                                for gate in gates.GATES},
             "validate, in this order": [list(stage) for stage in validation.STAGES],
             "brand.json, part by part": _record(),
             "a name with ? may be left out": "format and approvals are written by the tool only",
             "surface": _surface(), "layout file": layout, "build spec": SPEC,
-            "limits": {key: float(row["value"]) for key, row in limits.table().items()}}
+            "limits": {key: f"{WAYS[row['compare']]} {float(row['value']):g} {row['unit']}".strip() for key, row in limits.table().items()}}
 
 
 def _body(value):

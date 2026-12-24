@@ -103,7 +103,7 @@ def test_a_hand_drawn_form_has_named_panels_and_pleats_do_not_split_them(tmp_pat
     ([("a", 10), ("a", 40)], True, 60, "two panels are called a"),
     ([("a", 10), ("b", 40), ("c", 45)], True, 60, "it has 2"),
     ([("a", 10), ("b", 40), ("c", 90)], True, 60, "outside every closed panel"),
-    ([("a", 10), ("b", 40)], True, 61, "does not match the size"),
+    ([("a", 10), ("b", 40)], True, 61, "is 60 x 30 mm and the record says 61 x 30 mm"),
     ([("a", 10), ("b", 40)], False, 60, "outside every closed panel"),
 ])
 def test_a_hand_drawn_form_is_refused_with_the_reason(tmp_path, names, closed, size, words):

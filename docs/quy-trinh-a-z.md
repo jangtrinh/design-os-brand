@@ -36,7 +36,7 @@ Cài design-os-brand và design-os-origami từ github.com/jangtrinh, cùng skil
 Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm thương hiệu cho [món gì], tên [tên, hoặc chưa có]. Bán cho [ai], ở [đâu], giá khoảng [bao nhiêu]. Điều khác biệt có thật: [một điều]. Hỏi tôi tối đa năm câu còn thiếu, mỗi câu kèm vài lựa chọn. Cái gì tôi chưa biết thì ghi là chưa biết, đừng bịa.
 ```
 
-- **AI làm**: Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, điều chưa ai biết thì liệt kê ở `unknown`. [Bảng trường](../skills/es-brand-identity/contract.md) có đủ tên từng trường. Rồi chạy `design-os-brand -C BRAND status`.
+- **AI làm**: Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, điều chưa ai biết thì liệt kê ở `unknown`. [Bảng trường](../skills/es-brand-identity/contract.md) có đủ tên từng trường. Trường bắt buộc mà chưa có câu trả lời thì ghi ô trống như [TÍNH CÁCH], cửa duyệt sẽ chờ nó. Rồi chạy `design-os-brand -C BRAND status`.
 - **Bạn nhận**: `brand.json`: khách, lời hứa, bằng chứng, tính cách, điều từ chối
 - **Xong khi**: Mỗi bằng chứng là một điều kiểm được, và `status` chỉ ra bước kế.
 - **Bạn quyết**: Đây có đúng là thương hiệu của tôi, bằng lời của tôi?
@@ -65,7 +65,7 @@ Trước khi vẽ, cử hai người đi tìm hiểu riêng. Một người xem 
 Đây là năm thứ tôi thích và hai thứ tôi ghét: [ảnh hoặc đường dẫn]. Với từng cái, hỏi tôi thích đúng điểm nào. Rồi viết gu của tôi thành ba đến năm câu mà người khác có thể cãi lại, và đọc lại cho tôi sửa.
 ```
 
-- **AI làm**: Ghi phần `taste` vào hồ sơ: `heroes` kèm lý do từng cái, một `lane`, và các `vetoes`. Ảnh để trong `refs/`.
+- **AI làm**: Ghi phần `taste` vào hồ sơ: `heroes` kèm lý do từng cái, một `lane`, và các `vetoes`. Mỗi hero là một tấm ảnh trong `refs/`, chủ thương hiệu chỉ tả bằng lời thì tìm ảnh cho đúng. Các câu về gu để trong `refs/taste.md`.
 - **Bạn nhận**: `taste` trong `brand.json`
 - **Xong khi**: Lý do nào cũng chỉ vào thứ nhìn thấy được. Hiện đại hay cao cấp không phải lý do.
 - **Bạn quyết**: Đây có đúng gu của tôi?
@@ -82,8 +82,8 @@ Trước khi vẽ, cử hai người đi tìm hiểu riêng. Một người xem 
 Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt. Đưa từng cái cho hai người không biết gì xem: không tên, không câu chuyện, xem thẳng, lật, ngược, xoay và thu nhỏ. Có một người thấy thô tục hay xui là bỏ luôn ý đó, đừng chỉnh. Cho tôi xem các ý còn lại cạnh nhau, kèm lời người lạ nói.
 ```
 
-- **AI làm**: Ghi vào `surfaces` những gì sẽ in: `id`, `object`, `material`, `process`, `mark_width_mm`. Khuôn bế để sau. Vẽ logo bằng hình SVG, hoặc lấy chữ làm điểm đầu với `design-os-brand -C BRAND outline`, rồi điền `mark`. Chạy `design-os-brand -C BRAND look --out FOLDER`, chỉ gửi `mark-strangers.png` cho người lạ. Rồi chạy `design-os-brand -C BRAND mark`.
-- **Bạn nhận**: `mark/master.svg`, `checks/mark.svg`, `mark-look.png`
+- **AI làm**: Ghi vào `surfaces` những gì sẽ in: `id`, `object`, `material`, `process`, `mark_width_mm`. Khuôn bế để sau. Vẽ từng ý bằng hình SVG, hoặc lấy chữ làm điểm đầu với `design-os-brand -C BRAND outline`. Chạy `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` đặt các ý cạnh nhau, còn mỗi người lạ nhận một tấm có tên kết thúc bằng `-strangers.png`. Điền `mark` theo ý được chọn, rồi chạy `design-os-brand -C BRAND mark`.
+- **Bạn nhận**: `mark/master.svg`, `checks/mark.svg`, `ideas-look.png`
 - **Xong khi**: `mark` đạt ở cỡ in thật, và không người lạ nào đọc ra thứ thô tục.
 - **Bạn quyết**: Chọn logo nào
 - **Cửa duyệt**: logo (`mark`)
@@ -114,7 +114,7 @@ Lấy màu từ một bức ảnh: [một nơi, món hàng, một chất liệu]
 Khoan vẽ hộp. Cử hai người đi tìm: một người tìm dạng, mở ra sao, thấy gì trước, dùng xong thành cái gì. Một người tìm họa tiết. Ví dụ có thật, kèm đường dẫn. Rồi cho tôi ba phương án trên bao bì đã gấp, đặt cạnh nhau, mỗi cái trả lời bốn câu trong concepts.md. Hộp chữ nhật có dải màu thì không tính.
 ```
 
-- **AI làm**: Làm theo concepts.md, phần 1 và 2. Mỗi phương án một thư mục, rồi `design-os-brand -C OPTION compose` và `design-os-brand -C OPTION proof`.
+- **AI làm**: Làm theo concepts.md, phần 1 và 2. Ghi mỗi phương án vào `surfaces` với một `id` riêng rồi vẽ phác như bước 8. Sau đó `design-os-brand -C BRAND compose` và `design-os-brand -C BRAND look --out FOLDER`: `packs-look.png` đặt các phương án đã gấp cạnh nhau, cùng một tỉ lệ. Phương án bị loại thì gỡ ra.
 - **Bạn nhận**: Ba phương án đã gấp trên một hình
 - **Xong khi**: Các phương án khác nhau ở cách mở, không chỉ ở màu.
 - **Bạn quyết**: Chọn cái nào, hay làm hết
@@ -130,7 +130,7 @@ Làm phương án [số]. Bên trong đựng [khối lượng hoặc cỡ], in �
 
 - **AI làm**: Chạy `design-os-brand -C BRAND box`: lệnh này liệt kê từng mặt kèm kích thước. Hoặc vẽ tay với kiểu `drawn` và các `poses`. Viết `layout.json`, vị trí tính bằng mm từ góc trên bên trái của mặt. Rồi `design-os-brand -C BRAND compose` và `design-os-brand -C BRAND check`.
 - **Bạn nhận**: `dieline.svg`, `layout.json`, `artwork.svg` cho từng món
-- **Xong khi**: `artwork` không còn lỗi: tràn màu, nếp gấp, chỗ dán, chữ nhỏ nhất, khoảng trống quanh logo.
+- **Xong khi**: `artwork` không còn lỗi: tràn màu, nếp gấp, chỗ dán, chữ nhỏ nhất, khoảng trống quanh logo. Có người đã nhìn từng mặt của hộp đã gấp, vì công cụ không biết mặt nào đang lộn ngược.
 - **Bạn quyết**: Xưởng in, loại giấy và cỡ
 - **Repo lo việc này**: design-os-brand, design-os-origami, design-os-knowledge-builder
 
@@ -142,7 +142,7 @@ Làm phương án [số]. Bên trong đựng [khối lượng hoặc cỡ], in �
 Viết chữ trên bao bì theo cách người mình nói thật. Đủ các mục luật nhãn Việt Nam đòi cho [loại hàng]. Cái gì tôi chưa đưa, như địa chỉ, số công bố, hạn dùng, thì chừa ô trống có tên. Đừng điền số nghe hợp lý. Soát tiếng Việt xong thì đưa tôi toàn bộ câu chữ trên một trang để đọc.
 ```
 
-- **AI làm**: Làm theo tài liệu nhãn thực phẩm trong bộ skill và điền phần `label`. Trong thư mục design-os-vietnamese, chạy `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.
+- **AI làm**: Làm theo tài liệu nhãn thực phẩm trong bộ skill và điền phần `label`. Con số khác trên bao bì, như một khẩu phần, thì ghi vào `other_amounts`; số nào không ghi ở đó sẽ bị báo lỗi. Trong thư mục design-os-vietnamese, chạy `python3 skills/vietnamese-ecommerce-retail/scripts/validate_copy.py --domain ecommerce WORDS.md`.
 - **Bạn nhận**: Câu chữ trên một trang, và phần `label` của hồ sơ
 - **Xong khi**: Không còn dòng `label-missing`. Ô trống nào cũng có tên trong ngoặc vuông, `design-os-brand -C BRAND validate` liệt kê ra, và file in chính phải chờ điền đủ. Bán ở nước khác thì phải tìm luật nước đó trước.
 - **Bạn quyết**: Câu nào cũng đúng sự thật chưa?
@@ -187,7 +187,7 @@ Dựng ảnh từ chính file in: một mặt bàn, nắng sáng, cả bộ chun
 Xuất file in nháp để xưởng xem trước. Chỉ xuất bản chính sau khi tôi duyệt bao bì. Kèm một trang cho xưởng: mực, giấy, cỡ, chỗ dán, và điều họ phải xác nhận.
 ```
 
-- **AI làm**: Chạy `design-os-brand -C BRAND print --draft`, rồi `design-os-brand -C BRAND look --out FOLDER`. Duyệt xong thì `design-os-brand -C BRAND print`. Trong thư mục mã nguồn, `python3 studio/pack.py BRAND OUT` gom file và trang đầu cho xưởng vào một thư mục.
+- **AI làm**: Chạy `design-os-brand -C BRAND print --draft`, rồi `design-os-brand -C BRAND look --out FOLDER`. Duyệt xong thì `design-os-brand -C BRAND print`. Trong thư mục mã nguồn, `python3 studio/pack.py BRAND OUT` gom tất cả vào một thư mục và viết luôn trang cho xưởng. Lệnh này cần tờ tổng quan ở bước 14 trước.
 - **Bạn nhận**: Mỗi món một PDF trong `print/`
 - **Xong khi**: L1 đến L5 đạt. Việc kế tiếp là bản in thử của xưởng và một mẫu cắt từ giấy thật.
 - **Bạn quyết**: Khi nào gửi xưởng
@@ -201,7 +201,7 @@ Xuất file in nháp để xưởng xem trước. Chỉ xuất bản chính sau 
 Làm ảnh đại diện, ảnh bìa và ba bài đăng từ cùng bản vẽ với bao bì. Rồi xuất màu và chữ thành file cho web.
 ```
 
-- **AI làm**: Chạy `design-os-brand -C BRAND tokens`, rồi `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, lệnh này cần Node. Dùng các tên kết thúc bằng `-hex`.
+- **AI làm**: Chạy `design-os-brand -C BRAND tokens`, rồi `npx ease-design tokens compile BRAND/tokens/brand.tokens.json --target css`, lệnh này cần Node. Dùng các tên kết thúc bằng `-hex`. Không có Node thì chép tay các giá trị đó từ file token và nói rõ là chép tay.
 - **Bạn nhận**: `screen/`, `tokens/brand.tokens.json`
 - **Xong khi**: Phép kiểm `tokens` đạt, và ảnh đại diện vẫn đọc được ở cỡ 40 điểm ảnh.
 - **Bạn quyết**: Đăng gì, ở đâu
@@ -215,7 +215,7 @@ Làm ảnh đại diện, ảnh bìa và ba bài đăng từ cùng bản vẽ v�
 Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói mọi thứ xưởng in, thợ và tôi cần vào một thư mục. Trang đầu thư mục ghi rõ cái gì còn nháp, cái gì chờ tôi, cái gì chưa ai thử.
 ```
 
-- **AI làm**: Trong thư mục công cụ: `python studio/board.py BRAND family.png`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Rồi `design-os-brand -C BRAND validate`.
+- **AI làm**: Viết `BRAND/board/board.json`; `python studio/board.py --help` và `python studio/book.py --help` liệt kê các mục cần có. Chưa có ảnh studio thì bỏ `scene`, tờ tổng quan sẽ vẽ các món. Trong thư mục công cụ: `python studio/board.py BRAND`, `python studio/book.py BRAND book.pdf`, `python studio/pack.py BRAND OUT PICTURES`. Rồi `design-os-brand -C BRAND validate`.
 - **Bạn nhận**: Một tờ, một cuốn sổ, một thư mục có mã kiểm
 - **Xong khi**: `validate` in ra `ok`, và trang đầu có danh sách cửa duyệt còn chờ.
 - **Bạn quyết**: Cho phát hành
@@ -232,7 +232,7 @@ Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói m�
 Đổi [cái gì] thành [cái gì] vì [lý do]. Trước hết nói tôi biết việc này mở lại phần duyệt nào. Rồi sửa từ nguồn, dựng lại mọi thứ đi theo, và cho tôi xem trước với sau.
 ```
 
-- **AI làm**: Sửa hồ sơ, bố cục hoặc bản vẽ, không sửa file kết quả. `design-os-brand -C BRAND status` nói phần duyệt nào mở lại. Chạy `design-os-brand -C BRAND rebuild`: dựng lại mọi thứ đi theo, dừng ở lỗi đầu tiên. Đổi cỡ hộp thì phải dời vị trí trong bố cục và nới hình trước. Rồi `design-os-brand -C BRAND validate`.
+- **AI làm**: Sửa hồ sơ, bố cục hoặc bản vẽ, không sửa file kết quả. [Bảng trường](../skills/es-brand-identity/contract.md) ghi phần nào của hồ sơ mở lại cửa duyệt nào, và `design-os-brand -C BRAND status` gọi tên chúng sau khi sửa. Chạy `design-os-brand -C BRAND rebuild`: dựng lại mọi thứ đi theo, dừng ở lỗi đầu tiên. Đổi cỡ hộp thì phải dời vị trí trong bố cục và nới hình trước. Rồi `design-os-brand -C BRAND validate`.
 - **Bạn nhận**: Vẫn các file đó, dựng lại
 - **Xong khi**: `validate` in ra `ok`, không còn ảnh hay phiếu thử cũ.
 - **Bạn quyết**: Duyệt lại phần đã đổi

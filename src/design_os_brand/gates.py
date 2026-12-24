@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone
 
-from design_os_brand import __version__, record as rec
+from design_os_brand import __version__, blanks, record as rec
 
 GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
 CHECKS = {"foundation": [], "taste": [], "mark": ["mark"], "system": ["colour", "type"],
@@ -120,7 +120,8 @@ def write_receipt(folder, name, ok, files, result):
     data = rec.load(folder)
     body = {"check": name, "ok": ok, "tool": __version__,
             "sections_sha256": rec.canonical_digest(_check_view(data, name)),
-            "files": [{"path": p, "sha256": rec.digest(rec.inside(folder, p))} for p in files], "result": result}
+            "files": [{"path": p, "sha256": rec.digest(rec.inside(folder, p)) if rec.inside(folder, p).is_file() else ""} for p in files],
+            "result": result}
     path = rec.inside(folder, f"checks/{name}.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -161,6 +162,9 @@ def _require_content(data, gate):
     missing = empty(data, gate)
     if missing:
         raise GateError(f"{gate} cannot be approved yet; missing in {rec.FILE}: {'; '.join(missing)}")
+    left = blanks.in_record(_gate_view(data, gate))
+    if left:
+        raise GateError(f"{gate} still has a blank where a fact belongs: {', '.join(left)}; ask the owner and write the answer in {rec.FILE}")
     if gate == "taste":
         for hero in data["taste"]["heroes"]:
             if not hero["file"].lower().endswith(PICTURES):

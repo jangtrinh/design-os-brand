@@ -73,3 +73,28 @@ def test_a_folder_that_holds_something_is_left_alone(pack, brand, tmp_path):
     with pytest.raises(SystemExit, match="not empty"):
         pack.Pack(brand, tmp_path / "out").build()
     assert [file.name for file in (tmp_path / "out").iterdir()] == ["mine.txt"]
+
+
+def test_a_stop_halfway_leaves_nothing_behind(pack, brand, tmp_path):
+    [file.unlink() for file in (brand / "fonts").glob("Bricolage*.txt")]
+    with pytest.raises(SystemExit, match="no licence text"):
+        pack.Pack(brand, tmp_path / "out").build()
+    assert list((tmp_path / "out").iterdir()) == [] and [p.name for p in tmp_path.iterdir() if p.name.startswith("tmp")] == []
+
+
+def test_the_printer_gets_a_page_of_their_own(pack, brand, tmp_path):
+    made = pack.Pack(brand, tmp_path)
+    made.prints()
+    said = (tmp_path / "file-in/GUI-XUONG.md").read_text(encoding="utf-8")
+    left = [s for s in made.data["surfaces"] if s["material"] != "screen" and s["id"] not in made.plan.get("leave", [])]
+    assert all(f"`{s['id']}-draft.pdf`. BẢN NHÁP" in said for s in left) and said.count("- Mực:") == len(left) == said.count("- Cỡ tờ phẳng:")
+    spots = {c["name"] for c in made.data["colours"] if "spot" in c}
+    assert any(f"{name}: mực pha" in said for name in spots) and "Dieline" in said and "Xưởng xác nhận giúp" in said
+
+
+def test_no_pictures_are_promised_when_there_are_none(pack, brand, tmp_path):
+    made = pack.Pack(brand, tmp_path)
+    made.plan = {**made.plan, "objects": [], "front": {"file": "x.svg"}}
+    made.pictures(), made.first()
+    said = (tmp_path / "DOC-TRUOC.md").read_text(encoding="utf-8")
+    assert not (tmp_path / "anh").exists() and "`anh`" not in said and "Chưa có ảnh sản phẩm." in said
