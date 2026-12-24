@@ -40,7 +40,7 @@ Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm t
 - **Bạn nhận**: `brand.json`: khách, lời hứa, bằng chứng, tính cách, điều từ chối
 - **Xong khi**: Mỗi bằng chứng là một điều kiểm được, và `status` chỉ ra bước kế.
 - **Bạn quyết**: Đây có đúng là thương hiệu của tôi, bằng lời của tôi?
-- **Cửa duyệt**: `foundation`
+- **Cửa duyệt**: nền tảng (`foundation`)
 - **Repo lo việc này**: design-os-brand
 
 ### 3. Kệ hàng và cái tên
@@ -69,7 +69,7 @@ Trước khi vẽ, cử hai người đi tìm hiểu riêng. Một người xem 
 - **Bạn nhận**: `taste` trong `brand.json`
 - **Xong khi**: Lý do nào cũng chỉ vào thứ nhìn thấy được. Hiện đại hay cao cấp không phải lý do.
 - **Bạn quyết**: Đây có đúng gu của tôi?
-- **Cửa duyệt**: `taste`
+- **Cửa duyệt**: gu (`taste`)
 - **Repo lo việc này**: design-os-brand
 
 ## Nhận diện
@@ -86,7 +86,7 @@ Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt.
 - **Bạn nhận**: `mark/master.svg`, `checks/mark.svg`
 - **Xong khi**: `mark` đạt ở cỡ in thật, và không người lạ nào đọc ra thứ thô tục.
 - **Bạn quyết**: Chọn logo nào
-- **Cửa duyệt**: `mark`
+- **Cửa duyệt**: logo (`mark`)
 - **Repo lo việc này**: design-os-brand, design-os-knowledge-builder
 
 ### 6. Màu và chữ
@@ -101,7 +101,7 @@ Lấy màu từ một bức ảnh: [một nơi, món hàng, một chất liệu]
 - **Bạn nhận**: `colours`, `pairs`, `type`; phông chữ kèm giấy phép
 - **Xong khi**: Cả hai phép kiểm đạt, hoặc màu nào máy in không pha được thì có mực pha riêng.
 - **Bạn quyết**: Màu, chữ, và trả tiền cho mấy mực
-- **Cửa duyệt**: `system`
+- **Cửa duyệt**: màu và chữ (`system`)
 - **Repo lo việc này**: design-os-brand, design-os-knowledge-builder
 
 ## Bao bì
@@ -160,7 +160,7 @@ Cho tôi xem phiếu thử của từng món, kèm ba con số sát giới hạn
 - **Bạn nhận**: Mỗi món một phiếu trong `proof/`
 - **Xong khi**: Chủ thương hiệu đồng ý bằng lời của mình, hoặc cửa duyệt vẫn chờ. File đổi thì cửa duyệt mở lại.
 - **Bạn quyết**: Duyệt bao bì, hoặc nói chỗ chưa được
-- **Cửa duyệt**: `packaging`
+- **Cửa duyệt**: bao bì (`packaging`)
 - **Repo lo việc này**: design-os-brand
 
 ## Bàn giao
@@ -219,7 +219,7 @@ Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói m�
 - **Bạn nhận**: Một tờ, một cuốn sổ, một thư mục có mã kiểm
 - **Xong khi**: `validate` in ra `ok`, và trang đầu có danh sách cửa duyệt còn chờ.
 - **Bạn quyết**: Cho phát hành
-- **Cửa duyệt**: `release`
+- **Cửa duyệt**: phát hành (`release`)
 - **Repo lo việc này**: design-os-brand
 
 ## Sửa

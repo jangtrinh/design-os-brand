@@ -15,11 +15,12 @@ WORDS = {
     "en": {"title": "From a brief to a hand-over, step by step", "say": "Say this", "do": "The agent", "makes": "You get", "done": "Done when",
            "you": "You decide", "with": "Helped by", "gate": "Approval", "used": "In this kit", "next": "Can go on from here, not tried with this kit yet",
            "fix": "When the result is not right", "repos": "Which DESIGN:OS repository does what", "steps": "Steps", "repo": "Repository",
-           "does": "What it does here", "waits": "you approve", "file": "You get"},
+           "does": "What it does here", "waits": "you approve"},
     "vi": {"title": "Từ ý tưởng tới bàn giao, từng bước", "say": "Bạn nói", "do": "AI làm", "makes": "Bạn nhận", "done": "Xong khi",
            "you": "Bạn quyết", "with": "Repo lo việc này", "gate": "Cửa duyệt", "used": "Đang dùng trong bộ này", "next": "Có thể đi tiếp, chưa thử với bộ này",
            "fix": "Khi kết quả chưa đúng ý", "repos": "Repo DESIGN:OS nào lo khâu nào", "steps": "Bước", "repo": "Repo",
-           "does": "Việc nó làm ở đây", "waits": "bạn duyệt", "file": "Bạn nhận"}}
+           "does": "Việc nó làm ở đây", "waits": "bạn duyệt"}}
+GATES_VI = {"foundation": "nền tảng", "taste": "gu", "mark": "logo", "system": "màu và chữ", "packaging": "bao bì", "release": "phát hành"}
 
 
 def load():
@@ -50,7 +51,8 @@ def _steps(data, words, lang, prompts):
             rows += ["```text", step["say"][each], "```", ""]
         rows += [f"- **{words[key]}**: {step[key][lang]}" for key in ("do", "makes", "done", "you")]
         if "gate" in step:
-            rows.append(f"- **{words['gate']}**: `{step['gate']}`")
+            said = f"{GATES_VI[step['gate']]} (`{step['gate']}`)" if lang == "vi" else f"`{step['gate']}`"
+            rows.append(f"- **{words['gate']}**: {said}")
         rows += [f"- **{words['with']}**: {', '.join(names[r] for r in step['with'])}", ""]
     rows += [f"## {words['fix']}", ""]
     for row in data["corrections"]:
