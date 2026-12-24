@@ -86,13 +86,14 @@ def _posts(folder, name):
 
 
 def _shown(folder, data, place):
-    """One brand on the front page: its studio pictures, or its first proof sheet while it has none, and a link to every sheet."""
+    """One brand on the front page: its page and studio pictures, or its first proof sheet while it has none. The links are folded away."""
     crowd = lambda shot: len(json.loads(shot.with_suffix(".json").read_text(encoding="utf-8"))["items"])
     name, pictures = data["identity"]["name"], sorted(gallery.current(folder), key=crowd, reverse=True)
     sheets = [s for s in data["surfaces"] if (folder / f"proof/{s['id']}.svg").is_file()]
     press = list(dict.fromkeys(f"{s['process']} on {s['material']}" for s in data["surfaces"]))
     links = ", ".join(f"[{flats.short(data, s)}]({place}/proof/{s['id']}.svg)" for s in sheets)
-    rows = [f"**{name}** ({'; '.join(press)}). [Record]({place}/brand.json). Proof sheets: {links}.", ""]
+    rows = [f"### {name}", ""]
+    more = ["<details>", f"<summary>{name}: the record, {len(sheets)} proof sheets and the posts</summary>", "", f"Printed by {'; '.join(press)}. [Record]({place}/brand.json). Proof sheets: {links}.", "", *_posts(folder, name), "</details>", ""]
     plan = board.plan_of(folder) if (folder / "board/board.json").is_file() else {}
     called = {one["scene"]: one["name"] for one in plan.get("objects", [])}
     said = lambda shot: called.get(shot.relative_to(folder).with_suffix(".json").as_posix(), "from its print file")
@@ -102,8 +103,8 @@ def _shown(folder, data, place):
     if pictures:
         sizes = ['width="100%"' if n == 0 and crowd(shot) > 3 and not page else 'height="190"' for n, shot in enumerate(pictures)]
         return rows + ["<p>", *(f'<img src="{shot.relative_to(ROOT).as_posix()}" {size} alt="{name}, picture from the studio: {said(shot)}">'
-                                for shot, size in zip(pictures, sizes)), "</p>", "", *_posts(folder, name)]
-    return rows + [f"![{name}: flat artwork on its dieline, the folded pack and the measured numbers]({place}/proof/{s['id']}.svg)\n" for s in sheets[:1]]
+                                for shot, size in zip(pictures, sizes)), "</p>", "", *more]
+    return rows + [f"![{name}: flat artwork on its dieline, the folded pack and the measured numbers]({place}/proof/{s['id']}.svg)\n" for s in sheets[:1]] + more
 
 
 def _fonts():
@@ -140,11 +141,11 @@ def expected():
         data, place = rec.load(folder), folder.relative_to(ROOT).as_posix()
         made[SKILL / "examples" / f"{folder.name}.json"] = _lines(assemble.spec_of(folder, place)) + "\n"
         specs.append(f"- [{data['identity']['name']}](examples/{folder.name}.json): {_about(folder, data)}")
-        shown += _shown(folder, data, place)
+        shown.append((-len(list(gallery.current(folder))), _shown(folder, data, place)))
     page, front, thanks = SKILL / "SKILL.md", ROOT / "README.md", ROOT / "ATTRIBUTION.md"
     text = _block(page.read_text(encoding="utf-8"), "examples", specs)
     made[page] = _block(text, "references", refs)
-    made[front] = _block(front.read_text(encoding="utf-8"), "examples", shown)
+    made[front] = _block(front.read_text(encoding="utf-8"), "examples", [row for _, rows in sorted(shown) for row in rows])
     text = _block(thanks.read_text(encoding="utf-8"), "fonts", list(dict.fromkeys(_fonts())))
     made[thanks] = made[SKILL / thanks.name] = _block(text, "sources", _sources())
     return made

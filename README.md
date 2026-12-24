@@ -6,6 +6,16 @@ You draw the mark and choose the colours, or your coding agent does. The tool me
 survives the press, how far a colour moves in print, whether the font has every Vietnamese letter, whether the ink runs past the cut and
 the label shows what the law asks. An owner approves the rest, in their own words, and a changed file reopens the approval.
 
+## What is in the kit
+
+| Part | What you get |
+| --- | --- |
+| The tool | `design-os-brand`: one record, checks in millimetres, dielines, proof sheets and print files |
+| The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
+| The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, each number with its source |
+| The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
+| Two finished brands | Every file in [examples](examples), and the hand-over folders on the [release page](https://github.com/jangtrinh/design-os-brand/releases) |
+
 ## Examples
 
 These brands are invented and nothing here was made in card. The pictures are computer pictures of the print files: the pack is folded from
@@ -13,28 +23,7 @@ its own dieline and wears the artwork that goes to the printer. Each proof sheet
 that came closest to their limit.
 
 <!-- examples:start -->
-**Chấm Phá** (flexo on adhesive-label; offset on coated-board; gravure on adhesive-label; digital on adhesive-label). [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg), [Thẻ treo Bẻ mảnh 24%: mặt trước và mặt sau](examples/cham-pha/proof/slab24-card.svg), [Màng in Bẻ mảnh 24%: dán trên tám khay](examples/cham-pha/proof/slab24-film.svg), [Thẻ treo Bẻ mảnh 36%: mặt trước và mặt sau](examples/cham-pha/proof/slab36-card.svg), [Màng in Bẻ mảnh 36%: dán trên tám khay](examples/cham-pha/proof/slab36-film.svg), [Đề can nung cối thủy tinh: tên trên mảng men trắng](examples/cham-pha/proof/bowl-enamel.svg), [Túi 120 g: tấm trước và tấm sau](examples/cham-pha/proof/pouch.svg), [Gói 8 g: tấm trước và tấm sau](examples/cham-pha/proof/sachet.svg), [Tấm que tre: in trắng](examples/cham-pha/proof/picks.svg), [Đề can nung mâm ghép: tên trên một mảnh](examples/cham-pha/proof/tray-transfer.svg).
-
-<img src="examples/cham-pha/board/board.jpg" width="100%" alt="Chấm Phá on one page: the range, the mark, inks, letters, pattern and rules">
-
-<p>
-<img src="examples/cham-pha/stage/family.jpg" height="190" alt="Chấm Phá, picture from the studio: Cả bếp">
-<img src="examples/cham-pha/stage/bags.jpg" height="190" alt="Chấm Phá, picture from the studio: Túi và Gói">
-<img src="examples/cham-pha/stage/cham.jpg" height="190" alt="Chấm Phá, picture from the studio: from its print file">
-<img src="examples/cham-pha/stage/coi.jpg" height="190" alt="Chấm Phá, picture from the studio: Cối Chấm">
-<img src="examples/cham-pha/stage/hero.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 24%">
-<img src="examples/cham-pha/stage/hero36.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 36%">
-<img src="examples/cham-pha/stage/mam.jpg" height="190" alt="Chấm Phá, picture from the studio: Mâm Ghép">
-<img src="examples/cham-pha/stage/picks.jpg" height="190" alt="Chấm Phá, picture from the studio: Que Mảnh">
-</p>
-
-<p>
-<img src="examples/cham-pha/screen/post-1.png" width="32%" alt="Chấm Phá, post 1 of 3">
-<img src="examples/cham-pha/screen/post-2.png" width="32%" alt="Chấm Phá, post 2 of 3">
-<img src="examples/cham-pha/screen/post-3.png" width="32%" alt="Chấm Phá, post 3 of 3">
-</p>
-
-**Lưng Đèo** (offset on coated-board). [Record](examples/lung-deo/brand.json). Proof sheets: [Hộp giấy cho 50 g trà](examples/lung-deo/proof/tea-box.svg), [Hộp Lái lên đèo cho 50 g trà](examples/lung-deo/proof/climb-box.svg), [Hộp Nửa đường cho 50 g trà](examples/lung-deo/proof/halfway-box.svg), [Hộp mười lăm tầng cho 45 g trà: nắp và thân](examples/lung-deo/proof/levels-box.svg), [Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng](examples/lung-deo/proof/levels-strip.svg), [Mặt sau của dải mười lăm bậc](examples/lung-deo/proof/levels-strip-back.svg), [Túi ngoài của gói trà Thả dây 3 g](examples/lung-deo/proof/sachet-bag.svg), [Thẻ treo miệng ly của gói trà Thả dây](examples/lung-deo/proof/sachet-tag.svg), [Bốn tấm lót ly Nối đường](examples/lung-deo/proof/coasters.svg), [Túi trà Đi tiếp 50 g](examples/lung-deo/proof/refill-bag.svg).
+### Lưng Đèo
 
 <img src="examples/lung-deo/board/board.jpg" width="100%" alt="Lưng Đèo on one page: the range, the mark, inks, letters, pattern and rules">
 
@@ -50,11 +39,46 @@ that came closest to their limit.
 <img src="examples/lung-deo/stage/tra.jpg" height="190" alt="Lưng Đèo, picture from the studio: Trong túi">
 </p>
 
+<details>
+<summary>Lưng Đèo: the record, 10 proof sheets and the posts</summary>
+
+Printed by offset on coated-board. [Record](examples/lung-deo/brand.json). Proof sheets: [Hộp giấy cho 50 g trà](examples/lung-deo/proof/tea-box.svg), [Hộp Lái lên đèo cho 50 g trà](examples/lung-deo/proof/climb-box.svg), [Hộp Nửa đường cho 50 g trà](examples/lung-deo/proof/halfway-box.svg), [Hộp mười lăm tầng cho 45 g trà: nắp và thân](examples/lung-deo/proof/levels-box.svg), [Dải mười lăm bậc và hai dây giữ của hộp mười lăm tầng](examples/lung-deo/proof/levels-strip.svg), [Mặt sau của dải mười lăm bậc](examples/lung-deo/proof/levels-strip-back.svg), [Túi ngoài của gói trà Thả dây 3 g](examples/lung-deo/proof/sachet-bag.svg), [Thẻ treo miệng ly của gói trà Thả dây](examples/lung-deo/proof/sachet-tag.svg), [Bốn tấm lót ly Nối đường](examples/lung-deo/proof/coasters.svg), [Túi trà Đi tiếp 50 g](examples/lung-deo/proof/refill-bag.svg).
+
 <p>
 <img src="examples/lung-deo/screen/post-1.png" width="32%" alt="Lưng Đèo, post 1 of 3">
 <img src="examples/lung-deo/screen/post-2.png" width="32%" alt="Lưng Đèo, post 2 of 3">
 <img src="examples/lung-deo/screen/post-3.png" width="32%" alt="Lưng Đèo, post 3 of 3">
 </p>
+
+</details>
+
+### Chấm Phá
+
+<img src="examples/cham-pha/board/board.jpg" width="100%" alt="Chấm Phá on one page: the range, the mark, inks, letters, pattern and rules">
+
+<p>
+<img src="examples/cham-pha/stage/family.jpg" height="190" alt="Chấm Phá, picture from the studio: Cả bếp">
+<img src="examples/cham-pha/stage/bags.jpg" height="190" alt="Chấm Phá, picture from the studio: Túi và Gói">
+<img src="examples/cham-pha/stage/cham.jpg" height="190" alt="Chấm Phá, picture from the studio: from its print file">
+<img src="examples/cham-pha/stage/coi.jpg" height="190" alt="Chấm Phá, picture from the studio: Cối Chấm">
+<img src="examples/cham-pha/stage/hero.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 24%">
+<img src="examples/cham-pha/stage/hero36.jpg" height="190" alt="Chấm Phá, picture from the studio: Bẻ Mảnh 36%">
+<img src="examples/cham-pha/stage/mam.jpg" height="190" alt="Chấm Phá, picture from the studio: Mâm Ghép">
+<img src="examples/cham-pha/stage/picks.jpg" height="190" alt="Chấm Phá, picture from the studio: Que Mảnh">
+</p>
+
+<details>
+<summary>Chấm Phá: the record, 10 proof sheets and the posts</summary>
+
+Printed by flexo on adhesive-label; offset on coated-board; gravure on adhesive-label; digital on adhesive-label. [Record](examples/cham-pha/brand.json). Proof sheets: [Nhãn hũ muối ớt 120 g](examples/cham-pha/proof/jar-label.svg), [Thẻ treo Bẻ mảnh 24%: mặt trước và mặt sau](examples/cham-pha/proof/slab24-card.svg), [Màng in Bẻ mảnh 24%: dán trên tám khay](examples/cham-pha/proof/slab24-film.svg), [Thẻ treo Bẻ mảnh 36%: mặt trước và mặt sau](examples/cham-pha/proof/slab36-card.svg), [Màng in Bẻ mảnh 36%: dán trên tám khay](examples/cham-pha/proof/slab36-film.svg), [Đề can nung cối thủy tinh: tên trên mảng men trắng](examples/cham-pha/proof/bowl-enamel.svg), [Túi 120 g: tấm trước và tấm sau](examples/cham-pha/proof/pouch.svg), [Gói 8 g: tấm trước và tấm sau](examples/cham-pha/proof/sachet.svg), [Tấm que tre: in trắng](examples/cham-pha/proof/picks.svg), [Đề can nung mâm ghép: tên trên một mảnh](examples/cham-pha/proof/tray-transfer.svg).
+
+<p>
+<img src="examples/cham-pha/screen/post-1.png" width="32%" alt="Chấm Phá, post 1 of 3">
+<img src="examples/cham-pha/screen/post-2.png" width="32%" alt="Chấm Phá, post 2 of 3">
+<img src="examples/cham-pha/screen/post-3.png" width="32%" alt="Chấm Phá, post 3 of 3">
+</p>
+
+</details>
 
 <!-- examples:end -->
 
@@ -109,6 +133,20 @@ design-os-brand -C my-brand status
 ```
 
 `status` names the next step until the brand is released. To see a finished one, open `examples/`.
+
+## The book and the folder you hand over
+
+```bash
+python studio/book.py BRAND book.pdf
+```
+
+```bash
+python studio/pack.py BRAND OUT PICTURES
+```
+
+The book holds the why, the mark, inks, letters, rules, every pack, the screen set, the flat print files and the drawings for the maker. Its last
+page says what nobody has tested yet. The folder holds the book and every file behind it, and its first page says what is still a draft.
+The [studio guide](studio/README.md) shows how the pictures are made. Only the pictures need Blender.
 
 ## Use with your AI agent
 
