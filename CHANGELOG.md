@@ -44,8 +44,8 @@
 - Each colour in the token file carries its own type, so the `design-os` CLI can turn it into CSS.
 - A colour can be marked `screen_only`. It has no ink, it is left off the proof sheet, and artwork that uses it cannot leave as a print file.
 - `studio/pack.py` passes over surfaces that live only on screens. Before, it stopped and asked for their print file.
-- An agent that had never seen this repository followed the fifteen steps for an invented honey brand. What it had to guess, or what passed and
-  should not have, is repaired:
+- An agent that had never seen this repository worked through the steps for an invented honey brand, up to draft print files. It skipped the
+  research and the strangers. What it had to guess, or what passed and should not have, is repaired:
   - A crash-lock box from design-os-origami has no lid that covers it. Such a box is refused now, and that form is no longer offered.
   - A picture that stops exactly on the cut line, over another colour that runs on, is a bleed fault. It found one of 35 mm on the tea box that opens
     in two halves, which is corrected.
@@ -54,7 +54,8 @@
   - `look` shows the mark and the colours before any pack exists. `outline` turns words into a drawing to start a mark from.
   - `rebuild` carries a change through in the right order. `box` lists each panel with its size, and `status` names the fields that are still empty.
   - The contract holds every field of the record, and says where positions are measured from.
-- A second agent, new to the repository too, followed the steps for an invented candy brand and changed its weight at the end. Repaired after it:
+- A second agent, new to the repository too, did the same for an invented candy brand and changed its weight and size at the end. It had no
+  strangers, no studio pictures and no owner to approve anything. Repaired after it:
   - An old amount on a face that is not the label, `200 g` on a pack of 250 g, passed. Every amount is compared now.
   - A blank in the record counted as an answer. It is listed, and its gate stays shut.
   - A surface that is planned and not drawn yet stopped `check` with an error of the program. It is named as not verified.
