@@ -361,7 +361,7 @@ Go on without asking. Stop only when I must approve something, when it costs mon
 | --- | --- | --- |
 | [design-os-brand](https://github.com/jangtrinh/design-os-brand) | The record, the checks, proof sheets, print files, pictures and the book | 1-15 |
 | [design-os-origami](https://github.com/jangtrinh/design-os-origami) | Draws the dieline of a folding box in millimetres | 1, 7, 8 |
-| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Made the eight guides: every number has a source. You need it only for a new market or a new material | 3, 5, 6, 8, 9 |
+| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Made the eight guides, with the source beside each claim. You need it only for a new market or a new material | 3, 5, 6, 8, 9 |
 | [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Checks the Vietnamese on the pack | 9 |
 | [design-os](https://github.com/jangtrinh/design-os) | Turns the brand's colours into CSS for a website | 13 |
 
@@ -372,4 +372,4 @@ Go on without asking. Stop only when I must approve something, when it costs mon
 | [design-os-figma-plugin](https://github.com/jangtrinh/design-os-figma-plugin) | Lets your agent bring the mark and colours into the Figma file you have open | 13 |
 | [design-os-studio](https://github.com/jangtrinh/design-os-studio) | Draws screens for the brand without Figma | 13 |
 | [design-os-svg-animation](https://github.com/jangtrinh/design-os-svg-animation) | Makes the mark move | 13 |
-| [design-os-github-page](https://github.com/jangtrinh/design-os-github-page) | Builds a website for the brand | 14 |
+| [design-os-github-page](https://github.com/jangtrinh/design-os-github-page) | Builds a page on GitHub for a project | 14 |

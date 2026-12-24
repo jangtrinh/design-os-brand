@@ -39,6 +39,15 @@ Each font keeps its own licence file beside it.
   - NationalPark-OFL.txt: Copyright 2025 The National Park Project Authors (https://github.com/benhoepner/National-Park)
 <!-- fonts:end -->
 
+## On the website
+
+| Source | Used for | Licence |
+| --- | --- | --- |
+| [Inter](https://github.com/rsms/inter) | The words on the page, in `docs/assets/fonts/` | OFL-1.1, Copyright (c) 2016 The Inter Project Authors |
+| [National Park](https://github.com/benhoepner/National-Park) | The table of letters, in `docs/assets/fonts/` | OFL-1.1, Copyright 2025 The National Park Project Authors |
+| [three.js](https://github.com/mrdoob/three.js) | Drawing the folding box, in `docs/assets/vendor/` | MIT, Copyright 2010-2026 three.js authors |
+| [Buy Me a Coffee](https://buymeacoffee.com) | The support button. Loaded from their server, not included | Their own terms |
+
 ## Pages quoted in the knowledge pack
 
 The pack holds short quotes, addresses and hashes. The captured pages belong to their publishers and are not in this repository.

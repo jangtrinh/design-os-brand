@@ -1,6 +1,10 @@
 # design-os-brand
 
-Take a brand from a brief to a box a printer can make, with one record that every step reads.
+From a brief to a box a printer can make, with one record that every step reads.
+
+A command line tool your AI agent uses to make a logo, a label and a box, and to check them for print.
+
+**[See it on the website](https://jangtrinh.github.io/design-os-brand/)** · [Tiếng Việt](https://jangtrinh.github.io/design-os-brand/vi/)
 
 You draw the mark and choose the colours, or your coding agent does. The tool measures what can be measured: whether the thinnest line
 survives the press, how far a colour moves in print, whether the font has every Vietnamese letter, whether the ink runs past the cut and
@@ -13,7 +17,7 @@ the label shows what the law asks. An owner approves the rest, in their own word
 | The tool | `design-os-brand`: one record, checks in millimetres, dielines, proof sheets and print files |
 | The way from A to Z | [Fifteen steps](skills/es-brand-identity/workflow.md), each with the words you say to your agent. [Bản tiếng Việt](docs/quy-trinh-a-z.md) |
 | The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
-| The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, each number with its source |
+| The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, with the source beside each claim |
 | The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
 | Two finished brands | Every file in [examples](examples), and the hand-over folders on the [release page](https://github.com/jangtrinh/design-os-brand/releases) |
 

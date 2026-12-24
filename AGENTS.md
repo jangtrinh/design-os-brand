@@ -11,6 +11,7 @@ Read `.project-agent.md` first. It holds the runtime, the port and the rules for
 | `knowledge/` | The knowledge pack: limits, claims, quotes, sources |
 | `examples/` | Finished brands, invented. Each `brand.json` is found by looking, so no test or script names one |
 | `docs/workflow.json` | The way from A to Z with its prompts. `workflow.md`, `docs/quy-trinh-a-z.md` and both maps are made from it |
+| `site/` | The website: every word in `words.json`, in both languages, and the page in `page.html`. `docs/index.html` and `docs/vi/` are made from them |
 | `studio/` | Product pictures in Blender, from the same dieline and artwork. Its README has the scene format |
 | `skills/es-brand-identity/` | The skill. The only source for the bundles |
 | `bundles/` and the three marketplace files | Copies for each host. Never edited |
@@ -31,7 +32,15 @@ python3 scripts/skill_files.py
 python3 scripts/sync_host_bundles.py
 ```
 
+```bash
+python3 scripts/site_pages.py
+```
+
 Each one takes `--check`, which writes nothing and exits with 1 when a file is old.
+
+`scripts/site_assets.py` makes the pictures and the folding box on the website from the tea example. Run it after that example changes. It needs
+librsvg. The share pictures in `docs/assets/og-*.png` and `docs/assets/mark.json` are made outside this repository.
+`"film"` in `site/words.json` turns the film section on; its files stay out of the repository until then.
 
 ## Before you hand over
 

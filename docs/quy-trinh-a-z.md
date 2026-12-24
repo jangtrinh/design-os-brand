@@ -278,7 +278,7 @@ Làm tiếp, đừng hỏi. Chỉ dừng khi cần tôi duyệt, khi tốn tiề
 | --- | --- | --- |
 | [design-os-brand](https://github.com/jangtrinh/design-os-brand) | Hồ sơ, phép kiểm, phiếu thử, file in, ảnh và sổ | 1-15 |
 | [design-os-origami](https://github.com/jangtrinh/design-os-origami) | Vẽ khuôn bế hộp giấy theo milimét | 1, 7, 8 |
-| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Làm ra tám tài liệu hướng dẫn, số nào cũng có nguồn. Chỉ cần khi thêm thị trường hay chất liệu mới | 3, 5, 6, 8, 9 |
+| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Làm ra tám tài liệu hướng dẫn, ghi nguồn cạnh từng ý. Chỉ cần khi thêm thị trường hay chất liệu mới | 3, 5, 6, 8, 9 |
 | [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Soát tiếng Việt trên bao bì | 9 |
 | [design-os](https://github.com/jangtrinh/design-os) | Đổi màu thương hiệu thành CSS cho web | 13 |
 
@@ -289,4 +289,4 @@ Làm tiếp, đừng hỏi. Chỉ dừng khi cần tôi duyệt, khi tốn tiề
 | [design-os-figma-plugin](https://github.com/jangtrinh/design-os-figma-plugin) | Cho AI đưa logo và màu vào file Figma đang mở | 13 |
 | [design-os-studio](https://github.com/jangtrinh/design-os-studio) | Vẽ màn hình cho thương hiệu, không cần Figma | 13 |
 | [design-os-svg-animation](https://github.com/jangtrinh/design-os-svg-animation) | Làm logo chuyển động | 13 |
-| [design-os-github-page](https://github.com/jangtrinh/design-os-github-page) | Dựng trang web cho thương hiệu | 14 |
+| [design-os-github-page](https://github.com/jangtrinh/design-os-github-page) | Dựng trang GitHub cho dự án | 14 |

@@ -57,6 +57,7 @@ jobs:
           python scripts/limits_from_pack.py --check
           python scripts/skill_files.py --check
           python scripts/sync_host_bundles.py --check
+          python scripts/site_pages.py --check
       - name: Build, validate and look at every example
         run: python tests/run_examples.py --out "$RUNNER_TEMP/examples"
       - name: Keep the look sheets

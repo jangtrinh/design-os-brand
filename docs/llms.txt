@@ -1,0 +1,22 @@
+# design-os-brand
+
+> One record takes a brand from a brief to a box a printer can make. The tool measures marks, colours, Vietnamese type, packaging artwork and food labels against sourced limits, makes the proof sheet and the print file, and keeps an owner's approvals tied to the exact files.
+
+Python 3.10 or newer. PolyForm Shield 1.0.0, source-available. Command line, an agent skill for four hosts, and a local MCP server that cannot approve. The PDF is not PDF/X. Name, mark and label checks are screening, not legal advice.
+
+## Start here
+
+- [README](https://github.com/jangtrinh/design-os-brand/blob/main/README.md): what it does, how to install it, and what it does not do
+- [Skill](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/SKILL.md): how an agent works with it, from concept to hand-over
+- [From A to Z](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/workflow.md): fifteen steps with the words an owner says, the commands, and which DESIGN:OS repository helps ([Vietnamese](https://github.com/jangtrinh/design-os-brand/blob/main/docs/quy-trinh-a-z.md))
+- [Contract](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/contract.md): every command, field, choice and limit, generated from the source
+- [Rules](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/rules.md): each rule, how to keep it, and the check that rejects it
+- [Look](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/look.md): what is measured on the look sheet and what an eye must judge
+- [Concepts](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/concepts.md): research, options, mark, name and colour, before anything is drawn
+
+## More
+
+- [Specification](https://github.com/jangtrinh/design-os-brand/blob/main/docs/spec.md): the record, the gates and what counts as done
+- [Knowledge pack](https://github.com/jangtrinh/design-os-brand/blob/main/knowledge/brand-identity-and-print/index.json): limits, claims, quotes and sources
+- [Examples](https://github.com/jangtrinh/design-os-brand/blob/main/examples): finished brands with their records, artwork and proof sheets
+- [Sources and licences](https://github.com/jangtrinh/design-os-brand/blob/main/ATTRIBUTION.md)

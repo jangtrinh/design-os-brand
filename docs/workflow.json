@@ -569,8 +569,8 @@
    "name": "design-os-knowledge-builder",
    "state": "used",
    "does": {
-    "en": "Made the eight guides: every number has a source. You need it only for a new market or a new material",
-    "vi": "Làm ra tám tài liệu hướng dẫn, số nào cũng có nguồn. Chỉ cần khi thêm thị trường hay chất liệu mới"
+    "en": "Made the eight guides, with the source beside each claim. You need it only for a new market or a new material",
+    "vi": "Làm ra tám tài liệu hướng dẫn, ghi nguồn cạnh từng ý. Chỉ cần khi thêm thị trường hay chất liệu mới"
    }
   },
   {
@@ -626,8 +626,8 @@
    "name": "design-os-github-page",
    "state": "next",
    "does": {
-    "en": "Builds a website for the brand",
-    "vi": "Dựng trang web cho thương hiệu"
+    "en": "Builds a page on GitHub for a project",
+    "vi": "Dựng trang GitHub cho dự án"
    },
    "step": 14
   }

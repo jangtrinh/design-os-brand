@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Made by scripts/site_pages.py from site/page.html, site/words.json and docs/workflow.json. Do not edit. -->
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#e3ead8">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{home}}">
+<link rel="alternate" hreflang="vi" href="{{home}}vi/">
+<link rel="alternate" hreflang="x-default" href="{{home}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{home}}assets/og-{{lang}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/site.css?v={{stamp}}">
+<script>document.documentElement.classList.toggle("live", !matchMedia("(prefers-reduced-motion: reduce)").matches)</script>
+<script type="application/ld+json">{{data}}</script>
+</head>
+<body data-root="{{root}}" data-stamp="{{stamp}}">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top wrap">
+  <a href="https://github.com/jangtrinh/design-os-brand">design-os-brand</a>
+  <nav><a href="{{other_page}}" lang="{{other_lang}}" hreflang="{{other_lang}}">{{other}}</a><a href="https://github.com/jangtrinh/design-os-brand">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <h1>{{h1}}</h1>
+  <div class="say">
+    <p>{{lede}}</p>
+    <p class="acts"><a class="solid" href="#install">{{install}}</a>{{watch_link}}</p>
+  </div>
+  <div class="stage3d" role="group" aria-label="{{box_label}}"><img class="still" src="{{root}}assets/img/box.webp" alt="" width="900" height="900"></div>
+  <div class="fold" hidden><span aria-hidden="true">{{flat}}</span><div class="slide" role="slider" tabindex="0" aria-label="{{fold_label}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div><span aria-hidden="true">{{shut}}</span></div>
+</section>
+
+<section class="story" aria-labelledby="story">
+  <h2 class="hush" id="story">{{story_title}}</h2>
+  <div class="pin wrap">
+    <ol>{{beats}}</ol>
+    <p class="ask">{{ask}}</p>
+    <img class="final" src="{{root}}assets/img/mark.svg" alt="Lưng Đèo" width="1100" height="404">
+  </div>
+</section>
+
+<section class="checks" aria-labelledby="checks">
+  <div class="wrap"><h2 id="checks">{{checks_title}}</h2></div>
+  <div class="check gap">
+    <div class="wrap"><p class="num">{{gap_num}}</p><p class="what">{{gap_what}}</p><p class="why">{{gap_why}}</p></div>
+    {{gap_drawing}}
+  </div>
+  <div class="check signs"><div class="wrap"><p class="num">{{signs_num}}</p><p class="what">{{signs_what}}</p><p class="why">{{signs_why}}</p><p class="all" lang="vi">{{signs}}</p></div></div>
+  <div class="check corner">
+    {{corner_drawing}}
+    <div><p class="num">{{cut_num}}</p><p class="what">{{cut_what}}</p><p class="why">{{cut_why}}</p></div>
+  </div>
+</section>
+
+<section class="steps" id="steps" aria-labelledby="steps-title"><div class="wrap">
+  <h2 id="steps-title">{{steps_title}}</h2>
+  <p class="lead">{{steps_text}}</p>
+  {{steps}}
+</div></section>
+
+<section class="brands" aria-labelledby="brands">
+  <div class="wrap"><h2 id="brands">{{brands_title}}</h2><p class="lead">{{brands_text}}</p></div>
+  {{tea_brand}}
+  {{salt_brand}}
+</section>
+{{film_section}}
+<section class="install wrap" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">{{install_title}}</h2>
+  <div class="pair">
+    <div><p class="note" style="margin:0 0 20px">{{install_text}}</p>{{commands}}</div>
+    <div><h3>{{then_title}}</h3><p class="say-this" id="start">{{start}}</p><button class="copy" type="button" data-copy="start">{{copy}}</button>
+      <p class="note">{{then_text}} <a href="https://github.com/jangtrinh/design-os-brand#use-with-your-ai-agent">{{hosts}}</a></p></div>
+  </div>
+  <dl class="facts">{{facts}}</dl>
+</section>
+
+{{tea_all}}
+<section class="limits">
+  <div class="wrap pair">
+    <div><h2>{{limits_title}}</h2><ul>{{limits}}</ul></div>
+    <div><h2>{{other_title}}</h2><div>{{other_text}}</div></div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap"><h2 id="faq-title">{{faq_title}}</h2><div>{{faq}}</div></div>
+</section>
+
+<section class="more wrap" id="ecosystem" aria-labelledby="more-title">
+  <h2 id="more-title">{{more_title}}</h2>
+  <h3>{{more_used}}</h3><ul>{{used}}</ul>
+  <p class="next">{{more_next}} {{next}}</p>
+  <h3>{{read_title}}</h3><ul>{{read}}</ul>
+</section>
+{{salt_all}}
+</main>
+<footer class="foot"><a href="https://github.com/jangtrinh/design-os-brand">GitHub</a><a href="https://github.com/jangtrinh/design-os-brand/blob/main/LICENSE">{{licence}}</a><a href="https://www.jang.work/">jang.work</a><a href="#main">{{top}}</a></footer>
+<p class="hush" role="status" id="said" data-copied="{{copied}}"></p>
+<script src="{{root}}assets/site.js?v={{stamp}}" defer></script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="jangtrinh" data-description="Support me on Buy me a coffee!" data-message="" data-color="#235142" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+</body>
+</html>
