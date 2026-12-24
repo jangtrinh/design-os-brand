@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.0, not released yet
+## 0.1.0, 2026-12-24
 
 - One brand record with six gates. An approval is tied to the exact files and values, and a change reopens it.
 - Checks for the mark, colour, type, artwork and design tokens. Each limit comes from the knowledge pack, for each material and process.
@@ -27,8 +27,9 @@
 - The tests can be split: `pytest --part 2/4` runs the second of four shares.
 - `studio/book.py` makes the brand book as one PDF from the same record: why, mark, inks, letters, rules, every object, the screen set, the flat
   print files with their cut and fold lines, measured drawings for the maker, and what nobody has tested yet.
-- The chilli salt example has a range too: a tray of eight pieces that break off, in two strengths, a glass bowl whose lid is the dipping dish, a refill
-  bag and a pocket sachet, bamboo picks on a card, and a tray of five plates. Its screen set is drawn by the same code.
+- The chilli salt example has a range too: a glass jar whose lid is the dipping dish, a refill pouch and a pocket sachet printed like a broken plate,
+  bamboo picks on a card, and a set of five plates. Its screen set is drawn by the same code. A pack of eight pieces that snap apart failed the
+  stranger's test twice, so it is shown as an idea only and has no print file.
 - `studio/pack.py` puts everything a printer, a maker and an owner need in one folder, with a first page that says what is still a draft.
 - The look checklist asks a stranger about the goods too (L15): every word in a product picture is blurred, and the viewer says what is inside.
 - A kept picture now follows every helper its maker imports, however the import is written. Twelve pictures had missed one.
@@ -38,6 +39,7 @@
 - Six sheets show how the three moving tea boxes are glued: the flat blank with its parts named, each step, the free play, and a list to tick on
   the first white sample. The numbers come from the dielines. A drawing with its own title gets the whole page of the book.
 - The tea tag is 44 × 43 mm, near the size of a usual tag, and still lets the bag down 14 mm.
+- `studio/pack.py` passes over surfaces that live only on screens. Before, it stopped and asked for their print file.
 
 Known gaps:
 
