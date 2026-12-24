@@ -196,12 +196,16 @@ class Page:
 
     def mix(self, role):
         one, (own, bare, _) = self.known[role], MIX[self.language]
+        if "screen_only" in one:
+            return {"vi": "Không in", "en": "Never printed"}[self.language]
         parts = " ".join(f"{a}{v:g}" for a, v in zip("CMYK", one["cmyk"]) if v)
         return own.format(parts) if "spot" in one else parts or bare
 
     def families(self, full=False):
         """The names of the letters. `full` keeps the weight and says what each is for."""
         if full:
+            if len(self.data["type"]) == 1:
+                return [(self.data["type"][0]["family"], {"vi": "mọi chữ", "en": "everything"}[self.language])]
             return [(face["family"], USES[self.language].get(face["role"], face["role"])) for face in self.data["type"]]
         names = dict.fromkeys(face["family"].replace(" Bold", "").replace(" Medium", "") for face in self.data["type"])
         return MIX[self.language][2].join(names)

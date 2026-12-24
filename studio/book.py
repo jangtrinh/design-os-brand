@@ -81,8 +81,11 @@ class Book:
             size -= 6
         page.tell(SIDE, y, base["promise"], size, W - 2 * SIDE, size * 1.22, page.bold)
         room = (W - 2 * SIDE - 160) / 3
-        for n, (title, rows) in enumerate(((self.words["who"], [base["audience"]]), (self.words["proof"], base["proof"]), (self.words["never"], base["refuses"]))):
-            x, y = SIDE + n * (room + 80), 1180
+        columns = ((self.words["who"], [base["audience"]]), (self.words["proof"], base["proof"]), (self.words["never"], base["refuses"]))
+        tall = max(72 + sum(50 * len(page.lines(row, 36, room)) + 18 for row in rows) for _, rows in columns)
+        top = min(1180, H - SIDE - tall)                                      # a long list starts higher, never closer to the edge than the sides
+        for n, (title, rows) in enumerate(columns):
+            x, y = SIDE + n * (room + 80), top
             page.say(x, y, title, 48, page.bold)
             y += 72
             for row in rows:

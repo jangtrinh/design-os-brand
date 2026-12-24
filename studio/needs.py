@@ -38,7 +38,7 @@ def missing(brand, data, plan, made):
     for role in plan.get("inks", []):
         if role not in roles:
             lines.append(f"`inks` names {role}, and no colour has that role")
-        elif "cmyk" not in roles[role]:
+        elif not {"cmyk", "screen_only"} & set(roles[role]):
             lines.append(f"colour {role} has no `cmyk`; write the mix that the proof sheet shows for it")
     for place, name in _drawings(data, plan, made):
         file = rec.inside(brand, name) if name else None

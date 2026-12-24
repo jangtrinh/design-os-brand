@@ -108,6 +108,37 @@ def test_the_first_page_can_be_a_picture_and_an_older_pack_can_stay_out(studio, 
     assert "data:image/jpeg" in "".join(made.pages[-1].out)
 
 
+@pytest.mark.parametrize("many", (1, 9))
+def test_a_long_list_of_proof_starts_higher_and_keeps_the_margin(studio, monkeypatch, many):
+    book, page, _ = studio
+    made, low, say = book.Book(BRAND), [], page.Page.say
+    monkeypatch.setattr(page.Page, "say", lambda self, x, y, *rest, **more: (low.append((y, rest[0])), say(self, x, y, *rest, **more))[1])
+    made.data = {**made.data, "foundation": {**made.data["foundation"], "proof": ["Trồng từ năm 2008, hái bằng tay mỗi sáng"] * many}}
+    made.why()
+    title = [y for y, words in low if words == made.words["proof"]]
+    assert max(y for y, words in low if not words.isdigit()) <= book.H - book.SIDE
+    assert (title[0] == 1180) == (many == 1)
+
+
+def test_a_single_family_is_for_everything(studio):
+    sheet = studio[1].Page(BRAND, 2400, 1800)
+    sheet.data = {**sheet.data, "type": [{"family": "Inter", "role": "chu"}]}
+    assert sheet.families(full=True) == [("Inter", "mọi chữ")]
+
+
+def test_a_colour_without_ink_says_so(studio):
+    sheet = studio[1].Page(BRAND, 2400, 1800)
+    sheet.known = {"thread": {"role": "thread", "name": "Cam", "srgb": [1, 0.35, 0.08], "screen_only": True}}
+    assert sheet.mix("thread") == "Không in"
+
+
+@pytest.mark.parametrize("more, left", [({}, 1), ({"screen_only": True}, 0)])
+def test_only_a_colour_that_is_printed_must_have_a_mix(studio, more, left):
+    data = {"colours": [{"role": "thread", "name": "Cam", "srgb": [1, 0.35, 0.08], **more}]}
+    lines = studio[1].needs.missing(BRAND, data, {"inks": ["thread"]}, "page")
+    assert sum("has no `cmyk`" in line for line in lines) == left
+
+
 def test_only_the_lines_on_the_page_are_named(studio, monkeypatch):
     book, page, _ = studio
     for brand, keep, folds in ((BRAND, "tea-box", True), (BRAND.parent / "cham-pha", "jar-label", False)):
