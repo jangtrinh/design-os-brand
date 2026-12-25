@@ -389,7 +389,7 @@ Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắ
 Make things people would use even without our name on them. Start from how they live: [what they do all day]. Show me three shirts and five objects. Each has one idea that comes from using it. No event shirts.
 ```
 
-- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Write each thing into `goods` with its size, its process and what people use it for, then run `goods`. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
+- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Write each thing into `goods` with its size, its process and what people use it for, then run `goods`. `studio/export.py` and `studio/stage.py` render it from the same file, and `studio/lines.py` turns a model into a line drawing for a print. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
 - **You get**: Pictures of each object, and its artwork at real size
 - **Done when**: A fresh viewer can say who would wear it and when, without reading the name.
 - **You decide**: Which ones to make, and how many

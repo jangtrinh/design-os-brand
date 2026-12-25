@@ -2,7 +2,7 @@
   "check": "launch",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "58d3afda1ab52339d885f5257f8e3ee2c824975ae468252625b46c1c25480fa2",
+  "sections_sha256": "d119bf27d9f227cb11958546ed5cd3483e7e00a51012f1a9b3ddd90deb40ec6d",
   "files": [
     {
       "path": "launch/launch.json",
@@ -10,7 +10,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "9917324f0f5406968c00bd5a6b97910e097269b02e659a7a0db1d895e6925d94"
+      "sha256": "f09d1410940bfcf6a88deec0bdb2120466fd1e51697af66f0345d8a05226d45e"
     },
     {
       "path": "launch/bai-mo-ban.jpg",
@@ -159,6 +159,7 @@
       "not verified: launch/quang-cao-vuong.jpg, no source says what an app covers on picture-google-ads-display-square; look at it in the app",
       "not verified: launch/ca-nha.jpg, no source says what an app covers on picture-instagram-feed-ad; look at it in the app",
       "not verified: launch/di-tiep.jpg, no source says what an app covers on picture-instagram-feed-ad; look at it in the app",
+      "launch/link.jpg: the part of the mark in #54a44c is weak on this picture, contrast 2.56; `mark.name_in` says that the name is in another colour",
       "hen-gio waits for: Đã ráp một hộp bằng bìa thật và núm trượt được qua cả ba khúc cua",
       "mo-ban waits for: blank [GIÁ]; blank [NƠI BÁN]; Hàng đã về kho và đếm xong; Nhãn đã có số công bố thật và địa chỉ thật; Chụp thêm ảnh thật của hộp",
       "mo-ban-story waits for: blank [NƠI BÁN]; Bài mở bán đã đăng",

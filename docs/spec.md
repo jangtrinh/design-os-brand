@@ -26,7 +26,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | identity | exact name spelling, languages, category, offer, owners |
 | foundation | audience, promise, proof, character, what the brand refuses |
 | taste | hero references, one chosen lane, vetoes |
-| mark | master SVG path, other forms of it, minimum size on screen, clear space |
+| mark | master SVG path, other forms of it, the colour that carries the name, minimum size on screen, clear space |
 | colours | role, name, sRGB components, optional ink mix or spot ink, or `screen_only` for a colour that is never printed |
 | pairs | which colour stands on which, and for what use |
 | type | family, font file, licence, languages proved |
@@ -140,6 +140,7 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-06 | `goods` measures each print at its real width against the limits of its process, refuses one that stands on a seam, a handle or a curve, and tells what no source could say |
 | KT-07 | The approval of the launch covers the table, each finished picture and each photo behind it; a later `met` does not reopen it |
 | KT-08 | `studio/launch.py` never writes over a file that it did not make, and never stretches a photo |
+| KT-09 | On a launch picture each colour of the mark is judged by itself; when `mark.name_in` says which one carries the name, that one must be clear and the others are told |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |

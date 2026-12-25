@@ -25,6 +25,7 @@
    "master": "mark/master.svg",
    "clear_space": {"share_of_height": 0.25},
    "min_width_px": 112,
+   "name_in": "pine",
    "forms": [
     {"id": "one-ink", "file": "mark/one-ink.svg", "use": "Một mực xanh thông, cho logo in hẹp hơn 57 mm: hai mực xanh lệch nhau sẽ lấp khe hở của nét"}
    ]
@@ -76,11 +77,13 @@
    {"id": "half-way-up", "file": "launch/tall.jpg", "shows": "goods", "made": "render"},
    {"id": "two-positions", "file": "launch/wide.jpg", "shows": "goods", "made": "render"},
    {"id": "family", "file": "stage/family.jpg", "shows": "goods", "made": "render"},
-   {"id": "refill", "file": "stage/refill.jpg", "shows": "goods", "made": "render"}
+   {"id": "refill", "file": "stage/refill.jpg", "shows": "goods", "made": "render"},
+   {"id": "shirts", "file": "goods/shirt.jpg", "shows": "goods", "made": "render"},
+   {"id": "mugs", "file": "goods/mug.jpg", "shows": "goods", "made": "render"}
   ],
   "goods": [
-   {"id": "road-shirt", "object": "Áo thun cho hai người đi chung một xe máy", "kind": "shirt", "use": "Người ngồi sau đọc lưng áo, người lái mang nửa còn lại của câu trên ngực. Mặc đi đèo, đi chợ, đi làm đều được", "colour": "pine", "size": {"chest": 560, "long": 720, "sleeve": "short"}, "ask_the_maker": ["Khung in lưng có nhận hình 260 x 380 mm không", "Nét nhỏ nhất và khe hở nhỏ nhất của mực trắng trên vải xanh đậm"], "prints": [{"id": "back", "file": "goods/shirt-back.svg", "face": "back", "process": "screen-print", "width_mm": 260, "at": [0, 62], "colours": ["paper"], "where": "Giữa lưng, bắt đầu dưới cổ áo", "smallest_letter_mm": 27.6}, {"id": "chest", "file": "goods/shirt-chest.svg", "face": "front", "process": "screen-print", "width_mm": 86, "at": [88, 150], "colours": ["paper"], "where": "Ngực trái của người mặc", "smallest_letter_mm": 11.8}]},
-   {"id": "bend-mug", "object": "Ly sứ uống trà", "kind": "mug", "use": "Con đường leo quanh ly, tới miệng ly là hết đường. Uống tới đâu xoay tới đó", "colour": "paper", "size": {"wide": 82, "high": 96}, "ask_the_maker": ["Chiều cao vùng in tới sát miệng ly", "Khe hở nhỏ nhất giữa hai màu"], "prints": [{"id": "round", "file": "goods/mug.svg", "face": "round", "process": "sublimation", "width_mm": 208, "at": [0, 6], "colours": ["pine", "leaf", "bud"], "where": "Quanh thân ly, chừa chỗ tay cầm", "smallest_letter_mm": 8.2}]}
+   {"id": "road-shirt", "object": "Áo thun cho hai người đi chung một xe máy", "kind": "shirt", "use": "Người ngồi sau đọc lưng áo, người lái mang nửa còn lại của câu trên ngực. Mặc đi đèo, đi chợ, đi làm đều được", "colour": "pine", "size": {"chest": 560, "long": 720, "sleeve": "short"}, "ask_the_maker": ["Khung in lưng có nhận hình 260 x 380 mm không", "Nét nhỏ nhất và khe hở nhỏ nhất của mực trắng trên vải xanh đậm"], "prints": [{"id": "back", "file": "goods/shirt-back.svg", "face": "back", "process": "screen-print", "width_mm": 260, "at": [0, 62], "colours": ["paper"], "where": "Giữa lưng, bắt đầu dưới cổ áo", "smallest_letter_mm": 27.6}, {"id": "chest", "file": "goods/shirt-chest.svg", "face": "front", "process": "screen-print", "width_mm": 86, "at": [88, 118], "colours": ["paper"], "where": "Ngực trái của người mặc", "smallest_letter_mm": 11.8}]},
+   {"id": "bend-mug", "object": "Ly sứ uống trà", "kind": "mug", "use": "Con đường leo quanh ly, tới miệng ly là hết đường. Uống tới đâu xoay tới đó", "colour": "paper", "size": {"wide": 82, "high": 96}, "ask_the_maker": ["Chiều cao vùng in tới sát miệng ly", "Khe hở nhỏ nhất giữa hai màu"], "prints": [{"id": "round", "file": "goods/mug.svg", "face": "round", "process": "sublimation", "width_mm": 208, "at": [-64, 4], "colours": ["pine", "leaf", "bud"], "where": "Quanh thân ly, chừa chỗ tay cầm", "smallest_letter_mm": 8.2}]}
   ],
   "launch": "launch/launch.json",
   "places": {

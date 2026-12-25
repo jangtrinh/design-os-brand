@@ -1,8 +1,8 @@
 {
   "check": "kit",
-  "ok": false,
+  "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "f269147018cb76314bc39b0778b8e25e820b20a2b15028f669ec37398e42d5fc",
+  "sections_sha256": "d119bf27d9f227cb11958546ed5cd3483e7e00a51012f1a9b3ddd90deb40ec6d",
   "files": [
     {
       "path": "halfway/landscape.svg",
@@ -25,8 +25,16 @@
       "sha256": "032d0fc92ad37f4c95aa03b44f027e0c2b672042b847a5d063a2dfd7e93738f5"
     },
     {
+      "path": "goods/shirt.jpg",
+      "sha256": "71679c9aaff8fa4a1d83e3ba2cec6a3ac32d7c2869093cb56a39a1d01532e025"
+    },
+    {
+      "path": "goods/mug.jpg",
+      "sha256": "0e979902d000c7433d1802d11cb805330bc62a9afdca9c23acaa2ec966949d94"
+    },
+    {
       "path": "launch/seen.json",
-      "sha256": "1348111282d3ddf2e72f0abe8477223bbf3047da77d125fcec1513a160ad4109"
+      "sha256": "cea8043e51a14040cef771b5f36b9b9c3e5aa82298e78c6699dafb078e384a8a"
     },
     {
       "path": "goods/shirt-back.svg",
@@ -126,10 +134,10 @@
     }
   ],
   "result": {
-    "ok": false,
-    "parts": 29,
+    "ok": true,
+    "parts": 31,
     "seen": {
-      "calendar": 3,
+      "calendar": 5,
       "launch": 23
     },
     "left_out": {
@@ -148,7 +156,17 @@
           "goods/shirt.jpg"
         ]
       },
+      "pictures/shirts": {
+        "calendar": [
+          "goods/shirt.jpg"
+        ]
+      },
       "goods/bend-mug": {
+        "calendar": [
+          "goods/mug.jpg"
+        ]
+      },
+      "pictures/mugs": {
         "calendar": [
           "goods/mug.jpg"
         ]
@@ -298,19 +316,6 @@
       }
     },
     "told": [],
-    "findings": [
-      {
-        "kind": "no-such-file",
-        "place": "calendar",
-        "text": "goods/shirt.jpg",
-        "advice": "the list says that people see parts there, and the brand folder has no such file"
-      },
-      {
-        "kind": "no-such-file",
-        "place": "calendar",
-        "text": "goods/mug.jpg",
-        "advice": "the list says that people see parts there, and the brand folder has no such file"
-      }
-    ]
+    "findings": []
   }
 }

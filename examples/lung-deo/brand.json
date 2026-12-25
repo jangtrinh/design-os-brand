@@ -592,6 +592,18 @@
       "file": "stage/refill.jpg",
       "shows": "goods",
       "made": "render"
+    },
+    {
+      "id": "shirts",
+      "file": "goods/shirt.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "mugs",
+      "file": "goods/mug.jpg",
+      "shows": "goods",
+      "made": "render"
     }
   ],
   "goods": [

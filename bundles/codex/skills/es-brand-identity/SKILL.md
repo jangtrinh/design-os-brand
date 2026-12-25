@@ -93,7 +93,7 @@ follows, in order, and stops at the first fault.
 | `approvals` says changed | Show the owner what changed and ask again |
 | A viewer sees something crude in the mark | Drop the idea and start from another one |
 | `launch` finds `contrast` or `outside-the-safe-area` | Move the words with `stand`, `share` or `crop` in the table, and make the picture again. Never edit the picture |
-| `goods` finds `line`, `gap` or `letter` | Draw it wider or print it larger. A maker who prints finer gives a number: write it into `printer_limits` with where it comes from |
+| `goods` finds `line`, `gap`, `letter` or `cannot-stand-there` | Draw it wider, print it larger, or move it with `at`. A maker who prints finer gives a number: write it into `printer_limits` with where it comes from |
 | `kit` finds `no-place` | Show the part where it belongs, or write in `places.left_out` why nobody sees it |
 
 ## References

@@ -25,9 +25,11 @@
   "mark/two-lines"
  ],
  "goods/shirt.jpg": [
-  "goods/stain-shirt"
+  "goods/stain-shirt",
+  "pictures/shirt"
  ],
  "goods/bag.jpg": [
-  "goods/list-bag"
+  "goods/list-bag",
+  "pictures/bag"
  ]
 }

@@ -306,7 +306,7 @@ Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy ch�
 Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắt đầu từ cách họ sống: [họ làm gì cả ngày]. Cho tôi xem ba cái áo và năm món đồ. Món nào cũng có một ý sinh ra từ lúc dùng nó. Đừng làm áo sự kiện.
 ```
 
-- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Ghi từng món vào `goods` với cỡ, cách in và công dụng, rồi chạy `goods`. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
+- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Ghi từng món vào `goods` với cỡ, cách in và công dụng, rồi chạy `goods`. `studio/export.py` và `studio/stage.py` dựng ảnh từ đúng file in đó, `studio/lines.py` đổi file 3D thành hình nét để in. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
 - **Bạn nhận**: Ảnh từng món, và bản vẽ in đúng cỡ thật
 - **Xong khi**: Người lạ nói được ai sẽ mặc và mặc lúc nào mà không cần đọc tên.
 - **Bạn quyết**: Làm món nào, làm bao nhiêu

@@ -2,7 +2,7 @@
  "size": [2400, 1500],
  "table": "#e6ebdf",
  "reach": 1300,
- "camera": {"look": [0, -10, 0], "turn": 0, "tilt": 78, "away": 3560, "lens": 85, "sharp": 26},
+ "camera": {"look": [0, -10, 0], "turn": 0, "tilt": 78, "away": 4150, "lens": 85, "sharp": 26},
  "items": [
   {"goods": "road-shirt", "face": "back", "at": [-430, 10, 0], "turn": 5},
   {"goods": "road-shirt", "face": "front", "at": [440, -20, 0], "turn": -7, "seed": 4}

@@ -355,6 +355,20 @@
       "artwork": "mam/tray-transfer-artwork.svg"
     }
   ],
+  "pictures": [
+    {
+      "id": "shirt",
+      "file": "goods/shirt.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "bag",
+      "file": "goods/bag.jpg",
+      "shows": "goods",
+      "made": "render"
+    }
+  ],
   "goods": [
     {
       "id": "stain-shirt",

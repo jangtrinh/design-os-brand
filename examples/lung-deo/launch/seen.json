@@ -3,9 +3,11 @@
   "voice"
  ],
  "goods/shirt.jpg": [
-  "goods/road-shirt"
+  "goods/road-shirt",
+  "pictures/shirts"
  ],
  "goods/mug.jpg": [
-  "goods/bend-mug"
+  "goods/bend-mug",
+  "pictures/mugs"
  ]
 }

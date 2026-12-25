@@ -1,12 +1,20 @@
 {
   "check": "kit",
-  "ok": false,
+  "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "1891ad7701706adfdb9702ac091ddb4d6efbfb3402d8dc6e8a541684c29c4031",
+  "sections_sha256": "dd3debd18d739eec7cc400a5ccfa8bc125e4714fa09270dbafc9b1a59d6764a9",
   "files": [
     {
+      "path": "goods/shirt.jpg",
+      "sha256": "8e82c88da7434066b166e73711b844c7388b77ce74eb7ddd4fbf6f5364a83560"
+    },
+    {
+      "path": "goods/bag.jpg",
+      "sha256": "5eb2d4d04bb58ec12fd793eb15878a5839b5336f12e0dcbc91ce65646f96373b"
+    },
+    {
       "path": "stage/seen.json",
-      "sha256": "563d2bbe23bf8aefdcc2b58bb04c0f4295315d595739b004e60b840a4c8b8975"
+      "sha256": "35acff07c46b91b8db1edf29de225d4255bbe899be5b93ecbb750f7100f933d5"
     },
     {
       "path": "goods/shirt.svg",
@@ -42,10 +50,10 @@
     }
   ],
   "result": {
-    "ok": false,
-    "parts": 18,
+    "ok": true,
+    "parts": 20,
     "seen": {
-      "pictures": 16
+      "pictures": 18
     },
     "left_out": {
       "mark/one-ink": "Chỉ dùng khi tên nằm trên nền đỏ; hiện chưa món nào in tên trên nền đỏ",
@@ -130,26 +138,23 @@
           "goods/shirt.jpg"
         ]
       },
+      "pictures/shirt": {
+        "pictures": [
+          "goods/shirt.jpg"
+        ]
+      },
       "goods/list-bag": {
+        "pictures": [
+          "goods/bag.jpg"
+        ]
+      },
+      "pictures/bag": {
         "pictures": [
           "goods/bag.jpg"
         ]
       }
     },
     "told": [],
-    "findings": [
-      {
-        "kind": "no-such-file",
-        "place": "pictures",
-        "text": "goods/shirt.jpg",
-        "advice": "the list says that people see parts there, and the brand folder has no such file"
-      },
-      {
-        "kind": "no-such-file",
-        "place": "pictures",
-        "text": "goods/bag.jpg",
-        "advice": "the list says that people see parts there, and the brand folder has no such file"
-      }
-    ]
+    "findings": []
   }
 }

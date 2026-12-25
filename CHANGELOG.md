@@ -17,6 +17,8 @@
 - The picture studio makes clothes and things from the same record: a shirt that is cut, sewn and dropped on the table, a cloth bag, a mug, a cup, a
   bottle and a cap. Both examples have a shirt and one more thing.
 - A print must stay clear of seams, handles and curves: `goods` refuses a print under the handle of a mug or the strap of a bag.
+- `launch` judges each colour of the mark by itself. `mark.name_in` says which one carries the name.
+- `kit` stops when a list names a picture that does not exist.
 - `studio/lines.py` turns a model file into a drawing in lines of one width, with the hidden parts left out.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
   channels, rules of shops, motion, and people and AI pictures. 173 claims with their quotes.
