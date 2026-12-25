@@ -580,7 +580,7 @@ Where does [this part] appear? List every part of the kit and its place. Give th
 | --- | --- | --- |
 | [design-os-brand](https://github.com/jangtrinh/design-os-brand) | The record, the checks, proof sheets, print files, pictures and the book | 1-24 |
 | [design-os-origami](https://github.com/jangtrinh/design-os-origami) | Draws the dieline of a folding box in millimetres | 1, 7, 8 |
-| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Made the eight guides, with the source beside each claim. You need it only for a new market or a new material | 3, 5, 6, 8, 9 |
+| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Made the fourteen guides, with the source beside each claim. You need it only for a new market or a new material | 3, 5, 6, 8, 9 |
 | [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Checks the Vietnamese on the pack | 9, 16, 21, 22 |
 | [design-os](https://github.com/jangtrinh/design-os) | Turns the brand's colours into CSS for a website | 13 |
 

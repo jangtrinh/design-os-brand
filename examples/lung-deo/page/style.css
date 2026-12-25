@@ -24,6 +24,8 @@ h1,h2,.end p{color:var(--c-pine)}
 #hop .shown figure:nth-child(2) img{aspect-ratio:4/5;object-fit:cover;object-position:50% 68%}
 .is-full.chapter{padding-bottom:0}
 .is-row .shown{grid-auto-columns:min(80vw,max(37vw,22rem))}
+/* three things fit side by side on a wide screen, so nothing is cut at the edge */
+@media (min-width:70rem){.is-row .shown{grid-auto-columns:minmax(0,1fr)}}
 .end{padding-block:calc(var(--gap)*1.2)}
 @media (max-width:56rem){
 .top{min-height:0;padding-bottom:0}

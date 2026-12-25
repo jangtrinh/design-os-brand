@@ -441,7 +441,7 @@ Nhìn như thiếu mất cái gì. Mỗi ký hiệu phải tự nói được gi
 | --- | --- | --- |
 | [design-os-brand](https://github.com/jangtrinh/design-os-brand) | Hồ sơ, phép kiểm, phiếu thử, file in, ảnh và sổ | 1-24 |
 | [design-os-origami](https://github.com/jangtrinh/design-os-origami) | Vẽ khuôn bế hộp giấy theo milimét | 1, 7, 8 |
-| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Làm ra tám tài liệu hướng dẫn, ghi nguồn cạnh từng ý. Chỉ cần khi thêm thị trường hay chất liệu mới | 3, 5, 6, 8, 9 |
+| [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Làm ra mười bốn tài liệu hướng dẫn, ghi nguồn cạnh từng ý. Chỉ cần khi thêm thị trường hay chất liệu mới | 3, 5, 6, 8, 9 |
 | [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Soát tiếng Việt trên bao bì | 9, 16, 21, 22 |
 | [design-os](https://github.com/jangtrinh/design-os) | Đổi màu thương hiệu thành CSS cho web | 13 |
 
