@@ -22,6 +22,7 @@ the label shows what the law asks. An owner approves the rest, in their own word
 | The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
 | The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, with the source beside each claim |
 | The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
+| A typeface | [Ngay Ngan](fonts/ngay-ngan), our own sans for Vietnamese in nine weights, open under the SIL Open Font License |
 | Two finished brands | Every file in [examples](examples), and the hand-over folders on the [release page](https://github.com/jangtrinh/design-os-brand/releases) |
 
 ## From A to Z
@@ -199,3 +200,5 @@ There is also a local MCP server. It works inside one folder and cannot record a
 
 [PolyForm Shield 1.0.0](LICENSE). The source is available to read, use and change, but not to build a competing product. Sources, fonts and
 their licences are in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+The typeface in [fonts/ngay-ngan](fonts/ngay-ngan) is the one exception. It is open under the [SIL Open Font License 1.1](fonts/ngay-ngan/OFL.txt).

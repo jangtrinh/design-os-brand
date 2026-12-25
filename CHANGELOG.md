@@ -2,6 +2,7 @@
 
 ## Not released yet
 
+- Ngay Ngan, a typeface for Vietnamese in nine weights and one variable file, in `fonts/ngay-ngan/`. It is open under the SIL Open Font License 1.1.
 - A website in English and Vietnamese at <https://jangtrinh.github.io/design-os-brand/>: a tea box that folds from its own print sheet, how its mark was made,
   the fifteen steps with words to copy, both brands, and a film of about one minute in each language.
 - The overview page and the brand book take a colour that is never printed, such as the orange of a thread or a plastic. Mark it `screen_only` in the brand

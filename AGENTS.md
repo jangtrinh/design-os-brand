@@ -9,6 +9,7 @@ Read `.project-agent.md` first. It holds the runtime, the port and the rules for
 | `src/design_os_brand/` | The package. One module for each step, about 200 lines |
 | `src/design_os_brand/data/limits.json` | Every number a check uses. Made from the pack, never edited |
 | `knowledge/` | The knowledge pack: limits, claims, quotes, sources |
+| `fonts/ngay-ngan/` | Our own typeface, under its own licence. The font files are made elsewhere and never edited here |
 | `examples/` | Finished brands, invented. Each `brand.json` is found by looking, so no test or script names one |
 | `docs/workflow.json` | The way from A to Z with its prompts. `workflow.md`, `docs/quy-trinh-a-z.md` and both maps are made from it |
 | `site/` | The website: every word in `words.json`, in both languages, and the page in `page.html`. `docs/index.html` and `docs/vi/` are made from them |
