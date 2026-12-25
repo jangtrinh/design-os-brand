@@ -70,13 +70,13 @@ def main():
             raise motion.MotionError("the record names no table in motion.mark")
         scene, beside = motion.scene(say.brand, data), rec.inside(say.brand, data["motion"]["mark"])
         both = beside.with_suffix(".svg"), beside.with_suffix(".mp4")
-        for why in [*(own_files.refused(say.brand, data, out) for out in both), own_files.sheet_refused(say.brand, data, say.sheet) if say.sheet else None]:
+        for why in [*(own_files.refused(say.brand, data, "motion.py", out) for out in both), own_files.sheet_refused(say.brand, data, say.sheet) if say.sheet else None]:
             if why:
                 raise motion.MotionError(why)
         with own_files.whole(both[0]) as part:                                      # it moves into place only when the film is made too
             part.write_text(motion.animated(scene), encoding="utf-8")
             film(scene, both[1])
-        own_files.remember(say.brand, *both)
+        own_files.remember(say.brand, "motion.py", *both)
         if say.sheet:
             sheet(scene, say.sheet)
     except (motion.MotionError, rec.RecordError) as error:

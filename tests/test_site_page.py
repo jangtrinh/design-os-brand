@@ -328,4 +328,6 @@ def test_a_page_that_somebody_changed_stays(tmp_path, capsys):
     assert site.main([str(folder)]) == site.main([str(folder)]) == 0
     page.write_text(page.read_text(encoding="utf-8").replace("</body>", "<p>My own line</p></body>"), encoding="utf-8")
     assert site.main([str(folder)]) == 1 and "was changed after this tool made it" in capsys.readouterr().err
+    (folder / "checks/made.json").unlink()                        # nobody can tell any more whose page it is, so it stays
+    assert site.main([str(folder)]) == 1 and "did not make it" in capsys.readouterr().err
     assert "My own line" in page.read_text(encoding="utf-8")

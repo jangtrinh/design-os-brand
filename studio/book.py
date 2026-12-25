@@ -233,7 +233,7 @@ class Book:
 
 def main(brand, out):
     try:
-        own_files.guard(out)
+        own_files.guard("book.py", out)
     except rec.RecordError as error:
         raise SystemExit(f"cannot run: {error}") from None
     with tempfile.TemporaryDirectory() as room:
@@ -246,6 +246,7 @@ def main(brand, out):
             files.append(Path(room) / f"{n:02}.svg")
             files[-1].write_text(page.svg(names), encoding="utf-8")
         subprocess.run(["rsvg-convert", "--unlimited", "-f", "pdf", "-o", str(out), *map(str, files)], check=True, env=settings)
+    own_files.written("book.py", out)
     return out, len(files)
 
 

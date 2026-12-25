@@ -228,9 +228,10 @@ def main():
     ask.add_argument("--ink", default="#111111")
     say = ask.parse_args()
     try:
-        own_files.guard(say.out)
+        own_files.guard("lines.py", say.out)
         found = lines(load(say.model), say.view, say.angle)
         Path(say.out).write_text(drawing(found, say.pen, say.ink, say.wide), encoding="utf-8")
+        own_files.written("lines.py", say.out)
     except (ModelError, rec.RecordError, OSError) as error:
         sys.exit(str(error))
     print(f"wrote {say.out}, {found.length:.0f} mm of line before scaling")

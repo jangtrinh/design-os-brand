@@ -29,40 +29,51 @@ def run(script, *more):
 
 @pytest.mark.skipif(not which("rsvg-convert"), reason="needs rsvg-convert")
 @pytest.mark.parametrize("script", ["calendar_page.py", "book.py", "lines.py"])
-def test_a_tool_does_not_take_the_place_of_the_mark(copy, tmp_path, script):
+def test_a_tool_does_not_take_the_place_of_a_file_that_it_did_not_make(copy, tmp_path, script):
     (tmp_path / "a.stl").write_text(BLOCK, encoding="utf-8")
-    first = tmp_path / "a.stl" if script == "lines.py" else copy
-    mark = copy / rec.load(copy)["mark"]["master"]
-    for name in (mark, copy / rec.FILE, mark.with_name(mark.name.upper())):
-        if name.exists():                                       # a disk that tells capitals apart has no file of the third name
+    first, mark = tmp_path / "a.stl" if script == "lines.py" else copy, copy / rec.load(copy)["mark"]["master"]
+    for name in (mark, mark.with_name(mark.name.upper()), *(copy / one for one in (rec.FILE, "film/film.mp4", "film/seen.json", "film/film.json", "page/page.json", "page/index.html", own_files.MADE))):
+        if name.exists():                                       # a disk that tells capitals apart has no file of the second name
             before = name.read_bytes()
             done = run(script, first, name)
-            assert done.returncode == 1 and "is a file that the record names" in done.stderr and name.read_bytes() == before
+            assert done.returncode == 1 and "this tool did not make it" in done.stderr and name.read_bytes() == before
 
 
-def test_a_drawing_beside_the_mark_is_made(copy, tmp_path):
+def test_a_drawing_in_the_brand_folder_is_made_again_until_somebody_changes_it(copy, tmp_path):
     (tmp_path / "a.stl").write_text(BLOCK, encoding="utf-8")
-    done = run("lines.py", tmp_path / "a.stl", copy / "mark/lines.svg")
-    assert done.returncode == 0 and (copy / "mark/lines.svg").is_file(), done.stderr
+    out = copy / "drawings/block.svg"
+    out.parent.mkdir(exist_ok=True)
+    data = rec.load(copy)
+    data.setdefault("drawings", []).append({"id": "block", "file": "drawings/block.svg", "kind": "drawing", "job": "Shows a block", "used_on": []})
+    rec.save(copy, data)                                         # the record may name a drawing that this tool makes
+    assert [run("lines.py", tmp_path / "a.stl", out, *more).returncode for more in ((), ("--pen", "0.5"))] == [0, 0]
+    out.write_text(out.read_text(encoding="utf-8") + "<!-- mine -->", encoding="utf-8")
+    done = run("lines.py", tmp_path / "a.stl", out)
+    assert done.returncode == 1 and "was changed after this tool made it" in done.stderr and "mine" in out.read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("held", [None, "", "[]", "{", '{"a.txt": 5}'])
+def test_outside_a_brand_folder_a_tool_writes_where_it_is_told(copy, tmp_path):
+    (tmp_path / "a.stl").write_text(BLOCK, encoding="utf-8")
+    assert [run("lines.py", tmp_path / "a.stl", tmp_path / "a.svg").returncode for _ in range(2)] == [0, 0] and not (tmp_path / "checks").exists()
+
+
+@pytest.mark.parametrize("held", [None, "", "[]", "{", '{"a.txt": 5}', "<<<<<<< HEAD"])
 def test_without_a_list_that_can_be_read_no_file_counts_as_ours(brand, held):
     data, out = rec.load(brand), brand / "a.txt"
-    assert own_files.refused(brand, data, out) is None
+    assert own_files.refused(brand, data, "film.py", out) is None
     out.write_text("one", encoding="utf-8")
-    own_files.remember(brand, out)
-    assert own_files.refused(brand, data, out) is None
+    own_files.remember(brand, "film.py", out)
+    assert own_files.refused(brand, data, "film.py", out) is None and own_files.refused(brand, data, "motion.py", out)
     if held is None:
         (brand / own_files.MADE).unlink()
     else:
         (brand / own_files.MADE).write_text(held, encoding="utf-8")
-    assert own_files.refused(brand, data, out)
+    assert own_files.refused(brand, data, "film.py", out)
 
 
 def test_the_list_names_files_from_the_brand_folder(brand):
     (brand / "a.txt").write_text("one", encoding="utf-8")
-    own_files.remember(brand, brand / "a.txt")
+    own_files.remember(brand, "film.py", brand / "a.txt")
     assert list(json.loads((brand / own_files.MADE).read_text(encoding="utf-8"))) == ["a.txt"]
     (brand / "a.txt").write_text("two", encoding="utf-8")
-    assert own_files.changed(brand, brand / "a.txt") and "was changed" in own_files.refused(brand, rec.load(brand), brand / "a.txt")
+    assert "was changed" in own_files.kept(brand, "film.py", brand / "a.txt")

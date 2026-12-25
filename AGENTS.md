@@ -58,9 +58,10 @@ Then run `validate` and `look` on each example. Open the look sheet; a passing e
 - A check that cannot run never passes. What a check could not judge it tells as `not verified`, and `validate` lists those lines.
 - Each check has a test with one broken input that it must catch.
 - `motion` fails when a film was not measured, or when the last picture of the moving mark was not compared.
-- A tool that takes the name of a file to write asks `own_files` first, so that it never writes over the approved mark or another file that the record names. `stage.py` runs
-  inside Blender and cannot ask: give it a new name. `motion.py`, `film.py`, `site.py` and `launch.py` also keep a file that they did not make, or that somebody changed since.
-  They know their own files by the hashes in `checks/made.json` and in the `made.json` of the launch, so keep both lists with the brand.
+- `motion.py`, `film.py`, `site.py`, `calendar_page.py`, `book.py` and `lines.py` ask `own_files` before they write into a brand folder, and a new tool does the same. They
+  keep a file that they did not make, or that somebody changed since. They know their own files by the hashes in `checks/made.json`, and `launch.py` by the `made.json` of the
+  launch, so keep both lists with the brand. `board.py` and the commands that make artwork and tokens write their own output anew each time. `stage.py`, `export.py` and
+  `pack.py` write where you tell them: give them a new name.
 - Research form and pattern before drawing a pack, and show a new mark to strangers first. See the skill's `concepts.md`.
 - Keep captured pages, press profiles and evidence pictures out of git.
 - Write plain English in short sentences. No praise words.

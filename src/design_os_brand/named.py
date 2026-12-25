@@ -18,11 +18,12 @@ from design_os_brand import record as rec
 ENDS = "jpg jpeg png webp gif avif heic heif tif tiff bmp ico svg pdf mp4 m4v mov webm mkv mp3 m4a wav ogg aac html htm css js mjs json doc docx xls xlsx ppt pptx odt ods odp rtf csv txt epub eps woff woff2 ttf otf glb gltf obj stl usdz zip".split()
 WEB = re.compile(r"(?:[a-z][a-z0-9+.-]*:)?//|data:|mailto:|blob:|file:", re.I)
 ADDRESS = re.compile(r"""(?<![\w.+-])(?:file:/|(?:https?|ftp|wss?)://|(?<![^\s"'(=,;])//(?=[\w\[]))[^\s"'<>()]*""", re.I)   # one that leads out of the folder
-INLINE = re.compile(r"""data:[^\s"'<>()]*""", re.I)              # a picture written into the line itself leads nowhere
+INLINE = re.compile(r"""data:[^\s"'<>()]*|(?<![\w-])(?:mailto|tel|sms):[^\s"'<>]*""", re.I)   # a picture written into the line itself leads to no file, and neither does an address to write to
 NOT_IN_A_WORD = r"\s\"'`<>()\[\]{},;|="
 WORD = re.compile(f"[^{NOT_IN_A_WORD}]+")
 AFTER = r"(?![\w-]|\.\w)"                                        # a name ends here and is not the start of a longer one
 LOOKS = re.compile(rf"[^{NOT_IN_A_WORD}]+?\.(?:{'|'.join(ENDS)}){AFTER}", re.I)
+ADDRESSED = re.compile(r"image|video|audio|url|player|refresh", re.I)   # a `meta` whose content is an address, also one with a space in it
 LOADS = ("src", "srcset", "poster", "href", "xlink:href", "data", "style", "action")
 IN_STYLE = re.compile(r"url\(([^)]*)\)|@import\s+([^;]+)", re.I)
 
@@ -36,7 +37,8 @@ class _Loads(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.style = tag == "style"
-        self.found += [value for name, value in attrs if value and (name in LOADS or name == "content" and ("/" in value or tag == "meta" and " " not in value.strip()))]
+        kind = " ".join(value or "" for name, value in attrs if name in ("name", "property", "itemprop", "http-equiv"))
+        self.found += [value for name, value in attrs if value and (name in LOADS or name == "content" and (len(value.split()) == 1 or ADDRESSED.search(kind)))]
 
     def handle_endtag(self, tag):
         self.style = False
@@ -126,7 +128,7 @@ def read(folder, start, text, faults=None):
                 if name.lower().endswith((".html", ".htm", ".css", ".svg", ".js", ".mjs")):
                     inner = content(folder, name)
                     left.append((name, tuple(dict.fromkeys((posixpath.dirname(name), *(bases if name.lower().endswith("js") else ())))), inner, loads(name, inner)))   # a script loads from its page
-        plain = INLINE.sub(" ", _nfc(unquote(html.unescape(loaded))))
+        plain = INLINE.sub(" ", _nfc(unquote(INLINE.sub(" ", html.unescape(loaded)))))
         away.update({address[0].rstrip(".,;"): at for address in ADDRESS.finditer(plain)})
         plain = ADDRESS.sub(" ", plain)
         ends = {end for _, end in _spots(plain, bases, files, root)}

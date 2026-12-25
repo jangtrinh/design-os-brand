@@ -116,7 +116,7 @@ def check(folder):
     own = re.sub(r"\.json$", ".svg", said["mark"]) if "mark" in said else None      # the film beside it is measured below
     for one in plays.pages(data):
         try:
-            shown, away, open_ = plays.played(folder, one)
+            shown, away, open_ = plays.played(folder, one, [page["file"] for page in plays.pages(data)])
         except (OSError, UnicodeDecodeError):
             continue                                            # the loop over the pages below names it
         loops.update({file: loop or loops.get(file, False) for file, loop in shown.items()})

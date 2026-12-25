@@ -14,6 +14,7 @@ from design_os_brand import launch, named, record as rec, shots, words
 
 SILENT = ("script", "style", "template")
 INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
+QUIET = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)       # on the element itself; what a style sheet hides stays unknown
 EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
 SHOWS = ("src", "srcset", "poster", "data", "style")                            # what a browser loads without a click
 RASTER = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".heic", ".heif", ".tif", ".tiff", ".bmp")
@@ -26,8 +27,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         have = dict(attrs)
-        hidden = tag == "template" or "hidden" in have or any(quiet == "hidden" for _, quiet in self.open)
-        unseen = "hidden" if hidden else tag in SILENT or any(quiet for _, quiet in self.open)
+        hidden = tag == "template" or "hidden" in have or any(quiet == "hidden" for _, quiet, _ in self.open)
+        unseen = "hidden" if hidden else tag in SILENT or any(quiet for _, quiet, _ in self.open)
         for part in (have.get("data-part") or "").split() * (not unseen):
             self.parts.setdefault(part, []).append(have.get("id") or tag)
         if not hidden:
@@ -36,7 +37,7 @@ class Page(HTMLParser):
         self.aside += [have[name] for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
         self.words += [" "] * (tag not in INSIDE)
         if tag not in EMPTY:
-            self.open.append((tag, unseen))
+            self.open.append((tag, unseen, tag == "title" or bool(QUIET.search(have.get("style") or ""))))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -50,9 +51,9 @@ class Page(HTMLParser):
             del self.open[last:]
 
     def handle_data(self, data):
-        if not any(quiet for _, quiet in self.open):
-            (self.aside if any(tag == "title" for tag, _ in self.open) else self.words).append(data)
-        elif self.open[-1][0] == "style" and not any(quiet == "hidden" for _, quiet in self.open):
+        if not any(quiet for _, quiet, _ in self.open):
+            (self.aside if any(away for _, _, away in self.open) else self.words).append(data)
+        elif self.open[-1][0] == "style" and not any(quiet == "hidden" for _, quiet, _ in self.open):
             self.loads += [" ".join(pair) for pair in named.IN_STYLE.findall(data)]
 
 

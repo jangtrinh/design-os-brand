@@ -10,7 +10,8 @@ from PIL import Image
 
 from design_os_brand import flashes, named, record as rec
 
-MOVES = re.compile(r"@keyframes|\banimation(-name)?\s*:|\btransition(-property)?\s*:|\.animate\(|requestAnimationFrame|<animate|<video[^>]*\bautoplay|scroll-behavior\s*:\s*smooth", re.I)
+MOVES = re.compile(r"""@keyframes|\banimation(-name)?\s*:|\btransition(-property)?\s*:|\.style\.(?:transition|animation)|(?:setProperty\(|style\[)\s*["'`](?:transition|animation)"""
+                   r"|\.animate\(|requestAnimationFrame|<animate|<video[^>]*\bautoplay|scroll-behavior\s*:\s*smooth", re.I)
 STILL = re.compile(r"prefers-reduced-motion", re.I)
 IMPORTS = {"style": re.compile(r"""@import\s+(?:url\(\s*)?["']?([^"')\s;]+)""", re.I), "script": re.compile(r"""\b(?:import|from)\s*\(?\s*["']((?:\.{0,2}/|[a-z]+:)[^"']+)["']""")}
 VIDEO = (".mp4", ".m4v", ".mov", ".webm", ".mkv", ".ogv")
@@ -36,7 +37,7 @@ class _Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.played, self.code, self.linked = [], [], []           # played: (address, inside a video, it loops); the other two: (kind, text or address)
-        self.video, self.inside = None, ""
+        self.video, self.inside, self.framed = None, "", []       # framed: pages inside this page
 
     def handle_starttag(self, tag, attrs):
         held = dict(attrs)
@@ -45,6 +46,7 @@ class _Page(HTMLParser):
         if tag in ("video", "source", "img"):
             sizes = [part.split()[0] for part in (held.get("srcset") or "").split(",") if part.strip()]
             self.played += [(one, tag != "img" and self.video is not None, bool(self.video)) for one in [held.get("src"), *sizes] if one]
+        self.framed += [address for address in [held.get("data" if tag == "object" else "src")] if address and tag in ("iframe", "embed", "object")]
         if held.get("media"):
             self.code.append(("style", _bare("style", held["media"])))
         address = held.get("href") if tag == "link" else held.get("src") if tag == "script" else None
@@ -106,8 +108,9 @@ def _still_inside(address):
         return False
 
 
-def played(folder, one):
-    """({file of the brand that the page plays: whether it loops}, what it plays that is not in the brand folder, what may move and nobody measured, as sentences)."""
+def played(folder, one, listed=()):
+    """({file of the brand that the page plays: whether it loops}, what it plays that is not in the brand folder, what may move and nobody measured, as sentences).
+    `listed` holds the pages that are read by themselves."""
     page, text, whole, _, _ = read(folder, one)
     loaded, _, _ = named.read(folder, one["file"], REMARK.sub("", text))
     found = {name: False for name in loaded if name.lower().endswith(VIDEO) or name.lower().endswith(flashes.PICTURES) and flashes.moves(rec.inside(folder, name))}
@@ -117,6 +120,10 @@ def played(folder, one):
     styled = [address for address in CSS_URL.findall(REMARK.sub("", whole)) if named.WEB.match(address.strip())]
     addresses = [*page.played, *((address, False, False) for address in styled)]
     addresses = [one for one in addresses if not _still_inside(one[0])]
+    for address in page.framed:
+        bare = unquote(re.split(r"[?#]", address.strip())[0])
+        if not bare.lower().endswith((*VIDEO, *flashes.PICTURES, ".svg", ".pdf")) and posixpath.normpath(posixpath.join(posixpath.dirname(one["file"]), bare)) not in listed:
+            open_.append(f"{address.strip()[:120]} in a frame, and nobody read how that page moves: look at it, and write a page of your own into `places` too")
     for address, video, loops in addresses:
         bare = re.split(r"[?#]", address.strip())[0]
         film = video or bare.lower().endswith(VIDEO) or address.strip().lower().startswith(("data:image/gif", "data:video"))

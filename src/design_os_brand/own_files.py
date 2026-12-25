@@ -1,7 +1,7 @@
 """What keeps a tool from writing over a file that is not its own: the approved mark, a picture of the owner, a film that somebody cut.
 
-`checks/made.json` in the brand folder holds the SHA-256 of each film, list and page as its tool left it. A file that is there and not in that list was made
-by somebody else. One that differs from it was changed since. Both stay.
+`checks/made.json` in the brand folder says for each film, list, drawing and page which tool made it, and holds its SHA-256. A file that is there and not in that
+list was made by somebody else. One that differs from it was changed since. Both stay.
 """
 import hashlib
 import json
@@ -33,19 +33,23 @@ def _name(folder, out):
     return out.relative_to(root).as_posix() if out.is_relative_to(root) else str(out)
 
 
-def remember(folder, *outs):
-    """Write down how the tool left these files."""
-    held = {**_made(folder), **{_name(folder, out): rec.digest(out) for out in outs}}
+def remember(folder, tool, *outs):
+    """Write down how a tool left these files."""
+    held = {**_made(folder), **{_name(folder, out): {"tool": tool, "sha256": rec.digest(out)} for out in outs}}
     path = rec.inside(folder, MADE)
     path.parent.mkdir(exist_ok=True)
     with whole(path) as part:
         part.write_text(json.dumps(dict(sorted(held.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def changed(folder, out):
-    """Whether a tool made this file and somebody changed it since."""
-    held = _made(folder).get(_name(folder, out))
-    return held is not None and Path(out).is_file() and held != rec.digest(out)
+def kept(folder, tool, out):
+    """Why the file that is there must stay, or nothing."""
+    if not Path(out).exists():
+        return None
+    name, held = _name(folder, out), _made(folder).get(_name(folder, out))
+    if not isinstance(held, dict) or held.get("tool") != tool:
+        return f"{name} is there and this tool did not make it, as far as {MADE} says; move it away, or give what you make another name"
+    return None if held.get("sha256") == rec.digest(out) else f"{name} was changed after this tool made it, so it is kept; move it away, or give what you make another name"
 
 
 def _texts(value):
@@ -71,24 +75,28 @@ def taken(folder, data, out):
     return None
 
 
-def refused(folder, data, out):
+def refused(folder, data, tool, out):
     """Why a tool must not write `out`, or nothing."""
-    why, name = taken(folder, data, out), _name(folder, out)
-    if why or not Path(out).exists():
-        return why
-    if name not in _made(folder):
-        return f"{name} is there and this tool did not make it; move it away, or give the table another name"
-    return f"{name} was changed after this tool made it, so it is kept; move it away, or give the table another name" if changed(folder, out) else None
+    return taken(folder, data, out) or kept(folder, tool, out)
 
 
-def guard(out):
-    """For a tool that is told where to write: stop when `out` lies in the folder of a brand and its record names that file."""
-    for folder in Path(out).resolve().parents:
-        if (folder / rec.FILE).is_file():
-            why = taken(folder, rec.load(folder), out)
-            if why:
-                raise rec.RecordError(why)
-            return
+def _home(out):
+    """The brand folder in which `out` lies, or nothing."""
+    return next((folder for folder in Path(out).resolve().parents if (folder / rec.FILE).is_file()), None)
+
+
+def guard(tool, out):
+    """For a tool that is told where to write: stop when `out` is a file of a brand folder that this tool did not make, or that somebody changed since."""
+    folder = _home(out)
+    why = kept(folder, tool, out) if folder else None
+    if why:
+        raise rec.RecordError(why)
+
+
+def written(tool, out):
+    """The other half of `guard`: write down that the tool made this file."""
+    if _home(out):
+        remember(_home(out), tool, out)
 
 
 @contextmanager

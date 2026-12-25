@@ -54,7 +54,7 @@ def make(folder):
     scene = motion.scene(folder, rec.load(folder))
     (folder / "motion/mark.svg").write_text(motion.animated(scene), encoding="utf-8")
     studio_motion.film(scene, folder / "motion/mark.mp4")
-    own_files.remember(folder, folder / "motion/mark.svg", folder / "motion/mark.mp4")
+    own_files.remember(folder, "motion.py", folder / "motion/mark.svg", folder / "motion/mark.mp4")
 
 
 def kinds(folder):
@@ -228,10 +228,10 @@ def test_the_files_in_the_examples_are_known_as_made_by_the_tools(folder):
     beside = folder / rec.load(folder)["motion"]["mark"]
     data = rec.load(folder)
     films = [folder / one["file"] for one in data["motion"].get("films", [])]
-    targets = [beside.with_suffix(".svg"), beside.with_suffix(".mp4"), *films, *(studio_film.listing(one.with_suffix(".json")) for one in films)]
-    assert all(path.is_file() for path in targets)
-    assert [own_files.refused(folder, data, path) for path in targets] == [None] * len(targets)
-    assert not own_files.changed(folder, folder / "page/index.html")
+    targets = [*(("motion.py", beside.with_suffix(end)) for end in (".svg", ".mp4")), *(("film.py", path) for one in films for path in (one, studio_film.listing(one.with_suffix(".json"))))]
+    assert all(path.is_file() for _, path in targets)
+    assert [own_files.refused(folder, data, *one) for one in targets] == [None] * len(targets)
+    assert (folder / "page/index.html").is_file() and own_files.kept(folder, "site.py", folder / "page/index.html") is None
 
 
 def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):
@@ -450,7 +450,8 @@ def test_a_style_that_brings_in_itself_is_read_once(moving, edit):
     assert kinds(moving) == []
 
 
-@pytest.mark.parametrize("body, line", [('<img src="x.svg">', "page/x.svg, a drawing that moves by itself"), ('<img src="https://cdn.example.com/tea.webp">', "https://cdn.example.com/tea.webp")])
+@pytest.mark.parametrize("body, line", [('<iframe src="in.html"></iframe>', "in.html in a frame"), ('<iframe src="https://video.example.com/embed/1"></iframe>', "https://video.example.com/embed/1 in a frame"),
+                                        ('<img src="x.svg">', "page/x.svg, a drawing that moves by itself"), ('<img src="https://cdn.example.com/tea.webp">', "https://cdn.example.com/tea.webp")])
 def test_what_may_move_and_nobody_measured_is_told(moving, edit, body, line):
     shown(moving, edit, body)
     (moving / "page/x.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><rect width="9" height="9"><animate attributeName="fill" values="#fff;#000" dur="0.1s"/></rect></svg>', encoding="utf-8")
@@ -461,3 +462,23 @@ def test_what_may_move_and_nobody_measured_is_told(moving, edit, body, line):
 def test_the_mark_in_motion_on_a_page_is_measured_by_its_film(moving, edit):
     shown(moving, edit, '<img src="../motion/mark.svg">')
     assert not any("moves by itself" in line for line in motion_check.check(moving)["told"])
+
+
+def test_a_page_in_a_frame_that_is_a_place_itself_is_read_there(moving, edit):
+    shown(moving, edit, '<iframe src="in.html"></iframe>')
+    (moving / "page/in.html").write_text("<style>a{animation:x 3s infinite}</style>", encoding="utf-8")
+    edit(moving, lambda d: d["places"]["seen_in"].append({"id": "inner", "kind": "page", "file": "page/in.html"}))
+    result = motion_check.check(moving)
+    assert [(one["kind"], one["where"]) for one in result["findings"]] == [("no-still-version", "page/in.html")] and not any("in a frame" in line for line in result["told"])
+
+
+@pytest.mark.parametrize("script", ['b.style.transition = "all 2s"', "b.style.setProperty('transition', 'all 2s')", 'b.style["animation"] = "x 2s"', "Object.assign(b.style, {transition: 'all 2s'})"])
+def test_a_script_that_moves_an_element_is_motion(moving, edit, script):
+    shown(moving, edit, f"<script>{script}</script>")
+    assert kinds(moving) == ["no-still-version"]
+
+
+@pytest.mark.parametrize("words", ['<p class="animation">Transition from tea to water</p>', '<script>addEventListener("transitionend", () => {}); const transition = 2</script>'])
+def test_a_page_that_only_speaks_of_motion_stands_still(moving, edit, words):
+    shown(moving, edit, words)
+    assert kinds(moving) == []

@@ -92,9 +92,10 @@ def main():
     ask.add_argument("brand", type=Path)
     ask.add_argument("out", type=Path)
     args = ask.parse_args()
-    own_files.guard(args.out)
+    own_files.guard("calendar_page.py", args.out)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(page(args.brand.resolve(), args.out.resolve()), encoding="utf-8")
+    own_files.written("calendar_page.py", args.out)
     print("wrote", args.out)
 
 

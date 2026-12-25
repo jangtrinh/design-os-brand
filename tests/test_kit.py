@@ -455,7 +455,8 @@ def test_the_receipt_goes_old_when_the_words_in_an_artwork_change(kitted):
         gates._require_receipt(kitted, rec.load(kitted), "kit")
 
 
-@pytest.mark.parametrize("where", ['<img alt="Picture made with AI" src="../pictures/maker.jpg">', '<meta name="description" content="Picture made with AI">', "<title>Picture made with AI</title>"])
+@pytest.mark.parametrize("where", ['<img alt="Picture made with AI" src="../pictures/maker.jpg">', '<meta name="description" content="Picture made with AI">', "<title>Picture made with AI</title>",
+                                   '<p style="color:red; display: none">Picture <b>made with AI</b></p>', '<p style="visibility:hidden">Picture made with AI</p>'])
 def test_a_label_that_nobody_sees_is_not_shown(kitted, where):
     put(kitted, "page/index.html", PAGE.format(words="Tea", label="") + where)
     assert kinds(kitted) == [("label-not-shown", "pictures/maker")]
@@ -481,3 +482,15 @@ def test_a_picture_that_a_page_leads_to_and_does_not_load_itself_is_told(kitted,
 def test_a_document_that_is_gone_is_found(kitted, name):
     put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<a href="{name}">read</a>')
     assert kinds(kitted) == [("no-such-file", f"page/{name}")]
+
+
+@pytest.mark.parametrize("good", ['<a href="mailto:a@b.vn?subject=menu.docx">write</a>', '<a href="mailto:a@b.vn?subject=the%20menu.docx">write</a>', '<meta name="description" content="Trà/cà phê, xem robots.txt">'])
+def test_a_document_that_is_only_spoken_of_is_no_link(kitted, good):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + good)
+    assert kinds(kitted) == []
+
+
+@pytest.mark.parametrize("tag", ['<meta property="og:image" content="../web/big cup.jpg">', '<meta name="twitter:image" content="../web/cup.jpg">', '<meta http-equiv="refresh" content="3; url=../web/cup.html">'])
+def test_an_address_in_the_head_of_a_page_must_exist(kitted, tag):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + tag)
+    assert [kind for kind, _ in kinds(kitted)] == ["no-such-file"]

@@ -187,7 +187,7 @@ def main():
     if say.stills:
         stops = [own_files.sheet_refused(say.brand, data, say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall")) for name in names]
     else:
-        stops = [own_files.refused(say.brand, data, out) for out in [*films.values(), *([listing(path)] if listed else [])]]
+        stops = [own_files.refused(say.brand, data, "film.py", out) for out in [*films.values(), *([listing(path)] if listed else [])]]
     for why in stops:
         if why:
             raise FilmError(why)
@@ -202,13 +202,13 @@ def main():
             continue
         out = films[name]
         write(shots, starts, seconds, rec.inside(say.brand, plan["music"]) if "music" in plan else None, making.film(say.brand, path), out)
-        own_files.remember(say.brand, out)
+        own_files.remember(say.brand, "film.py", out)
         print(f"wrote {out}, {seconds:.1f} s")
         seen = seen or {f"{out.relative_to(say.brand)} {int(start) // 60}:{int(start) % 60:02} {' / '.join(shot.row.get('words', [])) or ('the mark' if shot.row.get('mark') else 'no words')}": shows(data, shot.row) for shot, start in zip(shots, starts)}
     if seen and listed:
         with own_files.whole(listing(path)) as part:
             part.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        own_files.remember(say.brand, listing(path))
+        own_files.remember(say.brand, "film.py", listing(path))
 
 
 if __name__ == "__main__":
