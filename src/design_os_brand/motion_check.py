@@ -83,7 +83,8 @@ def _mark(folder, data):
     if beside[".svg"].read_text(encoding="utf-8", errors="replace") != motion.animated(scene):
         return [{"kind": "old-file", "where": beside[".svg"].name, "advice": "the mark, the table or the times changed since it was made; run `python studio/motion.py BRAND`"}], []
     if not (which("rsvg-convert") and flashes.ready()):
-        return [], [f"{beside['.mp4'].name}: whether it ends on the approved mark; it needs rsvg-convert and ffmpeg"]
+        short = [] if which("rsvg-convert") else [{"kind": "not-verified", "where": beside[".mp4"].name, "advice": "install rsvg-convert, then run `motion` again"}]
+        return short, [f"{beside['.mp4'].name}: whether it ends on the approved mark; it needs rsvg-convert and ffmpeg"]
     run = subprocess.run(["rsvg-convert"], input=motion.picture(scene, scene["plan"]["seconds"] + 1).encode(), capture_output=True, timeout=60)
     if run.returncode:
         raise motion.MotionError(f"rsvg-convert cannot draw the mark: {run.stderr.decode('utf-8', 'replace').strip()}")
@@ -102,11 +103,12 @@ def check(folder):
         found.append({"kind": "times", "where": "motion.times", "advice": "a large change takes longer than a small one; the record says the opposite"})
     most = limits.pick("flash-area", "screen")["value"] / 100
     for name, file in films(folder, data):
-        if not flashes.ready():
-            told.append(f"not verified: {file}, whether it flashes; that needs ffmpeg")
-            continue
         if not rec.inside(folder, file).is_file():
             found.append({"kind": "not-made", "where": file, "advice": "the film is not there; run `python studio/film.py BRAND`, or put it in place when it is made elsewhere"})
+            continue
+        if not flashes.ready():
+            told.append(f"not verified: {file}, whether it flashes; that needs ffmpeg")
+            found.append({"kind": "not-measured", "where": file, "advice": "nobody has seen whether it flashes; install ffmpeg, which brings ffprobe, and run `motion` again"})
             continue
         try:
             measured[name] = one = flashes.measure(rec.inside(folder, file))

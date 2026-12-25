@@ -48,6 +48,8 @@ def _frames(path):
     try:
         while len(raw := run.stdout.read(size)) == size:
             yield rate, linear[np.frombuffer(raw, np.uint8).reshape(down, across, 3)]
+        if run.wait(timeout=60):
+            raise FilmError(f"ffmpeg stopped before the end of {path}; make the film again")
     finally:
         run.stdout.close()
         run.wait(timeout=60)

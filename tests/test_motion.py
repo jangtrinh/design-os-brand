@@ -256,3 +256,24 @@ def test_a_page_that_cannot_be_read_is_named(moving, edit, held_bytes):
         (moving / "page.html").write_bytes(held_bytes)
     edit(moving, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page.html"}]}))
     assert kinds(moving) == ["unreadable-page"]
+
+
+@pytest.mark.parametrize("lost, kind", [(("ffmpeg", "ffprobe"), "not-measured"), (("rsvg-convert",), "not-verified")])
+def test_a_check_that_could_not_run_does_not_pass(moving, monkeypatch, lost, kind):
+    for where in (motion_check, flashes):
+        monkeypatch.setattr(where, "which", lambda name: None if name in lost else which(name))
+    result = checks.run_check(moving, "motion")
+    assert not result["ok"] and any(line.startswith("not verified: ") and "mark.mp4" in line for line in result["told"])
+    assert [one["kind"] for one in result["findings"]] == [kind] and lost[0] in result["findings"][0]["advice"]
+    with pytest.raises(gates.GateError, match="motion"):
+        gates._require_receipt(moving, rec.load(moving), "motion")
+
+
+def test_a_film_that_stops_half_way_is_not_called_measured(moving, tmp_path, monkeypatch):
+    fake = tmp_path / "half/ffmpeg"
+    fake.parent.mkdir()
+    fake.write_text(f'#!/bin/sh\n{which("ffmpeg")} "$@"\nexit 1\n', encoding="utf-8")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}{os.pathsep}{os.environ['PATH']}")
+    with pytest.raises(flashes.FilmError):
+        flashes.measure(moving / "motion/mark.mp4")
