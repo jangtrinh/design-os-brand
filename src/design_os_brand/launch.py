@@ -6,7 +6,7 @@ import hashlib
 import json
 from datetime import date, timedelta
 from importlib import resources
-from posixpath import normpath
+from posixpath import commonpath, dirname, normpath, relpath
 
 from PIL import Image, UnidentifiedImageError
 
@@ -67,11 +67,20 @@ def table(folder, data=None):
     except (OSError, ValueError) as error:
         raise LaunchError(f"{data['launch']} cannot be read: {error}") from None
     found = schema_checker.check(schema(), rows) or list(_problems(data, rows))
+    if _name(data["launch"]) == _name(made_file(data)):
+        raise LaunchError(f"{data['launch']} is the name under which this tool writes its own list; give the table another name, such as launch.json")
     if found:
         raise LaunchError(f"{data['launch']} has problems:\n  " + "\n  ".join(found))
     for post in rows.get("posts", []):
         post["day"] = int(post["day"])
     return rows
+
+
+def handed(names):
+    """Where each picture goes when it leaves the brand folder: its own path without the folders that all of them share, so that two never meet."""
+    plain = {name: normpath(name) for name in names}
+    shared = commonpath([dirname(path) or "." for path in plain.values()]) if plain else ""
+    return {name: relpath(path, shared or ".") for name, path in plain.items()}
 
 
 def size_of(row):

@@ -394,3 +394,54 @@ def test_the_colour_of_the_name_counts_in_the_master_and_not_in_another_form(rea
 def test_a_name_in_a_colour_that_does_not_exist_is_refused(ready, edit):
     edit(ready, lambda data: data["mark"].update(name_in="gold"))
     assert rec.problems(rec.load(ready)) == ["/mark/name_in: no colour has the role 'gold'"]
+
+
+def run(studio, monkeypatch, *words):
+    """The studio tool as a person starts it."""
+    monkeypatch.setattr("sys.argv", ["launch.py", *map(str, words)])
+    studio[0].main()
+
+
+def test_a_picture_that_a_person_replaced_is_kept(ready, studio, monkeypatch):
+    put(ready, "launch/story.png", "#0000ff")
+    before = (ready / "launch/story.png").read_bytes()
+    with pytest.raises(launch.LaunchError, match="was changed after this tool made it, so it is kept; move it away"):
+        run(studio, monkeypatch, ready)
+    assert (ready / "launch/story.png").read_bytes() == before
+
+
+def test_a_stop_at_one_picture_keeps_the_list_of_those_already_made(ready, studio, monkeypatch):
+    rows(ready, lambda t: t["pictures"].append({**t["pictures"][0], "file": "launch/second.png"}))
+    put(ready, "launch/second.png", "#0000ff")                                     # somebody else's
+    rows(ready, lambda t: t["pictures"][0].update(words=["Tea is here"]))
+    with pytest.raises(launch.LaunchError, match="second.png is already there"):
+        run(studio, monkeypatch, ready)
+    run(studio, monkeypatch, ready, "story")                                       # the new story is still known as ours
+
+
+def test_a_table_called_as_the_list_of_the_tool_is_refused(ready, edit):
+    (ready / "launch/launch.json").rename(ready / "launch/Made.json")
+    edit(ready, lambda data: data.update(launch="launch/Made.json"))
+    with pytest.raises(launch.LaunchError, match="give the table another name"):
+        launch.table(ready)
+
+
+def test_templates_never_write_over_the_files_of_somebody_else(ready, studio, monkeypatch, tmp_path):
+    out = tmp_path / "out"
+    run(studio, monkeypatch, ready, "--templates", out)
+    run(studio, monkeypatch, ready, "--templates", out)                            # its own files may be made again
+    made = out / "story.svg"
+    made.write_text(made.read_text(encoding="utf-8").replace("Tea is up", "My own words"), encoding="utf-8")
+    with pytest.raises(launch.LaunchError, match="story.svg.*name an empty folder"):
+        run(studio, monkeypatch, ready, "--templates", out)
+    assert "My own words" in made.read_text(encoding="utf-8")
+    source = (ready / "mark/master.svg").read_bytes()
+    with pytest.raises(launch.LaunchError, match="name an empty folder"):
+        run(studio, monkeypatch, ready, "--templates", ready / "mark")
+    assert (ready / "mark/master.svg").read_bytes() == source
+
+
+def test_templates_of_two_pictures_with_one_name_are_two_files(ready, studio, monkeypatch, tmp_path):
+    rows(ready, lambda t: t["pictures"].append({**t["pictures"][0], "file": "launch/shop/story.png"}))
+    run(studio, monkeypatch, ready, "--templates", tmp_path / "out")
+    assert sorted(f.relative_to(tmp_path / "out").as_posix() for f in (tmp_path / "out").rglob("*.svg")) == ["shop/story.svg", "story.svg"]
