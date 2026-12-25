@@ -45,7 +45,10 @@ def load(path):
         found = np.array(rows, float).reshape(-1, 3, 3)
     if not len(found):
         raise ModelError(f"{path} holds no triangle")
-    return found
+    first = {}                                                  # a face that is there twice would give each of its edges a line
+    for number, flat in enumerate(np.round(found, 5).tolist()):
+        first.setdefault(tuple(sorted(map(tuple, flat))), number)
+    return found[list(first.values())]
 
 
 def seen_from(view):
@@ -187,13 +190,23 @@ def looking(text):
     return turn, tilt
 
 
+def length(text):
+    try:
+        found = float(text)
+    except ValueError:
+        found = np.nan
+    if not 0 < found < 10000:
+        raise argparse.ArgumentTypeError(f"{text!r}: write a width in mm, such as 0.35")
+    return found
+
+
 def main():
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("model")
     ask.add_argument("out")
     ask.add_argument("--view", type=looking, default=(32.0, 24.0))
-    ask.add_argument("--pen", type=float, default=0.35, help="width of the line in mm")
-    ask.add_argument("--wide", type=float, help="width of the finished drawing in mm")
+    ask.add_argument("--pen", type=length, default=0.35, help="width of the line in mm")
+    ask.add_argument("--wide", type=length, help="width of the finished drawing in mm")
     ask.add_argument("--angle", type=float, default=24.0, help="the smallest corner that gets a line, in degrees")
     ask.add_argument("--ink", default="#111111")
     say = ask.parse_args()

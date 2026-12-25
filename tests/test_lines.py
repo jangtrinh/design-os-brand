@@ -103,3 +103,24 @@ def test_what_stands_behind_a_thin_sheet_is_hidden():
 def test_a_drawing_that_cannot_be_made_says_why(model, pen, says):
     with pytest.raises(studio_lines.ModelError, match=says):
         studio_lines.drawing(studio_lines.lines(model, (0, 0)), pen, "#111111", wide=60)
+
+
+def stl(path, faces):
+    body = b"".join(struct.pack("<3f", 0, 0, 0) + np.asarray(face, "<f4").tobytes() + b"\0\0" for face in faces)
+    path.write_bytes(bytearray(80) + struct.pack("<I", len(faces)) + body)
+    return path
+
+
+def test_a_face_that_is_there_twice_adds_no_line(tmp_path):
+    one = block(0, 0, 0, 30, 20, 10)
+    twice = np.concatenate([one, one[:, ::-1], np.roll(one, 1, axis=1)])
+    assert len(studio_lines.load(stl(tmp_path / "twice.stl", twice))) == 12
+    assert studio_lines.lines(studio_lines.load(stl(tmp_path / "twice.stl", twice)), (0, 0)).length == pytest.approx(80, rel=0.01)
+
+
+@pytest.mark.parametrize("flag, value", [("--wide", "nan"), ("--wide", "-3"), ("--pen", "inf"), ("--pen", "0"), ("--pen", "thin")])
+def test_a_width_that_is_no_width_is_refused_in_words(tmp_path, monkeypatch, capsys, flag, value):
+    monkeypatch.setattr(sys, "argv", ["lines.py", str(stl(tmp_path / "a.stl", block(0, 0, 0, 30, 20, 10))), str(tmp_path / "a.svg"), f"{flag}={value}"])
+    with pytest.raises(SystemExit):
+        studio_lines.main()
+    assert "write a width in mm" in capsys.readouterr().err and not (tmp_path / "a.svg").exists()

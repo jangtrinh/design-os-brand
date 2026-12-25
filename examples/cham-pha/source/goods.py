@@ -5,6 +5,7 @@
 Every tone mark is a flake of chilli, as in the name. On the bag the last words are a joke of the language: "chấm hết" is a full stop, and also "dip it all".
 """
 import sys
+from math import cos, pi, sin
 from pathlib import Path
 from random import Random
 from unicodedata import normalize
@@ -48,23 +49,21 @@ def words(text, size, x, y):
         own = letters(base, size).bounds
         beside = name == "hook" and base in "ÂÊÔâêô"                       # a hook stands beside the hat, not on top of it
         middle = x + left + (own[2] - own[0]) / 2 + 0.25 * size * beside
-        flakes.append(tone(name, middle, y + (0.075 * size if name == "dot" else own[1] + (0.14 if beside else -0.045) * size), size))
+        flakes.append(tone(name, middle, y + (0.06 * size if name == "dot" else own[1] + (0.14 if beside else -0.045) * size), size))
     return affinity.translate(line, x, y), unary_union(flakes)
 
 
 def shirt():
-    """A stain that was planned: flakes fall from the mouth to the belly, and the words own up to it."""
-    wide, high, rng, done, size = 250.0, 330.0, Random(11), [], 21
+    """Stains that were planned: one meal, four drops. The big flakes lie where a drop landed, the small ones flew off, and the words own up to it."""
+    wide, high, rng, done, size = 250.0, 330.0, Random(4), [], 21
     lines = [words("Mấy vết này", size, 0, high - 34), words("in sẵn.", size, 0, high - 8)]
     said, flakes = unary_union([one for one, _ in lines]), [one for _, one in lines]
-    calm = prep(box(-5, high - 66, 150, high + 5))
-    for big, tries in ((9.5, 26), (6.2, 90), (3.6, 260), (2.2, 420)):
-        for _ in range(tries):
-            y = high * rng.random() ** 0.8
-            x = wide * (0.62 + 0.30 * (y / high) * (rng.random() - 0.35) + 0.30 * (rng.random() - 0.5) * (0.35 + y / high))
-            if rng.random() < 0.42 * (1 - abs(y / high - 0.55)):
-                continue
-            piece = flake(rng, x, y, big)
+    calm = prep(box(-5, high - 66, 140, high + 5))
+    for x, y, reach, count in ((150, 128, 34, 130), (196, 40, 15, 34), (62, 206, 17, 40), (206, 258, 21, 56)):
+        for n in range(count):
+            away = abs(rng.gauss(0, 1)) * (0.25 + n / count)              # the first ones lie near the middle
+            turn = rng.random() * 2 * pi
+            piece = flake(rng, x + reach * away * cos(turn), y + reach * away * sin(turn) * 1.25, max(2.2, 10.5 * (reach / 34) ** 0.4 * (1 - n / count) ** 1.6))
             inside = 1 < piece.bounds[0] and piece.bounds[2] < wide - 1 and 1 < piece.bounds[1] and piece.bounds[3] < high - 1
             if inside and not calm.intersects(piece) and not any(piece.distance(other) < 1.2 for other in done):
                 done.append(piece)
@@ -73,8 +72,8 @@ def shirt():
 
 def bag():
     """Five fruits to buy, one flake each. Then the full stop."""
-    wide, high, size, step = 160.0, 380.0, 56, 65
-    text = [words(one, size, 0, 60 + step * n) for n, one in enumerate(("Xoài", "Ổi", "Cóc", "Mận", "Khóm"))]
+    wide, high, size, step = 150.0, 380.0, 50, 67
+    text = [words(one, size, 0, 54 + step * n) for n, one in enumerate(("Xoài", "Ổi", "Cóc", "Mận", "Khóm"))]
     last = words("Chấm hết", 30, 0, high - 6)
     end = last[0].bounds[2]
     stop = affinity.translate(affinity.scale(Polygon(DOT), 0.42, 0.42, origin=(0, 0)), end + 7, high - 9)

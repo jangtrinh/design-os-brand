@@ -79,7 +79,15 @@
    {"id": "family", "file": "stage/family.jpg", "shows": "goods", "made": "render"},
    {"id": "refill", "file": "stage/refill.jpg", "shows": "goods", "made": "render"},
    {"id": "shirts", "file": "goods/shirt.jpg", "shows": "goods", "made": "render"},
-   {"id": "mugs", "file": "goods/mug.jpg", "shows": "goods", "made": "render"}
+   {"id": "mugs", "file": "goods/mug.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-halfway", "file": "film/halfway.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-levels", "file": "film/levels.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-tra", "file": "film/tra.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-refill", "file": "film/refill.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-coasters", "file": "film/coasters.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-mug", "file": "film/mug.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-shirt", "file": "film/shirt.jpg", "shows": "goods", "made": "render"},
+   {"id": "film-family", "file": "film/family.jpg", "shows": "goods", "made": "render"}
   ],
   "goods": [
    {"id": "road-shirt", "object": "Áo thun cho hai người đi chung một xe máy", "kind": "shirt", "use": "Người ngồi sau đọc lưng áo, người lái mang nửa còn lại của câu trên ngực. Mặc đi đèo, đi chợ, đi làm đều được", "colour": "pine", "size": {"chest": 560, "long": 720, "sleeve": "short"}, "ask_the_maker": ["Khung in lưng có nhận hình 260 x 380 mm không", "Nét nhỏ nhất và khe hở nhỏ nhất của mực trắng trên vải xanh đậm"], "prints": [{"id": "back", "file": "goods/shirt-back.svg", "face": "back", "process": "screen-print", "width_mm": 260, "at": [0, 62], "colours": ["paper"], "where": "Giữa lưng, bắt đầu dưới cổ áo", "smallest_letter_mm": 27.6}, {"id": "chest", "file": "goods/shirt-chest.svg", "face": "front", "process": "screen-print", "width_mm": 86, "at": [88, 118], "colours": ["paper"], "where": "Ngực trái của người mặc", "smallest_letter_mm": 11.8}]},
@@ -94,11 +102,15 @@
    "still": ["Tên Lưng Đèo", "Chữ đang đọc", "Sườn đèo"],
    "without": "Logo và chữ đứng sẵn đủ chỗ, con đường đã mở hết",
    "enter": {"from": [-0.35, 0.6]},
-   "mark": "motion/mark.json"
+   "mark": "motion/mark.json",
+   "films": [
+    {"id": "film", "file": "film/film.mp4"}
+   ]
   },
   "places": {
    "seen_in": [
-    {"id": "calendar", "kind": "list", "file": "launch/seen.json"}
+    {"id": "calendar", "kind": "list", "file": "launch/seen.json"},
+    {"id": "film", "kind": "list", "file": "film/seen.json"}
    ],
    "left_out": [
     {"part": "mark/one-ink", "why": "Chỉ dùng khi in hẹp hơn 57 mm, người xem thấy nó trên gói nhỏ chứ không thấy riêng"},

@@ -21,7 +21,8 @@ GROUPS = {"svg", "g"}
 BANNED = {"style", "class", "filter", "mask", "clip-path", "opacity", "fill-opacity", "href", "marker-end"}
 HEX = re.compile(r"^#([0-9a-f]{3}|[0-9a-f]{6})$")
 NUMBER = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
-SIDE = re.compile(r"([0-9]*\.?[0-9]+(?:e[+-]?[0-9]+)?)([a-z]*)", re.I)     # a length such as 60, 60mm or 60.5px; a share of the page says nothing
+SIDE = re.compile(r"([0-9]*\.?[0-9]+(?:e[+-]?[0-9]+)?)\s*([a-z]*)", re.I)     # a length such as 60, 60mm or 60.5px; a share of the page says nothing
+UNITS = {"": 1, "px": 1, "pt": 4 / 3, "pc": 16, "in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6}    # one of each in px
 SAME_SHAPE = 0.005                                              # a tolerance of the sum, for sizes written with few digits
 MOVE = re.compile(r"(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)")
 
@@ -112,11 +113,12 @@ def _page(root):
     """The page, and by how much `width` and `height` pull it: 0 when they agree with it or are not there."""
     box = [float(n) for n in NUMBER.findall(root.get("viewBox", ""))]
     if root.tag != SVG + "svg" or len(box) != 4 or box[2] <= 0 or box[3] <= 0:
-        raise SvgError("the svg element needs a viewBox with a real size")
+        raise SvgError('the svg element needs a viewBox with a real size, such as viewBox="0 0 260 180" for a drawing of 260 by 180')
     sides = [SIDE.fullmatch(root.get(name, "").strip()) for name in ("width", "height")]
-    if not all(sides) or sides[0][2] != sides[1][2] or not float(sides[1][1]):
+    if not all(sides) or not all(side[2].lower() in UNITS and float(side[1]) for side in sides):
         return tuple(box), 0
-    pull = float(sides[0][1]) / float(sides[1][1]) / (box[2] / box[3])
+    wide, high = (float(side[1]) * UNITS[side[2].lower()] for side in sides)
+    pull = wide / high / (box[2] / box[3])
     return tuple(box), 0 if abs(pull - 1) < SAME_SHAPE else round(pull, 3)
 
 

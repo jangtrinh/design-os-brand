@@ -89,6 +89,51 @@ def test_an_ink_that_looks_like_what_is_below_it_cannot_be_seen(dressed, cloth, 
     assert kinds(dressed) == (set() if seen else {"cannot-be-seen"})
 
 
+BAR = '<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{ink}"/>'
+
+
+@pytest.fixture
+def three(dressed):
+    """A white shirt with a dark ink, a second dark ink that nobody can tell from it, and white."""
+    change(dressed, rec.FILE, lambda d: (d["colours"].extend([{"role": "cloth", "name": "Cloth", "srgb": [1, 1, 1]}, {"role": "deep", "name": "Deep", "srgb": [0.137, 0.318, 0.263]},
+                                                              {"role": "deeper", "name": "Deeper", "srgb": [0.137, 0.318, 0.259]}, {"role": "white", "name": "White", "srgb": [1, 1, 1]}]),
+                                         d["goods"][0].update(colour="cloth")))
+    one(dressed, colours=["deep", "deeper", "white"])
+
+    def shape(role, x=2, y=2, w=30, h=20):
+        return BAR.format(x=x, y=y, w=w, h=h, ink=ink(dressed, role))
+    return dressed, shape
+
+
+def test_what_lies_below_each_shape_decides_whether_it_can_be_seen(three):
+    folder, shape = three
+    draw(folder, shape("deep") + shape("white", 6, 6, 22, 5))
+    assert kinds(folder) == set()                                   # white letters on a dark panel, on a white shirt
+    draw(folder, shape("deep") + shape("deeper", 6, 6, 22, 5))
+    lost = goods.check(folder)["findings"]
+    assert [(row["kind"], row["text"]) for row in lost] == [("cannot-be-seen", "deeper")] and "on deep, printed below" in lost[0]["advice"] and "1 shape, the first" in lost[0]["advice"]
+    draw(folder, shape("deep", 2, 2, 14, 20) + shape("white", 18, 6, 12, 5))
+    assert "on the shirt itself, which is cloth" in goods.check(folder)["findings"][0]["advice"]
+
+
+def test_white_below_another_ink_is_an_underlay_and_no_fault(three):
+    folder, shape = three
+    change(folder, rec.FILE, lambda d: d["goods"][0].update(colour="deep"))
+    draw(folder, shape("white") + shape("deeper", 3, 3, 28, 18))
+    assert kinds(folder) == set()
+    draw(folder, shape("deeper") + shape("white", 3, 3, 28, 18))    # a dark underlay on the dark shirt shows nothing by itself, and carries the white
+    assert kinds(folder) == set()
+
+
+def test_a_weak_contrast_is_told_and_left_to_an_eye(three):
+    folder, shape = three
+    change(folder, rec.FILE, lambda d: d["colours"].append({"role": "cream", "name": "Cream", "srgb": [0.96, 0.93, 0.84]}))
+    one(folder, colours=["cream"])
+    draw(folder, shape("cream"))
+    said = " ".join(goods.check(folder)["told"]) if "told" in goods.check(folder) else json.dumps(goods.check(folder), ensure_ascii=False)
+    assert kinds(folder) == set() and "whether people can see cream" in said
+
+
 def test_a_colour_for_screens_only_is_no_ink(dressed):
     change(dressed, rec.FILE, lambda d: (d["colours"].append({"role": "glow", "name": "Glow", "srgb": [0.1, 0.9, 0.3], "screen_only": True})))
     one(dressed, colours=["glow"])
@@ -97,6 +142,8 @@ def test_a_colour_for_screens_only_is_no_ink(dressed):
 
 
 @pytest.mark.parametrize("page, sound", [('viewBox="0 0 34 24" width="340" height="240"', True), ('viewBox="0 0 34 24" width="100%" height="50%"', True),
+                                         ('viewBox="0 0 34 24" width="3.4cm" height="24mm"', True), ('viewBox="0 0 34 24" width="34 mm" height="24 mm"', True),
+                                         ('viewBox="0 0 34 24" width="10cm" height="100mm"', False), ('viewBox="0 0 34 24" width="60 mm" height="24 mm"', False),
                                          ('viewBox="0 0 34 24" width="60mm" height="24mm"', False), ('viewBox="0 0 34 24" width="24" height="24"', False)])
 def test_a_page_that_would_be_pulled_out_of_shape_is_named(dressed, page, sound):
     draw(dressed, SOUND.format(ink=ink(dressed, rec.load(dressed)["goods"][0]["prints"][0]["colours"][0])), page)
@@ -214,6 +261,7 @@ def test_the_studio_gets_the_print_files_of_the_record(dressed, tmp_path, monkey
     ("bag", {}, "front", "screen-print", 34, [0, 60], None),
     ("bag", {}, "front", "screen-print", 34, [0, 20], "below the mouth"),
     ("bag", {}, "front", "screen-print", 34, [-70, 48], "sewn end of a handle"),
+    ("shirt", {}, "side", "woven", 20, [5000, 60], "within 30 mm of the seam"),
     ("bag", {}, "side", "screen-print", 34, [0, 60], "no side panel"),
     ("mug", {}, "round", "sublimation", 34, [0, 20], None),
     ("mug", {}, "round", "sublimation", 34, [0, 70], "straight wall"),

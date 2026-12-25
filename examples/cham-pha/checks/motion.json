@@ -22,7 +22,7 @@
     },
     {
       "path": "film/film.mp4",
-      "sha256": "69f3b8b76494df897cc379d460fc35c5ec54f25bd995408272b4df9197a65398"
+      "sha256": "e68970946a4bf97e5668d45067b2b51971cd4a3497dd128f5af3fb36e87c0de8"
     }
   ],
   "result": {
@@ -31,8 +31,8 @@
       "film": {
         "seconds": 39.3,
         "light": {
-          "share": 0.009,
-          "at": 8.37
+          "share": 0.0,
+          "at": 0.0
         },
         "red": {
           "share": 0.0,

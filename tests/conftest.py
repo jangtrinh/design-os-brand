@@ -1,11 +1,14 @@
 import json
 import shutil
+import sys
+from pathlib import Path
 
 import pytest
 
 from design_os_brand import record as rec
 
 NAME = "TRÀ:Mây – Ngàn"
+sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))                 # a studio module adds it once, and a test that ends takes it away again
 
 
 def share(items, part):

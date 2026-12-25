@@ -2,47 +2,47 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "dd89446d9378ab99b2dac5e9ec1bad57c3f9025c9892e97491afa9204e1a7d18",
+  "sections_sha256": "1e72bb68a4a9a376859de3b5014332c6a8b0ec13f6a37a16618066d18d2dd9fe",
   "files": [
     {
       "path": "goods/shirt.jpg",
-      "sha256": "c10484bfad8612c4bb235e400275b272810f6e07a44c556b6fc7141b67a04e77"
+      "sha256": "34304dee292acf75ba16476b7b9a4c9f7506db0ceb7758dd7bf6ca5cbb93d622"
     },
     {
       "path": "goods/bag.jpg",
-      "sha256": "c837bf4b3ed6a1aa721b3e5350478d2488683e39fdb3a837053abfee9d7f8649"
+      "sha256": "10be00017dd57df328b0460dc4d2e0f0c6f9fcad7872b97e5614f0a5d362d147"
     },
     {
       "path": "film/coi.jpg",
-      "sha256": "1b0248c0b3afe05f7694c2f5aa5ef3b21d2133ff8c77165cad9f7ef181a5ee75"
+      "sha256": "730367216e1c49f94078b1e2e5bb6819627171c3bd52880050eec935f7b35158"
     },
     {
       "path": "film/cham.jpg",
-      "sha256": "ec0651ce88f1c5c4d8579ca86957b05d109b7a21ad01b8931a19bf94faa5fc47"
+      "sha256": "e43bb16b3867e66e60bc8d423c7c98a865c77e4dc8eb936ccf166de7fb5415f4"
     },
     {
       "path": "film/bags.jpg",
-      "sha256": "7ea4ae2b5583dd1835a68b139f348cf3cabe7325fdd787445835ad2d54c11bb1"
+      "sha256": "76c3fdf0d861e2ba7ca782e6e2641e6abea3e3a412be190bc082d79a64483051"
     },
     {
       "path": "film/picks.jpg",
-      "sha256": "820ba8b316f11b3f5a712469df38c3b9c44ddbcc1c689d80fc251273bdd6ac6f"
+      "sha256": "d325352175ac89b89dbd4c148e532d957dea1f50175f53e85a4e2b222580241c"
     },
     {
       "path": "film/mam.jpg",
-      "sha256": "4ef79c1b11b8806ac000a653aef7df25d831b575a260b7dced24ee6687a923e4"
+      "sha256": "726e2d23d4ee2457303375293af03f79bfe97fc8fd66782e593ce99776675752"
     },
     {
       "path": "film/bag.jpg",
-      "sha256": "e443cc9d78c8c9e41dc2a1e7b98bbbee0727fb844c79a1341ebac7b31fc1fc24"
+      "sha256": "d245e6c44b705de356ae4a6bd9dbea912ed912050395e9bb7686ac76f98afb53"
     },
     {
       "path": "film/shirt.jpg",
-      "sha256": "a3ac7b06c66c0c13bb8ea5e0d556d5ab457d15b78aa6b3fdf160d30efa108b64"
+      "sha256": "35332c321a32c24f99be526cea414a6516264b06a53e899321bf2c6cd3a95150"
     },
     {
       "path": "film/family.jpg",
-      "sha256": "bb18e9a16b62fdf90a49111cd351f9734916f6f8a69d6787c67022c2485644b3"
+      "sha256": "40de7d70874844fac514b26cefda76540d124c5724ded719e35c7101b96dcab4"
     },
     {
       "path": "stage/seen.json",
@@ -54,11 +54,11 @@
     },
     {
       "path": "goods/shirt.svg",
-      "sha256": "e3b57c7d0884ef92eb46269d6f0846993beaa2012153edf09f6920809888fb19"
+      "sha256": "a5c3481b29c1244a5f22ba10aba8b97dffd8d9b3cacd21064c71a02bf3ffb5ad"
     },
     {
       "path": "goods/bag.svg",
-      "sha256": "a661257e3b1a9102affab3421503a17d80f76176d5a8f700fae106d8cad64d50"
+      "sha256": "96a93d03f21ac76289de85ac67497bd740ec204863df154a64655df7a21a4720"
     },
     {
       "path": "motion/mark.json",
@@ -74,23 +74,23 @@
     },
     {
       "path": "film/film.mp4",
-      "sha256": "69f3b8b76494df897cc379d460fc35c5ec54f25bd995408272b4df9197a65398"
+      "sha256": "e68970946a4bf97e5668d45067b2b51971cd4a3497dd128f5af3fb36e87c0de8"
     },
     {
-      "path": "stage/family.jpg",
-      "sha256": "a751e85c16a8f56dccdba112b9344f92e38d5b1b2dbf6dd6f3cefe734bd0737d"
-    },
-    {
-      "path": "stage/bags.jpg",
-      "sha256": "94653b25fc09a714ce8480a8bd30d3b1b676d7bd73c5f8f5d403d90201634844"
+      "path": "screen/avatar.png",
+      "sha256": "187dd570b8873ad1d7438ccbea44d64bbeaffbf4bc6a58433b5763d3451952d7"
     },
     {
       "path": "screen/post-1.png",
       "sha256": "5d5a1c7fc38630c9c126caf527a556b188e96974d8320f4d1cae36706f1a12f4"
     },
     {
-      "path": "screen/avatar.png",
-      "sha256": "187dd570b8873ad1d7438ccbea44d64bbeaffbf4bc6a58433b5763d3451952d7"
+      "path": "stage/bags.jpg",
+      "sha256": "90b4efbc1b0ea09df4602752cc6912ed67a61cf2cbf3fc51d603328399bf68b9"
+    },
+    {
+      "path": "stage/family.jpg",
+      "sha256": "f6e429c67fa387ea4a66d402016a909d089f01930252bbee84b05241e5ad74e7"
     },
     {
       "path": "label/layout.json",

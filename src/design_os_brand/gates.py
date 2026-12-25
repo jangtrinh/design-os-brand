@@ -229,7 +229,8 @@ def approve(folder, gate, who, words, extra_files=()):
     receipts = [f"checks/{name}.json" for name in checks_of(data, gate) if name != "launch"]    # that one changes with each `met`
     paths = files_of(data, gate, folder) + receipts + list(extra_files)
     files = []
-    for path in dict.fromkeys(paths):
+    root = rec.inside(folder, ".")
+    for path in dict.fromkeys(rec.inside(folder, one).relative_to(root).as_posix() for one in paths):
         target = rec.inside(folder, path)
         if not target.is_file():
             raise GateError(f"{path} does not exist")
@@ -239,5 +240,8 @@ def approve(folder, gate, who, words, extra_files=()):
              "previous": data["approvals"][-1]["seal"] if data["approvals"] else ""}
     entry["seal"] = _seal(entry)
     data["approvals"].append(entry)
+    found = rec.problems(data)
+    if found:                                                   # nobody could read the record again, so it stays as it was
+        raise GateError("nothing was approved; the record would not be readable afterwards: " + "; ".join(found))
     rec.save(folder, data)
     return entry

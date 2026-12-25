@@ -10,59 +10,59 @@
     },
     {
       "path": "launch/tall.jpg",
-      "sha256": "bedfa18764a96d906e1488d5934c56345bd982d8bc6464f9e510913e0c0b58c1"
+      "sha256": "9d1c55b82018de0263eb3012e396a8957abc282c91c21fb857f67af937cdc2ec"
     },
     {
       "path": "launch/wide.jpg",
-      "sha256": "eab7df8adbabd1a7d2e1f9cd8a4eebf3ca939b786e3611131f98a531632d2467"
+      "sha256": "53ed237fb6842283b4f8ca469ff1056b5693c2b4888e6313bb9e9e8aa79db160"
     },
     {
       "path": "stage/family.jpg",
-      "sha256": "bea17ff4e4197991114522ff5ab31b17e166d30c16dd5703d01d68685f0be0fa"
+      "sha256": "ba3c5b936351719e718f8bff76b3669ca6074e79129d4018958e80b74fcb0a4d"
     },
     {
       "path": "stage/refill.jpg",
-      "sha256": "032d0fc92ad37f4c95aa03b44f027e0c2b672042b847a5d063a2dfd7e93738f5"
+      "sha256": "883482e56473e98c76556443b187dbe63ba860e7cc2ba95b04da0df651bcb15d"
     },
     {
       "path": "goods/shirt.jpg",
-      "sha256": "a730fe574c075fe164c6e546a7bbc1d0a8cd829e1fb2f08c9633674528917b57"
+      "sha256": "ab419cfba3e2f2962abe655724532b6c94de0e06abf0bd9891805f8027dc5c3d"
     },
     {
       "path": "goods/mug.jpg",
-      "sha256": "ead3b9032e4d73d98f74a21d80be0a1d2b090dbf4c71ec6edb7d3a678fb770ee"
+      "sha256": "c0ca21d62ecd5f5a8ec085924335f0ea63d522f8d6947851140f1f7d59f3ea56"
     },
     {
       "path": "film/halfway.jpg",
-      "sha256": "c16ca24d4001bc6a67950ca7d55056738d9cb5cf2cbcd49ba582ddad26a4287a"
+      "sha256": "abb0a36246a384db8d580dae0cbf3291af32938a10abeca5b1ad93fcd973f38b"
     },
     {
       "path": "film/levels.jpg",
-      "sha256": "fcb07c09d521e9fc726bc4f089f0f2f8a6de4ec44d11055f653949870f78144b"
+      "sha256": "75dfe0086676b38242504ef2667d7b0e16c7a8e4770a98c11b95459b28d0b934"
     },
     {
       "path": "film/tra.jpg",
-      "sha256": "94169c35cc9e6da42e7eb3bbce9a4adfd7f0865902ebc5b7e3ee1b81eb3ac5ab"
+      "sha256": "48671e4ca049b73bcd18dee312fa8d9dbc93e4c44801263765de52c517bb36d9"
     },
     {
       "path": "film/refill.jpg",
-      "sha256": "280d846270faf3ee7547533c16c80691d218011f77f21f8d70709eb4da50af7b"
+      "sha256": "c5b31f9718ff5330643fc2cdd30c63cfb00d08ea9f8e5acff86d320d5dc75151"
     },
     {
       "path": "film/coasters.jpg",
-      "sha256": "e8471ef9a865b5113f7724915707f66534513ae86a477071768b62ccb1f7b465"
+      "sha256": "7dd6055d3101826cb40c0814fb45a7d5d9b070c2a7b594bf602e3037f14b9343"
     },
     {
       "path": "film/mug.jpg",
-      "sha256": "55bf79d04cbc5320555d64f31cfd3b699cef69512b8535fc845e533d54f315a8"
+      "sha256": "ba0e57eaca9060448a8987d769f702ec4fc01224f05c8b5fbdb9935bf62a6681"
     },
     {
       "path": "film/shirt.jpg",
-      "sha256": "02465c87b1285ed9201df59ee66447191908b73f91dc9e76a49c377c4c71aa26"
+      "sha256": "972b3febb49a0f3e6f725aa808c52c69862b79922aeceeeec84b1338fa70e8ee"
     },
     {
       "path": "film/family.jpg",
-      "sha256": "3eefd376f4b294f722d2fe085b4a9bf7b012d0fa98173458db11086de3eca22d"
+      "sha256": "5adf5a5767b24682c5c819fc22b5f19201cbada816e5ffef02e12fad484bd132"
     },
     {
       "path": "launch/seen.json",
@@ -74,7 +74,7 @@
     },
     {
       "path": "goods/shirt-back.svg",
-      "sha256": "8b62d8fbce0cd4da728c7f81fff084921f86d4bc94af73795018280503208412"
+      "sha256": "8703baf36cc36b11f6a3ef285d6127cc3d27d1d3cc6c7fcc34c4ef3a139bd369"
     },
     {
       "path": "goods/shirt-chest.svg",
@@ -82,7 +82,7 @@
     },
     {
       "path": "goods/mug.svg",
-      "sha256": "4f8b709c46ba7cf6419a40eccef9671667459c886912f95895ad558d123981ab"
+      "sha256": "489d49581e22a166379d8b7e0332bbd95a2f56fa9b4fd39b38d07a559649e7cb"
     },
     {
       "path": "launch/launch.json",
@@ -90,7 +90,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "676fbdfdc6c9dec9c523cbd6e5c131a0bcb70557e91ccd26c0ac6088fc20f157"
+      "sha256": "833e99fb2b52183f6ad50a9e9e187991f5bcd0188da0148b0d8a4b854bd332da"
     },
     {
       "path": "launch/bai-mo-ban.jpg",
@@ -142,7 +142,7 @@
     },
     {
       "path": "film/film.mp4",
-      "sha256": "6eb564de7ac28232d2b066f1ad801b7d7fe132cb94103b532617bd18ca4e5785"
+      "sha256": "ba961e0a3488590c12b6a18667361b2574166e4d9890c62d94f7ba47564a0626"
     },
     {
       "path": "box/layout.json",

@@ -16,12 +16,13 @@
   limits of its process. The number of the maker replaces them. What no source could say is told as not verified.
 - The picture studio makes clothes and things from the same record: a shirt that is cut, sewn and dropped on the table, a cloth bag, a mug, a cup, a
   bottle and a cap. Both examples have a shirt and one more thing.
-- A print must stay clear of seams, handles, curves and other prints: `goods` refuses a print under the handle of a mug or the strap of a bag. It also finds an ink
-  that cannot be seen on the thing below it, such as white with a process that only dyes, and a file whose page would be pulled out of shape.
+- A print must stay clear of seams, handles, curves and other prints: `goods` refuses a print under the handle of a mug or the strap of a bag. It also finds
+  shapes that look like what lies below them, the thing itself or another ink, such as white with a process that only dyes. It tells when a contrast is weak, and it
+  finds a file whose page would be pulled out of shape.
 - `launch` judges each colour of the mark by itself. `mark.name_in` says which one carries the name in the master.
 - A brand that is built from its spec file now carries the pictures and films that its pages and lists name.
-- `kit` stops when a list or a page names a file that does not exist, and when a rendered picture is older than its print files. The approval of the launch covers
-  all of these files, so a swapped one reopens it.
+- `kit` stops when a list or a page leads to a file that does not exist, and when a rendered picture on any page or list is older than its print files. A file counts
+  however the page loads it: as a picture, in a style, in a drawing or from a script. The approval of the launch covers all of these files, so a swapped one reopens it.
 - `validate` lists in `open` each thing that a check could not verify. It never counts as a pass without a word.
 - The part `motion`, the check `motion` and the tool `studio/motion.py`: one table sets the mark in motion, as an SVG and as a film that both end on the approved mark.
   The check measures every film against the flash limits of WCAG 2.2 and stops a page that has no still version. Both examples have a moving mark.

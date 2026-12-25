@@ -473,9 +473,9 @@
           "file": "goods/bag.svg",
           "face": "front",
           "process": "screen-print",
-          "width_mm": 138,
+          "width_mm": 129,
           "at": [
-            -70,
+            -74,
             68
           ],
           "colours": [

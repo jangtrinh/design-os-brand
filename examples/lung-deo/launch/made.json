@@ -1,6 +1,6 @@
 {
  "launch/bai-mo-ban.jpg": {
-  "from": "94f2caa87babb1760cd055060d53c25f2f34781b370be419c81f0b5f56652f91",
+  "from": "928a7363f87fa69873f9af9742727a8748ae5d00f5007f64651d2f5d7403cd5c",
   "sha256": "6f30c7fff3d70a2c1c2ae3441cddfbd687a0cb547f4cc9cb7394020632de69c9",
   "boxes": [
    {
@@ -40,7 +40,7 @@
   "stretched": 1.0
  },
  "launch/story.jpg": {
-  "from": "41cb2a113ace1f88633666273bae9eddefa297a062a83a632bce341772385aae",
+  "from": "489525255d68adf5082158493b6b8790d5ff01f29c05ed558d7ad6740eee3250",
   "sha256": "a2047ab04863a52952438e9e15ceb2706f8ed9b575bb34da338fff4e66c043bc",
   "boxes": [
    {
@@ -80,7 +80,7 @@
   "stretched": 1.0
  },
  "launch/link.jpg": {
-  "from": "5a4e8b537f0e70ca5b5fb11424cb8c7e2197718959ab90149e2f60f37e39a041",
+  "from": "680f248780a13f77e745b9e6f880b4fd0ec89f1878f299fa81a1f96b38718e5e",
   "sha256": "204e0be20c47d56edb7e5c5b486ff2dccb75a428067836bbef13fe0264fad419",
   "boxes": [
    {
@@ -133,7 +133,7 @@
   "stretched": 0.47
  },
  "launch/quang-cao-vuong.jpg": {
-  "from": "a6d6789b4be322b0a730a1c9881b874102ef81e4ad14633fe0094fc083246163",
+  "from": "12338d578c205695b51c355e1d0c5b6b8970a4ce4c72a1e0640f1c54e20f979a",
   "sha256": "481e4e6a927bb40ccfa46739c8d2dee7d7fdb841a6f74c81c28fc7281e7d700a",
   "boxes": [
    {
@@ -151,7 +151,7 @@
   "stretched": 0.83
  },
  "launch/ca-nha.jpg": {
-  "from": "25b13820771ffe1003a60e764507be0241f940952395adb38cf80c7367f224ff",
+  "from": "f3546ab05d2a0b4d7a72d9998ee8bd94907cdecc85c4a3231c89e39ba0ee3ba7",
   "sha256": "c25057ee48ec855672f72837a5883fee0ce423260d5caddab41160a11f89c6b8",
   "boxes": [
    {
@@ -202,7 +202,7 @@
   "stretched": 0.9
  },
  "launch/di-tiep.jpg": {
-  "from": "af3197063cd3911f7bf7ac75ade9e548ee7a36288432520fa59023754562b222",
+  "from": "fac6a9f989e6c6048c5f4a765b2ec3da989de3d9213dfbb69f594c64ccae5ece",
   "sha256": "de5cd53b845dd26a34dd36f5fa2bc9defc7d8bbdd57c58c414e6077b5905363b",
   "boxes": [
    {

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
-from design_os_brand import dieline, record as rec, typeface  # noqa: E402
+from design_os_brand import dieline, record as rec, svg, typeface  # noqa: E402
 
 import needs  # noqa: E402
 
@@ -118,8 +118,7 @@ class Page:
         if file.suffix.lower() in needs.PHOTOS:
             with Image.open(file) as shot:
                 return [0.0, 0.0, float(shot.width), float(shot.height)]
-        found = file.read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0]
-        return [float(v) for v in found.replace(",", " ").split()]
+        return list(svg.page(file))
 
     def drawing(self, name, x, y, wide, tall, view=None, white=False):
         """A drawing of the brand, or a part of it. The file goes in whole, so nothing is drawn again. `white` prints it all in white."""

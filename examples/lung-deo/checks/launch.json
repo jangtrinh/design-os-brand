@@ -10,7 +10,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "676fbdfdc6c9dec9c523cbd6e5c131a0bcb70557e91ccd26c0ac6088fc20f157"
+      "sha256": "833e99fb2b52183f6ad50a9e9e187991f5bcd0188da0148b0d8a4b854bd332da"
     },
     {
       "path": "launch/bai-mo-ban.jpg",
@@ -18,7 +18,7 @@
     },
     {
       "path": "launch/tall.jpg",
-      "sha256": "bedfa18764a96d906e1488d5934c56345bd982d8bc6464f9e510913e0c0b58c1"
+      "sha256": "9d1c55b82018de0263eb3012e396a8957abc282c91c21fb857f67af937cdc2ec"
     },
     {
       "path": "launch/story.jpg",
@@ -30,7 +30,7 @@
     },
     {
       "path": "launch/wide.jpg",
-      "sha256": "eab7df8adbabd1a7d2e1f9cd8a4eebf3ca939b786e3611131f98a531632d2467"
+      "sha256": "53ed237fb6842283b4f8ca469ff1056b5693c2b4888e6313bb9e9e8aa79db160"
     },
     {
       "path": "launch/quang-cao-vuong.jpg",
@@ -42,7 +42,7 @@
     },
     {
       "path": "stage/family.jpg",
-      "sha256": "bea17ff4e4197991114522ff5ab31b17e166d30c16dd5703d01d68685f0be0fa"
+      "sha256": "ba3c5b936351719e718f8bff76b3669ca6074e79129d4018958e80b74fcb0a4d"
     },
     {
       "path": "launch/di-tiep.jpg",
@@ -50,7 +50,7 @@
     },
     {
       "path": "stage/refill.jpg",
-      "sha256": "032d0fc92ad37f4c95aa03b44f027e0c2b672042b847a5d063a2dfd7e93738f5"
+      "sha256": "883482e56473e98c76556443b187dbe63ba860e7cc2ba95b04da0df651bcb15d"
     },
     {
       "path": "screen/post-1.png",

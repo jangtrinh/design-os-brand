@@ -4,7 +4,7 @@ import json
 import pytest
 from PIL import Image
 
-from design_os_brand import checks, early, gates, kit, record as rec, shots, validation, words
+from design_os_brand import checks, early, gates, kit, record as rec, shots, tiles, validation, words
 
 TILE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{}</svg>'
 WHOLE = '<circle cx="0" cy="10" r="4" fill="#1a3326"/><circle cx="20" cy="10" r="4" fill="#1a3326"/>'
@@ -92,7 +92,7 @@ def test_a_list_counts_like_a_page_and_a_broken_one_says_how_to_write_it(kitted,
 ])
 def test_a_pattern_must_join_where_two_copies_meet(tmp_path, shapes, expected):
     put(tmp_path, "tile.svg", TILE.format(shapes))
-    found = kit.seams(tmp_path / "tile.svg")
+    found = tiles.seams(tmp_path / "tile.svg")
     assert found.keys() == expected.keys() and all(abs(found[name] - gap) < 0.3 for name, gap in expected.items())
 
 
@@ -226,16 +226,15 @@ def test_a_picture_that_a_list_names_must_exist(kitted, edit):
 
 @pytest.mark.parametrize("line, name", [
     ("film/film.mp4 0:12", "film/film.mp4"), ("book.pdf#page=8", "book.pdf"), ("shop/shirt.webp?v=2", "shop/shirt.webp"), (" shop/turn.gif ", "shop/turn.gif"), ("cut.mov", "cut.mov"),
-    ("page 3 of book.pdf", "page 3 of book.pdf")])
+    ("page 3 of book.pdf", "book.pdf")])
 def test_a_line_of_a_list_names_its_file_however_it_is_written(kitted, edit, line, name):
     edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
     put(kitted, "shop.json", json.dumps({line: ["mark/master"]}))
     assert kinds(kitted) == [("no-such-file", name)]
-    file = name.split()[-1]
-    put(kitted, file, "")
-    assert kinds(kitted) == [("no-such-file", name if name == file else file)] or kinds(kitted) == [("no-such-file", name)]      # an empty file shows nothing
-    put(kitted, file, "a picture")
-    assert kinds(kitted) == [] and kit.needed(kitted, rec.load(kitted)) == [file]
+    put(kitted, name, "")
+    assert kinds(kitted) == [("no-such-file", name)]                # an empty file shows nothing
+    put(kitted, name, "a picture")
+    assert kinds(kitted) == [] and kit.needed(kitted, rec.load(kitted)) == [name]
 
 
 def test_a_web_address_in_a_list_is_told_and_not_looked_up(kitted, edit):
@@ -293,5 +292,36 @@ def test_a_render_goes_old_when_its_print_its_colour_or_its_place_changes(kitted
         assert ("old-picture", "pictures/worn") not in kinds(kitted)
         spoil()
         assert ("old-picture", "pictures/worn") in kinds(kitted)
+    sign()
+    for same in (lambda: edit(kitted, lambda d: d["goods"][0]["prints"][0].update(width_mm=34.0)),
+                 lambda: edit(kitted, lambda d: d["goods"][0]["prints"][0].update(id="shoulders")),
+                 lambda: edit(kitted, lambda d: d["goods"][0].update(size={"chest": 640, "sleeve": "short"})),
+                 lambda: put(kitted, "goods/back.svg", (kitted / "goods/back.svg").read_text().replace("<circle", "<!-- a note --><circle", 1)),
+                 lambda: put(kitted, "goods/shirt.json", json.dumps({"items": [{"goods": "shirt"}]}, indent=4))):
+        same()
+        assert shots.state(kitted, "goods/shirt.jpg") == "current"
     (kitted / "goods/shirt.json").unlink()
     assert shots.state(kitted, "goods/shirt.jpg") == "no scene"
+
+
+def test_a_colour_that_only_the_scene_names_is_part_of_the_picture(kitted, edit):
+    put(kitted, "stage/tea.json", json.dumps({"table": "paper", "items": [{"label": "tea-box"}]}))
+    before = shots.digest(kitted, kitted / "stage/tea.json")
+    edit(kitted, lambda d: next(c for c in d["colours"] if c["role"] == "ink").update(srgb=[0.3, 0.2, 0.2]))
+    assert shots.digest(kitted, kitted / "stage/tea.json") == before
+    edit(kitted, lambda d: next(c for c in d["colours"] if c["role"] == "paper").update(srgb=[0.2, 0.2, 0.2]))
+    assert shots.digest(kitted, kitted / "stage/tea.json") != before
+
+
+def test_an_old_picture_is_named_wherever_a_place_shows_it(kitted, edit):
+    """It stands in no row of `pictures`; a list or a page leads to it, and that is enough."""
+    put(kitted, "stage/tea.json", json.dumps({"items": [{"label": "tea-box"}]}))
+    Image.new("RGB", (8, 8)).save(kitted / "stage/tea.jpg", comment=shots.digest(kitted, kitted / "stage/tea.json").encode("ascii"))
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
+    put(kitted, "shop.json", json.dumps({"stage/tea.jpg": ["mark/master"]}))
+    assert kinds(kitted) == []
+    put(kitted, next(s["artwork"] for s in rec.load(kitted)["surfaces"] if s["id"] == "tea-box"), "another artwork")
+    assert kinds(kitted) == [("old-picture", "stage/tea.jpg")]
+    put(kitted, "shop.json", "{}")
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI").replace("<img ", '<img srcset="../stage/tea.jpg 2x" '))
+    assert kinds(kitted) == [("old-picture", "stage/tea.jpg")]

@@ -6,25 +6,15 @@ Each picture of the launch table names what it shows in `shows`, so the table co
 A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click.
 """
 import json
-import posixpath
-import re
 from html.parser import HTMLParser
-from urllib.parse import unquote
 
-from shapely.affinity import translate
-from shapely.geometry import LineString
-from shapely.ops import unary_union
-
-from design_os_brand import launch, record as rec, shots, svg, words as say
+from design_os_brand import launch, named, record as rec, shots, tiles, words as say
 
 BY_ID = {"surfaces": "id", "drawings": "id", "pictures": "id", "goods": "id", "colours": "role", "type": "role"}
 SILENT = ("script", "style", "template")
 INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
 EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
-FILE = re.compile(r"(.+?\.(?:jpe?g|png|webp|gif|avif|svg|pdf|mp4|mov|webm|html?))(?=$|[\s?#])", re.I)
-WEB = re.compile(r"(?:[a-z][a-z0-9+.-]*:)?//|data:|mailto:", re.I)
-LOADS = {"img": ("src",), "source": ("src",), "video": ("src", "poster"), "audio": ("src",), "script": ("src",), "link": ("href",), "iframe": ("src",)}
-SAME_MM = 0.05                                                  # how near two edges are one edge; a tolerance of the sum, no limit of a printer
+PICTURES = (".jpg", ".jpeg", ".png", ".webp")
 
 
 class KitError(Exception):
@@ -34,14 +24,13 @@ class KitError(Exception):
 class _Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.parts, self.words, self.open, self.files = {}, [], [], []
+        self.parts, self.words, self.open = {}, [], []
 
     def handle_starttag(self, tag, attrs):
         have = dict(attrs)
         unseen = tag in SILENT or "hidden" in have or any(quiet for _, quiet in self.open)
         for part in (have.get("data-part") or "").split() * (not unseen):
             self.parts.setdefault(part, []).append(have.get("id") or tag)
-        self.files += [have[name] for name in LOADS.get(tag, ()) if have.get(name)]
         self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
         self.words += [" "] * (tag not in INSIDE)
         if tag not in EMPTY:
@@ -65,26 +54,18 @@ class _Page(HTMLParser):
 
 def parts(data):
     """Every part of the kit that a person could see, by the name a page uses for it."""
-    named = ["mark/master", *(f"mark/{form['id']}" for form in data["mark"].get("forms", []))] if data.get("mark") else []
-    named += [f"{section}/{one[key]}" for section, key in BY_ID.items() for one in data.get(section, [])]
-    return named + [part for part in ("voice", "motion") if data.get(part)]
+    found = ["mark/master", *(f"mark/{form['id']}" for form in data["mark"].get("forms", []))] if data.get("mark") else []
+    found += [f"{section}/{one[key]}" for section, key in BY_ID.items() for one in data.get(section, [])]
+    return found + [part for part in ("voice", "motion") if data.get(part)]
 
 
 def _needs(folder, place):
-    """The files one place needs: those that a list names, or the pictures, films and styles that a page loads from the brand folder."""
+    """(the files behind one place, what it names and nobody has): those that a list names, or everything that a page leads to in the brand folder."""
+    text = _text(folder, place)
     if place["kind"] == "list":
-        return list(dict.fromkeys(name for at in _read(folder, place)[0].values() for where in at if (name := _file_in(folder, where))))
-    beside = posixpath.dirname(place["file"])
-    found = [name.strip().split("?")[0].split("#")[0] for name in _page(folder, place).files if not WEB.match(name.strip())]
-    return list(dict.fromkeys(posixpath.normpath(posixpath.join(beside, unquote(name))) for name in found if name))
-
-
-def _file_in(folder, where):
-    """The file that a line of a list names, such as `film/film.mp4 0:12` or `book.pdf#page=8`. Without one, nothing: `0:12` and a web address name no file here."""
-    found = FILE.match(where.strip())
-    if not found or WEB.match(where.strip()):
-        return None
-    return next((name for name in (found[1], found[1].split()[-1]) if _there(folder, name)), found[1])
+        text = "\n".join(where for at in _read(folder, place)[0].values() for where in at)
+        return named.read(folder, place["file"], text, text)
+    return named.read(folder, place["file"], text)
 
 
 def _there(folder, name):
@@ -93,13 +74,14 @@ def _there(folder, name):
 
 
 def needed(folder, data):
-    """The files behind every place, so that a copy of the brand carries them. A place that cannot be read is named by the check."""
+    """The files behind every place, so that a copy of the brand carries them, and what a place names and nobody has. A place that cannot be read is named by the check."""
     found = []
     for place in data.get("places", {}).get("seen_in", []):
         try:
-            found += _needs(folder, place)
+            have, lost = _needs(folder, place)
         except KitError:
             continue
+        found += [*have, *(name for name in lost if not name.startswith("../"))]
     return list(dict.fromkeys(found))
 
 
@@ -136,16 +118,16 @@ def _launch(folder, data):
     """What the launch pictures show, as the parts of one more place, and the words that go out with each part."""
     shown, texts = {}, {}
     rows = launch.table(folder, data) if "launch" in data else {"pictures": []}
-    named = {one["file"]: f"pictures/{one['id']}" for one in data.get("pictures", [])}
+    known = {one["file"]: f"pictures/{one['id']}" for one in data.get("pictures", [])}
     for row in rows["pictures"]:
-        for part in dict.fromkeys([*row["shows"], *([named[row["picture"]]] if row.get("picture") in named else [])]):
+        for part in dict.fromkeys([*row["shows"], *([known[row["picture"]]] if row.get("picture") in known else [])]):
             shown.setdefault(part, []).append(row["file"])
             texts.setdefault(part, []).extend((row["file"], text) for text in launch.carried(rows, row["file"]))
     for post in rows.get("posts", []):
         for name in post["pictures"]:
-            if name in named:
-                shown.setdefault(named[name], []).append(post["id"])
-                texts.setdefault(named[name], []).append((post["id"], post["words"]))
+            if name in known:
+                shown.setdefault(known[name], []).append(post["id"])
+                texts.setdefault(known[name], []).append((post["id"], post["words"]))
     return shown, texts
 
 
@@ -161,51 +143,19 @@ def _on_packs(folder, data):
             yield surface["id"], " ".join(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False) for line in lines)
 
 
-def _edges(path):
-    """The two pairs of edges of a tile, and what each colour covers."""
-    drawing = svg.read(path)
-    left, top, wide, high = drawing.view_box
-    by_fill = {}
-    for shape in drawing.shapes:
-        by_fill.setdefault(shape.fill, []).append(shape.area)
-    return {"left and right": (LineString([(left, top), (left, top + high)]), wide, 0),
-            "top and bottom": (LineString([(left, top), (left + wide, top)]), 0, high)}, list(by_fill.values())
-
-
-def seams(path):
-    """How many mm of a pattern miss each other where two copies meet, for each pair of edges: a shape runs over one edge and is not drawn again at the other."""
-    edges, colours = _edges(path)
-    missed = {name: round(sum(_missed(areas, *edge, -SAME_MM) for areas in colours), 2) for name, edge in edges.items()}
-    return {name: gap for name, gap in missed.items() if gap > SAME_MM}
-
-
-def stops(path):
-    """How many mm of a pattern end exactly on an edge and meet nothing. A stripe may do so, and so does a drawing that was cut off: only an eye can tell."""
-    edges, colours = _edges(path)
-    ends = {name: round(sum(_missed(areas, *edge, SAME_MM) for areas in colours), 2) for name, edge in edges.items()}
-    return {name: gap for name, gap in ends.items() if gap > 4 * SAME_MM}
-
-
-def _missed(areas, near, dx, dy, reach):
-    """What comes to one edge and meets nothing at the other, one tile away. `reach` below zero counts only what runs over the edge."""
-    far = translate(near, dx, dy)
-
-    def on(edge, grow, home=(0, 0)):
-        cut = unary_union([area.buffer(grow).intersection(edge) for area in areas])
-        return translate(cut, *home)
-    over = ((on(near, reach), on(far, SAME_MM, (-dx, -dy))), (on(far, reach, (-dx, -dy)), on(near, SAME_MM)))
-    return sum(runs.difference(meets).length for runs, meets in over)
-
-
 def check(folder):
     """Read every place, then name what has none, what is unknown, what does not join and what the brand would not say."""
     data = rec.load(folder)
-    known, found, seen, words = parts(data), [], {}, {}
+    known, found, seen, words, behind = parts(data), [], {}, {}, {}
     places = data.get("places", {"seen_in": []})
     for place in places["seen_in"]:
         shown, words[place["id"]] = _read(folder, place)
-        found += [{"kind": "no-such-file", "place": place["id"], "text": name, "advice": "people are sent to this file, and the brand folder has none with something in it"}
-                  for name in _needs(folder, place) if not _there(folder, name)]
+        have, lost = _needs(folder, place)
+        found += [{"kind": "no-such-file", "place": place["id"], "text": name, "advice": "people are sent to this file, and the brand folder has none with something in it"
+                   + (f"; {at} names it" if at != place["file"] else "")} for name, at in {**lost, **{name: place["file"] for name in have if not _there(folder, name)}}.items()]
+        if rec.inside(folder, ".").as_posix() in _text(folder, place):
+            found.append({"kind": "only-on-this-computer", "place": place["id"], "text": place["file"], "advice": "it names a file by its place on this computer; write the path from the brand folder"})
+        behind.update(dict.fromkeys(have, place["id"]))
         for part, where in shown.items():
             if part in known:
                 seen.setdefault(part, {})[place["id"]] = where
@@ -221,7 +171,7 @@ def check(folder):
               for part in known if listed and part not in seen and part not in left_out]
     found += [{"kind": "left-out-but-shown", "part": part, "advice": "`places.left_out` says nobody sees it, and a place shows it; correct one of the two"}
               for part in left_out if part in seen]
-    found += [*_named(data, known, left_out), *_pictures(folder, data, seen, words, texts), *_patterns(folder, data)]
+    found += [*_named(data, known, left_out), *_old(folder, data, behind), *_pictures(folder, data, seen, words, texts), *_patterns(folder, data)]
     if data.get("voice"):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
                   for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in say.refused(data["voice"], text)]
@@ -237,6 +187,15 @@ def _named(data, known, left_out):
                 for one in data.get("drawings", []) for name in one["used_on"] if name not in things)
 
 
+def _old(folder, data, behind):
+    """Rendered pictures that no longer show the print files: those in `pictures`, and every other one that a place sends people to."""
+    named_as = {one["file"]: f"pictures/{one['id']}" for one in data.get("pictures", []) if one["made"] == "render"}
+    for file in dict.fromkeys([*named_as, *(name for name in behind if name.lower().endswith(PICTURES))]):
+        if shots.state(folder, file) == "old":
+            yield {"kind": "old-picture", **({"part": named_as[file]} if file in named_as else {"place": behind[file], "text": file}),
+                   "advice": "a print file, a colour, a place or a pack changed after it was made; render its scene again and keep it with `scripts/gallery.py`"}
+
+
 def _pictures(folder, data, seen, words, texts):
     pages = [place["id"] for place in data.get("places", {}).get("seen_in", []) if place["kind"] == "page"]
     for one in data.get("pictures", []):
@@ -245,8 +204,6 @@ def _pictures(folder, data, seen, words, texts):
             yield {"kind": "person-not-asked", "part": name, "advice": "write in `allowed_by` who in the picture said yes, and to what"}
         if one["made"] == "ai" and "label" not in one:
             yield {"kind": "ai-not-said", "part": name, "advice": "write in `label` the words that stand beside it, such as `Picture made with AI`"}
-        if one["made"] == "render" and shots.state(folder, one["file"]) == "old":
-            yield {"kind": "old-picture", "part": name, "advice": "a print file, a colour, a place or a pack changed after it was made; render its scene again and keep it with `scripts/gallery.py`"}
         beside = [(place, words[place]) for place in seen.get(name, {}) if place in pages] + texts.get(name, [])
         yield from ({"kind": "label-not-shown", "part": name, "place": place, "advice": f"people see the picture there without its words: {one['label']}"}
                     for place in dict.fromkeys(place for place, text in beside if "label" in one and not say.holds(text, one["label"])))
@@ -255,7 +212,7 @@ def _pictures(folder, data, seen, words, texts):
 def _patterns(folder, data):
     for one in data.get("drawings", []):
         if one["kind"] == "pattern" and one["file"].lower().endswith(".svg"):
-            for edge, gap in seams(rec.inside(folder, one["file"])).items():
+            for edge, gap in tiles.seams(rec.inside(folder, one["file"])).items():
                 yield {"kind": "does-not-join", "part": f"drawings/{one['id']}", "edges": edge, "measured": gap,
                        "advice": "draw what runs over one edge again at the other edge, one tile away"}
 
@@ -269,13 +226,13 @@ def _told(folder, data, seen, listed):
             yield f"not verified: drawings/{one['id']} is no SVG file, so nobody measured whether it joins; lay four copies side by side and look"
         elif one["kind"] == "pattern":
             yield from (f"not verified: drawings/{one['id']} stops exactly on an edge for {gap} mm, {edge}, and meets nothing there; a stripe may, a drawing that was cut off may not; lay four copies side by side and look"
-                        for edge, gap in stops(rec.inside(folder, one["file"])).items())
+                        for edge, gap in tiles.stops(rec.inside(folder, one["file"])).items())
     for one in data.get("pictures", []):
         why = {"no scene": "has no scene beside it", "not signed": "does not carry what it was made from; keep it with `scripts/gallery.py`"}.get(shots.state(folder, one["file"]) if one["made"] == "render" else "")
         if why:
             yield f"not verified: pictures/{one['id']} {why}, so nobody can tell whether it still shows the print files; compare them by eye"
     places = data.get("places", {}).get("seen_in", [])
-    web = dict.fromkeys((place["id"], where) for place in places if place["kind"] == "list" for at in _read(folder, place)[0].values() for where in at if WEB.match(where.strip()))
+    web = dict.fromkeys((place["id"], where) for place in places if place["kind"] == "list" for at in _read(folder, place)[0].values() for where in at if named.WEB.match(where.strip()))
     yield from (f"not verified: {place} sends people to {where}, and this check stays offline; open it" for place, where in web)
     lists = {place["id"] for place in data.get("places", {}).get("seen_in", []) if place["kind"] == "list"}
     yield from (f"not verified: {place} shows pictures/{one['id']}; look there for its words: {one['label']}"

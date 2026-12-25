@@ -125,8 +125,8 @@ def misplaced(goods, one, tall):
 
 def _on_shirt(size, face, process, left, right, down, foot):
     if face == "side":
-        fits = process == "woven" and right - left <= 30 and down >= 0 and foot <= size["long"] - 320
-        return None if fits else "the side seam takes a woven label up to 30 mm wide"
+        fits = process == "woven" and right - left <= 30 and -30 <= left and right <= 30 and down >= 0 and foot <= size["long"] - 320
+        return None if fits else "the side seam takes a woven label up to 30 mm wide, and it stands within 30 mm of the seam"
     if down < 0:
         return f"it begins {-down:g} mm above the seam of the collar; a print is measured from there downwards"
     top, outline = collar(face, size["long"]), body(face, size["chest"], size["long"])

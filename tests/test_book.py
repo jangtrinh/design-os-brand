@@ -54,7 +54,7 @@ def test_the_book_has_a_page_for_each_object_and_stops_at_an_old_picture(studio,
     drawn = subprocess.run(["rsvg-convert", "--unlimited", "-w", "60"], input=pages[-1].svg().encode(), capture_output=True, check=True).stdout
     assert drawn.startswith(b"\x89PNG")
     scene = folder / plan["objects"][-1]["scene"]
-    scene.write_text(scene.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    scene.write_text(json.dumps({**json.loads(scene.read_text(encoding="utf-8")), "table": "#102030"}), encoding="utf-8")
     with pytest.raises(SystemExit, match="take it again"):
         book.Book(folder).build()
 

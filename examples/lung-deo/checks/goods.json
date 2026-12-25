@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "goods/shirt-back.svg",
-      "sha256": "8b62d8fbce0cd4da728c7f81fff084921f86d4bc94af73795018280503208412"
+      "sha256": "8703baf36cc36b11f6a3ef285d6127cc3d27d1d3cc6c7fcc34c4ef3a139bd369"
     },
     {
       "path": "goods/shirt-chest.svg",
@@ -14,7 +14,7 @@
     },
     {
       "path": "goods/mug.svg",
-      "sha256": "4f8b709c46ba7cf6419a40eccef9671667459c886912f95895ad558d123981ab"
+      "sha256": "489d49581e22a166379d8b7e0332bbd95a2f56fa9b4fd39b38d07a559649e7cb"
     }
   ],
   "result": {
@@ -52,6 +52,8 @@
         "not verified": [
           "no sourced smallest gap for sublimation; ask the maker and write it into printer_limits",
           "no sourced smallest letter for sublimation; ask the maker and write it into printer_limits",
+          "whether people can see bud; where it stands out most its contrast is 1.77, and 3 is the least for a sign on a screen; look at it on the mug",
+          "whether people can see leaf; where it stands out most its contrast is 2.92, and 3 is the least for a sign on a screen; look at it on the mug",
           "the largest print that the maker of this mug takes; write it into `area_mm`, with the page or the mail that says so"
         ]
       }
@@ -61,6 +63,8 @@
       "not verified: road-shirt/chest, the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so",
       "not verified: bend-mug/round, no sourced smallest gap for sublimation; ask the maker and write it into printer_limits",
       "not verified: bend-mug/round, no sourced smallest letter for sublimation; ask the maker and write it into printer_limits",
+      "not verified: bend-mug/round, whether people can see bud; where it stands out most its contrast is 1.77, and 3 is the least for a sign on a screen; look at it on the mug",
+      "not verified: bend-mug/round, whether people can see leaf; where it stands out most its contrast is 2.92, and 3 is the least for a sign on a screen; look at it on the mug",
       "not verified: bend-mug/round, the largest print that the maker of this mug takes; write it into `area_mm`, with the page or the mail that says so"
     ],
     "findings": []

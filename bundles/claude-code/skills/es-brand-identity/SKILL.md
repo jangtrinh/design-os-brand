@@ -87,7 +87,7 @@ follows, in order, and stops at the first fault.
 | --- | --- |
 | `mark` finds a narrow gap | Open the gap in the drawing, or make the mark larger on that surface |
 | `colour` says the profile is not on this machine | Install the printer's profile, or name its folder in `DESIGN_OS_BRAND_PROFILES`. It is not a pass until then |
-| `artwork-current` or `proof-current`; `motion` finds `old-file` | Run `rebuild`; for the moving mark run `studio/motion.py BRAND`. Do not edit the file |
+| `artwork-current` or `proof-current`; `motion` finds `old-file` or `old-film` | Run `rebuild`; for the moving mark run `studio/motion.py BRAND`, for the film `studio/film.py BRAND`. Do not edit the file |
 | `artwork` finds `glue-misses` or `fold-crossing` | The blank is wrong, not the picture. Correct the panel width or the angle in the dieline |
 | `artwork` finds `text-inks` | Give that text a colour made of one ink |
 | `approvals` says changed | Show the owner what changed and ask again |

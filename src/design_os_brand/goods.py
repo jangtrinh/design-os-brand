@@ -13,12 +13,11 @@ from shapely.affinity import affine_transform, translate
 from shapely.geometry import box
 from shapely.ops import unary_union
 
-from design_os_brand import colour, compose, limits, mark, measure, placing, record as rec, svg
+from design_os_brand import compose, inks, limits, mark, measure, placing, record as rec, svg
 
 LIMITS = {"line": "goods-smallest-line", "gap": "goods-smallest-gap", "letter": "goods-smallest-letter"}
 NO_INK = ("engraving",)                                          # the tool takes something away, so the colour is that of the thing below
 THREAD = ("embroidery", "woven")                                # a thread may have a colour that no ink has
-DYE = ("sublimation",)                                          # a dye goes into the thing and has no white, so what is below shows through
 TOUCH_MM2 = 0.5                                                 # two prints that share less than this only touch
 
 
@@ -42,20 +41,6 @@ def _on_page(drawing):
     page, whole = box(left, top, left + wide, top + high), mark.visible_by_colour(drawing.shapes)
     seen = {fill: area for fill, area in ((fill, area.intersection(page)) for fill, area in whole.items()) if area.area > 0}
     return seen, sum(area.area for area in whole.values()) - sum(area.area for area in seen.values())
-
-
-def _hidden(data, thing, one):
-    """Inks that nobody can see on this thing. Two colours count as one when they are as near as a print may come to its colour on the screen."""
-    known, least = {row["role"]: row["srgb"] for row in data["colours"]}, limits.pick("colour-difference")
-    below = known.get(thing["colour"])
-    for role in one["colours"]:
-        if below is None or role not in known:
-            continue
-        shown = colour.dyed(known[role], below) if one["process"] in DYE else known[role]
-        apart = round(colour.difference(colour.lab_of(shown), colour.lab_of(below)), 1)
-        if apart <= least["value"]:
-            yield {"kind": "cannot-be-seen", "text": role, "measured": apart, "limit": least,
-                   "advice": f"on {thing['colour']} it looks like the thing it is printed on" + ("; a dye has no white, so the thing must be white" if one["process"] in DYE else "; take another colour")}
 
 
 def _print(folder, data, thing, one):
@@ -93,7 +78,8 @@ def _print(folder, data, thing, one):
     allowed = {roles[role] for role in one["colours"] if role in roles}
     if one["process"] not in NO_INK:
         found += [{"kind": "other-ink", "text": fill, "advice": "the file prints a colour that `colours` does not list"} for fill in seen if fill.lower() not in allowed]
-        found += _hidden(data, thing, one)
+        lost, faint = inks.unseen(data, thing, one, drawing)
+        found, open_ = found + lost, open_ + faint
     if one["process"] not in (*NO_INK, *THREAD):
         found += [{"kind": "never-printed", "text": row["role"], "advice": "the record says that this colour is for screens only"} for row in data["colours"] if row["role"] in one["colours"] and "screen_only" in row]
     size = [round(one["width_mm"], 1), round(tall, 1)]

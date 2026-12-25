@@ -127,7 +127,7 @@ def test_the_front_page_drops_a_picture_when_its_pack_changes(tmp_path):
     assert list(tool.current(folder)) == [shot, other]
     late = rendered(climb)
     artwork = folder / "climb/artwork.svg"
-    artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", "<!-- moved --></svg>"), encoding="utf-8")
+    artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", '<path d="M0 0h1v1Z" fill="#235142"/></svg>'), encoding="utf-8")
     assert list(tool.current(folder)) == [other]
     with pytest.raises(SystemExit, match="changed after it was rendered"):       # it shows the drawing of before
         tool.keep(folder, climb, late)
@@ -135,6 +135,8 @@ def test_the_front_page_drops_a_picture_when_its_pack_changes(tmp_path):
     with pytest.raises(SystemExit, match="does not say what it was made from"):
         tool.keep(folder, climb, tmp_path / "edited.png")
     (folder / "stage/tea.json").write_text((folder / "stage/tea.json").read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    assert list(tool.current(folder)) == [other]                                 # an empty line in the scene moves nothing
+    (folder / "stage/tea.json").write_text(json.dumps({**json.loads((folder / "stage/tea.json").read_text(encoding="utf-8")), "table": "#102030"}), encoding="utf-8")
     assert list(tool.current(folder)) == []
 
 
@@ -172,7 +174,7 @@ def test_the_brand_page_is_dropped_when_a_rule_or_the_range_changes(tmp_path, mo
     assert board.current(folder) is None
     (folder / "brand.json").write_text(kept, encoding="utf-8")
     artwork = folder / "climb/artwork.svg"
-    artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", "<!-- moved --></svg>"), encoding="utf-8")
+    artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", '<path d="M0 0h1v1Z" fill="#235142"/></svg>'), encoding="utf-8")
     assert board.current(folder) is None
     with pytest.raises(SystemExit, match="take it again"):
         board.main(folder)

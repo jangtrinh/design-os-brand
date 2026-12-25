@@ -43,7 +43,7 @@ def back():
     """One ink. The words stand at the shoulders; the road comes in from the right below them and runs down to the hem."""
     wide, high, size = 260.0, 380.0, 38.5
     first, second = high - 40, high - 86
-    said = letters("thì chỉ đường", size, 0, second)
+    said = letters("thì chỉ đường.", size, 0, second)
     way = smooth([(272, 268), (238, 264), (196, 258), (120, 250), (82, 234), (104, 215), (172, 204), (212, 184), (190, 158), (112, 142), (58, 116), (78, 78), (150, 54), (186, 22), (182, -16)])
     road = taper(way, 6.6, 46)
     tops = [lambda x: 262 - 0.10 * x + 9 * math.sin(x / 46 + 1.0), lambda x: 178 + 0.12 * x + 9 * math.sin(x / 52 + 3.6), lambda x: 104 - 0.10 * x + 11 * math.sin(x / 60 + 0.4)]
@@ -63,9 +63,9 @@ def mug():
     area, wider = box(0, 0, wide, high), box(-9, 0, wide + 9, high)                  # rows run past the edge, then the page cuts them
     far = lambda x: 34 + 0.225 * x + 4.0 * math.sin(x / 24 + 2.6)
     mid = lambda x: 22 + 0.165 * x + 4.6 * math.sin(x / 23 + 0.7)
-    near = lambda x: 9 + 0.075 * x + 3.6 * math.sin(x / 27 + 3.7)
-    way = smooth([(-8, 7), (10, 8), (44, 8), (66, 13), (58, 21), (34, 25), (30, 32), (52, 35), (92, 30), (120, 33), (122, 41), (98, 46), (92, 52), (112, 55), (146, 51),
-                  (170, 54), (170, 62), (150, 66), (148, 71), (164, 74), (184, 76), (196, 86)])
+    near = lambda x: 8.4 + 0.075 * x + 3.6 * math.sin(x / 27 + 3.7)
+    way = smooth([(-8, 7), (18, 8), (58, 8), (82, 14), (74, 22), (44, 26), (38, 33), (62, 37), (108, 32), (138, 35), (142, 43), (116, 48), (110, 54), (132, 57), (166, 53),
+                  (190, 56), (192, 63), (174, 66), (170, 71), (184, 76), (196, 86)])
     road = taper(way, 10, 3).intersection(under(wider, lambda x: far(x) + 0.2)).simplify(0.02)
     land = hills(wider, [(far, BUD, LEAF), (mid, LEAF, BUD), (near, PINE, LEAF)], road, gap=4.6, thick=1.1, clear=1.4, floor=3.8)
     said = unary_union([letters("Mỗi ngụm", 11.5, 5, 67), letters("một khúc cua.", 11.5, 5, 53)])

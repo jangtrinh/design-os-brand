@@ -72,6 +72,14 @@ def test_a_table_in_order_makes_its_picture_at_the_sourced_size(ready):
     assert result["measured"]["launch/story.png"]["smallest_words_px_on_a_phone"] > 10
 
 
+def test_a_mark_written_with_other_quotes_is_the_same_mark(ready, studio):
+    before = (ready / "launch/story.png").read_bytes()
+    mark = ready / "mark/master.svg"
+    mark.write_text(mark.read_text(encoding="utf-8").replace('viewBox="0 0 30 10"', "viewBox='0,0,30,10'"), encoding="utf-8")
+    make(studio, ready)
+    assert kinds(ready) == [] and Image.open(ready / "launch/story.png").tobytes() == Image.open(__import__("io").BytesIO(before)).tobytes()
+
+
 def test_a_post_waits_for_its_condition_and_for_each_blank(ready):
     result = launch_check.check(ready)
     assert result["waiting"] == {"soon": ["A sample in hand"], "open": ["blank [PLACE]"]} and result["nothing_open"] == []
