@@ -1,0 +1,14 @@
+{
+  "run_id": "brand-launch-and-goods-261225",
+  "round": 0,
+  "status": "RUNNING",
+  "budget_used": 13,
+  "budget_total": 150,
+  "remaining_budget_calls": 137,
+  "gaps": [],
+  "resolved": [],
+  "required_claim_ids": [],
+  "minimum_independent_sources": 2,
+  "last_weighted_delta": null,
+  "researcher_runtime": "claude-code"
+}

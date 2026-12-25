@@ -1,0 +1,66 @@
+# Same schema as ../brand-identity-and-print/ontology.yaml, copied without a change.
+version: "1"
+interfaces:
+  sourced-document:
+    properties: [title, description, when, source_attribution]
+    sections: ["## Purpose", "## When to Use / When NOT", "## Core Knowledge Content", "## Failure Modes (Mandatory)"]
+    rules: [anchors-match-cited-claims]
+  evidence-claim:
+    properties: [title, statement, claim_type, confidence, atom_ids, evidence]
+    sections: ["## Statement", "## Evidence"]
+  frozen-source:
+    properties: [title, url, kind, publisher, captures]
+    sections: ["## Capture"]
+object_types:
+  concept:
+    implements: [sourced-document]
+    properties:
+      - {name: domain, type: string}
+  guide:
+    implements: [sourced-document]
+    properties:
+      - {name: domain, type: string}
+  comparison:
+    implements: [sourced-document]
+    properties:
+      - {name: domain, type: string}
+  decision-record:
+    implements: [sourced-document]
+    properties:
+      - {name: domain, type: string}
+  claim:
+    implements: [evidence-claim]
+    folder: claims
+    properties:
+      - {name: claim_type, type: enum, values: [FACT, FAILURE_MODE, BENCHMARK, CONTRADICTION, INFERENCE]}
+      - {name: confidence, type: enum, values: [HIGH, MEDIUM, LOW]}
+      - {name: resolution, type: string}
+  source:
+    implements: [frozen-source]
+    folder: sources
+    properties:
+      - {name: kind, type: enum, values: [official, academic, vendor, practitioner, community, first-party]}
+  entity:
+    folder: entities
+  limit:
+    folder: limits
+    properties:
+      - {name: value, type: string, required: true}
+      - {name: unit, type: enum, values: [mm, pt, px, ratio, percent, delta-e-2000, count], required: true}
+      - {name: compare, type: enum, values: [at-least, at-most, equal], required: true}
+      - {name: basis, type: enum, values: [standard, regulation, printer-practice, owner-decision], required: true}
+      - {name: applies_to, type: enum, values: [any, coated-board, uncoated-board, corrugated-board, adhesive-label, screen], required: true}
+  standard:
+    folder: entities
+    properties:
+      - {name: area, type: enum, values: [token-format, colour-print, packaging-file, text-and-font, accessibility, food-label, trademark], required: true}
+      - {name: state, type: enum, values: [in-force, draft, replaced], required: true}
+link_types:
+  - {link_type: limit-from, from: limit, to: claim, cardinality: many-to-many}
+  - {link_type: about, from: [sourced-document, claim, limit], to: [entity, standard], cardinality: many-to-many}
+  - {link_type: cites, from: sourced-document, to: claim, cardinality: many-to-many}
+  - {link_type: supported-by, from: claim, to: source, cardinality: many-to-many}
+  - {link_type: contradicts, from: claim, to: claim, cardinality: many-to-many}
+  - {link_type: compares, from: sourced-document, to: sourced-document, cardinality: many-to-many}
+  - {link_type: depends-on, from: sourced-document, to: sourced-document, cardinality: many-to-many}
+extra_keys: []

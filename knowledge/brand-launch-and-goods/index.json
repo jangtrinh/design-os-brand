@@ -1,0 +1,969 @@
+[
+  {
+    "id": "kit-arduino-merchandise-not-allowed",
+    "path": "claims/kit-arduino-merchandise-not-allowed.md",
+    "sha256": "fc8860f459a086fcb4c1360bc1c6f33f35122cec489a49879ae0d0ebd6123739",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-arduino-cc-en-trademark"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-atlassian-parts",
+    "path": "claims/kit-atlassian-parts.md",
+    "sha256": "32fd163631877a10b9c1304282c2b84b010a84a3b8e97b08fe212ba5f8ff6fad",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "atlassian-design-foundations"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-cloudflare-parts",
+    "path": "claims/kit-cloudflare-parts.md",
+    "sha256": "fa854a1cf02601d1b81b38d86eeca4d83eaf4b717ffe02b0f680cd207913d9a4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-cloudflare-com-brand"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-dropbox-parts",
+    "path": "claims/kit-dropbox-parts.md",
+    "sha256": "e45fbf1b533971a38f43f7f8646d5493d2bdca49c673ca19141a16b4549980a1",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brand-dropbox-com"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-github-foundations",
+    "path": "claims/kit-github-foundations.md",
+    "sha256": "ab3204a98cd7d9f24a409313fc55152b51dd33772acaf5d9c75765665d908545",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brand-github-com"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-github-swag-motion",
+    "path": "claims/kit-github-swag-motion.md",
+    "sha256": "592c1d43d90bfa008121c444d84fe016eb2ae2c718541e75b50aa062d5c80a4c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brand-github-com"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-ibm-illustration-data",
+    "path": "claims/kit-ibm-illustration-data.md",
+    "sha256": "859bff7eed051b179f913bc850502b489fc37c141b5ec751901ce85525e1888f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ibm-com-design-language"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-ibm-layout-animation",
+    "path": "claims/kit-ibm-layout-animation.md",
+    "sha256": "59387a19cb7131c1f1ddf3a014761574402eea790fe9c8289717b52f468e41f3",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ibm-com-design-language"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-ibm-templates",
+    "path": "claims/kit-ibm-templates.md",
+    "sha256": "b0d9f3e3858a783136d9615e4913ea438ab03ca35c32d4c0c3e5f0d4c119d567",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ibm-com-design-language"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-ibm-type-icons",
+    "path": "claims/kit-ibm-type-icons.md",
+    "sha256": "43c6a104b909eaeaef90dfd85270592f7349b112229914999e46448196ead39d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ibm-com-design-language"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-lenovo-grid-sound",
+    "path": "claims/kit-lenovo-grid-sound.md",
+    "sha256": "968a3a8cee154f6b4684f8f5c415ea42ada6878e05861f6ffd15cb6c54504e0e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brandworld-lenovo-com-templates-resources-merchandise"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-lenovo-imagery-illustration",
+    "path": "claims/kit-lenovo-imagery-illustration.md",
+    "sha256": "d6b04afa489bc7268e15179780b16710398ba70cd4fe55c1d71bd2ef4042cb4a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brandworld-lenovo-com-templates-resources-merchandise"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-lenovo-merch-motion",
+    "path": "claims/kit-lenovo-merch-motion.md",
+    "sha256": "6beb447e3d94c704421c7de10f3a44a9e5eb6ced752019286475d0f493bfe430",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brandworld-lenovo-com-templates-resources-merchandise"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-lenovo-naming-logo",
+    "path": "claims/kit-lenovo-naming-logo.md",
+    "sha256": "6c88376df2d2bdcc83ae76d247caa5f3e2df9922899a819303e7be30005a5163",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brandworld-lenovo-com-templates-resources-merchandise"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-lenovo-type-colour-pattern",
+    "path": "claims/kit-lenovo-type-colour-pattern.md",
+    "sha256": "0bed1b60b85f75e18b0d2c836e06cb10dc9e313ac6f48e997ccf6db82fff9913",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brandworld-lenovo-com-templates-resources-merchandise"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-lenovo-voice-templates",
+    "path": "claims/kit-lenovo-voice-templates.md",
+    "sha256": "ffbdd971d9f6d4198d403b4c0199dda673c49df740c599bb76999496782a8bd8",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brandworld-lenovo-com-templates-resources-merchandise"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-mailchimp-logo-unaltered",
+    "path": "claims/kit-mailchimp-logo-unaltered.md",
+    "sha256": "0719d789ff65935dc16ddf0ed618701c146478c7de9f1f0545b0403e0f0e721b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "mailchimp-com-about-brand-assets"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-redhat-main-parts",
+    "path": "claims/kit-redhat-main-parts.md",
+    "sha256": "07e8cbc04999ab4535cd532f056b83144ce410513c724cd1afb4cc980a873400",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-redhat-com-en-about-brand-standards"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-redhat-swag",
+    "path": "claims/kit-redhat-swag.md",
+    "sha256": "48fc6077eb0615d564952868d0aa3ba8889900436fec371f22c5ae0ec090b9e4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-redhat-com-en-about-brand-standards"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-redhat-templates",
+    "path": "claims/kit-redhat-templates.md",
+    "sha256": "95faf7f23918f1f47e744183c89751dd8fa07fac2827c2024ca5d51605e9adcd",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-redhat-com-en-about-brand-standards"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "kit-zeiss-parts",
+    "path": "claims/kit-zeiss-parts.md",
+    "sha256": "bfd4dc54b98000f4f36283b5d97ed765b1fcd0e6042e9e102944034877ba4c53",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "brand-zeiss-com-en-brand-design-elements-overview"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "what-a-full-brand-kit-holds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "atlassian-design-foundations",
+    "path": "sources/atlassian-design-foundations.md",
+    "sha256": "d16dc8c18840ecf2835441c857538d2b1019fcf0c03fea9c5ace7b2d60413490",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-atlassian-parts"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "brand-dropbox-com",
+    "path": "sources/brand-dropbox-com.md",
+    "sha256": "1f0b49b1a3d70215d307b300f52beba34d478ce16e0f9722a1064960b0caf403",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-dropbox-parts"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "brand-github-com",
+    "path": "sources/brand-github-com.md",
+    "sha256": "9fda2a3c01af5337ca1816ded583385c95bf19142c4252f6dc57e00139da39c2",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-github-foundations"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-github-swag-motion"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "brand-zeiss-com-en-brand-design-elements-overview",
+    "path": "sources/brand-zeiss-com-en-brand-design-elements-overview.md",
+    "sha256": "867d6bfbae129aceaa507ca1a7fbb161cb64782d16dc253d412006a6a2f2b878",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-zeiss-parts"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "brandworld-lenovo-com-templates-resources-merchandise",
+    "path": "sources/brandworld-lenovo-com-templates-resources-merchandise.md",
+    "sha256": "a251deae13a74704e94ff09b8382dfd7a97f4330df30538385d992f0bbb6b2b3",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-lenovo-grid-sound"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-lenovo-imagery-illustration"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-lenovo-merch-motion"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-lenovo-naming-logo"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-lenovo-type-colour-pattern"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-lenovo-voice-templates"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 6
+  },
+  {
+    "id": "mailchimp-com-about-brand-assets",
+    "path": "sources/mailchimp-com-about-brand-assets.md",
+    "sha256": "fd6ceb75db17524846aef6976164e301856e10ee88af3f9e87347b3772741ffc",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-mailchimp-logo-unaltered"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-arduino-cc-en-trademark",
+    "path": "sources/www-arduino-cc-en-trademark.md",
+    "sha256": "06a9fa93859a333d9b94cc06a10e59bbf3621ec8f9e03801cddaf2c0357e0df1",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-arduino-merchandise-not-allowed"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-cloudflare-com-brand",
+    "path": "sources/www-cloudflare-com-brand.md",
+    "sha256": "05ca1ed72e5f6e8c08f9190138bcc3ae7ab84ad4b74a5e78f0173fb5547e7759",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-cloudflare-parts"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-ibm-com-design-language",
+    "path": "sources/www-ibm-com-design-language.md",
+    "sha256": "c93093ae68d5980bde4ead798135f2a672ee7108fc5313deb2f3382e39bcd2c4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-ibm-illustration-data"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-ibm-layout-animation"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-ibm-templates"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-ibm-type-icons"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
+  },
+  {
+    "id": "www-redhat-com-en-about-brand-standards",
+    "path": "sources/www-redhat-com-en-about-brand-standards.md",
+    "sha256": "44e34e3a9092008ce749dc15cf378922ee5de980ee7547d4292431e515ed564b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-redhat-main-parts"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-redhat-swag"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "kit-redhat-templates"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "what-a-full-brand-kit-holds",
+    "path": "what-a-full-brand-kit-holds.md",
+    "sha256": "57969fe309a2b95183ad2291292b3916503c55c2d3b8975c34aa99fce38958b4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "brand-launch",
+    "trust_tier": "draft",
+    "when": [
+      "A brand book is being planned, or a kit is being checked for missing parts."
+    ],
+    "description": "The parts that eight public brand guidelines list, and which parts a small brand writes first.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "kit-dropbox-parts"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-cloudflare-parts"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-redhat-main-parts"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-redhat-swag"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-redhat-templates"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-lenovo-naming-logo"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-lenovo-type-colour-pattern"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-lenovo-imagery-illustration"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-lenovo-grid-sound"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-lenovo-voice-templates"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-lenovo-merch-motion"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-zeiss-parts"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-ibm-type-icons"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-ibm-illustration-data"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-ibm-layout-animation"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-ibm-templates"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-atlassian-parts"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-github-foundations"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-github-swag-motion"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-mailchimp-logo-unaltered"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "kit-arduino-merchandise-not-allowed"
+      }
+    ],
+    "links_in": [],
+    "source_count": 10,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  }
+]
