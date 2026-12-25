@@ -76,7 +76,7 @@ def answer(workspace, message):
         try:
             words, bad = call(workspace, given.get("name"), given.get("arguments") or {})
         except (Refused, *cli.ERRORS) as error:
-            words, bad = str(error), True
+            words, bad = cli.why(error), True
         return {"content": [{"type": "text", "text": words}], "isError": bad}
     return None
 

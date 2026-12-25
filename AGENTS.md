@@ -57,6 +57,8 @@ Then run `validate` and `look` on each example. Open the look sheet; a passing e
 - A number in a check needs a claim in the pack. A limit nobody can source is an owner's decision and says so.
 - A check that cannot run never passes. What a check could not judge it tells as `not verified`, and `validate` lists those lines.
 - Each check has a test with one broken input that it must catch.
+- `motion` fails when a film was not measured, or when the last picture of the moving mark was not compared.
+- A tool never writes over a file that the record names, that it did not make, or that somebody changed since.
 - Research form and pattern before drawing a pack, and show a new mark to strangers first. See the skill's `concepts.md`.
 - Keep captured pages, press profiles and evidence pictures out of git.
 - Write plain English in short sentences. No praise words.

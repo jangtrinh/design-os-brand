@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -9,7 +10,19 @@ from design_os_brand import (blanks, checks, compose, dieline, early, fold, gate
                              record as rec, svg, tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
-          fold.FoldError, kit.KitError, launch.LaunchError, motion.MotionError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
+          fold.FoldError, kit.KitError, launch.LaunchError, motion.MotionError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError,
+          OSError, UnicodeDecodeError, subprocess.SubprocessError)
+
+
+def why(error):
+    """What stopped a command, in one line that a person can act on."""
+    if isinstance(error, OSError) and error.filename:
+        return f"{error.filename}: {error.strerror}"
+    if isinstance(error, UnicodeDecodeError):
+        return "a text file of the brand is not saved as UTF-8; save it again as UTF-8"
+    if isinstance(error, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+        return f"{Path(error.cmd[0]).name} did not finish its work; run it again, or look whether the file that it reads is whole"
+    return str(error)
 
 
 def _line(finding):
@@ -213,9 +226,8 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         result, text, code = args.run(args)
-    except (*ERRORS, OSError) as error:
-        why = f"{error.filename}: {error.strerror}" if isinstance(error, OSError) and error.filename else str(error)
-        print(json.dumps({"error": why}, ensure_ascii=False) if args.json else f"cannot run: {why}", file=sys.stderr)
+    except ERRORS as error:
+        print(json.dumps({"error": why(error)}, ensure_ascii=False) if args.json else f"cannot run: {why(error)}", file=sys.stderr)
         return 2
     _say(json.dumps(result, ensure_ascii=False, indent=2, default=str) if args.json else text)
     return code

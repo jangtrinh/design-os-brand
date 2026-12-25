@@ -25,7 +25,8 @@
   however the page loads it: as a picture, in a style, in a drawing or from a script. The approval of the launch covers all of these files, so a swapped one reopens it.
 - `validate` lists in `open` each thing that a check could not verify. It never counts as a pass without a word.
 - The part `motion`, the check `motion` and the tool `studio/motion.py`: one table sets the mark in motion, as an SVG and as a film that both end on the approved mark.
-  The check measures every film against the flash limits of WCAG 2.2 and stops a page that has no still version. Both examples have a moving mark.
+  The check measures every film against the flash limits of WCAG 2.2, also the tall one and what a page plays, and stops a page that has no still version. A film that
+  could not be measured fails. Both examples have a moving mark.
 - `studio/film.py` makes a short film from one table, wide and tall: pictures, words, and the brand's own move. It writes the list of what people see in it, so that `kit`
   can count it. `motion` tells when a film is older than its table, a picture, the mark or a colour.
 - `studio/site.py` makes a web page from one table: one sentence and one button on top, then chapters that each follow by but or so, with the brand's own letters, colours and

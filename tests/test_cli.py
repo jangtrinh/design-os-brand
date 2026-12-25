@@ -1,9 +1,10 @@
 """The commands on real brands: the two shipped examples pass, and one planted fault per check makes the command fail."""
 import json
+import subprocess
 
 import pytest
 
-from design_os_brand import artwork, cli, record as rec, typeface
+from design_os_brand import artwork, checks, cli, record as rec, typeface
 from fontmaker import make
 from shipped import FOLDERS, LABEL, change, copy, needs_press, surface_of
 
@@ -124,3 +125,16 @@ def test_json_output_can_be_read_by_a_program(jar, capsys):
 def test_limits_can_be_searched(capsys):
     assert cli.main(["limits", "bleed"]) == 0 and "bleed" in capsys.readouterr().out
     assert cli.main(["limits", "no-such-limit"]) == 1
+
+
+@pytest.mark.parametrize("error, words", [
+    (UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte"), "save it again as UTF-8"),
+    (subprocess.TimeoutExpired(["/opt/bin/ffmpeg", "-i", "a.mp4"], 60), "ffmpeg did not finish its work"),
+    (PermissionError(13, "Permission denied", "/brand/page.html"), "/brand/page.html: Permission denied")])
+def test_what_stops_a_check_is_one_line(jar, capsys, monkeypatch, error, words):
+    def stop(*_):
+        raise error
+    monkeypatch.setitem(checks.RUN, "mark", stop)
+    assert run(jar, "mark") == 2
+    said = capsys.readouterr().err
+    assert said.startswith("cannot run: ") and words in said and said.count("\n") == 1

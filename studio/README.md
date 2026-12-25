@@ -107,7 +107,8 @@ says. The table takes `music` only with `music_from`, a line that says where it 
 by themselves, taken from `pictures`.
 
 It writes `seen.json` beside the film, a list of what each shot shows. Name that list in `places`, and the film in `motion.films`: `kit` then counts what people see, and
-`motion` measures flashes and tells when the film is older than its table, a picture, the mark or a colour. The examples keep the wide film; the tall one comes from the same command.
+`motion` measures flashes and tells when the film is older than its table, a picture, the mark or a colour. It also measures the tall film, and whatever a page plays.
+The two tools never write over a file that the record names for another purpose, or over a film that they did not make. The examples keep the wide film; the tall one comes from the same command.
 
 ## A web page
 
