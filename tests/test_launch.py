@@ -1,6 +1,8 @@
 """The launch table: the pictures are made from it, and each planted fault is named."""
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -445,3 +447,47 @@ def test_templates_of_two_pictures_with_one_name_are_two_files(ready, studio, mo
     rows(ready, lambda t: t["pictures"].append({**t["pictures"][0], "file": "launch/shop/story.png"}))
     run(studio, monkeypatch, ready, "--templates", tmp_path / "out")
     assert sorted(f.relative_to(tmp_path / "out").as_posix() for f in (tmp_path / "out").rglob("*.svg")) == ["shop/story.svg", "story.svg"]
+
+
+def test_a_font_that_is_gone_is_named_and_no_tool_breaks(ready, studio, monkeypatch, tmp_path):
+    font = rec.load(ready)["type"][0]["file"]
+    (ready / font).unlink()
+    assert [one["advice"] for one in launch_check.check(ready)["findings"]] == [f"{font} is not there"]
+    with pytest.raises(SystemExit, match=f"{font} is not there"):
+        run(studio, monkeypatch, ready)
+    assert "cannot-be-made" in studio[1].page(ready, tmp_path / "calendar.html")
+
+
+@pytest.mark.parametrize("number", ["1e999", "NaN", "-Infinity"])
+def test_a_number_that_is_none_is_refused_in_the_table(ready, number):
+    path = ready / "launch/launch.json"
+    path.write_text(path.read_text(encoding="utf-8").replace('"limit": "instagram-story-ad"', f'"px": [{number}, 600], "from": "a page"'), encoding="utf-8")
+    with pytest.raises(launch.LaunchError, match="is no number"):
+        launch.table(ready)
+
+
+def test_a_day_past_the_calendar_is_refused(ready):
+    rows(ready, lambda t: (t.update(day="9999-12-31"), t["posts"][1].update(day=3)))
+    with pytest.raises(launch.LaunchError, match="past the last day of the calendar"):
+        launch.table(ready)
+
+
+def test_a_picture_too_large_to_draw_says_so(ready, studio, monkeypatch):
+    rows(ready, lambda t: t["pictures"][0].update(size={"px": [200000, 200000], "from": "a page"}))
+    (ready / "launch/story.png").unlink()
+    with pytest.raises(launch.LaunchError, match="story.png: the picture cannot be drawn"):
+        run(studio, monkeypatch, ready)
+
+
+@pytest.mark.parametrize("text", ['{"facts": [', '["posts"]', '{"posts": [1]}'])
+def test_a_table_broken_after_the_approval_shows_as_changed(shown, text):
+    (shown / "launch/launch.json").write_text(text, encoding="utf-8")
+    assert state(shown) == "changed"
+
+
+def test_the_calendar_says_why_the_record_cannot_be_used(shown, tmp_path):
+    data = json.loads((shown / "brand.json").read_text(encoding="utf-8"))
+    data["approvals"][0]["words"] = "Changed"
+    (shown / "brand.json").write_text(json.dumps(data), encoding="utf-8")
+    said = subprocess.run([sys.executable, str(ROOT / "studio/calendar_page.py"), str(shown), str(tmp_path / "out.html")], capture_output=True, text=True, encoding="utf-8")
+    assert said.returncode == 1 and said.stderr.startswith("cannot run: approval 1") and "Traceback" not in said.stderr

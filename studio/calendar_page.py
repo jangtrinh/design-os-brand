@@ -14,7 +14,7 @@ from pathlib import Path
 
 from page import hex_of, rec
 
-from design_os_brand import blanks, launch, launch_check
+from design_os_brand import blanks, gates, launch, launch_check
 
 WORDS = {
     "vi": {"title": "Lịch ra mắt", "wait": "Còn chờ", "ready": "Đăng được", "copy": "Chép chữ", "copied": "Đã chép", "by": "Người đăng", "watch": "Nhìn một số", "met": "xác nhận ngày",
@@ -100,5 +100,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (launch.LaunchError, rec.RecordError) as error:
+    except (launch.LaunchError, gates.GateError, rec.RecordError) as error:
         raise SystemExit(f"cannot run: {error}") from None

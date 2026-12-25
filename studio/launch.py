@@ -259,6 +259,8 @@ def main():
             made[row["file"]] = make(args.brand, row, made)
         except (typeface.FontError, svg.SvgError, rec.RecordError, OSError) as error:
             raise launch.LaunchError(f"{row['file']}: {error}") from None
+        except (subprocess.CalledProcessError, ValueError, OverflowError, MemoryError, Image.DecompressionBombError):
+            raise launch.LaunchError(f"{row['file']}: the picture cannot be drawn; check `size`, `big` and `mark_share` in the table") from None
         kept.write_text(json.dumps({name: made[name] for name in names if name in made}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")   # after each one, so a stop loses none
         print("wrote", row["file"], *launch.size_of(row)["px"])
 
