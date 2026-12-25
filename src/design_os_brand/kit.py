@@ -73,12 +73,21 @@ def _there(folder, name):
     return path.is_file() and path.stat().st_size > 0
 
 
+def _lost(folder, place, have, lost):
+    """One finding for each file that a place names and the folder lacks."""
+    other = {name.casefold(): name for name in named.there(folder)}
+    for name, at in {**lost, **{name: place["file"] for name in have if not _there(folder, name)}}.items():
+        near = other.get(name.casefold(), name)
+        yield {"kind": "no-such-file", "place": place["id"], "text": name, "advice": "people are sent to this file, and the brand folder has none with something in it"
+               + (f"; the folder has {near}, so write the capitals as on the disk" if near != name else "") + (f"; {at} names it" if at != place["file"] else "")}
+
+
 def needed(folder, data):
     """The files behind every place, so that a copy of the brand carries them, and what a place names and nobody has. A place that cannot be read is named by the check."""
     found = []
     for place in data.get("places", {}).get("seen_in", []):
         try:
-            have, lost = _needs(folder, place)
+            have, lost, _ = _needs(folder, place)
         except KitError:
             continue
         found += [*have, *(name for name in lost if not name.startswith("../"))]
@@ -146,13 +155,15 @@ def _on_packs(folder, data):
 def check(folder):
     """Read every place, then name what has none, what is unknown, what does not join and what the brand would not say."""
     data = rec.load(folder)
-    known, found, seen, words, behind = parts(data), [], {}, {}, {}
+    known, found, seen, words, behind, web = parts(data), [], {}, {}, {}, {}
     places = data.get("places", {"seen_in": []})
     for place in places["seen_in"]:
         shown, words[place["id"]] = _read(folder, place)
-        have, lost = _needs(folder, place)
-        found += [{"kind": "no-such-file", "place": place["id"], "text": name, "advice": "people are sent to this file, and the brand folder has none with something in it"
-                   + (f"; {at} names it" if at != place["file"] else "")} for name, at in {**lost, **{name: place["file"] for name in have if not _there(folder, name)}}.items()]
+        have, lost, away = _needs(folder, place)
+        found += _lost(folder, place, have, lost)
+        found += [{"kind": "only-on-this-computer", "place": place["id"], "text": address, "advice": "it works only on this computer or its own network; copy the file into the brand folder and write its path"
+                   + (f"; {at} names it" if at != place["file"] else "")} for address, at in away.items() if named.only_here(address)]
+        web[place["id"]] = [address for address in away if not named.only_here(address)]
         if rec.inside(folder, ".").as_posix() in _text(folder, place):
             found.append({"kind": "only-on-this-computer", "place": place["id"], "text": place["file"], "advice": "it names a file by its place on this computer; write the path from the brand folder"})
         behind.update(dict.fromkeys(have, place["id"]))
@@ -176,7 +187,7 @@ def check(folder):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
                   for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in say.refused(data["voice"], text)]
     count = {place: sum(place in at for at in seen.values()) for place in listed}
-    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed)], "findings": found}
+    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed, web)], "findings": found}
 
 
 def _named(data, known, left_out):
@@ -217,7 +228,7 @@ def _patterns(folder, data):
                        "advice": "draw what runs over one edge again at the other edge, one tile away"}
 
 
-def _told(folder, data, seen, listed):
+def _told(folder, data, seen, listed, web):
     """What this check cannot judge. Each line says what a person must look at."""
     if not listed:
         yield "not verified: nobody has written yet in `places` where people see each part of the kit; the `launch` gate waits for it"
@@ -233,9 +244,8 @@ def _told(folder, data, seen, listed):
         why = {"no scene": "has no scene beside it", "not signed": "does not carry what it was made from; keep it with `scripts/gallery.py`"}.get(shots.state(folder, one["file"]) if one["made"] == "render" else "")
         if why:
             yield f"not verified: pictures/{one['id']} {why}, so nobody can tell whether it still shows the print files; compare them by eye"
-    places = data.get("places", {}).get("seen_in", [])
-    web = dict.fromkeys((place["id"], where) for place in places if place["kind"] == "list" for at in _read(folder, place)[0].values() for where in at if named.WEB.match(where.strip()))
-    yield from (f"not verified: {place} sends people to {where}, and this check stays offline; open it" for place, where in web)
+    yield from (f"not verified: {place} sends people to {addresses[0]}{f' and {len(addresses) - 1} more' * (len(addresses) > 1)}, and this check stays offline; open it"
+                for place, addresses in web.items() if addresses)
     lists = {place["id"] for place in data.get("places", {}).get("seen_in", []) if place["kind"] == "list"}
     yield from (f"not verified: {place} shows pictures/{one['id']}; look there for its words: {one['label']}"
                 for one in data.get("pictures", []) if "label" in one for place in seen.get(f"pictures/{one['id']}", {}) if place in lists)

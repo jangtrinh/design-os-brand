@@ -6,6 +6,7 @@ from PIL import Image
 
 from design_os_brand import checks, early, gates, kit, record as rec, shots, tiles, validation, words
 
+SEEN = "not verified: whether clouds can be seen where `used_on` says; look at each thing"
 TILE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{}</svg>'
 WHOLE = '<circle cx="0" cy="10" r="4" fill="#1a3326"/><circle cx="20" cy="10" r="4" fill="#1a3326"/>'
 PAGE = """<!doctype html><title>Trà Mây</title><style>.x{{}} /* cheap */</style>
@@ -122,10 +123,10 @@ def test_the_launch_waits_for_the_mark_and_the_colours_but_not_for_the_box(kitte
 
 def test_missing_places_hold_back_the_launch_gate_and_nothing_else(kitted, edit):
     edit(kitted, lambda d: (d.pop("places"), d["surfaces"][0].pop("artwork")))
-    assert [line.split(" in ")[0] for line in validation._kit(kitted)] == ["kit: not verified: nobody has written yet"] and kit.check(kitted)["ok"]
+    assert [line.split(" in ")[0] for line in validation._kit(kitted)] == ["kit: not verified: nobody has written yet", f"kit: {SEEN}"] and kit.check(kitted)["ok"]
     assert "places" in " ".join(gates.empty(rec.load(kitted), "launch"))
     edit(kitted, lambda d: (d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}), d["pictures"][0].pop("label")))
-    assert [line.split(",")[0] for line in validation._kit(kitted)] == ["kit: pictures/maker: ai-not-said"]
+    assert [line.split(",")[0] for line in validation._kit(kitted)] == ["kit: pictures/maker: ai-not-said", f"kit: {SEEN}".split(",")[0]]
 
 
 def test_a_brand_with_only_a_pack_has_no_kit_to_check(brand, kitted, edit):
@@ -193,11 +194,11 @@ def test_what_nobody_can_measure_is_told(kitted, edit):
     put(kitted, "drawings/clouds.png", "a picture")
     edit(kitted, lambda d: (d["drawings"][0].update(file="drawings/clouds.png"), d["places"]["seen_in"].append({"id": "film", "kind": "list", "file": "film.json"})))
     put(kitted, "film.json", json.dumps({"0:04": ["pictures/maker"]}))
-    assert [line.split(",")[0].split(";")[0] for line in kit.check(kitted)["told"]] == ["not verified: drawings/clouds is no SVG file", "not verified: film shows pictures/maker"]
+    assert [line.split(",")[0].split(";")[0] for line in kit.check(kitted)["told"]] == ["not verified: drawings/clouds is no SVG file", SEEN.split(",")[0].split(";")[0], "not verified: film shows pictures/maker"]
 
 
 def test_a_whole_pattern_has_nothing_to_tell(kitted):
-    assert kit.check(kitted)["told"] == []
+    assert kit.check(kitted)["told"] == [SEEN]
 
 
 def test_a_place_or_a_layout_that_cannot_be_read_says_which(kitted, edit):
