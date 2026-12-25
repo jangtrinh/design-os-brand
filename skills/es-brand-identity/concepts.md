@@ -80,6 +80,8 @@ Each of these starts with a question, not with a drawing. Send workers out for t
 
 - **Voice.** What would this brand never post? Write the refused line and the better one beside it. A true number says more than a praise word.
 - **Pattern.** What work does it do? A ruler measures, a map leads, a dense print hides fingerprints. A pattern with no work is left out.
+  One tile to start from: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5"/><circle r="5"/><circle cx="40" r="5"/><circle cy="40" r="5"/><circle cx="40" cy="40" r="5"/></svg>`.
+  The dot on the corner is drawn four times, once for each corner, so it is whole where four tiles meet.
 - **Own letters.** Where does a ready font fail? Without a place to point at, use the ready font. With one, write the goal before the first letter.
 - **People.** What is already good in the photo? Keep its ground and its light. Put the letters behind the person, or give the photo a frame of its own.
 - **Clothes.** Who wears it, and what are they doing? Three workers: the life, the cut, the maker's limits. The name of the brand can be small,

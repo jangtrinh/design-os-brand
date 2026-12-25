@@ -167,6 +167,8 @@ def _disagreements(data):
             found.append(f"/surfaces/{index}/mark_form: the mark has no form '{surface['mark_form']}'")
         inks = {colour["role"] for colour in data.get("colours", []) if "screen_only" not in colour}
         found += [f"/surfaces/{index}/colours: no printed colour has the role '{role}'" for role in surface.get("colours", []) if role not in inks]
+        if "only_mark" in surface and {"dieline", "layout", "artwork", "poses", "label"} & set(surface):
+            found.append(f"/surfaces/{index}/only_mark: this surface also has artwork of its own; take out one of the two")
         if surface["material"] != "screen" and "process" not in surface:
             found.append(f"/surfaces/{index}/process: say how it is printed; the limits of offset and flexo differ")
     if data.get("type"):

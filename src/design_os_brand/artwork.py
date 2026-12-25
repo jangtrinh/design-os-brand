@@ -52,17 +52,25 @@ def load(folder, surface):
     return Art(box, drawing, unary_union([s.area for s in background]) if background else Polygon(), background, content, loose)
 
 
+def packs(data):
+    """The surfaces that need artwork of their own. A screen needs none, and neither does a stamp or a sign that carries only the mark."""
+    return [surface for surface in data["surfaces"] if surface["material"] != "screen" and "only_mark" not in surface]
+
+
 def check(folder, only=None):
     """Every printed surface of the brand, or one of them. One that is planned and not drawn yet is named, and no pass covers it."""
     data = rec.load(folder)
-    rows, findings = [], []
-    for surface in data["surfaces"]:
-        if surface["material"] != "screen" and only in (None, surface["id"]):
+    rows, findings, due = [], [], packs(data)
+    for surface in due:
+        if only in (None, surface["id"]):
             lack = lacks(folder, surface)
             row, found = ({"surface": surface["id"], "why": f"{' and '.join(lack)} yet"}, []) if lack else _surface(folder, data, surface)
             rows.append(row)
             findings += [{"surface": surface["id"], **f} for f in found]
-    return {"ok": not findings and any("why" not in row for row in rows), "surfaces": rows, "findings": findings}
+    told = [f"{surface['id']}: only the mark goes on it, {surface['only_mark']}; `mark` measures it" for surface in data["surfaces"] if "only_mark" in surface]
+    if not due:
+        told.append("not verified: nothing in the record has artwork of its own, so there was nothing to measure")
+    return {"ok": not findings and (not due or any("why" not in row for row in rows)), "surfaces": rows, "findings": findings, "told": told}
 
 
 def _surface(folder, data, surface):

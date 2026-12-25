@@ -12,6 +12,8 @@ DRAWN = ("SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts
          "each panel. A glue flap is a panel called `glue` or `glue-...`; the outline in GLUE is only for the reader. size_mm is the flat form from "
          "cut line to cut line, without the empty margin of the file. examples/lung-deo/climb holds a whole one")
 FORM = "the id of one of the mark's forms, for a surface where the master is too fine; without it the surface carries the master"
+ONLY = ("why nothing but the mark goes on it, for a stamp or a sign; then no check waits for a dieline or artwork, and `mark` measures it. "
+        "Take the nearest `process` and write the smallest line of the maker into `printer_limits`")
 POSES = ("a JSON file with the positions a drawn pack opens through: {poses: [{name, turn, tilt, packs: [{id, surface, root, at, across, down, "
          "folds {panel: degrees}, hide, layer, layers, shades, inside}], shapes: [{points, fill, edge, shade, layer}], glued: [[pack:flap, pack:wall]], "
          "through: [[pack:panel, pack:panel]]}]}. Space is (across, away from you, up) in mm. root is the panel that stays put, at is its top left corner, "
@@ -84,7 +86,7 @@ def _record():
 
 
 def _surface():
-    return {"dieline style": list(dieline.STYLES), "dieline style drawn": DRAWN, "mark_form": FORM, "poses": POSES}
+    return {"dieline style": list(dieline.STYLES), "dieline style drawn": DRAWN, "mark_form": FORM, "only_mark": ONLY, "poses": POSES}
 
 
 def _limits():

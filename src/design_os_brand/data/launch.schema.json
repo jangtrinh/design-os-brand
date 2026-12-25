@@ -33,6 +33,7 @@
           "shows": { "type": "array", "items": { "$ref": "#/$defs/text" } },
           "layout": { "enum": ["over", "above", "beside"] },
           "picture": { "$ref": "#/$defs/path" },
+          "tile": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
           "crop": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
           "stand": { "enum": ["top", "bottom", "top-right", "bottom-right"] },
           "share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },

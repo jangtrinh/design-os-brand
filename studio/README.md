@@ -93,7 +93,7 @@ python studio/motion.py BRAND --sheet moments.png
 
 `motion.mark` in the record names the table. A step makes a gap in the mark open along a line, or lets pieces arrive from somewhere. It writes `mark.svg`, which plays
 once, and `mark.mp4`, both beside the table. Both end on the approved mark, and `design-os-brand -C BRAND motion` checks that. A person who switched motion off sees the mark
-itself. It needs rsvg-convert and ffmpeg. The fields are described at the top of `src/design_os_brand/motion.py`.
+itself. It needs rsvg-convert and ffmpeg. `--help` lists the fields of the table.
 
 ## A film
 

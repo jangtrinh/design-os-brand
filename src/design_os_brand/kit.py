@@ -227,6 +227,8 @@ def _told(folder, data, seen, listed):
         elif one["kind"] == "pattern":
             yield from (f"not verified: drawings/{one['id']} stops exactly on an edge for {gap} mm, {edge}, and meets nothing there; a stripe may, a drawing that was cut off may not; lay four copies side by side and look"
                         for edge, gap in tiles.stops(rec.inside(folder, one["file"])).items())
+    if data.get("drawings"):
+        yield f"not verified: whether {', '.join(one['id'] for one in data['drawings'])} can be seen where `used_on` says; look at each thing"
     for one in data.get("pictures", []):
         why = {"no scene": "has no scene beside it", "not signed": "does not carry what it was made from; keep it with `scripts/gallery.py`"}.get(shots.state(folder, one["file"]) if one["made"] == "render" else "")
         if why:

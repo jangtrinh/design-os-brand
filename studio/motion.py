@@ -49,7 +49,7 @@ def sheet(scene, out):
 
 
 def main():
-    ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask = argparse.ArgumentParser(description=f"{__doc__}\n{motion.__doc__}", formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("brand")
     ask.add_argument("--sheet")
     say = ask.parse_args()

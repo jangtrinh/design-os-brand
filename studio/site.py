@@ -13,7 +13,8 @@ The page is read from top to bottom as one story. `--check` writes nothing and e
 
 A shown thing names one of `picture`, `drawing`, `film` (with `poster` and `play`, the two words of its button), `goods` or `surface` (an id of the record,
 with `file` for a picture of it) or `"mark": true`. Each needs `alt`. It may have `note`, a short line under it, `shows`, more parts of the kit that are in it,
-and `enter`: true, so that it comes in the way the record says. Paths are from the brand folder.
+and `enter`: true, so that it comes in the way the record says. Paths are from the brand folder. A `drawing` that the record lists as a pattern fills its room
+with tiles; `tile` is the width of one as a share of the room, 0.25 without it.
 
 layout: full (one thing from edge to edge), beside (words next to it), pair (two that differ in size), join (side by side with no gap, one drawing across them),
 row (a strip that scrolls by itself), steps (each one higher than the last), drop (lying where they fell).
@@ -24,6 +25,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 from page import hex_of, rec
 
@@ -55,8 +57,8 @@ class Html:
         self.faces["text"] = next((roles.index(r) for r in ("text", "label") if r in roles), len(roles) - 1)
         self.faces["label"] = roles.index("label") if "label" in roles else self.faces["text"]
 
-    def path(self, name):
-        return esc(Path(os.path.relpath(rec.inside(self.brand, name), self.folder)).as_posix())
+    def path(self, name, write=str):
+        return esc(write(Path(os.path.relpath(rec.inside(self.brand, name), self.folder)).as_posix()))
 
     def face(self, use):
         return f"type/{self.record['type'][self.faces[use]]['role']}"
@@ -75,6 +77,9 @@ class Html:
         if kind == "film":
             seen = (f'<video{enter} src="{self.path(one["src"])}" poster="{self.path(one["poster"])}" width="{one["size"][0]}" height="{one["size"][1]}" muted playsinline controls preload="none" '
                     f'aria-label="{esc(one["alt"])}" data-play="{esc(json.dumps(one["play"], ensure_ascii=False))}"></video>')
+        elif "tile" in one:
+            seen = (f'<div class="tiles{" enter" if one["enter"] else ""}" role="img" aria-label="{esc(one["alt"])}" '
+                    f'style="background-image:url({self.path(one["src"], quote)});background-size:max({one["tile"]:.1%},6rem) auto"></div>')
         else:
             seen = self.img(one["src"], one["size"], one["alt"], first, enter)
             if one.get("ground"):

@@ -10,6 +10,7 @@ The table is the file that `launch` names in the brand record. `design-os-brand 
                `safe` adds free edges, as shares of the side: top, right, bottom, left
     layout     over: words stand on the picture; above: the picture is above the words; beside: the picture is to the right of the words
     picture    a photo or a drawing in the brand folder; `crop` is left, top and width as shares of its width; `share` is how much of the page it takes
+    tile       a drawing with the kind `pattern` fills its room with tiles; this is the width of one, as a share of the shorter side, 0.25 without it
     words      the first line is large, the others are small. `big` is the height of the large letters as a share of the shorter side
     stand      where the words stand on a picture that fills the page: top, bottom, top-right or bottom-right
     ink, ground, mark, mark_share     colour roles, the corner of the mark, and its width as a share of the page. `mark_form` takes a form of the mark instead
@@ -27,6 +28,7 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 from PIL import Image
 
+import repeat
 from page import Page, hex_of, rec
 
 from design_os_brand import colour, launch, mark, svg, typeface
@@ -53,6 +55,10 @@ class Sheet(Page):
 
     def picture(self, x, y, wide, tall):
         file, crop = rec.inside(self.brand, self.row["picture"]), self.row.get("crop")
+        repeat.refuse(self.data, self.row, self.row["picture"])
+        if repeat.is_pattern(self.data, self.row["picture"]) and not crop:
+            repeat.lay(self, self.row["picture"], x, y, wide, tall, self.row.get("tile", repeat.TILE))
+            return
         if file.suffix.lower() == ".svg":
             _, _, w, h = self.box(file)
             across = crop[2] * w if crop else min(w, h * wide / tall)

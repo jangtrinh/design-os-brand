@@ -36,7 +36,7 @@ Cài design-os-brand và design-os-origami từ github.com/jangtrinh, cùng skil
 Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm thương hiệu cho [món gì], tên [tên, hoặc chưa có]. Bán cho [ai], ở [đâu], giá khoảng [bao nhiêu]. Điều khác biệt có thật: [một điều]. Hỏi tôi tối đa năm câu còn thiếu, mỗi câu kèm vài lựa chọn. Cái gì tôi chưa biết thì ghi là chưa biết, đừng bịa.
 ```
 
-- **AI làm**: Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, điều chưa ai biết thì liệt kê ở `unknown`. [Bảng trường](../skills/es-brand-identity/contract.md) có đủ tên từng trường. Trường bắt buộc mà chưa có câu trả lời thì ghi ô trống như [TÍNH CÁCH], cửa duyệt sẽ chờ nó. Rồi chạy `design-os-brand -C BRAND status`.
+- **AI làm**: Chạy `design-os-brand -C BRAND init`, ghi phần `foundation` vào hồ sơ, điều chưa ai biết thì liệt kê ở `unknown`. Đã có logo sẵn thì ghi vào `today`: giữ gì, bỏ gì. [Bảng trường](../skills/es-brand-identity/contract.md) có đủ tên từng trường. Trường bắt buộc mà chưa có câu trả lời thì ghi ô trống như [TÍNH CÁCH], cửa duyệt sẽ chờ nó. Rồi chạy `design-os-brand -C BRAND status`.
 - **Bạn nhận**: `brand.json`: khách, lời hứa, bằng chứng, tính cách, điều từ chối
 - **Xong khi**: Mỗi bằng chứng là một điều kiểm được, và `status` chỉ ra bước kế.
 - **Bạn quyết**: Đây có đúng là thương hiệu của tôi, bằng lời của tôi?
@@ -82,7 +82,7 @@ Trước khi vẽ, cử hai người đi tìm hiểu riêng. Một người xem 
 Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt. Đưa từng cái cho hai người không biết gì xem: không tên, không câu chuyện, xem thẳng, lật, ngược, xoay và thu nhỏ. Có một người thấy thô tục hay xui là bỏ luôn ý đó, đừng chỉnh. Cho tôi xem các ý còn lại cạnh nhau, kèm lời người lạ nói.
 ```
 
-- **AI làm**: Ghi vào `surfaces` những gì sẽ in: `id`, `object`, `material`, `process`, `mark_width_mm`. Khuôn bế để sau. Vẽ từng ý bằng hình SVG, hoặc lấy chữ làm điểm đầu với `design-os-brand -C BRAND outline`. Chạy `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` đặt các ý cạnh nhau, còn mỗi người lạ nhận một tấm có tên kết thúc bằng `-strangers.png`. Điền `mark` theo ý được chọn, rồi chạy `design-os-brand -C BRAND mark`.
+- **AI làm**: Ghi vào `surfaces` những gì sẽ in: `id`, `object`, `material`, `process`, `mark_width_mm`. Khuôn bế để sau. Con dấu hay bảng hiệu chỉ mang logo thì ghi lý do vào `only_mark`, không phép kiểm nào chờ file in của nó. Vẽ từng ý bằng hình SVG, hoặc lấy chữ làm điểm đầu với `design-os-brand -C BRAND outline`. Chạy `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` đặt các ý cạnh nhau, còn mỗi người lạ nhận một tấm có tên kết thúc bằng `-strangers.png`. Điền `mark` theo ý được chọn, rồi chạy `design-os-brand -C BRAND mark`.
 - **Bạn nhận**: `mark/master.svg`, `checks/mark.svg`, `ideas-look.png`
 - **Xong khi**: `mark` đạt ở cỡ in thật, và không người lạ nào đọc ra thứ thô tục.
 - **Bạn quyết**: Chọn logo nào
@@ -264,7 +264,7 @@ Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần ba
 Cho tôi xem bảy họa tiết và hình vẽ cho thương hiệu này. Mỗi cái làm được việc gì, nói rõ. Chỉ để trang trí thì bỏ. Đặt lên món thật, đừng đặt trên ô vuông phẳng. Tôi giữ nhiều nhất ba cái.
 ```
 
-- **AI làm**: Cho người đi tìm họa tiết và bề mặt trước, như `concepts.md` chỉ. Vẽ mỗi họa tiết thành một ô lặp bằng SVG, phần nào tràn mép này thì vẽ lại ở mép kia. Cái nào được giữ thì ghi vào `drawings` kèm `job` của nó. Rồi chạy `design-os-brand -C BRAND kit`, lệnh này đo chỗ hai ô không khớp nhau.
+- **AI làm**: Cho người đi tìm họa tiết và bề mặt trước, như `concepts.md` chỉ. Vẽ mỗi họa tiết thành một ô lặp bằng SVG, phần nào tràn mép này thì vẽ lại ở mép kia. Cái nào được giữ thì ghi vào `drawings` kèm `job` của nó. Rồi chạy `design-os-brand -C BRAND kit`, lệnh này đo chỗ hai ô không khớp nhau. Nó không biết hình có thật sự nằm trên món mà `used_on` kể hay không, nên phải nhìn.
 - **Bạn nhận**: `drawings` trong `brand.json`, mỗi họa tiết một ô SVG
 - **Xong khi**: Cái nào cũng gọi được tên bằng việc nó làm, ví dụ một cây thước đo được thật. Không có hai cái làm cùng một việc.
 - **Bạn quyết**: Giữ cái nào
@@ -292,7 +292,7 @@ Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy ch�
 Đây là ảnh của [người], đã đồng ý cho dùng vào [việc]. Cho tôi xem chín cách dùng trên cùng một tờ. Giữ nền thật của ảnh. Cho chữ đứng sau lưng người. Đừng đụng vào mặt. Ảnh nào do AI làm hoặc sửa thì ghi rõ bên cạnh.
 ```
 
-- **AI làm**: Ghi ảnh được giữ vào `pictures`: ảnh làm bằng cách nào ở `made`, ai đồng ý và cho dùng vào việc gì ở `allowed_by`. Ảnh do AI làm phải có `label`, và phép kiểm `kit` tìm đúng dòng chữ đó trên mỗi trang có ảnh. Ảnh ở lại trên máy này cho tới khi chủ ảnh cho phép gửi tới một dịch vụ, gọi đúng tên.
+- **AI làm**: Thương hiệu không có ảnh người thì không ghi gì, đi tiếp. Có thì ghi ảnh được giữ vào `pictures`: ảnh làm bằng cách nào ở `made`, ai đồng ý và cho dùng vào việc gì ở `allowed_by`. Ảnh do AI làm phải có `label`, và phép kiểm `kit` tìm đúng dòng chữ đó trên mỗi trang có ảnh. Ảnh ở lại trên máy này cho tới khi chủ ảnh cho phép gửi tới một dịch vụ, gọi đúng tên.
 - **Bạn nhận**: Một tờ các kiểu ảnh, `pictures` trong `brand.json`
 - **Xong khi**: Người trong ảnh đã xem, và người quen của họ không thấy mặt bị đổi.
 - **Bạn quyết**: Giữ kiểu nào, và ảnh được gửi đi đâu
@@ -306,7 +306,7 @@ Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy ch�
 Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắt đầu từ cách họ sống: [họ làm gì cả ngày]. Cho tôi xem ba cái áo và năm món đồ. Món nào cũng có một ý sinh ra từ lúc dùng nó. Đừng làm áo sự kiện.
 ```
 
-- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Ghi từng món vào `goods` với cỡ, cách in và công dụng, rồi chạy `goods`. `studio/export.py` và `studio/stage.py` dựng ảnh từ đúng file in đó, `studio/lines.py` đổi file 3D thành hình nét để in. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
+- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Ghi từng món vào `goods` với cỡ, cách in và công dụng, rồi chạy `goods`. `studio/export.py` và `studio/stage.py` dựng ảnh từ đúng file in đó. `python scripts/gallery.py BRAND SCENE.json PICTURE.png` cất ảnh cạnh cảnh dựng, nhờ vậy `kit` biết khi nào ảnh đã cũ. `studio/lines.py` đổi file 3D thành hình nét để in. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
 - **Bạn nhận**: Ảnh từng món, và bản vẽ in đúng cỡ thật
 - **Xong khi**: Người lạ nói được ai sẽ mặc và mặc lúc nào mà không cần đọc tên.
 - **Bạn quyết**: Làm món nào, làm bao nhiêu
@@ -322,7 +322,7 @@ Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắ
 Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại.
 ```
 
-- **AI làm**: Ghi bảng vào `launch/launch.json` và khai nó ở `launch`. Lấy cỡ ảnh theo tên trong `design-os-brand limits picture`. Kênh nào chưa có thì ghi số điểm ảnh kèm trang trợ giúp đã đọc. Ảnh chụp nào cũng khai ở `pictures` trước. Rồi chạy `python studio/launch.py BRAND` và `design-os-brand -C BRAND launch`, thêm `python studio/launch.py BRAND --templates OUT` để có khuôn mẫu còn sửa được chữ. Ảnh tối thì dùng `mark_form`. Khung đứng và khung ngang thì chụp ảnh mới cho đúng khung. Không ai sửa tay một tấm đã xong.
+- **AI làm**: Ghi bảng vào `launch/launch.json` và khai nó ở `launch`. Lấy cỡ ảnh theo tên trong `design-os-brand limits picture`. Kênh nào chưa có thì ghi số điểm ảnh kèm trang trợ giúp đã đọc. Không có trang nào thì ghi ở `from` là tự chọn cỡ, phép kiểm sẽ báo chưa ai xác nhận. Ảnh chụp nào cũng khai ở `pictures` trước. Rồi chạy `python studio/launch.py BRAND` và `design-os-brand -C BRAND launch`, thêm `python studio/launch.py BRAND --templates OUT` để có khuôn mẫu còn sửa được chữ. Ảnh tối thì dùng `mark_form`. Khung đứng và khung ngang thì dựng ảnh mới cho đúng khung, cất bằng `scripts/gallery.py`. Họa tiết trong `drawings` tự lặp cho đầy khung. Không ai sửa tay một tấm đã xong.
 - **Bạn nhận**: `launch/launch.json`, mỗi dòng một tấm ảnh, và khuôn mẫu còn sửa được chữ
 - **Xong khi**: Ảnh nào cũng đúng cỡ của kênh, không chữ nào nằm dưới nút của ứng dụng, và đọc được chữ trên điện thoại.
 - **Bạn quyết**: Câu chữ, và cho xem gì trước
@@ -350,7 +350,7 @@ Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, 
 Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói rõ cái gì động, trong bao lâu, và cái gì không bao giờ động. Làm thêm bản cho người đã tắt chuyển động.
 ```
 
-- **AI làm**: Ghi cách chuyển động, hai mức thời lượng và thứ không bao giờ động vào `motion`. Ghi từng bước của logo vào bảng mà `motion.mark` chỉ tới; `python studio/motion.py BRAND` làm ra file SVG và phim, rồi `motion` kiểm. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc.
+- **AI làm**: Ghi cách chuyển động, hai mức thời lượng và thứ không bao giờ động vào `motion`. Ghi từng bước của logo vào bảng mà `motion.mark` chỉ tới; `python studio/motion.py --help` kể các trường của bảng, `python studio/motion.py BRAND` làm ra file SVG và phim, rồi `motion` kiểm. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc.
 - **Bạn nhận**: Một luật chuyển động, và một phim ngắn của logo
 - **Xong khi**: Người xem thấy hai lần là nhận ra cách động đó trên món khác, và tắt chuyển động đi trang vẫn nói đủ.
 - **Bạn quyết**: Cách chuyển động
@@ -364,7 +364,7 @@ Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói r
 Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mình đã làm. Phần sau nối phần trước bằng nhưng hoặc vì vậy. Đầu trang có một câu và một nút. Rồi chứng minh món nào trong bộ cũng có chỗ.
 ```
 
-- **AI làm**: Viết trang thành một bảng, `page/page.json`: mỗi đoạn nói một điều, cho thấy điều đó, và nối đoạn trước bằng nhưng hoặc vì vậy. `python studio/site.py BRAND` dựng trang và tự đánh dấu hình nào cho thấy món nào. Viết phim trong `film/film.json` rồi chạy `python studio/film.py BRAND`. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu.
+- **AI làm**: Viết trang thành một bảng, `page/page.json`: mỗi đoạn nói một điều, cho thấy điều đó, và nối đoạn trước bằng nhưng hoặc vì vậy. `python studio/site.py BRAND` dựng trang và tự đánh dấu hình nào cho thấy món nào. Viết phim trong `film/film.json` rồi chạy `python studio/film.py BRAND`. Đưa cho nó ảnh chưa có chữ, vì ảnh ra mắt đã xong sẽ bị cắt mất chữ ở mép. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu.
 - **Bạn nhận**: Một trang, một phim, `places` trong `brand.json`
 - **Xong khi**: Phép kiểm `kit` đạt, và món nào bỏ ra ngoài cũng có lý do.
 - **Bạn quyết**: Cho ra mắt

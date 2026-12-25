@@ -190,7 +190,7 @@ def empty(data, gate):
              for name in SECTIONS[gate] if not data.get(name) and name not in MAY_BE_EMPTY and not (name == "places" and data.get("launch"))]
     if gate == "packaging" and not lines:
         for surface in data["surfaces"]:
-            lack = [part for part in ("dieline", "artwork") if surface["material"] != "screen" and part not in surface]
+            lack = [part for part in ("dieline", "artwork") if surface["material"] != "screen" and "only_mark" not in surface and part not in surface]
             lines += [f"surface {surface['id']} has no {' and no '.join(lack)}"] if lack else []
     return lines
 

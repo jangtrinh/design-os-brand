@@ -10,10 +10,12 @@ from functools import lru_cache
 from PIL import Image
 
 from design_os_brand import motion, typeface
+import repeat
 from launch import LEAD, READ, SMALL
 from page import Page, hex_of, rec
 
 EDGE, BIG = 0.07, 0.11                                          # the free edge and the large words, as shares of the shorter side
+SPARE = 1.1                                                     # a drawing is drawn this much larger than its room, for the push
 FALL = 0.3                                                      # how far a word may come from above or below, in its own size; further, and it crosses the line next to it
 
 
@@ -52,7 +54,7 @@ class Shot:
         """Where the picture stands, and the two ends of its push."""
         beside, tall, share = self.row.get("layout", "over") == "beside", self.high > self.wide, self.row.get("share", 0.6)
         self.at = (0, 0, self.wide, round(self.high * share)) if beside and tall else (round(self.wide * (1 - share)), 0, self.wide, self.high) if beside else (0, 0, self.wide, self.high)
-        self.photo = Image.open(rec.inside(self.brand, self.row["picture"])).convert("RGB")
+        self.photo = self._picture((self.at[2] - self.at[0]) * SPARE, (self.at[3] - self.at[1]) * SPARE)
         w, h, shape = *self.photo.size, (self.at[3] - self.at[1]) / (self.at[2] - self.at[0])
         most = min(1, h / w / shape)
         ends = [self.row.get("from") or [(1 - most) / 2, (h / w - most * shape) / 2, most]]
@@ -64,6 +66,25 @@ class Shot:
                 raise FilmError(f"{self.row['picture']}: `from` or `to` runs over the edge of the picture; {most:.3f} is the most that fits across at this size")
         self.ends = [(max(0, x0), max(0, y0), min(w, x1), min(h, y1)) for x0, y0, x1, y1 in self.ends]
         self.stretched = (self.at[2] - self.at[0]) / min(x1 - x0 for x0, _, x1, _ in self.ends)
+
+    def _picture(self, wide, tall):
+        """The picture of this shot. A drawing is drawn at the size that the film needs, and a pattern fills the room with its tiles."""
+        name = self.row["picture"]
+        file = rec.inside(self.brand, name)
+        repeat.refuse(self.page.data, self.row, name)
+        if file.suffix.lower() != ".svg":
+            return Image.open(file).convert("RGB")
+        _, _, w, h = self.page.box(file)
+        tiled = repeat.is_pattern(self.page.data, name)
+        k = max(wide / w, tall / h)
+        page = Page(self.brand, *((round(wide), round(tall)) if tiled else (round(w * k), round(h * k))))
+        if tiled:
+            repeat.lay(page, name, 0, 0, page.wide, page.high, self.row.get("tile", repeat.TILE) * min(self.wide, self.high) / min(page.wide, page.high))
+        else:
+            page.drawing(name, 0, 0, page.wide, page.high)
+        out, over = Image.new("RGB", (page.wide, page.high), self.ground), raster("".join(page.out), page.wide, page.high)
+        out.paste(over, (0, 0), over)
+        return out
 
     def _room(self):
         edge, tall, share = EDGE * min(self.wide, self.high), self.high > self.wide, self.row.get("share", 0.6)

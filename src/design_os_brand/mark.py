@@ -68,8 +68,9 @@ def audit(folder):
     screen = {"width_px": data["mark"]["min_width_px"], "thinnest_part_px": round(thinnest * scale, 2),
               "narrowest_gap_px": round(narrowest * scale, 2) if narrowest < width else None,
               "note": "measured only; no standard sets a limit, so an owner judges it by eye"}
+    told = [] if rows else ["not verified: no surface in the record is printed, so no part of the mark was measured in mm"]
     return {"ok": not any(row["findings"] for row in rows), "colours": sorted(colours), "surfaces": rows,
-            "screen": screen}
+            "screen": screen, "told": told}
 
 
 def picture(folder, result):

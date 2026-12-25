@@ -19,6 +19,9 @@ figcaption span{display:block}
 .lead img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 :root{--edge:clamp(1.25rem,6vw,7rem);--gap:clamp(2.5rem,7vw,7rem)}
 .top,.end{padding-inline:var(--edge)}
+.top{display:grid;justify-items:start;gap:clamp(1.5rem,4vh,3rem);padding-block:clamp(2rem,6vw,6rem)}
+.tiles{width:100%;aspect-ratio:3/2}
+.is-full .tiles{aspect-ratio:5/2}
 .end{display:grid;justify-items:center;gap:2rem;text-align:center;padding-block:var(--gap) calc(var(--gap)*1.4)}
 .end p{font-size:clamp(2.25rem,1rem + 4.4vw,5.5rem);max-width:14em}
 .chapter{padding-block:var(--gap);scroll-margin-top:1rem}

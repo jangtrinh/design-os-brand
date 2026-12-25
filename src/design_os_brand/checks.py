@@ -43,7 +43,7 @@ def run_check(folder, name):
     if missing:
         plan = "; write down what will be printed: id, object, material, process, mark_width_mm. The dieline can wait" if "surfaces" in missing else ""
         raise rec.RecordError(f"the {name} check needs {', '.join(missing)} in {rec.FILE}{plan}")
-    if name == "artwork" and not any("artwork" in s for s in data["surfaces"]):
+    if name == "artwork" and artwork.packs(data) and not any("artwork" in s for s in data["surfaces"]):
         raise rec.RecordError("no surface has artwork yet; run `design-os-brand compose`")
     if name == "kit" and gates.LAUNCH not in gates.used(data):
         raise rec.RecordError(f"nothing beyond the pack yet; write {', '.join(gates.SECTIONS[gates.LAUNCH])} into {rec.FILE} when there is something")
@@ -51,7 +51,7 @@ def run_check(folder, name):
         tokens.write(folder)
     result = RUN[name](folder)
     gates.write_receipt(folder, name, result["ok"], _files(data, name, folder), result)
-    if name == "mark":
+    if name == "mark" and result["surfaces"]:
         rec.inside(folder, "checks/mark.svg").write_text(mark.picture(folder, result), encoding="utf-8")
     return result
 
@@ -59,4 +59,4 @@ def run_check(folder, name):
 def ready(data):
     """The checks this record has enough for."""
     return [name for name in RUN if all(data.get(part) for part in NEEDS[name])
-            and (name != "artwork" or any("artwork" in s for s in data["surfaces"])) and (name != "kit" or gates.LAUNCH in gates.used(data))]
+            and (name != "artwork" or any("artwork" in s for s in data["surfaces"]) or not artwork.packs(data)) and (name != "kit" or gates.LAUNCH in gates.used(data))]

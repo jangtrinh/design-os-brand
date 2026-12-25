@@ -12,7 +12,10 @@ The table lies beside its films. `--stills` writes no film; it puts the middle o
                    `from` and `to` are the two ends of a slow push: left, top and width as shares of the picture's width
                    `layout`: over, words stand on the picture; beside, on the ground next to it. `stand`: top-left, bottom-left, top-right or bottom-right
                    `share` is how much the words may take over, or the picture beside; `big` is the size of the large words as a share of the shorter side
-                   `tall` in a shot holds what differs in the tall film
+                   `tile` is the width of one tile of a pattern, as a share of the shorter side; `tall` in a shot holds what differs in the tall film
+
+A picture is a photo or an SVG drawing. It fills its room, so its edges are cut where the shapes differ. Take a photo without words: a launch picture has its own words
+near the edge, and a film cuts through them.
 
 Words and new pictures come in the way that `motion.enter` says, in the times of the record. The tool writes the list of its shots beside the film, so that `kit` knows
 what people see in it, and sets the words of an AI picture on the shot. It says how fast people must read, and where words are weak. It does not judge either.
@@ -25,14 +28,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from design_os_brand import motion, shots as making, typeface
+from design_os_brand import launch, motion, shots as making, typeface
 from film_shot import FilmError, Shot
 from launch import behind
 from page import rec
 
 FPS = 30                                                        # frames in a second
 TOP = {"size", "tall", "ground", "ink", "music", "music_from", "shots"}
-KEYS = {"mark", "picture", "seconds", "words", "shows", "from", "to", "layout", "stand", "share", "big", "ink", "ground", "tall"}
+KEYS = {"mark", "picture", "seconds", "words", "shows", "from", "to", "layout", "stand", "share", "big", "ink", "ground", "tile", "tall"}
 
 
 def frame(shots, starts, n):
@@ -78,7 +81,7 @@ def stills(shots, out):
     page.save(out)
 
 
-def tell(name, shots, starts):
+def tell(name, shots, starts, worded=()):
     """What a person must look at: the reading speed, pictures that are too small, and words on a weak ground."""
     for shot, start in zip(shots, starts):
         count, where = sum(len(line.split()) for line in shot.row.get("words", [])), f"{name} {start:5.1f} s"
@@ -86,6 +89,9 @@ def tell(name, shots, starts):
             print(f"{where}: {count} words in {shot.seconds:g} s, {count / shot.seconds:.1f} a second")
         if shot.stretched > 1.15:
             print(f"{where}: {shot.row['picture']} is stretched {shot.stretched:.2f} times; make it larger")
+        lost = 1 - (shot.ends[0][2] - shot.ends[0][0]) * (shot.ends[0][3] - shot.ends[0][1]) / (shot.photo.width * shot.photo.height) if "picture" in shot.row else 0
+        if lost > 0.02 and shot.row["picture"] in worded:
+            print(f"{where}: {shot.row['picture']} has words of its own, and the film cuts away {lost:.0%} of it; take the photo that it was made from")
         weak = [behind(shot.bare(shot.seconds * share), (x, y - size * 0.78, x + made.width, y + size * 0.22), size, shot.ink) for share in (0.3, 1) for made, x, y, size, _ in shot.words]
         if weak and min(weak) < 4.5:
             print(f"{where}: the weakest word has a contrast of {min(weak):.2f} on this picture")
@@ -120,7 +126,7 @@ def main():
         shots = [Shot(say.brand, plan, row, tuple(plan["size" if name == "wide" else "tall"])) for row in plan["shots"]]
         starts = [sum(shot.seconds for shot in shots[:n]) for n in range(len(shots))]
         seconds = starts[-1] + shots[-1].seconds
-        tell(name, shots, starts)
+        tell(name, shots, starts, {one["file"] for one in launch.table(say.brand, data)["pictures"]} if "launch" in data else ())
         if say.stills:
             stills(shots, say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall"))
             continue
@@ -135,5 +141,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (FilmError, motion.MotionError, rec.RecordError, typeface.FontError, OSError, KeyError, ValueError) as error:
+    except (FilmError, launch.LaunchError, motion.MotionError, rec.RecordError, typeface.FontError, OSError, KeyError, ValueError) as error:
         raise SystemExit(f"cannot run: {error}") from None

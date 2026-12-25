@@ -33,6 +33,9 @@
 - The words of the brand book are text, so a reader can search and copy them, and `grid` in `board.json` lines up the columns. A drawing with live text stops the book.
 - The folder to hand over holds the clothes and things, the launch, the motion and the page too, each with a page for the person who makes or posts them.
 - `studio/lines.py` turns a model file into a drawing in lines of one width, with the hidden parts left out. Lines shorter than the pen can show are dropped.
+- `only_mark` on a surface: a stamp or a sign that carries nothing but the mark. No check waits for its artwork, and a brand without a pack can finish.
+- A drawing with the kind `pattern` fills its room with tiles in launch pictures, films and web pages; `tile` sets how large one is. A film also takes an SVG drawing, and
+  tells when it cuts the words off a launch picture.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
   channels, rules of shops, motion, and people and AI pictures. 179 claims with their quotes.
 - Ngay Ngan 1.1 has an italic in nine weights and a variable file. It leans 10 degrees and keeps the widths of the upright. The upright looks the same as in

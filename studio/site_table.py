@@ -11,12 +11,14 @@ from PIL import Image
 
 from page import rec
 
+import repeat
+
 from design_os_brand import kit
 
 KINDS = ("picture", "drawing", "film", "goods", "surface", "mark")
 TOP = {"top", "chapters", "end", "style"}
 CHAPTER = {"id", "then", "says", "words", "layout", "show", "lead"}
-ITEM = {*KINDS, "alt", "shows", "note", "enter", "file", "poster", "play"}
+ITEM = {*KINDS, "alt", "shows", "note", "enter", "file", "poster", "play", "tile"}
 LAYOUTS = {"full": (1, 1), "beside": (1, 1), "pair": (2, 2), "join": (2, 4), "row": (2, 8), "steps": (2, 5), "drop": (2, 8)}   # fewest and most things shown
 THEN = ("but", "so")
 RASTER = {".jpg", ".jpeg", ".png", ".webp"}
@@ -151,6 +153,11 @@ class Table:
             self.size(value[kind], f"{where}.{kind}")
             section = "pictures" if kind == "picture" else "drawings"
             named = [f"{section}/{one['id']}" for one in self.record.get(section, []) if one.get("file") == value[kind]]
+            repeat.refuse(self.record, value, value[kind])
+            if repeat.is_pattern(self.record, value[kind]):
+                out["tile"] = value.get("tile", repeat.TILE)
+                if isinstance(out["tile"], bool) or not isinstance(out["tile"], (int, float)) or not 0 < out["tile"] <= 1:
+                    raise SiteError(f"{where}.tile: write the width of one tile as a share of the room, such as 0.25")
         elif kind == "film":
             self.file(value["film"], f"{where}.film", {".mp4", ".webm"})
             if "poster" not in value:

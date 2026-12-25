@@ -47,7 +47,7 @@ Dùng es-brand-identity, đi theo workflow.md từ bước 2. Tôi muốn làm t
 Use es-brand-identity and follow workflow.md from step 2. I want a brand for [what], called [name, or no name yet]. It sells to [who], in [where], for about [price]. What is truly different: [one fact]. Ask me at most five questions about what is missing, each with a few choices. Write down what I do not know yet as unknown. Do not make it up.
 ```
 
-- **The agent**: Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. [The contract](contract.md) has every field. A field that must be filled and has no answer yet gets a blank such as [CHARACTER], and the gate waits for it. Then run `design-os-brand -C BRAND status`.
+- **The agent**: Run `design-os-brand -C BRAND init`, write `foundation` into the record, and list what nobody knows yet under `unknown`. If they have a mark already, write it into `today` with what to keep and what to leave. [The contract](contract.md) has every field. A field that must be filled and has no answer yet gets a blank such as [CHARACTER], and the gate waits for it. Then run `design-os-brand -C BRAND status`.
 - **You get**: `brand.json`: audience, promise, proof, character, what it refuses
 - **Done when**: Each proof is a fact that can be checked, and `status` names the next step.
 - **You decide**: Is this my brand, in my words?
@@ -105,7 +105,7 @@ Cho tôi ba ý logo khác hẳn nhau, vẽ một màu, chưa cần trau chuốt.
 Give me three ideas for the mark that differ in kind, in one ink, not refined yet. Show each one to two people who know nothing: no name, no story, upright, mirrored, upside down, turned and small. If one person sees something crude or unlucky, drop the idea and do not repair it. Show me the ones that are left, side by side, with what the strangers said.
 ```
 
-- **The agent**: Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. Draw each idea as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`. Run `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` shows them together, and each stranger gets one picture whose name ends in `-strangers.png`. Fill in `mark` with the chosen one, then run `design-os-brand -C BRAND mark`.
+- **The agent**: Write into `surfaces` what will be printed: `id`, `object`, `material`, `process`, `mark_width_mm`. The dieline can wait. A stamp or a sign that carries only the mark gets `only_mark` with the reason, and no check waits for its artwork. Draw each idea as SVG shapes, or start from letters with `design-os-brand -C BRAND outline`. Run `design-os-brand -C BRAND look --idea FILE --idea FILE --out FOLDER`: `ideas-look.png` shows them together, and each stranger gets one picture whose name ends in `-strangers.png`. Fill in `mark` with the chosen one, then run `design-os-brand -C BRAND mark`.
 - **You get**: `mark/master.svg`, `checks/mark.svg`, `ideas-look.png`
 - **Done when**: `mark` passes at the printed width, and no stranger read it as something crude.
 - **You decide**: Which mark
@@ -335,7 +335,7 @@ Cho tôi xem bảy họa tiết và hình vẽ cho thương hiệu này. Mỗi c
 Show me seven patterns and drawings for this brand. Say what work each one does. Leave out what only decorates. Put each on the real object, not on a flat square. I will keep three at most.
 ```
 
-- **The agent**: Send workers out for pattern and surface first, as `concepts.md` says. Draw each pattern as one tile in SVG, and draw again at one edge what runs over the other. Write what the owner keeps into `drawings`, with its `job`. Then run `design-os-brand -C BRAND kit`: it measures where two tiles do not meet.
+- **The agent**: Send workers out for pattern and surface first, as `concepts.md` says. Draw each pattern as one tile in SVG, and draw again at one edge what runs over the other. Write what the owner keeps into `drawings`, with its `job`. Then run `design-os-brand -C BRAND kit`: it measures where two tiles do not meet. It cannot see whether a drawing is really on the thing that `used_on` names, so look.
 - **You get**: `drawings` in `brand.json`, one SVG tile for each pattern
 - **Done when**: Each one is named by its work, such as a ruler you can measure with. No two do the same work.
 - **You decide**: Which ones to keep
@@ -371,7 +371,7 @@ Do we need our own letters at all? Show me the place where a ready font fails us
 Here are photos of [person], who agreed to [use]. Show me nine ways to use them, on one sheet. Keep the real background. Let the letters stand behind the person. Do not touch the face. If AI made or changed a picture, say so beside it.
 ```
 
-- **The agent**: Write what the owner keeps into `pictures`: how it was `made`, and in `allowed_by` who said yes to what. A picture made with AI needs a `label`, and the `kit` check looks for those words on each page that shows it. Photos stay on this machine until the owner allows one outside service by name.
+- **The agent**: No people in this brand? Write nothing and go on. Otherwise write what the owner keeps into `pictures`: how it was `made`, and in `allowed_by` who said yes to what. A picture made with AI needs a `label`, and the `kit` check looks for those words on each page that shows it. Photos stay on this machine until the owner allows one outside service by name.
 - **You get**: One sheet of styles, `pictures` in `brand.json`
 - **Done when**: The person has seen the pictures, and somebody who knows them finds no change in the face.
 - **You decide**: Which styles to keep, and where a photo may be sent
@@ -389,7 +389,7 @@ Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắ
 Make things people would use even without our name on them. Start from how they live: [what they do all day]. Show me three shirts and five objects. Each has one idea that comes from using it. No event shirts.
 ```
 
-- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Write each thing into `goods` with its size, its process and what people use it for, then run `goods`. `studio/export.py` and `studio/stage.py` render it from the same file, and `studio/lines.py` turns a model into a line drawing for a print. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
+- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Write each thing into `goods` with its size, its process and what people use it for, then run `goods`. `studio/export.py` and `studio/stage.py` render it from the same file. `python scripts/gallery.py BRAND SCENE.json PICTURE.png` keeps the picture beside its scene, so that `kit` can tell when it is old. `studio/lines.py` turns a model into a line drawing for a print. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
 - **You get**: Pictures of each object, and its artwork at real size
 - **Done when**: A fresh viewer can say who would wear it and when, without reading the name.
 - **You decide**: Which ones to make, and how many
@@ -409,7 +409,7 @@ Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [c�
 We launch [product] on [date]. Put every picture we need for [channels] in one table: channel, size, words, what it shows. Make them all from that table. When I change a word, change the table and make them again.
 ```
 
-- **The agent**: Write the table as `launch/launch.json` and name it in `launch`. Take a size by its name from `design-os-brand limits picture`; for a channel that is not there, write the pixels and the help page you read. Write each photo into `pictures` first. Then run `python studio/launch.py BRAND` and `design-os-brand -C BRAND launch`, and `python studio/launch.py BRAND --templates OUT` for files whose words can still be changed. On a dark photo use `mark_form`. Render a new photo for a tall or a wide shape. Nobody edits a finished picture by hand.
+- **The agent**: Write the table as `launch/launch.json` and name it in `launch`. Take a size by its name from `design-os-brand limits picture`; for a channel that is not there, write the pixels and the help page you read. If there is no page, write in `from` that you chose the size yourself, and the check says it is not verified. Write each photo into `pictures` first. Then run `python studio/launch.py BRAND` and `design-os-brand -C BRAND launch`, and `python studio/launch.py BRAND --templates OUT` for files whose words can still be changed. On a dark photo use `mark_form`. Render a new photo for a tall or a wide shape, and keep it with `scripts/gallery.py`. A pattern from `drawings` fills its room with tiles. Nobody edits a finished picture by hand.
 - **You get**: `launch/launch.json`, one picture for each row, and templates with live text
 - **Done when**: Every picture has the exact size of its channel, no word stands under a button of the app, and the words can be read on a phone.
 - **You decide**: The words, and what is shown first
@@ -445,7 +445,7 @@ Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói r
 Give the brand one way to move, and take it from the mark. Say what moves, for how long, and what never moves. Make a version for people who have switched motion off.
 ```
 
-- **The agent**: Write the move, its two times and what never moves into `motion`. Put the steps of the mark into the table that `motion.mark` names; `python studio/motion.py BRAND` makes the SVG and the film, and `motion` checks them. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.
+- **The agent**: Write the move, its two times and what never moves into `motion`. Put the steps of the mark into the table that `motion.mark` names; `python studio/motion.py --help` lists its fields, and `python studio/motion.py BRAND` makes the SVG and the film. Then `motion` checks them. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.
 - **You get**: One rule for motion, and a short film of the mark
 - **Done when**: A viewer who sees the move twice recognises it on another object, and the page still says everything with motion off.
 - **You decide**: The move
@@ -463,7 +463,7 @@ Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mì
 Make one page, and a film of about a minute, that show everything we made. Each part follows the last one by but or therefore. The top has one sentence and one button. Then prove that every part of the kit has a place.
 ```
 
-- **The agent**: Write the page as one table, `page/page.json`: each chapter says one thing, shows it, and follows by but or so. `python studio/site.py BRAND` makes the page and marks which part each picture shows. Write the film as `film/film.json`; `python studio/film.py BRAND` makes it. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.
+- **The agent**: Write the page as one table, `page/page.json`: each chapter says one thing, shows it, and follows by but or so. `python studio/site.py BRAND` makes the page and marks which part each picture shows. Write the film as `film/film.json`; `python studio/film.py BRAND` makes it. Give it photos without words; a finished launch picture loses the words at its edge. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.
 - **You get**: One page, one film, `places` in `brand.json`
 - **Done when**: The `kit` check passes, and each part that is left out has a reason.
 - **You decide**: Show it to the world
