@@ -2,7 +2,7 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "dd3debd18d739eec7cc400a5ccfa8bc125e4714fa09270dbafc9b1a59d6764a9",
+  "sections_sha256": "882cd42586e8c14fb8c7ca1115561bce3863f98b8137105a6229eaf3bc6cdbc5",
   "files": [
     {
       "path": "goods/shirt.jpg",
@@ -14,7 +14,7 @@
     },
     {
       "path": "stage/seen.json",
-      "sha256": "35acff07c46b91b8db1edf29de225d4255bbe899be5b93ecbb750f7100f933d5"
+      "sha256": "d7796c44bf9755b71131831f3cf54af4e636d71c8658c0f6ce8523d2933c5817"
     },
     {
       "path": "goods/shirt.svg",
@@ -23,6 +23,18 @@
     {
       "path": "goods/bag.svg",
       "sha256": "a661257e3b1a9102affab3421503a17d80f76176d5a8f700fae106d8cad64d50"
+    },
+    {
+      "path": "motion/mark.json",
+      "sha256": "da9e920796ad309b4cfd3a1a533ba4beb65b6ccce76b9a1b39362c4ff125256d"
+    },
+    {
+      "path": "motion/mark.svg",
+      "sha256": "923bd2e953f09eaa0c6b9c1275046e64db1fcd4e7c43d10ccc3007eb44c774aa"
+    },
+    {
+      "path": "motion/mark.mp4",
+      "sha256": "63124a7791598492ac2c7a68c97a0aedf718aeb3ec09f7b6c15f909b2c439ec9"
     },
     {
       "path": "label/layout.json",
@@ -51,9 +63,9 @@
   ],
   "result": {
     "ok": true,
-    "parts": 20,
+    "parts": 21,
     "seen": {
-      "pictures": 18
+      "pictures": 19
     },
     "left_out": {
       "mark/one-ink": "Chỉ dùng khi tên nằm trên nền đỏ; hiện chưa món nào in tên trên nền đỏ",
@@ -62,7 +74,8 @@
     "where": {
       "mark/master": {
         "pictures": [
-          "stage/family.jpg"
+          "stage/family.jpg",
+          "motion/mark.mp4"
         ]
       },
       "surfaces/bowl-enamel": {
@@ -151,6 +164,11 @@
       "pictures/bag": {
         "pictures": [
           "goods/bag.jpg"
+        ]
+      },
+      "motion": {
+        "pictures": [
+          "motion/mark.mp4"
         ]
       }
     },

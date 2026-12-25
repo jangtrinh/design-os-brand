@@ -1,0 +1,130 @@
+"""The mark in motion and the safety of films: each fault is planted once, and the check must name it."""
+import json
+import subprocess
+import sys
+from shutil import which
+
+import pytest
+
+from design_os_brand import checks, flashes, gates, motion, motion_check, record as rec, svg
+from shipped import ROOT
+
+sys.path.insert(0, str(ROOT / "studio"))
+import motion as studio_motion  # noqa: E402
+
+pytestmark = pytest.mark.skipif(not (which("ffmpeg") and which("rsvg-convert")), reason="needs ffmpeg and rsvg-convert")
+DOTS = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><path d="M0 0H100V18H0ZM0 22H100V40H0Z" fill="#1a3326"/><path d="M40 -12H52V-4H40Z" fill="#c33a21"/></svg>'
+TABLE = {"size": [320, 180], "wide": 0.6, "ground": "paper", "seconds": 0.8, "hold": 0.6, "steps": [
+    {"at": 0.1, "lasts": 0.6, "open": {"colour": "ink", "gap": 4, "line": [[0, 20], [100, 20]]}},
+    {"at": 0.1, "lasts": 0.3, "arrive": {"pieces": [[38, -14, 54, -2]], "from": [0, -20], "turn": 30}}]}
+
+
+def flash(path, times, colours=("white", "black"), size="320x180", patch="320x180", seconds=2):
+    """A film of one colour in which a patch of the other comes and goes so many times a second."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color={colours[1]}:s={size}:r=60:d={seconds}", "-f", "lavfi", "-i", f"color={colours[0]}:s={patch}:r=60:d={seconds}",
+                    "-filter_complex", f"[0][1]overlay=enable='lt(mod(t,{1 / times}),{0.5 / times})',format=yuv444p", "-c:v", "libx264", "-crf", "8", str(path)], check=True, timeout=60)
+    return path
+
+
+@pytest.fixture
+def moving(brand, edit):
+    """A brand whose mark opens along a line, with both files made."""
+    (brand / "mark/master.svg").write_text(DOTS, encoding="utf-8")
+    (brand / "motion").mkdir()
+    edit(brand, lambda d: d.update(motion={"move": "It opens like a door", "from": "The gap in the mark", "times": {"small_ms": 150, "large_ms": 500}, "ease": [0.2, 0, 0.4, 0.9],
+                                           "still": ["Words"], "without": "It stands open", "mark": "motion/mark.json"}))
+    table(brand)
+    make(brand)
+    return brand
+
+
+def table(folder, **changes):
+    (folder / "motion/mark.json").write_text(json.dumps({**TABLE, **changes}), encoding="utf-8")
+
+
+def make(folder):
+    scene = motion.scene(folder, rec.load(folder))
+    (folder / "motion/mark.svg").write_text(motion.animated(scene), encoding="utf-8")
+    studio_motion.film(scene, folder / "motion/mark.mp4")
+
+
+def kinds(folder):
+    return [one["kind"] for one in motion_check.check(folder)["findings"]]
+
+
+def test_the_move_starts_closed_and_ends_on_the_master_itself(moving):
+    scene = motion.scene(moving, rec.load(moving))
+    whole = lambda second: svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 100 60">{motion.frame(scene, second)}</svg>')  # noqa: E731
+    from shapely.ops import unary_union
+    area = lambda second: unary_union([one.area for one in whole(second).shapes]).area  # noqa: E731
+    master = unary_union([one.area for one in svg.read_text(DOTS).shapes]).area
+    assert area(0) == pytest.approx(4000, rel=0.01) and area(0) > area(0.4) and area(9) == pytest.approx(master)
+    assert motion.frame(scene, 9).count("<path") == 2
+    assert kinds(moving) == []
+
+
+def test_the_svg_is_the_mark_for_a_person_who_switched_motion_off(moving):
+    text = (moving / "motion/mark.svg").read_text(encoding="utf-8")
+    rules = text[text.index("<style>") + 7:text.index("</style>")]
+    assert rules.startswith("@media (prefers-reduced-motion:no-preference){") and text.count('opacity="0"') == text.count('class="go"') > 20
+
+
+@pytest.mark.parametrize("times, patch, expected", [(5, "320x180", ["flashes"]), (3, "320x180", []), (5, "24x24", [])])
+def test_a_film_flashes_only_when_it_is_fast_and_large(moving, edit, times, patch, expected):
+    flash(moving / "film.mp4", times, patch=patch)
+    edit(moving, lambda d: d["motion"].update(films=[{"id": "launch", "file": "film.mp4"}]))
+    assert kinds(moving) == expected
+
+
+def test_red_has_its_own_rule(tmp_path):
+    one = flashes.measure(flash(tmp_path / "red.mp4", 5, ("0x5a0000", "0x2a2a2a")))
+    assert one["red"]["share"] > 0.25 and one["light"]["share"] == 0
+    assert flashes.measure(flash(tmp_path / "blue.mp4", 5, ("0x00005a", "0x2a2a2a")))["red"]["share"] == 0
+
+
+def test_a_slow_change_and_a_bright_pair_are_no_flash(tmp_path):
+    assert flashes.measure(flash(tmp_path / "bright.mp4", 5, ("0xffffff", "0xf0f0f0")))["light"]["share"] == 0
+
+
+@pytest.mark.parametrize("break_it, expected", [
+    (lambda b: table(b, hold=0.7), []),
+    (lambda b: table(b, steps=TABLE["steps"][:1]), ["old-file"]),
+    (lambda b: (b / "mark/master.svg").write_text(DOTS.replace("M40", "M44"), encoding="utf-8"), ["old-file"]),
+    (lambda b: (b / "motion/mark.mp4").unlink(), ["not-made"]),
+    (lambda b: flash(b / "motion/mark.mp4", 1), ["ends-on-another-mark"]),
+    (lambda b: (b / "motion/mark.mp4").write_text("no film", encoding="utf-8"), ["unreadable-film"]),
+    (lambda b: table(b, seconds=0.5), ["table"]),
+    (lambda b: table(b, steps=[{"at": 0, "arrive": {"pieces": [[0, 0, 5, 5]], "from": [0, 9]}}]), ["table"]),
+    (lambda b: table(b, steps=[{"at": 0, "open": {"colour": "ink", "gap": 1, "line": [[0, 20], [9, 20]]}}]), ["table"]),
+])
+def test_each_fault_of_the_moving_mark_is_named(moving, break_it, expected):
+    break_it(moving)
+    assert [kind for kind in kinds(moving)][:1] == expected
+
+
+def test_a_large_change_takes_longer(moving, edit):
+    edit(moving, lambda d: d["motion"]["times"].update(small_ms=900))
+    assert "times" in kinds(moving)
+
+
+@pytest.mark.parametrize("page, beside, expected", [
+    ("<style>a{transition: color .2s}</style>", "", ["no-still-version"]),
+    ('<video src="a.mp4" muted autoplay></video>', "", ["no-still-version"]),
+    ("<style>a{transition: color .2s} @media (prefers-reduced-motion: reduce){a{transition:none}}</style>", "", []),
+    ('<link rel="stylesheet" href="look.css">', "b{animation: go 1s}", ["no-still-version"]),
+    ("<p>Nothing moves here.</p>", "", []),
+])
+def test_a_page_that_moves_needs_a_still_version(moving, edit, page, beside, expected):
+    (moving / "page").mkdir()
+    (moving / "page/index.html").write_text(f"<!doctype html><title>Trà Mây</title>{page}", encoding="utf-8")
+    (moving / "page/look.css").write_text(beside, encoding="utf-8")
+    edit(moving, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}))
+    assert kinds(moving) == expected
+
+
+def test_the_receipt_goes_stale_when_the_film_changes(moving):
+    checks.run_check(moving, "motion")
+    assert "motion" in gates.checks_of(rec.load(moving), "launch")
+    flash(moving / "motion/mark.mp4", 1)
+    with pytest.raises(gates.GateError, match="motion"):
+        gates._require_receipt(moving, rec.load(moving), "motion")

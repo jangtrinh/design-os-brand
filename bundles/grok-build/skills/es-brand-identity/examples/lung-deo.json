@@ -86,6 +86,16 @@
    {"id": "bend-mug", "object": "Ly sứ uống trà", "kind": "mug", "use": "Con đường leo quanh ly, tới miệng ly là hết đường. Uống tới đâu xoay tới đó", "colour": "paper", "size": {"wide": 82, "high": 96}, "ask_the_maker": ["Chiều cao vùng in tới sát miệng ly", "Khe hở nhỏ nhất giữa hai màu"], "prints": [{"id": "round", "file": "goods/mug.svg", "face": "round", "process": "sublimation", "width_mm": 208, "at": [-64, 4], "colours": ["pine", "leaf", "bud"], "where": "Quanh thân ly, chừa chỗ tay cầm", "smallest_letter_mm": 8.2}]}
   ],
   "launch": "launch/launch.json",
+  "motion": {
+   "move": "Con đường mở ra từ chân đèo lên đỉnh. Thứ gì mới xuất hiện cũng đi vào theo con đường đó, từ dưới lên",
+   "from": "Con đường uốn khúc trong logo",
+   "times": {"small_ms": 180, "large_ms": 700},
+   "ease": [0.2, 0, 0.38, 0.9],
+   "still": ["Tên Lưng Đèo", "Chữ đang đọc", "Sườn đèo"],
+   "without": "Logo và chữ đứng sẵn đủ chỗ, con đường đã mở hết",
+   "enter": {"from": [-0.35, 0.6]},
+   "mark": "motion/mark.json"
+  },
   "places": {
    "seen_in": [
     {"id": "calendar", "kind": "list", "file": "launch/seen.json"}

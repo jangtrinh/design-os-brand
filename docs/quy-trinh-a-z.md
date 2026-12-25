@@ -240,7 +240,7 @@ Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói m�
 
 ## Ra khỏi chiếc hộp
 
-Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 18 và 23 ghi thêm vào `rules`, nên lượt duyệt phát hành phải xem lại. Bước 24 làm sau cùng.
+Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 18 ghi thêm vào `rules`, nên lượt duyệt phát hành phải xem lại. Bước 24 làm sau cùng.
 
 ### 16. Cách viết
 
@@ -350,7 +350,7 @@ Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, 
 Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói rõ cái gì động, trong bao lâu, và cái gì không bao giờ động. Làm thêm bản cho người đã tắt chuyển động.
 ```
 
-- **AI làm**: Ghi cách chuyển động, thời lượng và giới hạn vào `rules`. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc.
+- **AI làm**: Ghi cách chuyển động, hai mức thời lượng và thứ không bao giờ động vào `motion`. Ghi từng bước của logo vào bảng mà `motion.mark` chỉ tới; `python studio/motion.py BRAND` làm ra file SVG và phim, rồi `motion` kiểm. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc.
 - **Bạn nhận**: Một luật chuyển động, và một phim ngắn của logo
 - **Xong khi**: Người xem thấy hai lần là nhận ra cách động đó trên món khác, và tắt chuyển động đi trang vẫn nói đủ.
 - **Bạn quyết**: Cách chuyển động

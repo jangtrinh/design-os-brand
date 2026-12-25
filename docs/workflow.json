@@ -24,8 +24,8 @@
    "en": "Beyond the box",
    "vi": "Ra khỏi chiếc hộp",
    "note": {
-    "en": "Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Steps 18 and 23 write into `rules`, so an approved release is shown to the owner again. Step 24 comes last.",
-    "vi": "Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 18 và 23 ghi thêm vào `rules`, nên lượt duyệt phát hành phải xem lại. Bước 24 làm sau cùng."
+    "en": "Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Step 18 writes into `rules`, so an approved release is shown to the owner again. Step 24 comes last.",
+    "vi": "Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 18 ghi thêm vào `rules`, nên lượt duyệt phát hành phải xem lại. Bước 24 làm sau cùng."
    }
   },
   "launch": {
@@ -728,8 +728,8 @@
     "vi": "Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói rõ cái gì động, trong bao lâu, và cái gì không bao giờ động. Làm thêm bản cho người đã tắt chuyển động."
    },
    "do": {
-    "en": "Write the move, its times and its limits into `rules`. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.",
-    "vi": "Ghi cách chuyển động, thời lượng và giới hạn vào `rules`. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc."
+    "en": "Write the move, its two times and what never moves into `motion`. Put the steps of the mark into the table that `motion.mark` names; `python studio/motion.py BRAND` makes the SVG and the film, and `motion` checks them. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.",
+    "vi": "Ghi cách chuyển động, hai mức thời lượng và thứ không bao giờ động vào `motion`. Ghi từng bước của logo vào bảng mà `motion.mark` chỉ tới; `python studio/motion.py BRAND` làm ra file SVG và phim, rồi `motion` kiểm. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc."
    },
    "makes": {
     "en": "One rule for motion, and a short film of the mark",

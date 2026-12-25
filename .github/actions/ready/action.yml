@@ -21,7 +21,7 @@ runs:
       run: |
         echo "DESIGN_OS_ORIGAMI=$GITHUB_WORKSPACE/origami" >> "$GITHUB_ENV"
         sudo apt-get update
-        sudo apt-get install --yes --no-install-recommends librsvg2-bin poppler-utils colord-data
+        sudo apt-get install --yes --no-install-recommends librsvg2-bin poppler-utils colord-data ffmpeg
         test -f /usr/share/color/icc/colord/FOGRA39L_coated.icc
     - name: Install, and stop when no press profile is found, because most checks would be skipped
       shell: bash

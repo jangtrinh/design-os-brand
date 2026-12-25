@@ -1,0 +1,42 @@
+{
+  "check": "motion",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "b6ffdf079d922fed63fcd9e008630d68495f73338339585489716ab7a2fb3722",
+  "files": [
+    {
+      "path": "mark/master.svg",
+      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
+    },
+    {
+      "path": "motion/mark.json",
+      "sha256": "18ade77624dd1e3892e22fadf2a6a41cc54d5a648b9474728e803707cd846bdf"
+    },
+    {
+      "path": "motion/mark.svg",
+      "sha256": "37bc2dc577a490166d84d45e287d465cd4d3422c85bf41d0f357223f421da44a"
+    },
+    {
+      "path": "motion/mark.mp4",
+      "sha256": "c19cb3893c7a5256cc9ba644fc3f6ece7fa9c87511cadef7c7df4c02903b2e60"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "films": {
+      "mark": {
+        "seconds": 4.0,
+        "light": {
+          "share": 0.0,
+          "at": 0.0
+        },
+        "red": {
+          "share": 0.0,
+          "at": 0.0
+        }
+      }
+    },
+    "told": [],
+    "findings": []
+  }
+}

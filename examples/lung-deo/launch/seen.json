@@ -9,5 +9,9 @@
  "goods/mug.jpg": [
   "goods/bend-mug",
   "pictures/mugs"
+ ],
+ "motion/mark.mp4": [
+  "motion",
+  "mark/master"
  ]
 }

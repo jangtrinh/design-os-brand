@@ -128,6 +128,13 @@ def goods_line_too_thin(brand):
         {"part": part, "why": "shown later"} for part in kit.parts(d) if part != "mark/master"]}))
 
 
+def page_without_a_still_version(brand):
+    (brand / "page.html").write_text("<style>a{transition: color .2s}</style><p data-part='mark/master'>Tea</p>", encoding="utf-8")
+    change(brand, rec.FILE, lambda d: d.update(motion={"move": "It opens", "from": "The mark", "times": {"small_ms": 100, "large_ms": 400}, "ease": [0, 0, 1, 1], "still": ["Words"], "without": "Open"}))
+    change(brand, rec.FILE, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page.html"}], "left_out": [
+        {"part": part, "why": "shown later"} for part in kit.parts(d) if part != "mark/master"]}))
+
+
 def tokens(brand):
     (brand / "tokens/brand.tokens.json").write_text("{}", encoding="utf-8")
 
@@ -151,7 +158,8 @@ FAULTS = [("record", record), ("files", files), ("files", missing_form), ("appro
           ("mark", mark_with_a_picture), ("mark", broken_form_that_no_surface_uses), ("mark", empty_form_that_no_surface_uses), ("colour", colour),
           ("colour", colour_without_the_profile), ("type", letters), ("type", broken_font), ("artwork-current", artwork_current),
           ("artwork-current", unknown_field), ("artwork-current", missing_flood_colour), ("artwork-current", broken_layout),
-          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("goods", goods_line_too_thin), ("launch", launch_picture_not_made), ("proof-current", proof_current), ("print-current", print_current)]
+          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("goods", goods_line_too_thin), ("launch", launch_picture_not_made), ("motion", page_without_a_still_version),
+          ("proof-current", proof_current), ("print-current", print_current)]
 
 
 @pytest.mark.parametrize("name, fault", FAULTS, ids=[fault.__name__ for _, fault in FAULTS])

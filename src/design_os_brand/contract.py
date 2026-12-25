@@ -23,7 +23,7 @@ PLACE = ("mm from the top left corner of the panel named, x to the right and y d
          "A drawing or a mark is placed by its own top left corner, text by its baseline; size_mm of text is its font size. A drawing may hold filled "
          "shapes only, no strokes. `box` prints the size of every panel, and a flat label has one panel, front. examples/lung-deo/box/layout.json is a whole layout")
 BLANK = "write its name in square brackets, such as [SỐ CÔNG BỐ]. The proof sheet counts the blanks and the packaging gate waits for them"
-SEVENTH = ("launch is asked for only when the record holds voice, drawings, pictures, goods, launch or places. It waits for "
+SEVENTH = ("launch is asked for only when the record holds voice, drawings, pictures, goods, launch, motion or places. It waits for "
            f"{', '.join(gates.AFTER[gates.LAUNCH][:-1])} and {gates.AFTER[gates.LAUNCH][-1]}, not for the packaging")
 WAYS = {"at-least": "at least", "at-most": "at most", "equal": "exactly"}
 SPEC = "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)"
@@ -88,8 +88,8 @@ def _surface():
 
 
 def _limits():
-    """Each limit in one line. Those of goods and of channels share a line for each process or picture, because there are many."""
-    rows, goods, sizes = {}, {}, {}
+    """Each limit once. Those that differ by material, by process or by picture share a line, because there are many."""
+    rows, goods, sizes, kinds = {}, {}, {}, limits.MATERIALS
     for key, row in limits.table().items():
         said = f"{float(row['value']):g}"
         if key.startswith("goods-smallest-"):
@@ -98,6 +98,10 @@ def _limits():
         elif key.startswith("picture-"):
             name, side = key.removeprefix("picture-").rsplit("-", 1)
             sizes.setdefault(name.removesuffix("-safe"), {})[f"free of words, {side}" if name.endswith("-safe") else side] = f"{said}{' %' if row['unit'] == 'percent' else ''}"
+        elif stuff := next((one for one in kinds if f"-{one}" in key), None):
+            name, rest = key.split(f"-{stuff}", 1)
+            head = f"{name}, {WAYS[row['compare']]}, {row['unit']}"
+            rows[head] = "; ".join(filter(None, [rows.get(head), f"{stuff}{rest} {said}"]))
         else:
             rows[key] = f"{WAYS[row['compare']]} {said} {row['unit']}".strip()
     return {"limits": rows, "clothes and goods, at least": goods,

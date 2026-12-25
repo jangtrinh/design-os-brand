@@ -114,6 +114,7 @@ Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesi
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |
 | Go past the pack | `kit` | Each thing you made and where people see it, a listed picture that does not exist, patterns that do not join, AI pictures without a label, words the brand refuses |
 | Make clothes and things to use | `goods` | Lines, gaps and letters too small for the way each shirt, bag or mug is printed, inks the file should not have, a print larger than its area or one under a handle or on a seam |
+| Move | `motion` | Films that flash, a page that moves for people who switched motion off, a moving mark that ends on another mark |
 | Launch | `launch` | Launch pictures with a wrong size, words that cannot be read, numbers without a source, posts that still wait for something |
 | Before you hand over | `validate`, `look` | One line for each problem, and one picture of everything an eye must judge |
 

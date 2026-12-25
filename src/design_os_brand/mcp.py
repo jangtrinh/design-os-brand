@@ -14,7 +14,7 @@ BRAND = {"brand": {"type": "string", "description": "Brand folder, relative to t
 SURFACE = {"surface": {"type": "string", "description": "One surface only"}}
 TOOLS = {
     "brand_status": ("Show the approval gates and the next step: six, and a seventh for a brand that goes past its pack. Only a person can open a gate.", BRAND, ["brand"]),
-    "brand_check": ("Run every check the record is ready for: mark, colour, type, artwork, tokens, kit, goods, launch.", BRAND, ["brand"]),
+    "brand_check": ("Run every check the record is ready for: mark, colour, type, artwork, tokens, kit, goods, launch, motion.", BRAND, ["brand"]),
     "brand_compose": ("Build the artwork from its layout.", {**BRAND, **SURFACE}, ["brand"]),
     "brand_proof": ("Make the sheet an owner looks at before approving.", {**BRAND, **SURFACE}, ["brand"]),
     "brand_print_draft": ("Write a print file marked as a draft.", {**BRAND, **SURFACE}, ["brand"]),

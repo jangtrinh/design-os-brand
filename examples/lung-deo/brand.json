@@ -694,6 +694,33 @@
     }
   ],
   "launch": "launch/launch.json",
+  "motion": {
+    "move": "Con đường mở ra từ chân đèo lên đỉnh. Thứ gì mới xuất hiện cũng đi vào theo con đường đó, từ dưới lên",
+    "from": "Con đường uốn khúc trong logo",
+    "times": {
+      "small_ms": 180,
+      "large_ms": 700
+    },
+    "ease": [
+      0.2,
+      0,
+      0.38,
+      0.9
+    ],
+    "still": [
+      "Tên Lưng Đèo",
+      "Chữ đang đọc",
+      "Sườn đèo"
+    ],
+    "without": "Logo và chữ đứng sẵn đủ chỗ, con đường đã mở hết",
+    "enter": {
+      "from": [
+        -0.35,
+        0.6
+      ]
+    },
+    "mark": "motion/mark.json"
+  },
   "places": {
     "seen_in": [
       {

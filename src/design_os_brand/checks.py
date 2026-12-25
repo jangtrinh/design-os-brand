@@ -1,10 +1,11 @@
 """The checks by name, what each one needs and reads, and how a run is recorded."""
-from design_os_brand import artwork, colour, gates, goods, kit, launch, launch_check, mark, record as rec, tokens, typeface
+from design_os_brand import artwork, colour, gates, goods, kit, launch, launch_check, mark, motion_check, record as rec, tokens, typeface
 
 NEEDS = {"mark": ("mark", "surfaces"), "colour": ("colours", "pairs", "surfaces"), "type": ("type",),
          "artwork": ("mark", "colours", "type", "surfaces"), "tokens": ("mark", "colours", "pairs", "type"),
-         "kit": ("mark",), "goods": ("colours", "goods"), "launch": ("mark", "colours", "type", "launch")}
-RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check, "kit": kit.check, "goods": goods.check, "launch": launch_check.check}
+         "kit": ("mark",), "goods": ("colours", "goods"), "launch": ("mark", "colours", "type", "launch"), "motion": ("mark", "colours", "motion")}
+RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check, "kit": kit.check, "goods": goods.check, "launch": launch_check.check,
+       "motion": motion_check.check}
 
 
 def _files(data, name, folder=None):
@@ -13,6 +14,8 @@ def _files(data, name, folder=None):
     boxes = [p for s in data.get("surfaces", []) if "artwork" in s for p in gates.pack_files(s)]
     if name == "goods":
         return list(dict.fromkeys(one["file"] for thing in data["goods"] for one in thing["prints"]))
+    if name == "motion":
+        return list(dict.fromkeys([data["mark"]["master"], *gates.moving_files(data, folder), *(one["file"] for one in motion_check.pages(data))]))
     if name == "launch":
         return list(dict.fromkeys([*launch.files(folder, data), *marks, *fonts]))
     found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts,

@@ -35,6 +35,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | drawings | each pattern or drawing with its job and where it is used |
 | pictures | each picture of a person, the goods or a place: how it was made, who allowed it, the words beside an AI picture |
 | goods | each shirt, bag, cup or other thing: what somebody uses it for, its colour and size, and each print with its process, width and place |
+| motion | the one move and where it comes from, a small and a large time, the curve, what never moves, what people see with motion off, the table of the moving mark, each film |
 | launch | the file with the launch table: facts with their source, every picture, every post with its needs and who posts it |
 | places | the pages and lists where people see the parts, and the parts left out with a reason |
 | unknown | facts nobody has given yet, so nobody mistakes them for forgotten ones |
@@ -46,7 +47,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 A gate opens only from a recorded human approval. The approval stores the hash of each approved file and of the values it covers.
 If one changes, that gate and every later gate reopen. A `proposed` rule is never printed as a rule.
 
-A brand that goes past the pack has a seventh gate, `launch`. It covers voice, drawings, pictures, goods, the launch table and places. It waits for foundation, taste, mark
+A brand that goes past the pack has a seventh gate, `launch`. It covers voice, drawings, pictures, goods, the launch table, motion and places. It waits for foundation, taste, mark
 and system, not for packaging or release, because a brand can launch a page before its pack is printed. A brand without those parts never sees it.
 
 Mark, system, packaging, release and launch also wait for their checks to pass on the current files.
@@ -90,7 +91,7 @@ A surface that is planned and not drawn yet is named by `check` as not verified.
 No check knows which way is up on a panel. An eye looks for that on the folded picture.
 
 `rebuild` makes everything that follows from a change, in this order: dielines, artwork, checks, proof sheets, print files, and then the
-checks `kit`, `goods` and `launch`. It stops at the first fault, before any proof is made from a wrong file. A page or a post that is not ready holds back
+checks `kit`, `goods`, `launch` and `motion`. It stops at the first fault, before any proof is made from a wrong file. A page or a post that is not ready holds back
 no print file. It never writes an approval.
 
 ## Label
@@ -141,6 +142,9 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-07 | The approval of the launch covers the table, each finished picture and each photo behind it; a later `met` does not reopen it |
 | KT-08 | `studio/launch.py` never writes over a file that it did not make, and never stretches a photo |
 | KT-09 | On a launch picture each colour of the mark is judged by itself; when `mark.name_in` says which one carries the name, that one must be clear and the others are told |
+| KT-10 | `motion` measures every film against the flash limits of WCAG 2.2, for light and for red, and says "not verified" on a machine without ffmpeg |
+| KT-11 | The mark in motion ends on the approved mark: the SVG is the file that the table makes, and the last picture of the film matches the drawing |
+| KT-12 | A page that moves and has no version for people who switched motion off does not pass |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |

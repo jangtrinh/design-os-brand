@@ -440,6 +440,34 @@
       ]
     }
   ],
+  "motion": {
+    "move": "Rơi xuống rồi nằm yên, như vụn ớt rơi khỏi chày. Không nảy, không lắc",
+    "from": "Ba dấu đỏ trên chữ chấm phá",
+    "times": {
+      "small_ms": 150,
+      "large_ms": 420
+    },
+    "ease": [
+      0.3,
+      0,
+      0.8,
+      1
+    ],
+    "still": [
+      "Bảy chữ cái đen",
+      "Chữ đang đọc",
+      "Ảnh chụp món ăn"
+    ],
+    "without": "Dấu nằm sẵn trên chữ, trang đứng yên",
+    "enter": {
+      "from": [
+        0.05,
+        -0.9
+      ],
+      "turn": -14
+    },
+    "mark": "motion/mark.json"
+  },
   "places": {
     "seen_in": [
       {

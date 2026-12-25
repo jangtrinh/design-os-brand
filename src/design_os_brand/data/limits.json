@@ -1500,6 +1500,116 @@
    ]
   },
   {
+   "id": "flash-area",
+   "title": "Share of a 10 degree field that may flash more often",
+   "value": "25",
+   "unit": "percent",
+   "compare": "at-most",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "wcag-flash-area",
+    "wcag-flash-field"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/general-flash-and-red-flash-thresholds.html"
+    }
+   ]
+  },
+  {
+   "id": "flash-count",
+   "title": "Most flashes in one second",
+   "value": "3",
+   "unit": "count",
+   "compare": "at-most",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "wcag-flash-count",
+    "wcag-flash-two-changes"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/general-flash-and-red-flash-thresholds.html"
+    }
+   ]
+  },
+  {
+   "id": "flash-dark-side",
+   "title": "A change of light counts only when its darker side is below this",
+   "value": "0.8",
+   "unit": "ratio",
+   "compare": "at-most",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "wcag-general-flash"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/general-flash-and-red-flash-thresholds.html"
+    }
+   ]
+  },
+  {
+   "id": "flash-light-change",
+   "title": "Smallest change of light that counts towards a flash",
+   "value": "0.1",
+   "unit": "ratio",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "wcag-general-flash"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/general-flash-and-red-flash-thresholds.html"
+    }
+   ]
+  },
+  {
+   "id": "flash-red-change",
+   "title": "Smallest change of colour that counts towards a red flash",
+   "value": "0.2",
+   "unit": "ratio",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "wcag-red-flash"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/general-flash-and-red-flash-thresholds.html"
+    }
+   ]
+  },
+  {
+   "id": "flash-red-share",
+   "title": "Share of red from which a red flash counts",
+   "value": "0.8",
+   "unit": "ratio",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "wcag-red-flash"
+   ],
+   "sources": [
+    {
+     "publisher": "W3C",
+     "url": "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/terms/20/general-flash-and-red-flash-thresholds.html"
+    }
+   ]
+  },
+  {
    "id": "goods-smallest-gap-dtf",
    "title": "Narrowest gap, DTF",
    "value": "1",

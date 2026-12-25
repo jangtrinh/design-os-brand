@@ -140,5 +140,5 @@ Rejected when: `launch` finds `contrast`, `outside-the-safe-area`, `wrong-size` 
 
 ## 28. One way to move
 Statement: the brand has a single move, taken from the mark, and the page says as much without it.
-Keep it (API): write the move, its times and what never moves into `rules`; switch motion off and read the page again.
-Rejected when: K8 fails.
+Keep it (API): write the move, its two times and what never moves into `motion`, draw the mark in motion from the table in `motion.mark`, and run `motion`; switch motion off and read the page again.
+Rejected when: `motion` finds `flashes`, `no-still-version` or `ends-on-another-mark`, or K8 fails.

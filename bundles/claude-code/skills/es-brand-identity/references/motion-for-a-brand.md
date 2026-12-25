@@ -54,6 +54,12 @@ Derived: from the values above. Small changes of state sit at about 70 to 200 ms
 - An app or site offers a way to turn motion off. [fluent-no-motion-setting]
 - A control that stops non-essential animation is one WCAG way. [wcag-interaction-motion]
 - Nothing flashes more than three times in a second, unless it stays under the WCAG flash thresholds. [wcag-flash-limit]
+- A flash is a change of light and the change back. [wcag-flash-two-changes]
+- A change counts when the relative luminance moves by 10% or more and the darker side is below 0.80. [wcag-general-flash]
+- Red has its own rule: a change to or from a red share of 0.8 or more, with a clear change of colour. [wcag-red-flash]
+- Three such flashes in one second pass; a fourth does not. [wcag-flash-count]
+- More flashes pass only when they cover less than a quarter of a 10 degree field of view. [wcag-flash-area]
+- That field is about 341 by 256 pixels of a picture seen at 1024 by 768. [wcag-flash-field]
 - Motion that starts by itself, lasts over five seconds and sits beside other content can be paused, stopped or hidden. [wcag-pause-five-seconds]
 
 ## Failure Modes (Mandatory)
@@ -67,4 +73,4 @@ Derived: from the values above. Small changes of state sit at about 70 to 200 ms
 - No source here gives durations for logo stings, film cuts or social video.
 - Material's own guidance site was not read. The values come from its Android library's notes.
 - Fluent's page gave no duration numbers that could be read.
-- The flash thresholds themselves are defined elsewhere in WCAG and are not restated here.
+- The flash rules assume usual screens and viewing distances. A projector or a wall of screens is not covered.

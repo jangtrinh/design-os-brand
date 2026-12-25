@@ -62,6 +62,16 @@
    {"id": "stain-shirt", "object": "Áo thun mặc đi ăn hải sản, ăn trái cây", "kind": "shirt", "use": "Áo có sẵn vết ớt nên ăn khỏi giữ ý. Vết thật rơi vào thì lẫn vào hình", "colour": "paper", "size": {"chest": 580, "long": 720, "sleeve": "short"}, "ask_the_maker": ["Mảnh in nhỏ nhất giữ được sau nhiều lần giặt"], "prints": [{"id": "front", "file": "goods/shirt.svg", "face": "front", "process": "screen-print", "width_mm": 250, "at": [0, 110], "colours": ["chilli", "stone"], "where": "Từ dưới cổ xuống bụng, đúng chỗ đồ ăn hay rơi", "smallest_letter_mm": 13.8}]},
    {"id": "list-bag", "object": "Túi vải đi chợ", "kind": "bag", "use": "Mặt túi là danh sách trái cây cần mua để chấm. Mua đủ năm thứ là chấm hết", "colour": "cream", "size": {"wide": 380, "high": 420, "handle": 300, "strap": 28}, "ask_the_maker": ["Vùng in lớn nhất trên mặt túi"], "prints": [{"id": "front", "file": "goods/bag.svg", "face": "front", "process": "screen-print", "width_mm": 138, "at": [-70, 68], "colours": ["stone", "chilli"], "where": "Lệch trái, chừa chỗ trống bên phải như lề giấy", "smallest_letter_mm": 17.0}]}
   ],
+  "motion": {
+   "move": "Rơi xuống rồi nằm yên, như vụn ớt rơi khỏi chày. Không nảy, không lắc",
+   "from": "Ba dấu đỏ trên chữ chấm phá",
+   "times": {"small_ms": 150, "large_ms": 420},
+   "ease": [0.3, 0, 0.8, 1],
+   "still": ["Bảy chữ cái đen", "Chữ đang đọc", "Ảnh chụp món ăn"],
+   "without": "Dấu nằm sẵn trên chữ, trang đứng yên",
+   "enter": {"from": [0.05, -0.9], "turn": -14},
+   "mark": "motion/mark.json"
+  },
   "places": {
    "seen_in": [
     {"id": "pictures", "kind": "list", "file": "stage/seen.json"}

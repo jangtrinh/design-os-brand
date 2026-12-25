@@ -7,7 +7,7 @@ MODEL is an STL in millimetres, z up. `--view` is front, back, left, right, top 
 from above, in degrees. A line is drawn where two faces meet at more than `--angle` degrees, and round the outline. Nothing is guessed: a rounded
 edge without a corner has no line of its own, so model the corner that you want to see. The lines are written as shapes, not as strokes, so
 `design-os-brand goods` and `design-os-brand mark` measure their real width. `--wide` sets the width of the drawing in mm after it is made; the
-pen keeps its width. It needs numpy.
+pen keeps its width.
 """
 import argparse
 import struct

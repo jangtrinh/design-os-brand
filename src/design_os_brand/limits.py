@@ -2,6 +2,8 @@
 import json
 from importlib import resources
 
+MATERIALS = ("coated-board", "uncoated-board", "corrugated-board", "adhesive-label")
+
 
 class LimitError(Exception):
     """A check has no sourced number to compare with."""

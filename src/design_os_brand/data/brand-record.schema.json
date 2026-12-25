@@ -353,6 +353,49 @@
       }
     },
     "launch": { "$ref": "#/$defs/path" },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["move", "from", "times", "ease", "still", "without"],
+      "properties": {
+        "move": { "$ref": "#/$defs/text" },
+        "from": { "$ref": "#/$defs/text" },
+        "times": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["small_ms", "large_ms"],
+          "properties": {
+            "small_ms": { "type": "integer", "minimum": 1 },
+            "large_ms": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "ease": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "still": { "$ref": "#/$defs/texts" },
+        "without": { "$ref": "#/$defs/text" },
+        "enter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from"],
+          "properties": {
+            "from": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -3, "maximum": 3 } },
+            "turn": { "type": "number", "minimum": -90, "maximum": 90 }
+          }
+        },
+        "mark": { "$ref": "#/$defs/path" },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "file"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "file": { "$ref": "#/$defs/path" }
+            }
+          }
+        }
+      }
+    },
     "places": {
       "type": "object",
       "additionalProperties": false,

@@ -303,7 +303,7 @@ Change [what] to [what] because [reason]. First tell me which approvals this ope
 
 ## Beyond the box
 
-Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Steps 18 and 23 write into `rules`, so an approved release is shown to the owner again. Step 24 comes last.
+Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Step 18 writes into `rules`, so an approved release is shown to the owner again. Step 24 comes last.
 
 ### 16. How the brand writes
 
@@ -445,7 +445,7 @@ Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói r
 Give the brand one way to move, and take it from the mark. Say what moves, for how long, and what never moves. Make a version for people who have switched motion off.
 ```
 
-- **The agent**: Write the move, its times and its limits into `rules`. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.
+- **The agent**: Write the move, its two times and what never moves into `motion`. Put the steps of the mark into the table that `motion.mark` names; `python studio/motion.py BRAND` makes the SVG and the film, and `motion` checks them. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.
 - **You get**: One rule for motion, and a short film of the mark
 - **Done when**: A viewer who sees the move twice recognises it on another object, and the page still says everything with motion off.
 - **You decide**: The move

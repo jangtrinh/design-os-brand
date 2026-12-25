@@ -1,0 +1,8 @@
+{
+ "size": [1920, 1080], "wide": 0.5, "ground": "paper", "seconds": 1.9, "hold": 1.6,
+ "steps": [
+  {"at": 0.35, "arrive": {"pieces": [[85, -78, 135, -55]], "from": [6, -46], "turn": -38}},
+  {"at": 0.75, "arrive": {"pieces": [[95, -102, 135, -79]], "from": [-8, -40], "turn": 52}},
+  {"at": 1.3, "arrive": {"pieces": [[290, -80, 330, -56]], "from": [5, -60], "turn": -64}}
+ ]
+}

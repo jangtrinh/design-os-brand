@@ -2,7 +2,7 @@
   "check": "mark",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "7e84e5cb9f22391596ee953988f5c2d71f2c1d2bfe519c8695b53eed941e6cac",
+  "sections_sha256": "2c2051b7d88566e73e9b09a6bd3ed6130c1a549c9e5f30941126731e07f4f98d",
   "files": [
     {
       "path": "mark/master.svg",

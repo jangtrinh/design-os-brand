@@ -6,8 +6,10 @@ Each picture of the launch table names what it shows in `shows`, so the table co
 A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click.
 """
 import json
+import posixpath
 import re
 from html.parser import HTMLParser
+from urllib.parse import unquote
 
 from shapely.affinity import translate
 from shapely.geometry import LineString
@@ -20,6 +22,7 @@ SILENT = ("script", "style", "template")
 INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
 EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
 FILE = re.compile(r"\.(jpe?g|png|svg|pdf|mp4|webm|html?)$", re.I)
+LOADS = {"img": ("src",), "source": ("src",), "video": ("src", "poster"), "audio": ("src",), "script": ("src",), "link": ("href",), "iframe": ("src",)}
 SAME_MM = 0.05                                                  # how near two edges are one edge; a tolerance of the sum, no limit of a printer
 
 
@@ -30,13 +33,14 @@ class KitError(Exception):
 class _Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.parts, self.words, self.open = {}, [], []
+        self.parts, self.words, self.open, self.files = {}, [], [], []
 
     def handle_starttag(self, tag, attrs):
         have = dict(attrs)
         unseen = tag in SILENT or "hidden" in have or any(quiet for _, quiet in self.open)
         for part in (have.get("data-part") or "").split() * (not unseen):
             self.parts.setdefault(part, []).append(have.get("id") or tag)
+        self.files += [have[name] for name in LOADS.get(tag, ()) if have.get(name)]
         self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
         self.words += [" "] * (tag not in INSIDE)
         if tag not in EMPTY:
@@ -62,21 +66,49 @@ def parts(data):
     """Every part of the kit that a person could see, by the name a page uses for it."""
     named = ["mark/master", *(f"mark/{form['id']}" for form in data["mark"].get("forms", []))] if data.get("mark") else []
     named += [f"{section}/{one[key]}" for section, key in BY_ID.items() for one in data.get(section, [])]
-    return named + (["voice"] if data.get("voice") else [])
+    return named + [part for part in ("voice", "motion") if data.get(part)]
+
+
+def _needs(folder, place):
+    """The files one place needs: those that a list names, or the pictures, films and styles that a page loads from the brand folder."""
+    if place["kind"] == "list":
+        return list(dict.fromkeys(where for at in _read(folder, place)[0].values() for where in at if FILE.search(where)))
+    beside = posixpath.dirname(place["file"])
+    found = [name.split("?")[0].split("#")[0] for name in _page(folder, place).files if not re.match(r"[a-z][a-z0-9+.-]*:|//|#|$", name, re.I)]
+    return list(dict.fromkeys(posixpath.normpath(posixpath.join(beside, unquote(name))) for name in found if name))
+
+
+def needed(folder, data):
+    """The files behind every place, so that a copy of the brand carries them. A place that cannot be read is named by the check."""
+    found = []
+    for place in data.get("places", {}).get("seen_in", []):
+        try:
+            found += _needs(folder, place)
+        except KitError:
+            continue
+    return list(dict.fromkeys(found))
+
+
+def _text(folder, place):
+    try:
+        return rec.inside(folder, place["file"]).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        raise KitError(f"place {place['id']}: {place['file']} cannot be read: {error}") from None
+
+
+def _page(folder, place):
+    page = _Page()
+    page.feed(_text(folder, place))
+    return page
 
 
 def _read(folder, place):
     """The parts one place shows, each with where, and all the words in it."""
-    try:
-        text = rec.inside(folder, place["file"]).read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as error:
-        raise KitError(f"place {place['id']}: {place['file']} cannot be read: {error}") from None
     if place["kind"] == "page":
-        page = _Page()
-        page.feed(text)
+        page = _page(folder, place)
         return page.parts, "".join(page.words)
     try:
-        rows = json.loads(text)
+        rows = json.loads(_text(folder, place))
         shown = {}
         for where, names in rows.items():
             for name in names:

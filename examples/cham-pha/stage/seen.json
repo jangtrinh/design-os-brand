@@ -31,5 +31,9 @@
  "goods/bag.jpg": [
   "goods/list-bag",
   "pictures/bag"
+ ],
+ "motion/mark.mp4": [
+  "motion",
+  "mark/master"
  ]
 }

@@ -169,6 +169,7 @@ def parser():
                         ("type", "every letter of each language, in the font file"), ("artwork", "bleed, folds, glue, text, label and mark"),
                         ("tokens", "write the design tokens and check them"),
                         ("kit", "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses"),
+                        ("motion", "films that flash, a page without a still version, and a moving mark that ends on another mark"),
                         ("goods", "each print on clothes and things at its real size, against the limits of its process"),
                         ("launch", "every launch picture at its size, words that can be read, numbers with a source, and what each post waits for")):
         add(name, _check, about)

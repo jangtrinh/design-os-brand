@@ -4430,6 +4430,102 @@
     "links_in_count": 1
   },
   {
+    "id": "wcag-flash-area",
+    "path": "claims/wcag-flash-area.md",
+    "sha256": "848983ccdd83a8efed583d4fc0a639d3535b623d15ac76a1133baaaf483277a9",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-area"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wcag-flash-count",
+    "path": "claims/wcag-flash-count.md",
+    "sha256": "a913eb8f435958f03132c168e3958e37ffd5d3bac0678102db404644b282228c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-count"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wcag-flash-field",
+    "path": "claims/wcag-flash-field.md",
+    "sha256": "bb6c710ef60013a89fd53983dd43055010b60574c31fe25a75ad52e4a2b5a0e1",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-area"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
     "id": "wcag-flash-limit",
     "path": "claims/wcag-flash-limit.md",
     "sha256": "0789beee334441a0e7ce12be115d6da5872d0dcead5e61169042e4be31fb1d44",
@@ -4456,6 +4552,74 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "wcag-flash-two-changes",
+    "path": "claims/wcag-flash-two-changes.md",
+    "sha256": "6bb3016a192b6323147295c1194f3750c892ebf542fb6887600d404cb7135b0f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-count"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wcag-general-flash",
+    "path": "claims/wcag-general-flash.md",
+    "sha256": "c6dc452ad09fd50ac89dd48bb397f989a838c1aca64e07c2ce7811a9616c45cf",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-dark-side"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-light-change"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
   },
   {
     "id": "wcag-interaction-motion",
@@ -4512,6 +4676,42 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "wcag-red-flash",
+    "path": "claims/wcag-red-flash.md",
+    "sha256": "b15ded36b0480a06b57768337747f9d149744dd9ff5d2a11cdd79d7ba53c0b6f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-red-change"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "flash-red-share"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
   },
   {
     "id": "webdev-autoplay-reduced",
@@ -5308,6 +5508,152 @@
     "links_in": [],
     "source_count": 24,
     "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
+    "id": "flash-area",
+    "path": "limits/flash-area.md",
+    "sha256": "fde4edb4ed4bcd046ead48646c4a91f93b06879bdbe57136691399df6ef0e818",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-flash-area"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-flash-field"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "flash-count",
+    "path": "limits/flash-count.md",
+    "sha256": "7b2cd0e27a7f210b6f4a4dcc8723fc6d796ba3b12dd49da80cf5b07ff5d73319",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-flash-count"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-flash-two-changes"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "flash-dark-side",
+    "path": "limits/flash-dark-side.md",
+    "sha256": "28da29044f1a5a03e834f3cb88344497abc99e323238025d12ff557009ddd0f0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-general-flash"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "flash-light-change",
+    "path": "limits/flash-light-change.md",
+    "sha256": "42ca42a33d3c046614bba335d810458a3dedf6e1a2d4a5d3f44aa2438fefb1af",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-general-flash"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "flash-red-change",
+    "path": "limits/flash-red-change.md",
+    "sha256": "26c1e2936bdfbf3784f85c8fe6d1fffe8e9b28a56bd37d4900fce8bccda2139b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-red-flash"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "flash-red-share",
+    "path": "limits/flash-red-share.md",
+    "sha256": "4502a308b175b56e6515cf485c4adabb228cdd877954850d53d09ae039487472",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "wcag-red-flash"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
     "links_in_count": 0
   },
   {
@@ -6668,7 +7014,7 @@
   {
     "id": "motion-for-a-brand",
     "path": "motion-for-a-brand.md",
-    "sha256": "748d38e6614b4efd01628ce86c494f348b1e13dc7f60d0819c347ae49348e025",
+    "sha256": "a241bdfb4e37c1d6ff871efb814a7c796b40d8e9131a5602b610a88811e73b11",
     "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
     "object_type": "guide",
     "superseded_by": null,
@@ -6795,6 +7141,30 @@
       {
         "link_type": "cites",
         "target_id": "wcag-flash-limit"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-flash-two-changes"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-general-flash"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-red-flash"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-flash-count"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-flash-area"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-flash-field"
       },
       {
         "link_type": "cites",
@@ -8190,6 +8560,49 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20",
+    "path": "sources/raw-githubusercontent-com-w3c-wcag-main-guidelines-terms-20.md",
+    "sha256": "62eec12dc0948d291f190306666459a14408c2dca2e986941fca9cd4a22ff3da",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-flash-area"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-flash-count"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-flash-field"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-flash-two-changes"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-general-flash"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-red-flash"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 6
   },
   {
     "id": "raw-githubusercontent-com-w3c-wcag-main-understanding-21",

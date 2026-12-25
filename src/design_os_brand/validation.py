@@ -1,6 +1,6 @@
 """The last look before a hand-over: every file made by the tool is what the sources make now, and every check passes.
 
-Checks, in stages: record; files; approvals, mark, colour, type; artwork-current, tokens; artwork; kit, goods, launch; proof-current, print-current.
+Checks, in stages: record; files; approvals, mark, colour, type; artwork-current, tokens; artwork; kit, goods, launch, motion; proof-current, print-current.
 Each stage is made from the one before it. When a stage fails, the later ones are not judged, and `judge` names them.
 Offline. It changes nothing in the brand folder.
 """
@@ -39,6 +39,7 @@ def _files_of(data):
     yield from ((f"/places/seen_in/{one['id']}", one["file"]) for one in data.get("places", {}).get("seen_in", []))
     if "launch" in data:
         yield "/launch", data["launch"]
+    yield from (("/motion", name) for name in gates.moving_files(data))
     yield from ((f"/goods/{thing['id']}/{one['id']}/file", one["file"]) for thing in data.get("goods", []) for one in thing["prints"])
     for surface in data["surfaces"]:
         yield from ((f"/surfaces/{surface['id']}/{key}", surface[key]) for key in ("layout", "artwork", "poses") if key in surface)
@@ -87,14 +88,12 @@ def _kit(folder):
         yield from _check("kit")(folder)
 
 
-def _goods(folder):
-    if rec.load(folder).get("goods"):
-        yield from _check("goods")(folder)
-
-
-def _launch(folder):
-    if "launch" in rec.load(folder):
-        yield from _check("launch")(folder)
+def _own(name):
+    """The check of a part that not every brand has."""
+    def run(folder):
+        if rec.load(folder).get(name):
+            yield from _check(name)(folder)
+    return run
 
 
 def _mark(folder):
@@ -156,7 +155,7 @@ def _print(folder):
 STAGES = ({"record": _record}, {"files": _files},
           {"approvals": _approvals, "mark": _mark, "colour": _check("colour"), "type": _check("type")},
           {"artwork-current": _artwork, "tokens": _check("tokens")}, {"artwork": _check("artwork")},
-          {"kit": _kit, "goods": _goods, "launch": _launch},
+          {"kit": _kit, **{name: _own(name) for name in gates.OWN}},
           {"proof-current": _proof, "print-current": _print})
 NAMES = tuple(name for stage in STAGES for name in stage)
 

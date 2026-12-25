@@ -2,7 +2,7 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "d119bf27d9f227cb11958546ed5cd3483e7e00a51012f1a9b3ddd90deb40ec6d",
+  "sections_sha256": "d10a934b78cc70cfa9cdbfa9a34525024ee3244daf36f0a95ea03ba974e04e1c",
   "files": [
     {
       "path": "halfway/landscape.svg",
@@ -34,7 +34,7 @@
     },
     {
       "path": "launch/seen.json",
-      "sha256": "cea8043e51a14040cef771b5f36b9b9c3e5aa82298e78c6699dafb078e384a8a"
+      "sha256": "059f56e00d3a7728624c8a870b33578dad1e5eef12bd4f6bce912978828843b2"
     },
     {
       "path": "goods/shirt-back.svg",
@@ -93,6 +93,18 @@
       "sha256": "8c3a5c20ea28de007de8b264d2000b15bed70465851b6b5c430603f6d1fcfd49"
     },
     {
+      "path": "motion/mark.json",
+      "sha256": "18ade77624dd1e3892e22fadf2a6a41cc54d5a648b9474728e803707cd846bdf"
+    },
+    {
+      "path": "motion/mark.svg",
+      "sha256": "37bc2dc577a490166d84d45e287d465cd4d3422c85bf41d0f357223f421da44a"
+    },
+    {
+      "path": "motion/mark.mp4",
+      "sha256": "c19cb3893c7a5256cc9ba644fc3f6ece7fa9c87511cadef7c7df4c02903b2e60"
+    },
+    {
       "path": "box/layout.json",
       "sha256": "b020df2b76568c6bb862e3da7441927a6a18ee7021b1f175207450e54201e4f3"
     },
@@ -135,9 +147,9 @@
   ],
   "result": {
     "ok": true,
-    "parts": 31,
+    "parts": 32,
     "seen": {
-      "calendar": 5,
+      "calendar": 7,
       "launch": 23
     },
     "left_out": {
@@ -171,7 +183,15 @@
           "goods/mug.jpg"
         ]
       },
-      "surfaces/climb-box": {
+      "motion": {
+        "calendar": [
+          "motion/mark.mp4"
+        ]
+      },
+      "mark/master": {
+        "calendar": [
+          "motion/mark.mp4"
+        ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
@@ -179,7 +199,7 @@
           "launch/quang-cao-vuong.jpg"
         ]
       },
-      "mark/master": {
+      "surfaces/climb-box": {
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",

@@ -13,6 +13,8 @@ source_attribution:
     sha256: "3515951d811ac4c01afb80226a1f800c5fc3f92c6c731a85399b122b81f62010"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/m-carbon.txt"
     sha256: "7dd935dff34604089a32f59a6588e1781833ecc13d6b0ae1c63bb8e14b2c7c3c"
+  - uri: "_evidence/brand-launch-and-goods-261225/sources/m-flash-thresholds.txt"
+    sha256: "76445da3baa4abba45dbe255606fe0cd4a639f2260570db82018eeee61e388ad"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/m-fluent.txt"
     sha256: "921f9895a746ae96228f98660f4598fbdf13082c97da1ec16719761fc1aa456c"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/m-md.txt"
@@ -88,6 +90,18 @@ link_types:
     target_id: "wcag-interaction-motion"
   - link_type: "cites"
     target_id: "wcag-flash-limit"
+  - link_type: "cites"
+    target_id: "wcag-flash-two-changes"
+  - link_type: "cites"
+    target_id: "wcag-general-flash"
+  - link_type: "cites"
+    target_id: "wcag-red-flash"
+  - link_type: "cites"
+    target_id: "wcag-flash-count"
+  - link_type: "cites"
+    target_id: "wcag-flash-area"
+  - link_type: "cites"
+    target_id: "wcag-flash-field"
   - link_type: "cites"
     target_id: "wcag-pause-five-seconds"
   - link_type: "cites"
@@ -184,6 +198,18 @@ Derived: from the values above. Small changes of state sit at about 70 to 200 ms
 <!-- ease:claim id=wcag-interaction-motion -->
 - Nothing flashes more than three times in a second, unless it stays under the WCAG flash thresholds.
 <!-- ease:claim id=wcag-flash-limit -->
+- A flash is a change of light and the change back.
+<!-- ease:claim id=wcag-flash-two-changes -->
+- A change counts when the relative luminance moves by 10% or more and the darker side is below 0.80.
+<!-- ease:claim id=wcag-general-flash -->
+- Red has its own rule: a change to or from a red share of 0.8 or more, with a clear change of colour.
+<!-- ease:claim id=wcag-red-flash -->
+- Three such flashes in one second pass; a fourth does not.
+<!-- ease:claim id=wcag-flash-count -->
+- More flashes pass only when they cover less than a quarter of a 10 degree field of view.
+<!-- ease:claim id=wcag-flash-area -->
+- That field is about 341 by 256 pixels of a picture seen at 1024 by 768.
+<!-- ease:claim id=wcag-flash-field -->
 - Motion that starts by itself, lasts over five seconds and sits beside other content can be paused, stopped or hidden.
 <!-- ease:claim id=wcag-pause-five-seconds -->
 
@@ -203,4 +229,4 @@ Derived: from the values above. Small changes of state sit at about 70 to 200 ms
 - No source here gives durations for logo stings, film cuts or social video.
 - Material's own guidance site was not read. The values come from its Android library's notes.
 - Fluent's page gave no duration numbers that could be read.
-- The flash thresholds themselves are defined elsewhere in WCAG and are not restated here.
+- The flash rules assume usual screens and viewing distances. A projector or a wall of screens is not covered.

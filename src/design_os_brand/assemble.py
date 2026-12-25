@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from design_os_brand import checks, compose, dieline, gates, printfile, proof, record as rec
+from design_os_brand import checks, compose, dieline, gates, kit, printfile, proof, record as rec
 
 KEYS = {"record", "layouts"}
 
@@ -18,9 +18,12 @@ def _needed(record, layouts, drawings):
     """Files that must exist before anything can be made. The launch table names files of its own."""
     names = [*gates.files_of(record, "mark"), *(f["file"] for f in record["type"]), *(h["file"] for h in record["taste"]["heroes"]),
              *(s["dieline"]["svg"] for s in record["surfaces"] if s["dieline"]["style"] == dieline.DRAWN),
-             *(s["poses"] for s in record["surfaces"] if "poses" in s), *gates.files_of(record, gates.LAUNCH, drawings if rec.inside(drawings, record.get("launch", ".")).is_file() else None)]
+             *(s["poses"] for s in record["surfaces"] if "poses" in s), *gates.files_of(record, gates.LAUNCH, drawings if rec.inside(drawings, record.get("launch", ".")).is_file() else None),
+             *gates.moving_files(record, drawings)]
     for plan in layouts.values():
         names += [part["file"] for part in plan.get("scenes", []) + plan.get("items", []) if "file" in part]
+    if all(rec.inside(drawings, place["file"]).is_file() for place in record.get("places", {}).get("seen_in", [])):
+        names += [name for name in kit.needed(drawings, record) if rec.inside(drawings, name).is_file()]     # the kit check names the others
     return list(dict.fromkeys(names))
 
 

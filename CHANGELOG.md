@@ -18,10 +18,13 @@
   bottle and a cap. Both examples have a shirt and one more thing.
 - A print must stay clear of seams, handles and curves: `goods` refuses a print under the handle of a mug or the strap of a bag.
 - `launch` judges each colour of the mark by itself. `mark.name_in` says which one carries the name.
+- A brand that is built from its spec file now carries the pictures and films that its pages and lists name.
 - `kit` stops when a list names a picture that does not exist.
+- The part `motion`, the check `motion` and the tool `studio/motion.py`: one table sets the mark in motion, as an SVG and as a film that both end on the approved mark.
+  The check measures every film against the flash limits of WCAG 2.2 and stops a page that has no still version. Both examples have a moving mark.
 - `studio/lines.py` turns a model file into a drawing in lines of one width, with the hidden parts left out.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
-  channels, rules of shops, motion, and people and AI pictures. 173 claims with their quotes.
+  channels, rules of shops, motion, and people and AI pictures. 179 claims with their quotes.
 - Ngay Ngan, a typeface for Vietnamese in nine weights and one variable file, in `fonts/ngay-ngan/`. It is open under the SIL Open Font License 1.1.
 - A website in English and Vietnamese at <https://jangtrinh.github.io/design-os-brand/>: a tea box that folds from its own print sheet, how its mark was made,
   every step with words to copy, both brands, and a film of about one minute in each language.
