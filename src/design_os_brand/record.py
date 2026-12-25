@@ -59,6 +59,8 @@ def text_of(path, error=RecordError):
         return Path(path).read_text(encoding="utf-8")
     except UnicodeDecodeError:
         raise error(f"{path} is not text in UTF-8; save it again as UTF-8") from None
+    except (IsADirectoryError, PermissionError) as why:
+        raise error(f"{path} cannot be read: {why.strerror}") from None
 
 
 def load(folder):

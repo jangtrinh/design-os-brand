@@ -8,8 +8,8 @@ ALL = sorted(set(LETTERS["vi"]) | set(LETTERS["en"]) | {" "})
 
 
 def make(path, letters=ALL, empty=(), tall="Ẫ", win_ascent=1200, win_descent=300, licence="SIL Open Font License, Version 1.1", locked=False,
-         joined=False, drawn_as=None, without=(), flavor=None, symbols=False):
-    """`drawn_as` gives a letter the drawing of another one, `without` leaves tables out, `flavor` packs the file for the web, `symbols` hides
+         joined=False, drawn_as=None, aside=(), without=(), flavor=None, symbols=False):
+    """`drawn_as` gives a letter the drawing of another one, `aside` moves a letter a little to the right, `without` leaves tables out, `flavor` packs the file for the web, `symbols` hides
     the Unicode numbers as a font of symbols does."""
     names = {ord(c): f"u{ord(c):04X}" for c in letters}
     builder = FontBuilder(1000)
@@ -35,7 +35,7 @@ def make(path, letters=ALL, empty=(), tall="Ẫ", win_ascent=1200, win_descent=3
         pen.addComponent("u0065", (1, 0, 0, 1, 0, 0)), pen.addComponent("u002E", (1, 0, 0, 0.2, 0, 800))
         glyphs["u00E8"] = pen.glyph()
     builder.setupGlyf(glyphs)
-    builder.setupHorizontalMetrics({name: (500, 50) for name in glyphs})
+    builder.setupHorizontalMetrics({name: (500, 57 if name in {f"u{ord(c):04X}" for c in aside} else 50) for name in glyphs})
     builder.setupHorizontalHeader(ascent=900, descent=-300)
     builder.setupNameTable({"familyName": "Test", "styleName": "Regular", "licenseDescription": licence})
     builder.setupOS2(sTypoAscender=900, sTypoDescender=-300, usWinAscent=win_ascent, usWinDescent=win_descent,

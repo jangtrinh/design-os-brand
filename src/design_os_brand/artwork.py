@@ -37,7 +37,7 @@ def lacks(folder, surface):
 def _notes(data, surface, shape):
     """What compose wrote beside a text: its font, its size, its turn. Each check reads them, so none can judge a text without them."""
     note, words = shape.data, f"{surface['artwork']}, text {shape.data['text']!r}" if "text" in shape.data else surface["artwork"]
-    needed = ("font", "size-mm", "spacing", "weight", *(("lang",) if "label" in note else ())) if "text" in note else ()
+    needed = ("font", "size-mm", "spacing", "weight", *(("lang",) if note.get("label") else ())) if "text" in note else ()
     for name in needed:
         if name not in note:
             raise rec.RecordError(f"{words} needs data-{name}; compose the artwork again")
@@ -45,11 +45,12 @@ def _notes(data, surface, shape):
         if name == "weight" and not note[name]:
             continue  # the font has one weight, and nobody chose it
         try:
-            clear = math.isfinite(float(note[name]))
+            clear = math.isfinite(float(note[name])) and (name != "size-mm" or float(note[name]) > 0)
         except ValueError:
             clear = False
         if not clear:
-            raise rec.RecordError(f"{words}: data-{name} must be a number, and it is {note[name]!r}; compose the artwork again")
+            above = " above 0" if name == "size-mm" else ""
+            raise rec.RecordError(f"{words}: data-{name} must be a number{above}, and it is {note[name]!r}; compose the artwork again")
     if needed and note["font"] not in {face["role"] for face in data.get("type", [])}:
         raise rec.RecordError(f"{words}: the brand record has no font with the role {note['font']}")
 
@@ -215,16 +216,22 @@ def _points(contours, turn=0.0):
     return [((x - x0) * across + (y - y0) * down, (y - y0) * across - (x - x0) * down) for x, y in points]
 
 
+def _strokes(contours):
+    return [[(kind, len(some)) for kind, *some in contour] for contour in contours]
+
+
 def _same_letters(shape, d):
     """The words as the font draws them. A line that lost one tone mark keeps its width and its height, so the shapes are compared."""
     rings, commands = svg.outline(d)
-    turn = float(shape.data.get("turn", 0))
+    if not rings:
+        return False
+    turn, slack = float(shape.data.get("turn", 0)), min(SLACK, float(shape.data["size-mm"]) / 100)  # a dot in small print is small too
     drawn, wanted = _points(shape.contours, turn), _points(commands)
-    if not shape.even_odd and len(drawn) == len(wanted) and all(math.dist(a, b) < SLACK / 2 for a, b in zip(drawn, wanted)):
+    if not shape.even_odd and _strokes(shape.contours) == _strokes(commands) and all(math.dist(a, b) < slack / 2 for a, b in zip(drawn, wanted)):
         return True
     right, seen = svg.fill_area(rings), _upright(shape.area, shape.data)
     moved = translate(seen, right.bounds[0] - seen.bounds[0], right.bounds[1] - seen.bounds[1])
-    return right.symmetric_difference(moved).buffer(-SLACK).is_empty
+    return right.symmetric_difference(moved).buffer(-slack).is_empty
 
 
 def _text(folder, data, art):

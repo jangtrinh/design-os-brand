@@ -1,4 +1,5 @@
 """Get a real box from design-os-origami and read its cut, fold and glue lines as named panels."""
+import math
 import os
 import subprocess
 import sys
@@ -102,9 +103,12 @@ def _flat(width, height):
 
 def _numbers(node, names, group):
     try:
-        return [float(node.get(name)) for name in names]
+        values = [float(node.get(name)) for name in names]
     except (TypeError, ValueError):
-        raise DielineError(f"something in the {group} layer has no clear {', '.join(names)}") from None
+        values = [math.nan]
+    if not all(map(math.isfinite, values)):
+        raise DielineError(f"something in the {group} layer has no clear {', '.join(names)}")
+    return values
 
 
 def _lines(root, group):
@@ -128,8 +132,15 @@ def read(path, style, size):
         page = tuple(float(v) for v in root.get("viewBox", "").replace(",", " ").split())
     except (ElementTree.ParseError, ValueError) as error:
         raise DielineError(f"{path} is not valid SVG: {error}") from None
-    if len(page) != 4:
-        raise DielineError(f"{path} needs a viewBox with four numbers")
+    if len(page) != 4 or not all(map(math.isfinite, page)) or min(page[2:]) <= 0:
+        raise DielineError(f"{path} needs a viewBox with four numbers, and the last two above 0")
+    try:
+        return _form(root, page, style, size)
+    except DielineError as error:
+        raise DielineError(f"{path}: {error}") from None
+
+
+def _form(root, page, style, size):
     cuts, folds, glue, tears = (_lines(root, name) for name in ("CUT", "CREASE", "GLUE", "PERF"))
     faces = list(polygonize(unary_union([cuts, folds, tears])))
     if style == DRAWN:
@@ -166,6 +177,8 @@ def _by_points(faces, root, size):
     """
     points = [(node.get("id"), Point(*_numbers(node, ("cx", "cy"), "NAMES"))) for group in root.iter("{http://www.w3.org/2000/svg}g")
               if group.get("id") == "NAMES" for node in group]
+    if not all(name for name, _ in points):
+        raise DielineError("a circle in the NAMES layer has no id, and its id is the name of the panel")
     panels, open_ = {}, []
     for face in faces:
         names = [name for name, point in points if face.contains(point)]

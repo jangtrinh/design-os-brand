@@ -61,7 +61,7 @@ def build(folder, surface_id):
     found = [f for f in results["artwork"]["findings"] if f["surface"] == surface_id]
     open_ones = [*shared, *rows["mark"]["findings"], *[f for f in results["colour"]["findings"] if f.get("surface") == surface_id], *found]
     art = artwork.load(folder, surface)
-    source = rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8")
+    source = rec.text_of(rec.inside(folder, surface["artwork"]))
     _head(sheet, data, surface, words, open_ones, rows["colour"]["state"] == "measured", len(rows["artwork"].get("blanks", [])))
     left, top, right, bottom = art.box.blank.bounds
     split = 222 if right - left < 2 * (bottom - top) else 276
@@ -157,7 +157,7 @@ def standing(folder, surface):
     for drawn, b in views:
         parts.append(f'<g transform="translate({x - b[0]:.3f} {high - b[3]:.3f})">{drawn}</g>')
         x += b[2] - b[0] + 12
-    source = rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8")
+    source = rec.text_of(rec.inside(folder, surface["artwork"]))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x - 12:.3f} {high:.3f}"><defs><g id="art">{_inner(source)}</g></defs>'
             f'{"".join(parts)}</svg>\n', x - 12, high)
 
@@ -169,7 +169,7 @@ def _inner(source):
 def _mark(sheet, folder, data, surface, words, at):
     """The form this surface uses, at the size it has on the pack, never enlarged."""
     drawing = rec.inside(folder, rec.mark_file(data, surface))
-    text, (low, up, high, down) = drawing.read_text(encoding="utf-8"), _bounds(svg.read(drawing))
+    text, (low, up, high, down) = rec.text_of(drawing), _bounds(svg.read(drawing))
     k = surface["mark_width_mm"] / (high - low)
     sheet.say(at[0], at[1], 3, words["mark"], QUIET)
     sheet.add(f'<g transform="translate({at[0] - low * k:.3f} {at[1] + 5 - up * k:.3f}) scale({k:.5f})">'

@@ -148,6 +148,28 @@ def test_a_letter_that_is_gone_from_the_middle_of_a_line(box):
     assert finding["kind"] == "text-changed" and finding["text"] == "Trà Mây"
 
 
+def drawn(path, size):
+    return svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="{path}" fill="#000000" data-size-mm="{size}"/></svg>').shapes[0]
+
+
+def test_a_thin_dot_is_not_lost_in_small_print():
+    letter, dot = "M0 0H0.6V0.6H0Z", "M0.2 0.7H0.23V0.73H0.2Z"
+    foot = "M0 0.8H0.6V0.9H0Z"
+    assert not artwork._same_letters(drawn(foot + letter, 1.06), letter + dot + foot)
+    assert artwork._same_letters(drawn(foot + letter + dot, 1.06), letter + dot + foot)
+
+
+def test_a_curve_that_became_corners():
+    """Every point is in its place, and only the kind of the stroke changed."""
+    bowl = "M0 0C0 2 3 2 3 0Z"
+    assert artwork._same_letters(drawn(bowl, 4), bowl)
+    assert not artwork._same_letters(drawn("M0 0L0 2L3 2L3 0Z", 4), bowl)
+
+
+def test_a_speck_is_not_the_same_as_words_that_draw_nothing():
+    assert not artwork._same_letters(drawn("M0 0H0.01V0.01H0Z", 2), "")
+
+
 @pytest.mark.parametrize("turn", [0, 90, 37.5])
 def test_the_same_letters_drawn_with_other_commands_pass(box, turn):
     items = [{"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30},

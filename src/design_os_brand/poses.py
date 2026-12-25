@@ -117,7 +117,7 @@ class Stage:
     def _artwork(self, ident):
         """The id of this artwork on the page."""
         if ident not in self.drawn:
-            text = rec.inside(self.folder, compose.find_surface(self.data, ident)["artwork"]).read_text(encoding="utf-8")
+            text = rec.text_of(rec.inside(self.folder, compose.find_surface(self.data, ident)["artwork"]))
             svg.read_text(text)
             body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")].replace(' id="', ' data-id="')
             self.drawn[ident] = f"art-{ident}"
@@ -218,7 +218,7 @@ def view(stage, pose, prefix=""):
 def load(folder, file):
     path = rec.inside(folder, file)
     try:
-        plan = json.loads(path.read_text(encoding="utf-8"))
+        plan = json.loads(rec.text_of(path, PoseError))
     except json.JSONDecodeError as error:
         raise PoseError(f"{file} is not valid JSON at line {error.lineno}: {error.msg}") from None
     if not isinstance(plan, dict) or set(plan) != {"poses"} or not plan["poses"]:

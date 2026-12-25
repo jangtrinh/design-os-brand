@@ -178,7 +178,7 @@ class _Page:
             place = f"translate({x:.4f} {y:.4f}) rotate({turn}) translate({along:.4f} {down:.4f})" if turn else (
                 f"translate({x + along:.4f} {y + down:.4f})")
             about = {"text": words, "size-mm": item["size_mm"], "font": item["font"], "spacing": item.get("spacing", 0),
-                     "weight": item.get("weight", ""), "label": item.get("label", ""), "lang": item.get("lang", "vi")}
+                     "weight": "" if item.get("weight") is None else item["weight"], "label": item.get("label", ""), "lang": item.get("lang", "vi")}
             about.update({"turn": turn} if turn else {})
             notes = " ".join(f"data-{key}={quoteattr(str(value))}" for key, value in about.items())
             parts.append(f'<path d="{line.d}" transform="{place}" fill="{self.colour(item["colour"])}" {notes}/>')
@@ -247,12 +247,14 @@ def build(folder, surface_id):
         if part not in surface:
             raise LayoutError(f"surface {surface_id} has no {part}")
     plan = _plan(rec.inside(folder, surface["layout"]))
-    page = _Page(folder, data, surface)
-    behind = "".join([page.flood(flood) for flood in plan.get("floods", [])] + [page.scene(s) for s in plan.get("scenes", [])])
-    panels = {}
-    for item in plan.get("items", []):
-        drawn = page.item(item)
-        panels.setdefault(item["panel"], []).append(drawn)
+    page, panels = _Page(folder, data, surface), {}
+    try:
+        behind = "".join([page.flood(flood) for flood in plan.get("floods", [])] + [page.scene(s) for s in plan.get("scenes", [])])
+        for item in plan.get("items", []):
+            drawn = page.item(item)
+            panels.setdefault(item["panel"], []).append(drawn)
+    except LayoutError as error:
+        raise LayoutError(f"{surface['layout']}: {error}") from None
     width, height = page.box.view_box[2:]
     body = f'<g id="background">{behind}</g>' + "".join(
         f'<g id="panel-{name}">{"".join(parts)}</g>' for name, parts in panels.items())

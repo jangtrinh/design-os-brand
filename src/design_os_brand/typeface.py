@@ -60,6 +60,19 @@ def _open(path, shown):
     return font
 
 
+def _draw(glyphs, name, pen, shown):
+    try:
+        glyphs[name].draw(pen)
+    except Exception as error:  # a damaged drawing fails in many ways too
+        raise FontError(f"{shown}: the drawing of {name} cannot be read ({type(error).__name__}); get the file again from its maker") from None
+
+
+def _shape(drawing):
+    """A drawing without its place, because a letter that lost its mark may also stand a little aside."""
+    x0 = next(point[0] for _, some in drawing.value for point in some if point)  # a round dot may have None for a point
+    return repr([(name, [point and (round(point[0] - x0), round(point[1])) for point in some]) for name, some in drawing.value])
+
+
 def check(folder):
     data = rec.load(folder)
     faces, findings = [], []
@@ -78,16 +91,17 @@ def _face(folder, data, face):
             needed |= set(LETTERS[language])
         else:
             found.append({"kind": "not verified", "letters": [], "advice": f"no letter list for '{language}' yet"})
-    known, glyphs = font.getBestCmap(), font.getGlyphSet()
+    known, glyphs = {code: name for code, name in font.getBestCmap().items() if font.getGlyphID(name)}, font.getGlyphSet()
+    of_language = needed & set("".join(LETTERS.values()))  # a brand name may hold a letter of another script, such as a Greek capital alpha
     missing = sorted(c for c in needed if ord(c) not in known)
     heights, alike = {}, {}
     for letter in sorted(needed - set(missing)):
         drawing, pen = DecomposingRecordingPen(glyphs), BoundsPen(None)
-        glyphs[known[ord(letter)]].draw(drawing)
+        _draw(glyphs, known[ord(letter)], drawing, face["file"])
         drawing.replay(pen)
         heights[letter] = pen.bounds
-        if pen.bounds and letter.isalpha():  # capitals and small letters may share a drawing, a letter and its toned form may not
-            alike.setdefault((letter.isupper(), repr(drawing.value)), []).append(letter)
+        if pen.bounds and letter.isalpha() and letter in of_language:  # capitals and small letters may share a drawing, toned ones may not
+            alike.setdefault((letter.isupper(), _shape(drawing)), []).append(letter)
     empty = [letter for letter, bounds in heights.items() if bounds is None]
     drawn = {letter: bounds for letter, bounds in heights.items() if bounds}
     if missing:
@@ -150,7 +164,7 @@ def outline(path, text, size, spacing=0.0, weight=None):
     for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
         move = (scale, 0, 0, -scale, x + position.x_offset * scale, -position.y_offset * scale)
         for pen in (shapes, box):
-            glyphs[order[info.codepoint]].draw(TransformPen(pen, move))
+            _draw(glyphs, order[info.codepoint], TransformPen(pen, move), path)
         x += position.x_advance * scale + spacing
     return Line(shapes.getCommands(), x - spacing, box.bounds or (0, 0, 0, 0))
 

@@ -1,7 +1,11 @@
 import pytest
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 import fontmaker
 from design_os_brand import record as rec, typeface
+from shipped import change
 
 
 def check(folder, **options):
@@ -44,6 +48,50 @@ def test_a_dot_below_cut_off_on_windows(brand):
 def test_a_letter_drawn_like_another_one_is_found(brand, letter, other):
     finding, = check(brand, drawn_as={letter: other})["findings"]
     assert finding["kind"] == "same drawing" and finding["letters"] == sorted([letter, other])
+
+
+def test_a_lost_mark_is_found_when_the_letter_stands_a_little_aside(brand):
+    finding, = check(brand, drawn_as={"ạ": "a"}, aside="ạ")["findings"]
+    assert finding["kind"] == "same drawing" and finding["letters"] == ["a", "ạ"]
+
+
+def test_a_dot_made_of_curves_only_has_a_shape(brand):
+    """A round dot in a TrueType font may have no point on its line. The pen then gives None in the place of that point."""
+    path = fontmaker.make(brand / "fonts/body.ttf")
+    font, pen = TTFont(path), TTGlyphPen(None)
+    pen.qCurveTo((0, 0), (0, 700), (400, 700), (400, 0), None)
+    pen.closePath()
+    font["glyf"]["u1EA1"] = pen.glyph()
+    font.save(path)
+    assert typeface.check(brand)["ok"]
+
+
+def test_a_brand_name_in_another_script_may_share_a_drawing(brand):
+    """The Greek capital alpha looks like the Latin A in every font that has both."""
+    change(brand, rec.FILE, lambda d: d["identity"].update(name="Αnh"))
+    assert check(brand, letters=[*fontmaker.ALL, "Α"], drawn_as={"Α": "A"})["ok"]
+
+
+def test_a_letter_that_stands_for_the_empty_box_is_missing(brand):
+    path = fontmaker.make(brand / "fonts/body.ttf")
+    font = TTFont(path)
+    table = CmapSubtable.newSubtable(12)  # the older kinds of table leave such a letter out by themselves
+    table.platformID, table.platEncID, table.language, table.cmap = 3, 10, 0, {**font.getBestCmap(), ord("ỵ"): ".notdef"}
+    font["cmap"].tables = [table]
+    font.save(path)
+    finding, = typeface.check(brand)["findings"]
+    assert finding["kind"] == "missing" and finding["letters"] == ["ỵ"]
+
+
+def test_a_font_with_damaged_drawings_is_refused(brand):
+    path = fontmaker.make(brand / "fonts/body.ttf")
+    place, whole = TTFont(path).reader.tables["glyf"], bytearray(path.read_bytes())
+    whole[place.offset:place.offset + place.length] = b"\xff" * place.length
+    path.write_bytes(whole)
+    with pytest.raises(typeface.FontError, match="fonts/body.ttf: the drawing of"):
+        typeface.check(brand)
+    with pytest.raises(typeface.FontError, match="body.ttf: the drawing of"):
+        typeface.outline(path, "Trà", 10)
 
 
 def test_a_font_with_one_drawing_for_both_cases_passes(brand):

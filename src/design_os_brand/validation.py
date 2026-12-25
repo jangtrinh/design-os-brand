@@ -96,7 +96,7 @@ def _made(folder):
 
 def _drawn(folder):
     """Every surface with artwork, whoever drew it: its proof sheet and its print file can grow old in the same way."""
-    return [s for s in rec.load(folder)["surfaces"] if not artwork.lacks(folder, s)]
+    return [s for s in rec.load(folder)["surfaces"] if s["material"] != "screen" and not artwork.lacks(folder, s)]
 
 
 def _artwork(folder):
@@ -108,14 +108,14 @@ def _artwork(folder):
         except (KeyError, TypeError, AttributeError, ValueError) as error:
             yield f"artwork-current: {surface['id']}: {surface['layout']} is not a readable layout, {type(error).__name__} {error}"
         else:
-            if rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8") != fresh:
+            if rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8", errors="replace") != fresh:
                 yield f"artwork-current: {surface['id']}: the layout makes another artwork; run `design-os-brand compose`"
 
 
 def _proof(folder):
     for surface in _drawn(folder):
         path = rec.inside(folder, f"proof/{surface['id']}.svg")
-        if path.is_file() and path.read_text(encoding="utf-8") != proof.build(folder, surface["id"]):
+        if path.is_file() and path.read_text(encoding="utf-8", errors="replace") != proof.build(folder, surface["id"]):
             yield f"proof-current: {surface['id']}: the proof sheet is old; run `design-os-brand proof`"
 
 
