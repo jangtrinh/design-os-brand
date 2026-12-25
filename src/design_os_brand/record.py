@@ -153,6 +153,7 @@ def _disagreements(data):
             found.append(f"/surfaces/{index}/mark_form: the mark has no form '{surface['mark_form']}'")
         if surface["material"] != "screen" and "process" not in surface:
             found.append(f"/surfaces/{index}/process: say how it is printed; the limits of offset and flexo differ")
+        found += _repeats(surface.get("printer_limits", []), "limit", f"/surfaces/{index}/printer_limits")
     if data.get("type"):
         covered = {language for face in data["type"] for language in face["languages"]}
         for language in data["identity"]["languages"]:
