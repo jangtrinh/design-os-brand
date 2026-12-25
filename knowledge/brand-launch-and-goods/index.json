@@ -1,5 +1,169 @@
 [
   {
+    "id": "apple-album-cover-size",
+    "path": "claims/apple-album-cover-size.md",
+    "sha256": "fa04d2571b386e2f4b7d6c31e9d7bc66ee2dd1250aa48183eddefa101b27e6e0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-apple-com-itc-videoaudioassetguide-en-lproj-static-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-apple-music-album-cover-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-apple-music-album-cover-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "apple-motion-1x1",
+    "path": "claims/apple-motion-1x1.md",
+    "sha256": "5b2032f696ee0e1d29e153329fea3801bbebca249d935174744e328e0424f4c0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-apple-com-itc-albummotionguide-en-lproj-static-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-apple-music-motion-1x1-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-apple-music-motion-1x1-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "apple-motion-3x4",
+    "path": "claims/apple-motion-3x4.md",
+    "sha256": "6b07aee5f6bcc704e6637c943ec6f73854af5fe5e63717b33edda6238a57ec5a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-apple-com-itc-albummotionguide-en-lproj-static-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-apple-music-motion-3x4-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-apple-music-motion-3x4-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "apple-motion-length",
+    "path": "claims/apple-motion-length.md",
+    "sha256": "39e6a7655ba4865c52776862456a6c06dd80baed0e2779459689062dab4485de",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-apple-com-itc-albummotionguide-en-lproj-static-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "apple-motion-safe-text",
+    "path": "claims/apple-motion-safe-text.md",
+    "sha256": "8a967cf5a937a3de4ba77a3a58fdf263103565b405edab90dca01d277bf080a4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-apple-com-itc-albummotionguide-en-lproj-static-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "drinkware-screen-steelys",
     "path": "claims/drinkware-screen-steelys.md",
     "sha256": "98a53d5323a326c8711f51a44c04abc021b6b990fb6eb398479b64e28213962a",
@@ -747,6 +911,34 @@
     "links_in_count": 3
   },
   {
+    "id": "facebook-link-image-size",
+    "path": "claims/facebook-link-image-size.md",
+    "sha256": "79eccfddd6eb21277f1e2c8748009ddcbfa568452db83685c95ecbefdd4749a5",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "developers-facebook-com-documentation-sharing-webmasters"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "garment-area-rapid",
     "path": "claims/garment-area-rapid.md",
     "sha256": "7f2571b877e86ac8540515ab5a3424ea924c6ed387e0f9417e7f9e394914cb2f",
@@ -773,6 +965,214 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "google-display-horizontal",
+    "path": "claims/google-display-horizontal.md",
+    "sha256": "3a7e2b622b37c7b294dc57c5a649a7e28aa8075ab1b9798cd7834a4ec84c3ade",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-9823397"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-google-ads-display-horizontal-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-google-ads-display-horizontal-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "google-display-square",
+    "path": "claims/google-display-square.md",
+    "sha256": "b42e5cec90523dbb78f3dc4409762203a74394a1a49b1c668ec769635112993f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-9823397"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-google-ads-display-square-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-google-ads-display-square-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "google-display-vertical",
+    "path": "claims/google-display-vertical.md",
+    "sha256": "c326031f2dbcecd4448df8ba226bcdae644190883ae1c6b8810d70cc53fede62",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-9823397"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-google-ads-display-vertical-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-google-ads-display-vertical-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "instagram-feed-ad-size",
+    "path": "claims/instagram-feed-ad-size.md",
+    "sha256": "8236884519c6fdf5090f0075265c3161d5a22c8cfb4471975121196dd5ef9e3e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-facebook-com-business-ads-guide-update-image-instagram-2"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-feed-ad-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-feed-ad-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "instagram-story-ad-safe",
+    "path": "claims/instagram-story-ad-safe.md",
+    "sha256": "2056319a13b2a353ea10f3e27c1713db7f6895d406f503ef9b28f8298787a1f2",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-facebook-com-business-ads-guide-update-image-instagram"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "instagram-story-ad-size",
+    "path": "claims/instagram-story-ad-size.md",
+    "sha256": "2aa325ff71dfc0a715bf79b5b780479d5be4c0fa73c8d390c8b472fbf71655c0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-facebook-com-business-ads-guide-update-image-instagram"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-story-ad-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-story-ad-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
   },
   {
     "id": "kit-arduino-merchandise-not-allowed",
@@ -1363,6 +1763,106 @@
     "links_in_count": 1
   },
   {
+    "id": "linkedin-cover-crop",
+    "path": "claims/linkedin-cover-crop.md",
+    "sha256": "ca54040b8a9e28df4b10dbf8b155f79cb3c63cdda3960d94f5acfd18fd677416",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-linkedin-com-help-linkedin-answer-a563309"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "linkedin-page-cover-size",
+    "path": "claims/linkedin-page-cover-size.md",
+    "sha256": "5a1c6dcc84c2756cb6bc994f9046acc41fdf9ced1ea96fa23ac0ce2e667bd683",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-linkedin-com-help-linkedin-answer-a563309"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-linkedin-page-cover-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-linkedin-page-cover-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "linkedin-page-logo-size",
+    "path": "claims/linkedin-page-logo-size.md",
+    "sha256": "b70f096fbadad0db7b8ae23a7add0a8a5228f13f7616a5556df1d51a40beba50",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-linkedin-com-help-linkedin-answer-a563309"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-linkedin-page-logo-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-linkedin-page-logo-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
     "id": "mug-transfer-line-expressprint",
     "path": "claims/mug-transfer-line-expressprint.md",
     "sha256": "28afebc49fc96b7f1a36ba67fc13809f96222eb82a4b7fec18e2695cc2780fcd",
@@ -1571,6 +2071,118 @@
     "links_in_count": 2
   },
   {
+    "id": "spotify-avatar-minimum",
+    "path": "claims/spotify-avatar-minimum.md",
+    "sha256": "914a53ceed9e6332a5e6c7674bec9c281795470801d34f5b6e692cd34cfce333",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-spotify-com-us-artists-article-artist-image"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "spotify-canvas-format",
+    "path": "claims/spotify-canvas-format.md",
+    "sha256": "37bdb79fd4802237d32fcd127661d5daff29aa0663250da47a53e50fecb8624a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-spotify-com-us-artists-article-canvas-guidelines"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "spotify-gallery-minimum",
+    "path": "claims/spotify-gallery-minimum.md",
+    "sha256": "af9146043d201f45361ea53231b87a32b103e8fb3a6ca5b11c3ada9ea3c75cd5",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-spotify-com-us-artists-article-artist-image"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "spotify-header-minimum",
+    "path": "claims/spotify-header-minimum.md",
+    "sha256": "98b0eceb68e0db6720e218813593a6ddb6cd8dfd50b74cb3484c8279a1a1938a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-spotify-com-us-artists-article-artist-image"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "sticker-bleed-stickerapp",
     "path": "claims/sticker-bleed-stickerapp.md",
     "sha256": "23486c4a9f3b75159b89c25fbbc288000433994974d121be9bfd95b55d8e8fc6",
@@ -1749,6 +2361,62 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 2
+  },
+  {
+    "id": "tiktok-ad-safe-zone-varies",
+    "path": "claims/tiktok-ad-safe-zone-varies.md",
+    "sha256": "3595860c4f1d9931c313c82bb8c3252569545c62ed19a3ead22436b97ce8dce8",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "ads-tiktok-com-resources-help-article-tiktok-auction-in-feed"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "tiktok-ad-vertical-minimum",
+    "path": "claims/tiktok-ad-vertical-minimum.md",
+    "sha256": "035e20973487cdc729c9dcd67d812249ea61045630d3d8ac10214cf8469f3fbc",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "ads-tiktok-com-resources-help-article-tiktok-auction-in-feed"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "tote-print-colours-freeset",
@@ -1989,6 +2657,226 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 2
+  },
+  {
+    "id": "youtube-banner-minimum",
+    "path": "claims/youtube-banner-minimum.md",
+    "sha256": "5f6856bdebec94eed0373a581ea4b6b329c16df312cc65e05a2217d89c54ca1e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-10456525"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-banner-recommended",
+    "path": "claims/youtube-banner-recommended.md",
+    "sha256": "f3d805b3edc2ebc4d90139a4f0e78f6b6ef73c82a015b737fe0de6c8f6569398",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-10456525"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "youtube-banner-safe-area",
+    "path": "claims/youtube-banner-safe-area.md",
+    "sha256": "917c063df1383612474e503ae9e1555a6c1a36f6cbc078fc361887212f9d7857",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-10456525"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-end-screen-length",
+    "path": "claims/youtube-end-screen-length.md",
+    "sha256": "6d04748abb42bed5b6f25f62b532cdd6562117d0d4d474ae8f585118bc0f7c04",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-6388789"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-post-ratio",
+    "path": "claims/youtube-post-ratio.md",
+    "sha256": "e3cbd1490c36d0193a744c0944cb0a9d08726412bc6667156409c7a272336fb1",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-7124474"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-shorts-ad-safe-zone",
+    "path": "claims/youtube-shorts-ad-safe-zone.md",
+    "sha256": "62e419516602486b8dd61585164efa6109ba3b260b682a8e2788fffbe53a1105",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "business-google-com-us-ad-solutions-youtube-ads-shorts-ads"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-thumbnail-resolution",
+    "path": "claims/youtube-thumbnail-resolution.md",
+    "sha256": "e1ba4099239beb08274fe2f21a836f64c500281e5ea340bccc7e295d4a0dc50a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-72431"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-shorts-thumbnail-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-shorts-thumbnail-width"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-thumbnail-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-thumbnail-width"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 5
   },
   {
     "id": "goods-and-clothes-print-limits",
@@ -2730,6 +3618,764 @@
     "links_in_count": 0
   },
   {
+    "id": "picture-apple-music-album-cover-height",
+    "path": "limits/picture-apple-music-album-cover-height.md",
+    "sha256": "65a6658fad78b8298b08d2fe893d7a61e51f9eb1e53538301bbc64fdbff5bf59",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "apple-album-cover-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-apple-music-album-cover-width",
+    "path": "limits/picture-apple-music-album-cover-width.md",
+    "sha256": "73188a81edc800928944d7b1bdf3df08a373ea5aa5e0703e8cb08e1f3e8a76f2",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "apple-album-cover-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-apple-music-motion-1x1-height",
+    "path": "limits/picture-apple-music-motion-1x1-height.md",
+    "sha256": "41d8fbd8143ab55d3c545353c4dbc36791e74281f06fa09167e14b87331ae433",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "apple-motion-1x1"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-apple-music-motion-1x1-width",
+    "path": "limits/picture-apple-music-motion-1x1-width.md",
+    "sha256": "2d905becc9805fd0cdc367d7d7a5cb1cc38cca12e6ebfbafe604085add407f43",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "apple-motion-1x1"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-apple-music-motion-3x4-height",
+    "path": "limits/picture-apple-music-motion-3x4-height.md",
+    "sha256": "2a6f31359eb881a4e4833ba3e695e6aeadfcfa27a84c5e9603331e6e57a4a432",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "apple-motion-3x4"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-apple-music-motion-3x4-width",
+    "path": "limits/picture-apple-music-motion-3x4-width.md",
+    "sha256": "8c1af3b11528b9c18d88dd74a3c1b527f50a198578a3e302409b87827c1d7f78",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "apple-motion-3x4"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-google-ads-display-horizontal-height",
+    "path": "limits/picture-google-ads-display-horizontal-height.md",
+    "sha256": "49e590ccb15f001efe9b2816f10dee05eaed1ff897972bbed49e9a796f941d65",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "google-display-horizontal"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-google-ads-display-horizontal-width",
+    "path": "limits/picture-google-ads-display-horizontal-width.md",
+    "sha256": "4d87fd8bd54d81338a114dd8e0c0332c361a483e85a82b460c94b69ec3d9ceec",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "google-display-horizontal"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-google-ads-display-square-height",
+    "path": "limits/picture-google-ads-display-square-height.md",
+    "sha256": "45003ae86996ee048ff5b23c23d2b2668ecb66065750a35bc8a27821816f8865",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "google-display-square"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-google-ads-display-square-width",
+    "path": "limits/picture-google-ads-display-square-width.md",
+    "sha256": "62bb846a55ac34b1924ab70a623dc6dd02049e32ad22c8f64c02f6f00ecb074e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "google-display-square"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-google-ads-display-vertical-height",
+    "path": "limits/picture-google-ads-display-vertical-height.md",
+    "sha256": "53c7a8418f6b468a04c14adf80454232f7d6f0d35ccb5acb6051679dbfa76148",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "google-display-vertical"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-google-ads-display-vertical-width",
+    "path": "limits/picture-google-ads-display-vertical-width.md",
+    "sha256": "20f37f62b0a6c80a18a78e618e084fb9b93ff4069a50acc083768b20f049d4ad",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "google-display-vertical"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-feed-ad-height",
+    "path": "limits/picture-instagram-feed-ad-height.md",
+    "sha256": "7f2534613e6801667e5d13f65d44c751b1a80639b6662e0b9757636045fa1f70",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-feed-ad-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-feed-ad-width",
+    "path": "limits/picture-instagram-feed-ad-width.md",
+    "sha256": "d640eaf1ffd77d0786fa4ab5c18c6ee04c5fe49781382e45ac3ad4b4dcc8cd0e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-feed-ad-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-story-ad-height",
+    "path": "limits/picture-instagram-story-ad-height.md",
+    "sha256": "913e684f2c4f0b05fe07ddb468748238db5a2a0cebf2c5e0da4f22641d5d5625",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-story-ad-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-story-ad-width",
+    "path": "limits/picture-instagram-story-ad-width.md",
+    "sha256": "ddf2597f5e1cd01287181138af4ac2df5eaece69818135d844de75b39bd3b6ce",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-story-ad-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-linkedin-page-cover-height",
+    "path": "limits/picture-linkedin-page-cover-height.md",
+    "sha256": "c6ae0424b5f8ffa5876f738c8abe809a6972c18d7bd521528b50a817bfd55ee8",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "linkedin-page-cover-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-linkedin-page-cover-width",
+    "path": "limits/picture-linkedin-page-cover-width.md",
+    "sha256": "f643ffa510c3b73ec760f67a399b221364037bb9a7299a6ea801cc1f388bd5fa",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "linkedin-page-cover-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-linkedin-page-logo-height",
+    "path": "limits/picture-linkedin-page-logo-height.md",
+    "sha256": "aa9ce882a91b5b60e6f1d2f05766cdb93f14461c5426d952d5431366be4cdd07",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "linkedin-page-logo-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-linkedin-page-logo-width",
+    "path": "limits/picture-linkedin-page-logo-width.md",
+    "sha256": "b3bc623fe01e8dc14e4ea4e7074f59f3adcfbbb9b22bc0d49b57edec232b5347",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "linkedin-page-logo-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-banner-height",
+    "path": "limits/picture-youtube-banner-height.md",
+    "sha256": "6f927efd0c7f7f7a329e79b9365000bbe76f7fce812d6b7378bf2189f7a9902c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-recommended"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-banner-width",
+    "path": "limits/picture-youtube-banner-width.md",
+    "sha256": "ea1a6f8d181fee9661abaf7b88b0b7443b04d73b73f3ad03a81d0c7504a2bc5b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-recommended"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-shorts-thumbnail-height",
+    "path": "limits/picture-youtube-shorts-thumbnail-height.md",
+    "sha256": "9b5ea8561049e86b8aa784fff4a23d6ea381ba8914c49fdc6fde0720e68d9971",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-thumbnail-resolution"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-shorts-thumbnail-width",
+    "path": "limits/picture-youtube-shorts-thumbnail-width.md",
+    "sha256": "0c77836975fc2559d1f61ab0e546ea89d17ce375e3fedd84d6f4f18518a923da",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-thumbnail-resolution"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-thumbnail-height",
+    "path": "limits/picture-youtube-thumbnail-height.md",
+    "sha256": "1084fcb754d4801ab5c1afc0a75f54df8b72255068cc01cf8ce3cbf9c516f90a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-thumbnail-resolution"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-thumbnail-width",
+    "path": "limits/picture-youtube-thumbnail-width.md",
+    "sha256": "bb2f8a97782168403291739efb6976a97e9cc0d829c7b3fbf50d0725cf61676d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-thumbnail-resolution"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-sizes-for-channels",
+    "path": "picture-sizes-for-channels.md",
+    "sha256": "946c09ef43fb0fe36d8f22f0065a1f5a502bbfd01d32ae37ced4b071467b5302",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "channels",
+    "trust_tier": "draft",
+    "when": [
+      "A banner, thumbnail, cover or post file is about to be made."
+    ],
+    "description": "Picture and film sizes and safe areas for video, music and social channels.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "youtube-banner-minimum"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-banner-safe-area"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-banner-recommended"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-thumbnail-resolution"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-end-screen-length"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-post-ratio"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-shorts-ad-safe-zone"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "spotify-avatar-minimum"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "spotify-header-minimum"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "spotify-gallery-minimum"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "spotify-canvas-format"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-album-cover-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-motion-3x4"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-motion-1x1"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-motion-length"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-motion-safe-text"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "tiktok-ad-vertical-minimum"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "instagram-story-ad-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "instagram-story-ad-safe"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "instagram-feed-ad-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "facebook-link-image-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "linkedin-page-logo-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "linkedin-page-cover-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-display-horizontal"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-display-square"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-display-vertical"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "tiktok-ad-safe-zone-varies"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "linkedin-cover-crop"
+      }
+    ],
+    "links_in": [],
+    "source_count": 6,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
+    "id": "ads-tiktok-com-resources-help-article-tiktok-auction-in-feed",
+    "path": "sources/ads-tiktok-com-resources-help-article-tiktok-auction-in-feed.md",
+    "sha256": "661f0971c4d88c9ef89ef0edfd961380043fb98771113e43ee7acfb0e36b0a1c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "tiktok-ad-safe-zone-varies"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "tiktok-ad-vertical-minimum"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
     "id": "alchemymerch-com-pages-file-prep-pins",
     "path": "sources/alchemymerch-com-pages-file-prep-pins.md",
     "sha256": "3429d665b709b5824a54188d3be9f5796d205d9700942c4c55c1257eaff2ba13",
@@ -2892,6 +4538,29 @@
     "links_in_count": 6
   },
   {
+    "id": "business-google-com-us-ad-solutions-youtube-ads-shorts-ads",
+    "path": "sources/business-google-com-us-ad-solutions-youtube-ads-shorts-ads.md",
+    "sha256": "3ce88d0796250e5f4041a73579abce6733f40989595f95f3f1fdb3a636f94047",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-shorts-ad-safe-zone"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "clivecoffee-com-pages-laser-engraving-guidelines",
     "path": "sources/clivecoffee-com-pages-laser-engraving-guidelines.md",
     "sha256": "f4338a44e3fde204ca604e2fb2f3c1bb0ed11437b69e1fe9557c3c377bbae752",
@@ -2908,6 +4577,29 @@
       {
         "link_type": "supported-by",
         "source_id": "engraving-gap-clive"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "developers-facebook-com-documentation-sharing-webmasters",
+    "path": "sources/developers-facebook-com-documentation-sharing-webmasters.md",
+    "sha256": "bfa42e11158d4e18c80fb69ec494aa1424a145a094c6e671a0cc94c022aa3d87",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "facebook-link-image-size"
       }
     ],
     "source_count": 1,
@@ -2944,6 +4636,64 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "help-apple-com-itc-albummotionguide-en-lproj-static-html",
+    "path": "sources/help-apple-com-itc-albummotionguide-en-lproj-static-html.md",
+    "sha256": "6861aaeb05871445e2759ea8c35241e1ad82f8fa37148ae91e7142d33a9dcae0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-motion-1x1"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-motion-3x4"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-motion-length"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-motion-safe-text"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
+  },
+  {
+    "id": "help-apple-com-itc-videoaudioassetguide-en-lproj-static-html",
+    "path": "sources/help-apple-com-itc-videoaudioassetguide-en-lproj-static-html.md",
+    "sha256": "b1914d0c27159ebc401fbf1dac20a79194ff8d17f7a0891f3a22f5d73c1cea60",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-album-cover-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "help-fourthwall-com-create-and-sell-products-best-practices",
@@ -3236,6 +4986,191 @@
     "links_in_count": 2
   },
   {
+    "id": "support-google-com-google-ads-answer-9823397",
+    "path": "sources/support-google-com-google-ads-answer-9823397.md",
+    "sha256": "7411e49d6880f19f69684ed9cfc9950770a51651e10ad175ef2844e7219db320",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "google-display-horizontal"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-display-square"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-display-vertical"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "support-google-com-youtube-answer-10456525",
+    "path": "sources/support-google-com-youtube-answer-10456525.md",
+    "sha256": "88164be758c76faa58abb19c1dbf569454edc047e37826ef6e27e5a6c914570e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-banner-minimum"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-banner-recommended"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-banner-safe-area"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "support-google-com-youtube-answer-6388789",
+    "path": "sources/support-google-com-youtube-answer-6388789.md",
+    "sha256": "58125f97087657ce4e1638555cfc06ee97f0d8d3d1a0ad8d353bc843c940b594",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-end-screen-length"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "support-google-com-youtube-answer-7124474",
+    "path": "sources/support-google-com-youtube-answer-7124474.md",
+    "sha256": "2c5a4a2e16d422e573b83365a020a79cd69b0fd3f447dbf7828ba7c5abe4a8ac",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-post-ratio"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "support-google-com-youtube-answer-72431",
+    "path": "sources/support-google-com-youtube-answer-72431.md",
+    "sha256": "d7980a4023641625e91f7958d560afc15154ca49ada77e4860d60d7682ea3bcd",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-thumbnail-resolution"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "support-spotify-com-us-artists-article-artist-image",
+    "path": "sources/support-spotify-com-us-artists-article-artist-image.md",
+    "sha256": "b6d89eef5cdcda5a4e7884f9e049209ab054122c650cf502ff5abde60c5f7294",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "spotify-avatar-minimum"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "spotify-gallery-minimum"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "spotify-header-minimum"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "support-spotify-com-us-artists-article-canvas-guidelines",
+    "path": "sources/support-spotify-com-us-artists-article-canvas-guidelines.md",
+    "sha256": "11ea17754bed555da07f81e4bfbcf2654e269dec599758b0200b9cb5494febd5",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "spotify-canvas-format"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "t-shirt-ca-dtf-knowledge-hub-dtf-artwork-requirements-and",
     "path": "sources/t-shirt-ca-dtf-knowledge-hub-dtf-artwork-requirements-and.md",
     "sha256": "8a4a9afcebe06fb4c17d5ab478e552ba7378e81d555ea36e0511821a8a7ae78a",
@@ -3459,6 +5394,56 @@
     "links_in_count": 2
   },
   {
+    "id": "www-facebook-com-business-ads-guide-update-image-instagram-2",
+    "path": "sources/www-facebook-com-business-ads-guide-update-image-instagram-2.md",
+    "sha256": "9b6af2323ca793b0c6d8799bd71d5e428a9e79182758e59ab4c86565036897e5",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "instagram-feed-ad-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-facebook-com-business-ads-guide-update-image-instagram",
+    "path": "sources/www-facebook-com-business-ads-guide-update-image-instagram.md",
+    "sha256": "a537923ed4720fc69c7d148e267640e36b9e26cdd6877d6ddb8930679859a431",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "instagram-story-ad-safe"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "instagram-story-ad-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
     "id": "www-ibm-com-design-language",
     "path": "sources/www-ibm-com-design-language.md",
     "sha256": "c93093ae68d5980bde4ead798135f2a672ee7108fc5313deb2f3382e39bcd2c4",
@@ -3515,6 +5500,37 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "www-linkedin-com-help-linkedin-answer-a563309",
+    "path": "sources/www-linkedin-com-help-linkedin-answer-a563309.md",
+    "sha256": "e192948dcc2b6fd18d5f06eddd4043447d5c3806d5d5ef68bd5c217db46df592",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "linkedin-cover-crop"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "linkedin-page-cover-size"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "linkedin-page-logo-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
   },
   {
     "id": "www-madebycooper-co-uk-enamel-design-guide-pdf",
