@@ -161,3 +161,29 @@ def test_an_odd_film_size_is_said_before_anything_is_drawn(filmed, sizes):
     before = held(filmed)
     done = tool(filmed, script="film.py")
     assert done.returncode == 1 and "even numbers" in done.stderr and held(filmed) == before
+
+
+@pytest.mark.parametrize("text, says", [
+    ("{", "film/film.json is not valid JSON"), ("[]", "film/film.json is not valid JSON"), ('{"ground": "paper", "ink": "ink", "size": [320, 180], "shots": []}', "`shots`"),
+    ('{"ground": "paper", "ink": "ink", "size": [320, 180], "shots": ["mark"]}', "shot 1"), ('{"ground": "paper", "ink": "ink", "shots": [{"mark": true}]}', "no `size`"),
+])
+def test_a_table_that_cannot_be_used_is_a_sentence(filmed, text, says):
+    (filmed / "film/film.json").write_text(text, encoding="utf-8")
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and done.stderr.startswith("cannot run: ") and says in done.stderr
+
+
+@pytest.mark.parametrize("change, says", [
+    ({"seconds": "4"}, "`seconds`"), ({"seconds": 0}, "`seconds`"), ({"tall": {"seconds": 0}}, "`seconds`"), ({"tall": 1}, "`tall`"), ({"words": "Tea"}, "`words`"),
+])
+def test_a_wrong_value_in_a_shot_is_a_sentence(filmed, change, says):
+    put(filmed, [{**SHOTS[0], **change}], tall=[180, 320])
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and done.stderr.startswith("cannot run: shot 1: ") and says in done.stderr
+
+
+@pytest.mark.parametrize("text", ["{", "7", '{"shots": [1]}'])
+def test_the_check_names_a_film_table_that_cannot_be_read(filmed, monkeypatch, text):
+    run(monkeypatch, filmed)
+    (filmed / "film/film.json").write_text(text, encoding="utf-8")
+    assert [one["kind"] for one in motion_check.check(filmed)["findings"]] in (["table"], ["old-film"])

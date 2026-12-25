@@ -30,7 +30,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from design_os_brand import launch, motion, shots as making, typeface
+from design_os_brand import launch, motion, shots as making, svg, typeface
 from film_shot import FilmError, Shot
 from launch import behind
 from page import rec
@@ -123,6 +123,39 @@ def tell(name, shots, starts, worded=()):
             print(f"{where}: the weakest word has a contrast of {min(weak):.2f} on this picture")
 
 
+def table(path, name):
+    """The table of a film, or a sentence that says what to change in it."""
+    try:
+        plan = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(plan, dict):
+            raise ValueError("it is not a table in braces")
+    except ValueError as error:
+        raise FilmError(f"{name} is not valid JSON; fix it: {error}") from None
+    if not isinstance(plan.get("shots"), list) or not plan["shots"]:
+        raise FilmError("`shots`: write a list with at least one shot")
+    wrong = [f"shot {n}: {line}" for n, row in enumerate(plan["shots"], 1) for line in shot_faults(row)]
+    wrong += [f"the table: {key} is not a key" for key in sorted(set(plan) - TOP)] + [f"the table: {key} is missing" for key in ("ground", "ink") if key not in plan]
+    if wrong:
+        raise FilmError("; ".join(wrong))
+    return plan
+
+
+def shot_faults(row):
+    if not isinstance(row, dict):
+        return ["write it in braces, with `mark`, or `picture` and `seconds`"]
+    if set(row) - KEYS or not (row.get("mark") or {"picture", "seconds"} <= set(row)):
+        return [", ".join(sorted(set(row) - KEYS)) or "needs `mark`, or `picture` and `seconds`"]
+    if not isinstance(row.get("tall", {}), dict):
+        return ["`tall`: write what differs in braces"]
+    found = []
+    for one in (row, {**row, **row.get("tall", {})}):
+        if "seconds" in one and not motion.number(one["seconds"], more=True):
+            found.append("`seconds`: write a number above 0")
+        if not (isinstance(one.get("words", []), list) and all(isinstance(line, str) for line in one.get("words", []))):
+            found.append("`words`: write a list of lines, such as [\"Tea\"]")
+    return list(dict.fromkeys(found))
+
+
 def shows(data, row):
     named = [f"pictures/{one['id']}" for one in data.get("pictures", []) if one["file"] == row.get("picture")]
     return list(dict.fromkeys([*(["mark/master", "motion"] if row.get("mark") else []), *named, *row.get("shows", [])]))
@@ -139,12 +172,7 @@ def main():
     data, path = rec.load(say.brand), rec.inside(say.brand, say.table)
     if "motion" not in data:
         raise FilmError("the record has no `motion`; decide how the brand moves first")
-    plan = json.loads(path.read_text(encoding="utf-8"))
-    wrong = [f"shot {n + 1}: {', '.join(sorted(set(row) - KEYS)) or 'needs `mark`, or `picture` and `seconds`'}" for n, row in enumerate(plan["shots"])
-             if set(row) - KEYS or not (row.get("mark") or {"picture", "seconds"} <= set(row))]
-    wrong += [f"the table: {key} is not a key" for key in sorted(set(plan) - TOP)] + [f"the table: {key} is missing" for key in ("ground", "ink") if key not in plan]
-    if wrong:
-        raise FilmError("; ".join(wrong))
+    plan = table(path, say.table)
     if "music" in plan and not plan.get("music_from"):
         raise FilmError("write into `music_from` where the music comes from and what its licence allows")
     names = [one for one in ("wide", "tall") if ("size" if one == "wide" else "tall") in plan and say.only in (None, one)]
@@ -184,5 +212,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (FilmError, launch.LaunchError, motion.MotionError, rec.RecordError, typeface.FontError, OSError, KeyError, ValueError) as error:
+    except (FilmError, launch.LaunchError, motion.MotionError, rec.RecordError, typeface.FontError, svg.SvgError, subprocess.SubprocessError, OSError, KeyError, TypeError, ValueError) as error:
         raise SystemExit(f"cannot run: {error}") from None

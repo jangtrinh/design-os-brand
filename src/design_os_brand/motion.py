@@ -9,6 +9,7 @@ comes from there, one after the other. All places are in the units of the mark's
 Here is also what keeps the tools that write films from writing over a file that is not theirs.
 """
 import json
+import math
 import os
 import re
 import subprocess
@@ -131,6 +132,41 @@ def size_fault(size):
     return None if good else f"{json.dumps(size)} is no size for a film; write [width, height] and use even numbers, such as [1920, 1080]"
 
 
+def number(value, least=0, more=False):
+    """A real number from `least` up, or more than `least`. A text or `true` is none."""
+    return type(value) in (int, float) and math.isfinite(value) and (value > least if more else value >= least)
+
+
+def _spot(value, many=2):
+    return isinstance(value, list) and len(value) == many and all(number(v, -math.inf) for v in value)
+
+
+def _boxes(value):
+    return isinstance(value, list) and bool(value) and all(_spot(one, 4) for one in value)
+
+
+# for each value: whether it must be there, what it must be, and the words for that
+PLAN = {"ground": (True, lambda v: isinstance(v, str), "the role of a colour"), "seconds": (True, lambda v: number(v, more=True), "a number above 0"),
+        "hold": (False, number, "a number from 0 up"), "wide": (False, lambda v: number(v, more=True), "a number above 0"),
+        "steps": (True, lambda v: isinstance(v, list) and bool(v), "a list of steps")}
+STEP = {"at": (True, number, "a number of seconds from 0 up"), "lasts": (False, lambda v: number(v, more=True), "a number of seconds above 0")}
+MOVE = {"open": {"colour": (True, lambda v: isinstance(v, str), "the role of a colour"), "gap": (True, lambda v: number(v, more=True), "a width above 0"),
+                 "line": (True, lambda v: isinstance(v, list) and len(v) > 1 and all(map(_spot, v)), "at least two places [x, y]")},
+        "arrive": {"pieces": (True, _boxes, "boxes [left, top, right, bottom]"), "from": (True, _spot, "a place [x, y]"),
+                   "turn": (False, lambda v: number(v, -math.inf), "a number of degrees"), "each": (False, number, "a number of seconds from 0 up")}}
+
+
+def _wrong(found, rules):
+    return [f"`{key}`: write {words}" for key, (needed, good, words) in rules.items() if (needed or key in found) and not good(found.get(key))]
+
+
+def _step_faults(step):
+    if not isinstance(step, dict) or ("open" in step) == ("arrive" in step):
+        return ["each step needs `at` and either `open` or `arrive`"]
+    move = "open" if "open" in step else "arrive"
+    return _wrong(step, STEP) + (_wrong(step[move], MOVE[move]) if isinstance(step[move], dict) else [f"`{move}`: write a table"])
+
+
 def eased(curve, share):
     """How far a move has come after this share of its time, on a cubic-bezier curve as CSS draws it."""
     x1, y1, x2, y2 = curve
@@ -160,8 +196,10 @@ def table(folder, data):
     unknown = sorted(set(found) - KEYS) if isinstance(found, dict) else []
     if missing or unknown:
         raise MotionError(f"{data['motion']['mark']}: " + (f"missing {', '.join(missing)}" if missing else f"unknown {', '.join(unknown)}; it takes {', '.join(sorted(KEYS))}"))
-    if "size" in found and size_fault(found["size"]):
-        raise MotionError(f"{data['motion']['mark']}: `size`: {size_fault(found['size'])}")
+    wrong = _wrong(found, PLAN) + ([f"`size`: {size_fault(found['size'])}"] if "size" in found and size_fault(found["size"]) else [])
+    wrong = wrong or [f"step {n}: {line}" for n, step in enumerate(found["steps"], 1) for line in _step_faults(step)]
+    if wrong:
+        raise MotionError(f"{data['motion']['mark']}: " + "; ".join(wrong))
     return {"size": [1920, 1080], "wide": 0.5, "hold": 1.0, **found}
 
 
@@ -186,17 +224,23 @@ def _draws_nothing(node):
 
 def _paths(folder, data):
     """The paths of the master as text, each with its shape, and the box of the drawing."""
-    text = rec.inside(folder, data["mark"]["master"]).read_text(encoding="utf-8")
-    root = ElementTree.fromstring(text)
-    found = []
-    for node in root:
-        if _draws_nothing(node):
-            continue
-        if node.tag.rsplit("}", 1)[-1] != "path":
-            raise MotionError("the master holds more than plain paths; export the mark as filled paths without groups")
-        markup = _markup(node)
-        found.append((markup, svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{root.get("viewBox")}">{markup}</svg>').shapes[0]))
-    return found, [float(v) for v in re.split(r"[\s,]+", root.get("viewBox").strip())]
+    name = data["mark"]["master"]
+    try:
+        root = ElementTree.fromstring(rec.inside(folder, name).read_text(encoding="utf-8"))
+        view = [float(v) for v in re.split(r"[\s,]+", root.get("viewBox", "").strip())]
+        if len(view) != 4 or not (view[2] > 0 and view[3] > 0):
+            raise ValueError("it has no viewBox of four numbers")
+        found = []
+        for node in root:
+            if _draws_nothing(node):
+                continue
+            if node.tag.rsplit("}", 1)[-1] != "path":
+                raise MotionError("the master holds more than plain paths; export the mark as filled paths without groups")
+            markup = _markup(node)
+            found.append((markup, svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{root.get("viewBox")}">{markup}</svg>').shapes[0]))
+    except (OSError, ValueError, IndexError, ElementTree.ParseError, svg.SvgError) as error:
+        raise MotionError(f"{name} cannot be read; export the mark again as filled paths: {error}") from None
+    return found, view
 
 
 def _covers(step, paths, data, curve):
@@ -236,8 +280,6 @@ def scene(folder, data):
     (paths, view), still, moving, covers = _paths(folder, data), None, [], []
     gone = set()
     for step in plan["steps"]:
-        if ("open" in step) == ("arrive" in step) or "at" not in step:
-            raise MotionError("each step needs `at` and either `open` or `arrive`")
         step = {"lasts": said["times"]["large_ms"] / 1000, **step}
         if "open" in step:
             covers += _covers(step, paths, data, said["ease"])

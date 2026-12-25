@@ -35,12 +35,17 @@ def _old(folder, file):
     """Whether a film was made from its table as it is now. A film without a table beside it was made elsewhere, so nobody can tell."""
     path = rec.inside(folder, file)
     table = path.with_name(re.sub(r"(-tall)?$", "", path.stem) + ".json")
-    if not table.is_file() or "shots" not in json.loads(table.read_text(encoding="utf-8")):
+    if not table.is_file():
+        return False
+    held = json.loads(table.read_text(encoding="utf-8"))
+    if not isinstance(held, dict):
+        raise ValueError("it is not a table")
+    if "shots" not in held:
         return False
     note = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "ffmetadata", "-"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
     try:
         return f"comment={shots.film(folder, table)}" not in note
-    except (OSError, KeyError, ValueError):                     # something it was made from is gone
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):  # something it was made from is gone, or the table is broken
         return True
 
 
@@ -75,11 +80,14 @@ def _mark(folder, data):
     missing = [path.name for path in beside.values() if not path.is_file()]
     if missing:
         return [{"kind": "not-made", "where": said, "advice": f"{' and '.join(missing)} not there; run `python studio/motion.py BRAND`"}], []
-    if beside[".svg"].read_text(encoding="utf-8") != motion.animated(scene):
+    if beside[".svg"].read_text(encoding="utf-8", errors="replace") != motion.animated(scene):
         return [{"kind": "old-file", "where": beside[".svg"].name, "advice": "the mark, the table or the times changed since it was made; run `python studio/motion.py BRAND`"}], []
     if not (which("rsvg-convert") and flashes.ready()):
         return [], [f"{beside['.mp4'].name}: whether it ends on the approved mark; it needs rsvg-convert and ffmpeg"]
-    drawn = subprocess.run(["rsvg-convert"], input=motion.picture(scene, scene["plan"]["seconds"] + 1).encode(), capture_output=True, check=True, timeout=60).stdout
+    run = subprocess.run(["rsvg-convert"], input=motion.picture(scene, scene["plan"]["seconds"] + 1).encode(), capture_output=True, timeout=60)
+    if run.returncode:
+        raise motion.MotionError(f"rsvg-convert cannot draw the mark: {run.stderr.decode('utf-8', 'replace').strip()}")
+    drawn = run.stdout
     want, have = Image.open(io.BytesIO(drawn)).convert("RGB"), _last(beside[".mp4"])
     small = (max(1, want.width // 8), max(1, want.height // 8))
     far = np.abs(np.asarray(want.resize(small, Image.BOX), int) - np.asarray(have.resize(small, Image.BOX), int)).max() if have.size == want.size else 255
@@ -105,8 +113,11 @@ def check(folder):
         except flashes.FilmError as error:
             found.append({"kind": "unreadable-film", "where": file, "advice": str(error)})
             continue
-        if _old(folder, file):
-            found.append({"kind": "old-film", "where": file, "advice": "its table, a picture, the mark or a colour changed since it was made; run `python studio/film.py BRAND`"})
+        try:
+            if _old(folder, file):
+                found.append({"kind": "old-film", "where": file, "advice": "its table, a picture, the mark or a colour changed since it was made; run `python studio/film.py BRAND`"})
+        except (OSError, ValueError) as error:
+            found.append({"kind": "table", "where": file, "advice": f"the table beside this film cannot be read; fix it, then run `python studio/film.py BRAND`: {error}"})
         found += [{"kind": "flashes", "where": f"{file} at {one[kind]['at']:g} s", "advice": f"more than three {'red ' * (kind == 'red')}flashes in a second over {one[kind]['share']:.0%} "
                    f"of the field of view, and {most:.0%} is the most; slow the change down or make it smaller"} for kind in ("light", "red") if one[kind]["share"] > most]
     if "mark" in said:
@@ -118,7 +129,11 @@ def check(folder):
         except flashes.FilmError:
             pass                                                # `films` holds this file too, and the loop above has named it
     for one in pages(data):
-        moves, still, unread = _page(folder, one)
+        try:
+            moves, still, unread = _page(folder, one)
+        except (OSError, UnicodeDecodeError) as error:
+            found.append({"kind": "unreadable-page", "where": one["file"], "advice": f"put the page there, saved as UTF-8, or take it out of `places`: {error}"})
+            continue
         told += [f"not verified: {one['file']}, {name} is not in the brand folder, so its motion was not read" for name in unread]
         if moves and not still:
             found.append({"kind": "no-still-version", "where": one["file"], "advice": "it moves and never asks `prefers-reduced-motion`; add a version that stands still"})

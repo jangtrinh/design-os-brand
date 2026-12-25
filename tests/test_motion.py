@@ -220,3 +220,39 @@ def test_an_odd_size_is_said_before_anything_is_drawn(moving):
     before = held(moving)
     done = tool(moving)
     assert done.returncode == 1 and "even numbers" in done.stderr and held(moving) == before
+
+
+ARRIVE = {"pieces": [[38, -14, 54, -2]], "from": [0, -20]}
+OPEN = {"colour": "ink", "gap": 4, "line": [[0, 20], [100, 20]]}
+
+
+@pytest.mark.parametrize("changes, says", [
+    ({"seconds": "2"}, "`seconds`"), ({"seconds": 0}, "`seconds`"), ({"hold": "long"}, "`hold`"), ({"wide": 0}, "`wide`"), ({"steps": {}}, "`steps`"), ({"steps": ["open"]}, "step 1"),
+    ({"steps": [{"at": 0, "open": {"colour": "ink", "gap": 4}}]}, "step 1: `line`"), ({"steps": [{"at": "0", "arrive": ARRIVE}]}, "step 1: `at`"),
+    ({"steps": [{"at": 0, "lasts": 0, "open": OPEN}]}, "step 1: `lasts`"), ({"steps": [{"at": 0, "arrive": {"pieces": [[0, 0, 1]], "from": [0, 1]}}]}, "step 1: `pieces`"),
+    ({"steps": [{"at": 0, "arrive": {"pieces": ARRIVE["pieces"]}}]}, "step 1: `from`"),
+])
+def test_a_wrong_value_in_the_table_of_the_mark_is_a_sentence(moving, changes, says):
+    table(moving, **changes)
+    found = motion_check.check(moving)["findings"]
+    assert [one["kind"] for one in found] == ["table"] and says in found[0]["advice"]
+    with pytest.raises(motion.MotionError):
+        motion.scene(moving, rec.load(moving))
+
+
+@pytest.mark.parametrize("master", [None, b"<svg", b"\xff\xfe\x00", b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H1V1Z"/></svg>',
+                                    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0Q"/></svg>'])
+def test_a_master_that_cannot_be_used_is_a_sentence(moving, master):
+    path = moving / "mark/master.svg"
+    path.unlink() if master is None else path.write_bytes(master)
+    found = motion_check.check(moving)["findings"]
+    assert [one["kind"] for one in found] == ["table"] and "mark/master.svg" in found[0]["advice"]
+    assert "Traceback" not in tool(moving).stderr
+
+
+@pytest.mark.parametrize("held_bytes", [None, b"\xff\xfe<\x00"])
+def test_a_page_that_cannot_be_read_is_named(moving, edit, held_bytes):
+    if held_bytes:
+        (moving / "page.html").write_bytes(held_bytes)
+    edit(moving, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page.html"}]}))
+    assert kinds(moving) == ["unreadable-page"]
