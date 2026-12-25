@@ -2,7 +2,7 @@
   "check": "goods",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "5837b767dd986034a3fca32618c4bfc54a62575e44af61dc16ce3f3004e35b8f",
+  "sections_sha256": "f59921a022f2e2b2ab685e83f918ffa859b80521a431e8619f71606186e6ddac",
   "files": [
     {
       "path": "goods/shirt.svg",

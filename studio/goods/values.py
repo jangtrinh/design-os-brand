@@ -1,50 +1,30 @@
-"""What the goods have in common, without Blender: their usual sizes, where a print stands on a face, and where a slow result is kept."""
+"""What the goods have in common, without Blender: where a print stands on a face, and where a slow result is kept.
+
+The usual sizes, the processes and the places where a print may stand come from `design_os_brand.placing`, the same file that the check `goods` reads.
+"""
 import hashlib
 import json
+import sys
 import tempfile
 from pathlib import Path
 
-SIZES = {
-    "shirt": {"chest": 580, "long": 720, "sleeve": "short"},
-    "bag": {"wide": 380, "high": 420, "handle": 300, "strap": 28},
-    "mug": {"wide": 82, "high": 96},
-    "cup": {"wide": 84, "high": 90},
-    "bottle": {"wide": 70, "high": 235},
-    "cap": {"round": 580, "front": 105},
-}
-FACES = {"shirt": ("back", "front", "side"), "bag": ("front", "back", "side"), "mug": ("round",), "cup": ("round",), "bottle": ("round",), "cap": ("front", "back", "side")}
-PROCESSES = {
-    "shirt": ("screen-print", "dtf", "dtg", "embroidery", "woven"), "bag": ("screen-print", "dtf", "embroidery", "woven"), "cap": ("embroidery", "screen-print", "dtf", "woven"),
-    "mug": ("sublimation", "uv-print", "screen-print"), "cup": ("sublimation", "uv-print", "screen-print"), "bottle": ("engraving", "uv-print", "screen-print"),
-}
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from design_os_brand import placing  # noqa: E402
 
-
-class GoodsError(Exception):
-    """This thing cannot be made. The message says what to change."""
-
-
-def size_of(goods):
-    """The size of one thing: what the brand wrote, and the usual size for the rest."""
-    kind = goods["kind"]
-    if kind not in SIZES:
-        raise GoodsError(f"{goods['id']}: no maker for a {kind}; there are {', '.join(SIZES)}")
-    unknown = sorted(set(goods.get("size", {})) - set(SIZES[kind]))
-    if unknown:
-        raise GoodsError(f"{goods['id']}: a {kind} has no size called {', '.join(unknown)}; it has {', '.join(SIZES[kind])}")
-    return {**SIZES[kind], **goods.get("size", {})}
+SIZES, FACES, PROCESSES, size_of = placing.SIZES, placing.FACES, placing.PROCESSES, placing.size_of
+GoodsError = placing.PlaceError
 
 
 def prints_on(goods, face):
     """The prints of one face, each with its box in mm: left and right from the middle of the face, top and bottom below the top edge of the face."""
     found = []
     for one in goods.get("prints", ()):
-        if one["face"] not in FACES[goods["kind"]]:
-            raise GoodsError(f"{goods['id']}: a {goods['kind']} has no face called {one['face']}; it has {', '.join(FACES[goods['kind']])}")
-        if one["process"] not in PROCESSES[goods["kind"]]:
-            raise GoodsError(f"{goods['id']}: nobody puts {one['process']} on a {goods['kind']} here; choose from {', '.join(PROCESSES[goods['kind']])}")
+        tall = one["width_mm"] * one["page"][3] / one["page"][2]
+        why = placing.misplaced(goods, one, tall)
+        if why:
+            raise GoodsError(f"{goods['id']}: print {one['id']}: {why}")
         if one["face"] == face:
             across, down = one["at"]
-            tall = one["width_mm"] * one["page"][3] / one["page"][2]
             found.append({**one, "box": [across - one["width_mm"] / 2, down, across + one["width_mm"] / 2, down + tall]})
     return found
 

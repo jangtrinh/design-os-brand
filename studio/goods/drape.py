@@ -16,18 +16,14 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import values  # noqa: E402
+from values import placing  # noqa: E402
 
 VERSION = 4                                                          # change it when the solved shape changes
-BASE = (580.0, 720.0)                                                # chest (flat, side to side) and length of the drawn pattern
+BASE = (580.0, placing.LONG)                                                # chest (flat, side to side) and length of the drawn pattern
 LIMITS = {"chest": (380, 760), "long": (520, 900)}
 SLEEVES = {"short": (112, 168, 168), "long": (150, 520, 104)}        # out, down and width of the sleeve
-NECK = {"back": 24, "front": 84}                                     # how deep the neck seam dips
+NECK, top_of = placing.NECK, placing.collar                          # how deep the neck seam dips, and the edge that a print is measured from
 EDGE = 6.0                                                           # mm between mesh points
-
-
-def top_of(face, long):
-    """Pattern y of the collar seam in the middle of a face: the top edge that a print is measured from."""
-    return 0.99 * NECK[face] * long / BASE[1]
 
 
 def shape_of(goods, item):
@@ -49,14 +45,8 @@ def shape_of(goods, item):
     for one in values.prints_on(goods, face):
         left, top, right, bottom = one["box"]
         y0 = top_of(face, size["long"])
-        if max(-left, right) > size["chest"] / 2 - 10 or top < 0 or y0 + bottom > size["long"] - 35:
-            raise values.GoodsError(f"{name}: print {one['id']} does not fit on the {face}; make it smaller or move it")
         zones.append([round(left, 1), round(y0 + top, 1), round(right, 1), round(y0 + bottom, 1)])
-    for one in values.prints_on(goods, "side"):                      # a label caught in the side seam
-        left, top, right, bottom = one["box"]
-        if one["process"] != "woven" or right - left > 30 or top < 0 or bottom > size["long"] - 320:
-            raise values.GoodsError(f"{name}: the side takes a woven label up to 30 mm wide on the seam, not {one['id']} as asked")
-    return{"chest": size["chest"], "long": size["long"], "sleeve": size["sleeve"], "face": face, "seed": int(seed), "fold": float(fold), "zones": zones}
+    return {"chest": size["chest"], "long": size["long"], "sleeve": size["sleeve"], "face": face, "seed": int(seed), "fold": float(fold), "zones": zones}
 
 
 def cache_file(shape):

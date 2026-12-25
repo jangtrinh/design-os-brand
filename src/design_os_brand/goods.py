@@ -3,11 +3,12 @@
 A thing in `goods` says what somebody uses it for, so that it is not only a place for the mark. Each of its `prints` names its file, its process and its
 width. The limits come from the pack `brand-launch-and-goods`; the number of the maker who does the work replaces them, through `printer_limits`.
 `at` holds two numbers in mm: from the middle of the face to the middle of the print, and from the top edge of the face down to the top of the print.
-The studio has a maker for a shirt, a bag, a mug, a cup, a bottle and a cap. Any other `kind` is measured in the same way and has no picture yet.
+A print must also stay clear of seams, handles and curves. The studio has a maker for a shirt, a bag, a mug, a cup, a bottle and a cap. Any other `kind`
+is measured in the same way, has no picture yet, and nobody checks where its print stands.
 """
 from shapely.ops import unary_union
 
-from design_os_brand import compose, limits, mark, measure, record as rec, svg
+from design_os_brand import compose, limits, mark, measure, placing, record as rec, svg
 
 LIMITS = {"line": "goods-smallest-line", "gap": "goods-smallest-gap", "letter": "goods-smallest-letter"}
 NO_INK = ("engraving",)                                          # the tool takes something away, so the colour is that of the thing below
@@ -56,6 +57,14 @@ def _print(folder, data, thing, one):
     room = one.get("area_mm")
     if room and (size[0] > room["size"][0] or size[1] > room["size"][1]):
         found.append({"kind": "larger-than-the-print-area", "measured": size, "limit": room["size"], "advice": f"{room['from']} gives this area"})
+    if thing["kind"] in placing.PLACED:
+        try:
+            why = placing.misplaced(thing, one, high * scale)
+        except placing.PlaceError as error:
+            why = str(error)
+        found += [{"kind": "cannot-stand-there", "advice": why}] if why else []
+    else:
+        open_.append(f"where the print stands on a {thing['kind']}; " + ("its maker in the studio measures that" if thing["kind"] in placing.SIZES else "ask the maker for a drawing"))
     return found, {"size_mm": size, "inks": len(seen)}, open_
 
 

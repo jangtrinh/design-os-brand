@@ -1,5 +1,5 @@
 """What is wrong with the launch pictures and the posts, what nobody could judge, and what each post still waits for."""
-from design_os_brand import blanks, gates, kit, launch, limits, record as rec, words
+from design_os_brand import blanks, compose, gates, kit, launch, limits, record as rec, words
 
 SEEN_WIDE = 390                                                 # a phone in points; only for sizes that are told, nothing is judged by it
 
@@ -40,11 +40,20 @@ def _boxes(data, note, size, px):
         if x0 < room[0] - 1 or y0 < room[1] - 1 or x1 > room[2] + 1 or y1 > room[3] + 1:
             yield {"kind": "outside-the-safe-area", "text": one["what"], "advice": f"the app covers this part of the picture; see {size['from']}"}
         least = limits.pick("contrast-graphic" if is_mark else "contrast-text", "screen")
-        if one.get("contrast", 0) < least["value"] and not (is_mark and "contrast" not in one):
-            yield {"kind": "contrast", "text": one["what"], "measured": one.get("contrast"), "limit": least,
+        clear = min(_inks(data, one)[0].values(), default=None) if is_mark else one.get("contrast", 0)
+        if clear is not None and clear < least["value"]:
+            yield {"kind": "contrast", "text": one["what"], "measured": clear, "limit": least,
                    "advice": "the picture behind this is too near its colour; move it, crop another part, or take a plain ground"}
         if is_mark and x1 - x0 < data["mark"]["min_width_px"] - 0.5:
             yield {"kind": "small-mark", "measured": round(x1 - x0), "limit": data["mark"]["min_width_px"], "advice": "the record asks for a wider mark; raise `mark_share`, or write \"mark\": \"none\""}
+
+
+def _inks(data, one):
+    """The colours of a mark whose contrast counts, and the others. `mark.name_in` names the colour that carries the name; without it every colour counts."""
+    inks = one.get("inks", {})
+    name = next((compose.hex_of(colour["srgb"]).lower() for colour in data["colours"] if colour["role"] == data["mark"].get("name_in")), None)
+    counts = {ink: ratio for ink, ratio in inks.items() if ink == name} or inks
+    return counts, {ink: ratio for ink, ratio in inks.items() if ink not in counts}
 
 
 def _measured(row, note):
@@ -113,7 +122,7 @@ def check(folder):
     wait, wrong = {post["id"]: launch.waiting(post) for post in rows.get("posts", [])}, {one["place"] for one in found}
     faulty = [post["id"] for post in rows.get("posts", []) if wrong & {post["id"], "facts", *post["pictures"]}]
     return {"ok": not found, "pictures": len(rows["pictures"]), "posts": len(wait), "days": launch.days(rows), "waiting": {name: why for name, why in wait.items() if why}, "faulty": faulty,
-            "nothing_open": [name for name, why in wait.items() if not why and name not in faulty], "measured": measured, "told": _told(rows, notes, wait, measured), "findings": found}
+            "nothing_open": [name for name, why in wait.items() if not why and name not in faulty], "measured": measured, "told": _told(data, rows, notes, wait, measured), "findings": found}
 
 
 def held(folder):
@@ -125,12 +134,15 @@ def held(folder):
                            "gate": "" if gate["state"] == "approved" else gate["state"]}
 
 
-def _told(rows, notes, wait, measured):
+def _told(data, rows, notes, wait, measured):
     """What a person must know although nothing is wrong with it."""
     lines = [f"{name}: on a phone the smallest words are {one['smallest_words_px_on_a_phone']} px high" + (f" and the mark {one['mark_px_on_a_phone']} px wide" if "mark_px_on_a_phone" in one else "")
              for name, one in measured.items() if "smallest_words_px_on_a_phone" in one]
     lines += [f"not verified: {row['file']}, no source says what an app covers on {launch.size_of(row)['from']}; look at it in the app" for row in rows["pictures"] if not launch.size_of(row)["told"]]
+    lines += [f"{row['file']}: the part of the mark in {ink} is weak on this picture, contrast {ratio}; `mark.name_in` says that the name is in another colour"
+              for row in rows["pictures"] for one in notes.get(row["file"], {}).get("boxes", []) if "inks" in one
+              for ink, ratio in _inks(data, one)[1].items() if ratio < limits.pick("contrast-graphic", "screen")["value"]]
     lines += [f"not verified: {row['file']}, the mark is no SVG file, so nobody measured whether it can be seen" for row in rows["pictures"]
-              if row.get("mark") != "none" and any("size" not in one and "contrast" not in one for one in notes.get(row["file"], {}).get("boxes", []))]
+              if row.get("mark") != "none" and any("size" not in one and "inks" not in one for one in notes.get(row["file"], {}).get("boxes", []))]
     lines += [f"not verified: {where}, the number written as `{one}` has no fact to be matched with" for where, text in _said(rows) for one in words.number_words(text)]
     return lines + [f"{name} waits for: {'; '.join(why)}" for name, why in wait.items() if why]

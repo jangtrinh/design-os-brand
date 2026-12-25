@@ -1,0 +1,10 @@
+{
+ "size": [2400, 1500],
+ "table": "#e6ebdf",
+ "reach": 700,
+ "camera": {"look": [-4, 0, 44], "turn": 4, "tilt": 20, "away": 720, "lens": 85, "sharp": 26},
+ "items": [
+  {"goods": "bend-mug", "at": [-74, 6, 0], "turn": 172},
+  {"goods": "bend-mug", "at": [62, -10, 0], "turn": 40, "filling": "#8c8038"}
+ ]
+}

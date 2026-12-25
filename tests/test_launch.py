@@ -351,3 +351,23 @@ def test_words_are_compared_as_people_read_them(text, phrase, found):
 def test_a_number_keeps_what_it_counts():
     assert words.numbers("50 g, 50%, 80 °C, 12/1, 50 người") == [("50", "g"), ("50", "%"), ("80", "°c"), ("12/1", ""), ("50", "người")]
     assert words.number_words("Mười nghìn khách, Nửa giá") == ["nghìn", "nửa"]
+
+
+def two_colours(folder):
+    """A mark whose name is dark and whose larger part is a light shape."""
+    drawing = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><rect x="0" y="0" width="100" height="26" fill="#9be08a"/>'
+               '<rect x="0" y="30" width="80" height="10" fill="#1a3326"/></svg>')
+    (folder / "mark/master.svg").write_text(drawing, encoding="utf-8")
+
+
+def test_a_clear_shape_does_not_hide_a_name_that_cannot_be_read(ready, edit, studio):
+    two_colours(ready)
+    rows(ready, lambda t: t["pictures"][0].update(picture="launch/dark.jpg", ink="paper"))
+    make(studio, ready)
+    assert kinds(ready) == ["contrast"]                          # no colour is named, so each one must be clear
+    edit(ready, lambda data: data["mark"].update(name_in=next(c["role"] for c in data["colours"] if "ink" in c["role"])))
+    make(studio, ready)
+    assert kinds(ready) == ["contrast"]                          # the name itself is dark on dark
+    rows(ready, lambda t: t["pictures"][0].update(picture="launch/photo.jpg", ink="ink"))
+    make(studio, ready)
+    assert kinds(ready) == [] and any("#9be08a is weak" in line for line in launch_check.check(ready)["told"])

@@ -56,6 +56,7 @@
       "share_of_height": 0.25
     },
     "min_width_px": 112,
+    "name_in": "pine",
     "forms": [
       {
         "id": "one-ink",
@@ -634,7 +635,7 @@
           "width_mm": 86,
           "at": [
             88,
-            150
+            118
           ],
           "colours": [
             "paper"
@@ -666,8 +667,8 @@
           "process": "sublimation",
           "width_mm": 208,
           "at": [
-            0,
-            6
+            -64,
+            4
           ],
           "colours": [
             "pine",

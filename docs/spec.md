@@ -137,7 +137,7 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-03 | A brand with only a pack has no seventh gate and no `kit` check |
 | KT-04 | `launch` finds an old, missing, hand-edited or wrongly sized picture, words on a busy ground or under an app's buttons, and a number without a source |
 | KT-05 | A post with an open condition or a blank is told as waiting; no command posts, and no command writes that a condition is met |
-| KT-06 | `goods` measures each print at its real width against the limits of its process, and tells what no source could say |
+| KT-06 | `goods` measures each print at its real width against the limits of its process, refuses one that stands on a seam, a handle or a curve, and tells what no source could say |
 | KT-07 | The approval of the launch covers the table, each finished picture and each photo behind it; a later `met` does not reopen it |
 | KT-08 | `studio/launch.py` never writes over a file that it did not make, and never stretches a photo |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |

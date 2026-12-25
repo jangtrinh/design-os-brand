@@ -213,3 +213,11 @@ def test_a_place_or_a_layout_that_cannot_be_read_says_which(kitted, edit):
 def test_two_places_cannot_share_a_name(kitted, edit):
     edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "page", "kind": "list", "file": "a.json"}))
     assert any("is used twice" in line for line in rec.problems(rec.load(kitted)))
+
+
+def test_a_picture_that_a_list_names_must_exist(kitted, edit):
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
+    put(kitted, "shop.json", json.dumps({"goods/shirt.jpg": ["mark/master"], "page 8": ["mark/master"]}))
+    assert kinds(kitted) == [("no-such-file", "goods/shirt.jpg")]
+    put(kitted, "goods/shirt.jpg", "a picture")
+    assert kinds(kitted) == []

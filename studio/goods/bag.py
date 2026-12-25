@@ -15,10 +15,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from goods import cup, values  # noqa: E402
+from goods.values import placing  # noqa: E402
 
 CANVAS, WOOD = "#e6dcc4", "#a97c50"
 THICK, STRAP_THICK = 1.3, 2.4
-HEM, EDGE, SEWN = 26.0, 9.0, 58.0       # the hem round the mouth, the blank edge at a seam, how far a handle is sewn down the face
+HEM, SEWN = placing.HEM, placing.SEWN
 LIFT, PEG = 60.0, 13.0                  # a hanging bag: its foot above the table, the radius of the peg
 
 
@@ -33,8 +34,6 @@ def layout(goods, seen="front"):
                                 f"and a strap from 10 mm to an eighth of the width; got {size}")
     if seen not in ("front", "back"):
         raise values.GoodsError(f"{goods['id']}: this bag has a front and a back and no {seen} panel; set `face` to front or back")
-    if values.prints_on(goods, "side"):
-        raise values.GoodsError(f"{goods['id']}: this bag has no side panel to print on; put the print on the front or the back")
     faces = []
     for face in (seen, "back" if seen == "front" else "front"):
         found = values.prints_on(goods, face)
@@ -43,10 +42,6 @@ def layout(goods, seen="front"):
             px, py = cup.png_size(one["png"])
             if abs(px / py / (one["page"][2] / one["page"][3]) - 1) > 0.01:
                 raise values.GoodsError(f"{name}: the PNG is {px} by {py} and its page is {one['page'][2]} by {one['page'][3]}; it would be stretched")
-            left, top, right, bottom = one["box"]
-            if right <= left or left < EDGE - wide / 2 or right > wide / 2 - EDGE or top < HEM or bottom > high - EDGE:
-                raise values.GoodsError(f"{name}: it needs {right - left:g} by {bottom - top:g} mm from {top:g} mm below the mouth; "
-                                        f"the face has {wide - 2 * EDGE:g} mm between its seams, from {HEM:g} to {high - EDGE:g} mm")
         faces.append(found)
     return {"wide": wide, "high": high, "handle": handle, "strap": strap, "seen": faces[0], "other": faces[1]}
 

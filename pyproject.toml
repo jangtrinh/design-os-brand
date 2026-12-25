@@ -15,7 +15,8 @@ keywords = ["brand", "logo", "packaging", "dieline", "icc", "design-tokens", "vi
 dependencies = ["pillow>=11", "fonttools>=4.55", "shapely>=2.0.6", "uharfbuzz>=0.45"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "numpy>=1.26"]
+studio = ["numpy>=1.26"]
 
 [project.scripts]
 design-os-brand = "design_os_brand.cli:main"

@@ -114,3 +114,34 @@ def test_the_studio_gets_the_print_files_of_the_record(dressed, tmp_path, monkey
     change(dressed, rec.FILE, lambda d: d["goods"][0].update(kind="kite"))
     with pytest.raises(SystemExit, match="no maker for a kite"):
         export.main(dressed, tmp_path / "scene.json", tmp_path / "out")
+
+
+@pytest.mark.parametrize("kind, size, face, process, wide, at, says", [
+    ("shirt", {}, "back", "screen-print", 34, [0, 60], None),
+    ("shirt", {}, "back", "screen-print", 34, [280, 60], "across"),
+    ("shirt", {}, "back", "screen-print", 34, [0, 650], "below the collar"),
+    ("shirt", {}, "back", "sublimation", 34, [0, 60], "nobody puts"),
+    ("shirt", {}, "round", "screen-print", 34, [0, 60], "no face called"),
+    ("shirt", {"waist": 5}, "back", "screen-print", 34, [0, 60], "no size called"),
+    ("shirt", {}, "side", "woven", 34, [0, 60], "up to 30 mm"),
+    ("bag", {}, "front", "screen-print", 34, [0, 60], None),
+    ("bag", {}, "front", "screen-print", 34, [0, 20], "below the mouth"),
+    ("bag", {}, "front", "screen-print", 34, [-70, 48], "sewn end of a handle"),
+    ("bag", {}, "side", "screen-print", 34, [0, 60], "no side panel"),
+    ("mug", {}, "round", "sublimation", 34, [0, 20], None),
+    ("mug", {}, "round", "sublimation", 34, [0, 70], "straight wall"),
+    ("mug", {}, "round", "sublimation", 34, [50, 20], "under the handle"),
+    ("mug", {"wide": 20}, "round", "sublimation", 100, [0, 5], "does not go round"),
+    ("bottle", {}, "round", "uv-print", 34, [0, 60], None),
+    ("bottle", {}, "round", "uv-print", 34, [0, 160], "straight wall"),
+])
+def test_a_print_stands_clear_of_seams_handles_and_curves(dressed, kind, size, face, process, wide, at, says):
+    change(dressed, rec.FILE, lambda d: d["goods"][0].update(kind=kind, size=size))
+    one(dressed, face=face, process=process, width_mm=wide, at=at)
+    found = [finding["advice"] for finding in goods.check(dressed)["findings"] if finding["kind"] == "cannot-stand-there"]
+    assert [says in line for line in found] == ([True] if says else [])
+
+
+def test_where_a_print_stands_on_another_thing_is_told(dressed):
+    change(dressed, rec.FILE, lambda d: d["goods"][0].update(kind="keyring"))
+    assert any("where the print stands on a keyring" in line for line in goods.check(dressed)["told"])

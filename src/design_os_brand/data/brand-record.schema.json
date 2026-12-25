@@ -85,6 +85,7 @@
           "properties": { "share_of_height": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 } }
         },
         "min_width_px": { "type": "number", "exclusiveMinimum": 0 },
+        "name_in": { "$ref": "#/$defs/id" },
         "forms": {
           "type": "array",
           "items": {

@@ -1,0 +1,9 @@
+{
+ "size": [2000, 1500],
+ "table": "#d9c9b0",
+ "reach": 900,
+ "camera": {"look": [10, 100, 0], "turn": 0, "tilt": 70, "away": 2450, "lens": 85, "sharp": 26},
+ "items": [
+  {"goods": "list-bag", "face": "front", "at": [0, 0, 0], "turn": 5, "seed": 3}
+ ]
+}

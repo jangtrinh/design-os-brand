@@ -132,10 +132,8 @@ def drawn(text, wide):
 
 
 def inks(file):
-    """Each colour of a mark and how much of the mark it covers. A picture file has no such list, so an eye must judge it."""
-    seen = mark.visible_by_colour(svg.read(file).shapes) if file.suffix.lower() == ".svg" else {}
-    whole = sum(area.area for area in seen.values())
-    return {fill: area.area / whole for fill, area in seen.items()}
+    """The colours of a mark that can be seen. A picture file has no such list, so an eye must judge it."""
+    return sorted(fill.lower() for fill in mark.visible_by_colour(svg.read(file).shapes)) if file.suffix.lower() == ".svg" else []
 
 
 def behind(shot, box, size, ink):
@@ -164,8 +162,8 @@ def make(brand, row, made=()):
     for one in sheet.boxes:
         if "size" in one:
             one["contrast"], one["size"] = behind(ground, one["box"], one["size"], sheet.pen), round(one["size"], 1)
-        elif held:                                              # one pale part may be weak when the rest of the mark is clear
-            one["contrast"] = round(sum(share * behind(bare, one["box"], one["box"][3] - one["box"][1], ink) for ink, share in held.items()), 2)
+        elif held:
+            one["inks"] = {ink: behind(bare, one["box"], one["box"][3] - one["box"][1], ink) for ink in held}
         one["box"] = [round(v, 1) for v in one["box"]]
     return {"from": launch.digest(brand, sheet.data, row), "sha256": rec.digest(target), "boxes": sheet.boxes,
             **({"stretched": sheet.stretched} if sheet.stretched else {})}

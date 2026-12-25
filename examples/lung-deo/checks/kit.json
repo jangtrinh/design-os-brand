@@ -1,8 +1,8 @@
 {
   "check": "kit",
-  "ok": true,
+  "ok": false,
   "tool": "0.1.0",
-  "sections_sha256": "58d3afda1ab52339d885f5257f8e3ee2c824975ae468252625b46c1c25480fa2",
+  "sections_sha256": "f269147018cb76314bc39b0778b8e25e820b20a2b15028f669ec37398e42d5fc",
   "files": [
     {
       "path": "halfway/landscape.svg",
@@ -46,7 +46,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "9917324f0f5406968c00bd5a6b97910e097269b02e659a7a0db1d895e6925d94"
+      "sha256": "f09d1410940bfcf6a88deec0bdb2120466fd1e51697af66f0345d8a05226d45e"
     },
     {
       "path": "launch/bai-mo-ban.jpg",
@@ -126,7 +126,7 @@
     }
   ],
   "result": {
-    "ok": true,
+    "ok": false,
     "parts": 29,
     "seen": {
       "calendar": 3,
@@ -298,6 +298,19 @@
       }
     },
     "told": [],
-    "findings": []
+    "findings": [
+      {
+        "kind": "no-such-file",
+        "place": "calendar",
+        "text": "goods/shirt.jpg",
+        "advice": "the list says that people see parts there, and the brand folder has no such file"
+      },
+      {
+        "kind": "no-such-file",
+        "place": "calendar",
+        "text": "goods/mug.jpg",
+        "advice": "the list says that people see parts there, and the brand folder has no such file"
+      }
+    ]
   }
 }

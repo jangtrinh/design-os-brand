@@ -1,8 +1,8 @@
 {
   "check": "kit",
-  "ok": true,
+  "ok": false,
   "tool": "0.1.0",
-  "sections_sha256": "91093e8d03d3b741540ae4871727ae87a153d9a7e60abd8c2243bed92c4bbaea",
+  "sections_sha256": "1891ad7701706adfdb9702ac091ddb4d6efbfb3402d8dc6e8a541684c29c4031",
   "files": [
     {
       "path": "stage/seen.json",
@@ -42,7 +42,7 @@
     }
   ],
   "result": {
-    "ok": true,
+    "ok": false,
     "parts": 18,
     "seen": {
       "pictures": 16
@@ -137,6 +137,19 @@
       }
     },
     "told": [],
-    "findings": []
+    "findings": [
+      {
+        "kind": "no-such-file",
+        "place": "pictures",
+        "text": "goods/shirt.jpg",
+        "advice": "the list says that people see parts there, and the brand folder has no such file"
+      },
+      {
+        "kind": "no-such-file",
+        "place": "pictures",
+        "text": "goods/bag.jpg",
+        "advice": "the list says that people see parts there, and the brand folder has no such file"
+      }
+    ]
   }
 }

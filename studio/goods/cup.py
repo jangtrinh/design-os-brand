@@ -13,12 +13,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from goods import values  # noqa: E402
+from goods.values import placing  # noqa: E402
 
 KINDS = ("mug", "cup", "bottle")
 BODY, COFFEE, STEPS = "#f3f2ee", "#2a150b", 192
-WALL = {"mug": 4.0, "cup": 3.2, "bottle": 1.5}
-CAP, SHOULDER = 32.0, 30.0              # heights of the bottle's lid and of the curve under it
-HANDLE_HALF = 11.0                      # half the width of the mug handle where it meets the wall
+WALL, CAP, SHOULDER, HANDLE_HALF = placing.WALL, placing.LID, placing.SHOULDER, placing.HANDLE_HALF
 
 
 def shape(goods):
@@ -30,13 +29,8 @@ def shape(goods):
     radius, high = size["wide"] / 2, size["high"]
     if radius < 20 or high < (150 if kind == "bottle" else 50):
         raise values.GoodsError(f"{goods['id']}: a {kind} of {size['wide']} by {high} mm is too small to build; make it wider or higher")
-    if kind == "bottle":
-        top = high - CAP - SHOULDER
-        band = (8.0, top)
-    else:
-        top = high
-        band = (7.0, high - WALL[kind] / 2 - 0.5)
-    return {"kind": kind, "radius": radius, "high": high, "top": top, "band": band, "round": 2 * pi * radius, "wall": WALL[kind]}
+    top, first, last = placing.wall(kind, size)
+    return {"kind": kind, "radius": radius, "high": high, "top": top, "band": (top - last, top - first), "round": 2 * pi * radius, "wall": WALL[kind]}
 
 
 def png_size(path):
@@ -61,16 +55,6 @@ def placed(goods):
         left, down, right, foot = one["box"]
         middle, width = (left + right) / 2, right - left
         top, bottom = body["top"] - down, body["top"] - foot
-        if width <= 0 or width > body["round"]:
-            raise values.GoodsError(f"{name}: {width:g} mm wide does not go round a wall of {body['round']:.0f} mm; make width_mm smaller")
-        if top > body["band"][1] + 1e-6 or bottom < body["band"][0] - 1e-6:
-            low, up = body["top"] - body["band"][1], body["top"] - body["band"][0]
-            raise values.GoodsError(f"{name}: it runs from {down:g} to {foot:g} mm below the top; the straight wall is from {low:g} to {up:g} mm")
-        if body["kind"] == "mug":
-            gap = (middle - body["round"] / 4 + body["round"] / 2) % body["round"] - body["round"] / 2
-            if abs(gap) < width / 2 + HANDLE_HALF:
-                raise values.GoodsError(f"{name}: it runs under the handle, which sits {body['round'] / 4:.0f} mm right of the front; "
-                                        "move it left with `at` or make width_mm smaller")
         found.append({**one, "middle": middle, "width": width, "top": top, "bottom": bottom})
     return found
 

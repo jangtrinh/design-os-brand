@@ -66,6 +66,15 @@ The thing takes its colour, its size and its prints from the record, so the pict
 a mug, a cup, a bottle and a cap in `studio/goods`. A shirt is cut, sewn and dropped on the table by the cloth solver of Blender, which takes a few minutes
 the first time; the settled cloth is kept in the system's folder for temporary files. `design-os-brand -C BRAND goods` measures the prints without Blender.
 
+## A line drawing of a model
+
+```bash
+python studio/lines.py MODEL.stl drawing.svg --view 32,24 --pen 0.35 --wide 120
+```
+
+One pen for every line, and everything that is hidden is left out. Use it for a print on cloth, a stamp or a drawing in the book. The lines are shapes, so the checks
+measure their real width. It needs numpy: `pip install "design-os-brand[studio]"`.
+
 ## The launch
 
 ```bash

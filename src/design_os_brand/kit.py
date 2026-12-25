@@ -6,6 +6,7 @@ Each picture of the launch table names what it shows in `shows`, so the table co
 A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click.
 """
 import json
+import re
 from html.parser import HTMLParser
 
 from shapely.affinity import translate
@@ -18,6 +19,7 @@ BY_ID = {"surfaces": "id", "drawings": "id", "pictures": "id", "goods": "id", "c
 SILENT = ("script", "style", "template")
 INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
 EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
+FILE = re.compile(r"\.(jpe?g|png|svg|pdf|mp4|webm|html?)$", re.I)
 SAME_MM = 0.05                                                  # how near two edges are one edge; a tolerance of the sum, no limit of a printer
 
 
@@ -156,6 +158,8 @@ def check(folder):
     places = data.get("places", {"seen_in": []})
     for place in places["seen_in"]:
         shown, words[place["id"]] = _read(folder, place)
+        found += [{"kind": "no-such-file", "place": place["id"], "text": where, "advice": "the list says that people see parts there, and the brand folder has no such file"}
+                  for where in (dict.fromkeys(w for at in shown.values() for w in at) if place["kind"] == "list" else ()) if FILE.search(where) and not rec.inside(folder, where).is_file()]
         for part, where in shown.items():
             if part in known:
                 seen.setdefault(part, {})[place["id"]] = where

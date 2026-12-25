@@ -117,6 +117,7 @@ def test_a_bag_shows_the_chosen_face_and_keeps_the_other(tmp_path):
 @pytest.mark.parametrize("change, seen, word", [
     ({"width": 370}, "front", "between its seams"),
     ({"at": (0, 10)}, "front", "between its seams"),
+    ({"at": (0, 40)}, "front", "sewn end of a handle"),
     ({"face": "side"}, "front", "no side panel"),
     ({}, "side", "no side panel"),
     ({"size": {"wide": 100}}, "front", "150 mm or more"),
