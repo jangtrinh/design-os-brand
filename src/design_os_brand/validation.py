@@ -94,6 +94,11 @@ def _made(folder):
     return [s for s in rec.load(folder)["surfaces"] if "layout" in s and "artwork" in s]
 
 
+def _drawn(folder):
+    """Every surface with artwork, whoever drew it: its proof sheet and its print file can grow old in the same way."""
+    return [s for s in rec.load(folder)["surfaces"] if not artwork.lacks(folder, s)]
+
+
 def _artwork(folder):
     for surface in _made(folder):
         try:
@@ -108,7 +113,7 @@ def _artwork(folder):
 
 
 def _proof(folder):
-    for surface in _made(folder):
+    for surface in _drawn(folder):
         path = rec.inside(folder, f"proof/{surface['id']}.svg")
         if path.is_file() and path.read_text(encoding="utf-8") != proof.build(folder, surface["id"]):
             yield f"proof-current: {surface['id']}: the proof sheet is old; run `design-os-brand proof`"
@@ -116,7 +121,7 @@ def _proof(folder):
 
 def _print(folder):
     with tempfile.TemporaryDirectory() as room:
-        for surface in _made(folder):
+        for surface in _drawn(folder):
             for draft in (True, False):
                 path = rec.inside(folder, f"print/{surface['id']}{'-draft' if draft else ''}.pdf")
                 if not path.is_file():
