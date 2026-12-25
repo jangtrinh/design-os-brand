@@ -70,6 +70,8 @@ def load(folder):
         raise RecordError(f"{path} does not exist; start with `design-os-brand init`") from None
     except json.JSONDecodeError as error:
         raise RecordError(f"{path} is not valid JSON at line {error.lineno}: {error.msg}") from None
+    except UnicodeDecodeError:
+        raise RecordError(f"{path} is not saved as UTF-8; save it again as UTF-8") from None
 
 
 def save(folder, data):

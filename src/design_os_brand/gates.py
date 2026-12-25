@@ -170,7 +170,11 @@ def _require_receipt(folder, data, name):
     command = f"`design-os-brand {name}`"
     if not path.is_file():
         raise GateError(f"the {name} check has not run; run {command} first")
-    body = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        body = json.loads(path.read_text(encoding="utf-8"))
+        body["sections_sha256"], body["files"], body["ok"], body["result"].get("surfaces")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        raise GateError(f"checks/{name}.json cannot be read; run {command} again") from None
     fresh = body["sections_sha256"] == rec.canonical_digest(_check_view(data, name)) and all(
         rec.inside(folder, f["path"]).is_file() and rec.digest(rec.inside(folder, f["path"])) == f["sha256"]
         for f in body["files"])

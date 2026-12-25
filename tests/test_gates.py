@@ -224,6 +224,14 @@ class TestReceipts:
         with pytest.raises(gates.GateError, match="run it again"):
             gates.approve(brand, "mark", "Jang", "ok")
 
+    @pytest.mark.parametrize("text", ["{", "[]", "{}", '{"sections_sha256": "", "files": [], "ok": true, "result": 3}'])
+    def test_a_receipt_that_cannot_be_read_asks_for_the_check_again(self, brand, text):
+        approve_all(brand, "taste")
+        self.receipt(brand)
+        (brand / "checks/mark.json").write_text(text, encoding="utf-8")
+        with pytest.raises(gates.GateError, match="cannot be read; run `design-os-brand mark` again"):
+            gates.approve(brand, "mark", "Jang", "ok")
+
     def test_receipt_for_other_record_values(self, brand, edit):
         approve_all(brand, "taste")
         self.receipt(brand)

@@ -72,6 +72,9 @@ def test_nothing_drawn_for_fill_none():
     ('<path d="M0 0H1V1Z"/>', "no fill"),
     ('<path d="M0 0 Q" fill="#000"/>', "path data"),
     ('<path d="M0 0H5" fill="#000"/>', "no area"),
+    ('<svg width="10" height="10" viewBox="0 0 1000 1000"><path d="M0 0H900V1H0Z" fill="#000"/></svg>', "inside another"),
+    ('<g transform="rotate()"><path d="M0 0H1V1Z" fill="#000"/></g>', "'rotate()' cannot be read"),
+    ('<path transform="matrix(1 2)" d="M0 0H1V1Z" fill="#000"/>', "cannot be read"),
 ])
 def test_unsafe_or_unprintable_parts_are_named(body, words):
     with pytest.raises(svg.SvgError) as error:

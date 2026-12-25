@@ -57,8 +57,9 @@ class Html:
         self.faces["text"] = next((roles.index(r) for r in ("text", "label") if r in roles), len(roles) - 1)
         self.faces["label"] = roles.index("label") if "label" in roles else self.faces["text"]
 
-    def path(self, name, write=str):
-        return esc(write(Path(os.path.relpath(rec.inside(self.brand, name), self.folder)).as_posix()))
+    def path(self, name):
+        """The address of a file from the page. A `#` or a `%` in a name would end it or change it, so it is written as an address writes it."""
+        return esc(quote(Path(os.path.relpath(rec.inside(self.brand, name), self.folder)).as_posix()))
 
     def face(self, use):
         return f"type/{self.record['type'][self.faces[use]]['role']}"
@@ -79,7 +80,7 @@ class Html:
                     f'aria-label="{esc(one["alt"])}" data-play="{esc(json.dumps(one["play"], ensure_ascii=False))}"></video>')
         elif "tile" in one:
             seen = (f'<div class="tiles{" enter" if one["enter"] else ""}" role="img" aria-label="{esc(one["alt"])}" '
-                    f'style="background-image:url({self.path(one["src"], quote)});background-size:max({one["tile"]:.1%},6rem) auto"></div>')
+                    f'style="background-image:url({self.path(one["src"])});background-size:max({one["tile"]:.1%},6rem) auto"></div>')
         else:
             seen = self.img(one["src"], one["size"], one["alt"], first, enter)
             if one.get("ground"):
@@ -168,6 +169,9 @@ def build(brand, table="page/page.json"):
     """(where the page goes, its text, the chain of chapters as lines)."""
     brand = Path(brand).resolve()
     data = rec.load(brand)
+    wrong = rec.problems(data)
+    if wrong:
+        raise SiteError(f"{rec.FILE} has a problem at {wrong[0]}; correct it first")
     path = rec.inside(brand, table)
     checked = Table(brand, data, read(path)).checked()
     text = Html(brand, data, checked, path.parent).page()

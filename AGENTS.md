@@ -55,7 +55,7 @@ Then run `validate` and `look` on each example. Open the look sheet; a passing e
 
 - Never open a gate for an owner, and never write their words. Only `approve` writes `approvals`.
 - A number in a check needs a claim in the pack. A limit nobody can source is an owner's decision and says so.
-- A check that cannot run says `not verified`. It never passes.
+- A check that cannot run never passes. What a check could not judge it tells as `not verified`, and `validate` lists those lines.
 - Each check has a test with one broken input that it must catch.
 - Research form and pattern before drawing a pack, and show a new mark to strangers first. See the skill's `concepts.md`.
 - Keep captured pages, press profiles and evidence pictures out of git.

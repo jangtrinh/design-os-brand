@@ -4,11 +4,11 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, kit, launch, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
+from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, kit, launch, limits, mark, motion, pictures, poses, printfile, profiles, proof, rebuild,
                              record as rec, svg, tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
-          fold.FoldError, kit.KitError, launch.LaunchError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
+          fold.FoldError, kit.KitError, launch.LaunchError, motion.MotionError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
 def _line(finding):
@@ -200,12 +200,20 @@ def parser():
     return top
 
 
+def _unread(error):
+    """A file that the computer would not give, as a sentence."""
+    if isinstance(error, UnicodeDecodeError):
+        return "a text file of the brand is not saved as UTF-8; save it again as UTF-8"
+    return f"{error.filename or 'a file'}: {(error.strerror or str(error)).lower()}"
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
         result, text, code = args.run(args)
-    except ERRORS as error:
-        print(json.dumps({"error": str(error)}, ensure_ascii=False) if args.json else f"cannot run: {error}", file=sys.stderr)
+    except (*ERRORS, OSError, UnicodeDecodeError) as error:
+        why = _unread(error) if isinstance(error, (OSError, UnicodeDecodeError)) else str(error)
+        print(json.dumps({"error": why}, ensure_ascii=False) if args.json else f"cannot run: {why}", file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2, default=str) if args.json else text)
     return code

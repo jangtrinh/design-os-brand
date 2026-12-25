@@ -69,6 +69,16 @@ def test_a_record_with_a_missing_value_stops_every_command(jar, command, capsys)
     assert "/surfaces/0/process" in capsys.readouterr().err
 
 
+def test_a_file_that_cannot_be_read_is_one_sentence(jar, capsys):
+    (jar / rec.FILE).write_bytes((jar / rec.FILE).read_text(encoding="utf-8").encode("utf-16"))
+    assert run(jar, "status") == 2 and "not saved as UTF-8" in capsys.readouterr().err
+    (jar / rec.FILE).unlink()
+    (jar / rec.FILE).mkdir()
+    assert run(jar, "status") == 2
+    said = capsys.readouterr().err
+    assert said.startswith("cannot run: ") and rec.FILE in said and "Errno" not in said
+
+
 def test_no_final_print_file_without_the_owner(jar, capsys):
     assert run(jar, "print") == 2 and "approval" in capsys.readouterr().err
     assert run(jar, "print", "--draft") == 0

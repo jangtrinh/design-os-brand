@@ -31,13 +31,14 @@ site = _load()
 
 def record():
     return {"format": "design-os-brand/1",
-            "identity": {"name": 'Thử "<b>"', "languages": ["vi"], "offer": "Một món"},
-            "mark": {"master": "mark.svg", "forms": [{"id": "one-ink", "file": "mark.svg"}]},
-            "colours": [{"role": "ink", "srgb": [0, 0, 0]}, {"role": "paper", "srgb": [1, 1, 1]}],
+            "identity": {"name": 'Thử "<b>"', "languages": ["vi"], "category": "Trà", "offer": "Một món", "owners": ["An"]}, "approvals": [],
+            "mark": {"kind": "symbol", "master": "mark.svg", "clear_space": {"share_of_height": 0.5}, "min_width_px": 24, "forms": [{"id": "one-ink", "file": "mark.svg", "use": "one ink"}]},
+            "colours": [{"role": "ink", "name": "Ink", "srgb": [0, 0, 0]}, {"role": "paper", "name": "Paper", "srgb": [1, 1, 1]}],
             "pairs": [{"front": "ink", "back": "paper", "use": "text"}],
-            "type": [{"role": "display", "file": "face.ttf"}],
+            "type": [{"role": "display", "family": "Face", "file": "face.ttf", "licence": "OFL-1.1", "languages": ["vi"]}],
             "pictures": [{"id": "shot", "file": "shot.png", "shows": "goods", "made": "render"}],
-            "motion": {"times": {"small_ms": 100, "large_ms": 400}, "ease": [0.2, 0, 0.4, 1], "enter": {"from": [0, 0.5]}},
+            "motion": {"move": "It falls", "from": "a leaf", "still": ["words"], "without": "It stands", "times": {"small_ms": 100, "large_ms": 400}, "ease": [0.2, 0, 0.4, 1],
+                       "enter": {"from": [0, 0.5]}},
             "places": {"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}], "left_out": [{"part": "mark/one-ink", "why": "small"}]}}
 
 
@@ -182,6 +183,9 @@ def test_a_picture_that_cannot_be_read(tmp_path, capsys):
     ("h1{background:url(https://example.invalid/a.png)}", "must be a path"),
     ("h1{background:url(../gone.png)}", "names no file"),
     ("</style><script>", "closing style tag"),
+    ("/* </style><script>alert(1)</script> */", "closing style tag"),
+    ('h1{background:image-set("https://example.invalid/a.png" 1x)}', "from a network"),
+    ("h1{background:image-set('//example.invalid/a.png' 1x)}", "from a network"),
     ("h1{scroll-behavior:smooth}", "for everybody"),
     ('h1::after{content:"\\2014"}', "a backslash"),
 ])
@@ -203,11 +207,12 @@ def test_an_empty_file_a_flat_drawing_and_a_table_that_is_not_there(tmp_path, ca
 @pytest.mark.parametrize("spoil,words", [
     (lambda data: data.pop("type"), "no `type`"),
     (lambda data: data["type"][0].update(file="gone.ttf"), "is not in the brand folder"),
-    (lambda data: data.update(pairs=[]), "pair of colours for text"),
-    (lambda data: data["motion"].pop("times"), "record motion"),
-    (lambda data: data.update(surfaces=[{"id": "bag"}]), "has no artwork"),
+    (lambda data: data.pop("pairs"), "pair of colours for text"),
+    (lambda data: data["motion"].pop("times"), "/motion/times: is missing"),
+    (lambda data: data.update(surfaces=[{"id": "bag", "object": "A bag", "material": "screen", "mark_width_mm": 20}]), "has no artwork"),
     (lambda data: data.pop("mark"), "give the record a mark"),
-], ids=["type", "font", "pair", "times", "artwork", "mark"])
+    (lambda data: data["colours"][0].update(role="ink</style><script>alert(1)</script>"), "/colours/0/role"),
+], ids=["type", "font", "pair", "times", "artwork", "mark", "role"])
 def test_a_record_that_cannot_carry_a_page(tmp_path, capsys, spoil, words):
     data = record()
     spoil(data)
@@ -218,7 +223,7 @@ def test_a_record_that_cannot_carry_a_page(tmp_path, capsys, spoil, words):
 def test_motion_comes_from_the_record_and_never_bounces(tmp_path, capsys):
     data = record()
     data["motion"]["ease"] = [0.3, 1.6, 0.5, 1]
-    refused(brand(tmp_path / "one", data), capsys, "bounce")
+    refused(brand(tmp_path / "one", data), capsys, "/motion/ease/1", "is above 1")
     del data["motion"]
     still = brand(tmp_path / "two", data)
     assert site.main([str(still)]) == 0
@@ -274,3 +279,33 @@ def test_an_example_page_is_current_and_whole(folder):
         written = path.read_text(encoding="utf-8")
         assert str(ROOT) not in written and str(Path.home()) not in written and not re.search(r"""(src|href|poster)="(/|[a-z]+:)""", written), path.name
         assert not re.search(r"\bshowcase\b", written, re.I)
+
+
+def test_a_file_written_into_the_css_is_not_a_network(tmp_path, capsys):
+    folder = brand(tmp_path, css="""h1{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}""")
+    assert site.main([str(folder)]) == 0, capsys.readouterr().err
+
+
+def test_a_name_with_a_number_sign_still_loads(tmp_path):
+    folder = brand(tmp_path, rows=change("top.show", {"picture": "trà #1.png", "alt": "x"}))
+    Image.new("RGB", (40, 30), "white").save(folder / "trà #1.png")
+    assert site.main([str(folder)]) == 0
+    text = (folder / "page/index.html").read_text(encoding="utf-8")
+    assert 'src="../tr%C3%A0%20%231.png"' in text
+    assert not [one for one in kit.check(folder)["findings"] if one["kind"] == "no-such-file"]
+
+
+def test_a_pattern_fills_its_room_with_tiles_and_nothing_else_takes_tile(tmp_path, capsys):
+    data = record()
+    data["drawings"] = [{"id": "dots", "file": "dots.svg", "kind": "pattern", "job": "Marks the tea", "used_on": ["page"]}]
+    folder = brand(tmp_path, data, change("chapters.0.show.0", {"drawing": "dots.svg", "alt": "Chấm", "tile": 0.1}))
+    (folder / "dots.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><circle cx="4" cy="4" r="2" fill="#000000"/></svg>', encoding="utf-8")
+    assert site.main([str(folder)]) == 0, capsys.readouterr().err
+    text = (folder / "page/index.html").read_text(encoding="utf-8")
+    assert 'class="tiles" role="img" aria-label="Chấm" style="background-image:url(../dots.svg);background-size:max(10.0%,6rem) auto"' in text and 'data-part="drawings/dots"' in text
+    (folder / "page/index.html").unlink()
+    for tile, words in ((0, "share of the room"), (True, "share of the room")):
+        (folder / "page/page.json").write_text(json.dumps(change("chapters.0.show.0", {"drawing": "dots.svg", "alt": "Chấm", "tile": tile})), encoding="utf-8")
+        refused(folder, capsys, words)
+    (folder / "page/page.json").write_text(json.dumps(change("chapters.0.show.0", {"drawing": "mark.svg", "alt": "Dấu", "tile": 0.1})), encoding="utf-8")
+    refused(folder, capsys, "only for a drawing that the record lists with the kind")

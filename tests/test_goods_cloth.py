@@ -55,6 +55,7 @@ def test_cache_key_follows_the_shape_and_not_the_colour():
     (shirt(), {"fold": 9}, "fold"),
     (shirt(art(width=700)), {}, "does not fit"),
     (shirt(art(at=(0, 600))), {}, "does not fit"),
+    (shirt(art(width=10_000_000)), {}, "does not fit"),
     (shirt(art(process="engraving")), {}, "nobody puts"),
     (shirt(art(face="sleeve")), {}, "no face called"),
     (shirt(art("side", width=16, at=(0, 340), page=(0, 0, 16, 16))), {}, "woven label"),

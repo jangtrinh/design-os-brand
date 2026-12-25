@@ -24,6 +24,7 @@ NUMBER = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 SIDE = re.compile(r"([0-9]*\.?[0-9]+(?:e[+-]?[0-9]+)?)\s*([a-z]*)", re.I)     # a length such as 60, 60mm or 60.5px; a share of the page says nothing
 UNITS = {"": 1, "px": 1, "pt": 4 / 3, "pc": 16, "in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6}    # one of each in px
 SAME_SHAPE = 0.005                                              # a tolerance of the sum, for sizes written with few digits
+HOLDS = {"matrix": (6,), "translate": (1, 2), "scale": (1, 2), "rotate": (1, 3), "skewX": (1,), "skewY": (1,)}    # how many numbers each one takes
 MOVE = re.compile(r"(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)")
 
 
@@ -160,6 +161,9 @@ def _walk(node, move, fill, rule, groups, problems, found):
     if tag in GROUPS:
         inner = groups + (node.get("id"),) if node.get("id") else groups
         for child in node:
+            if child.tag == SVG + "svg":
+                problems.append("<svg> stands inside another <svg>, which changes its size; put its shapes into a <g> with a transform")
+                continue
             _walk(child, move, fill, rule, inner, problems, found)
         return
     if fill == "none":
@@ -196,7 +200,9 @@ def _move(text, problems):
         return total
     for name, inner in MOVE.findall(text):
         v = [float(n) for n in NUMBER.findall(inner)]
-        if name == "matrix":
+        if len(v) not in HOLDS[name]:
+            problems.append(f"transform {text!r} cannot be read")
+        elif name == "matrix":
             step = Transform(*v)
         elif name == "translate":
             step = Transform(1, 0, 0, 1, v[0], v[1] if len(v) > 1 else 0)
@@ -208,7 +214,7 @@ def _move(text, problems):
         else:
             angle = math.tan(math.radians(v[0]))
             step = Transform(1, 0, angle, 1, 0, 0) if name == "skewX" else Transform(1, angle, 0, 1, 0, 0)
-        total = total.transform(step)
+        total = total.transform(step) if len(v) in HOLDS[name] else total
     return total
 
 

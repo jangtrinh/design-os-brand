@@ -141,7 +141,7 @@ def _on_shirt(size, face, process, left, right, down, foot):
 
 def _steps(start, end):
     """Points along one side of a print, close enough that no seam slips between two of them."""
-    count = max(1, round((end - start) / 4))
+    count = max(1, min(400, round((end - start) / 4)))            # 400 steps reach 1.6 m; a wider print leaves every shirt at its corners
     return [start + (end - start) * n / count for n in range(count + 1)]
 
 

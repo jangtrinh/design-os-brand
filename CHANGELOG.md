@@ -36,6 +36,9 @@
 - `only_mark` on a surface: a stamp or a sign that carries nothing but the mark. No check waits for its artwork, and a brand without a pack can finish.
 - A drawing with the kind `pattern` fills its room with tiles in launch pictures, films and web pages; `tile` sets how large one is. A film also takes an SVG drawing, and
   tells when it cuts the words off a launch picture.
+- `studio/site.py` stops on a record with problems, on a style tag inside a comment of the css, and on css that loads from a network. A file name with `#` or `%` loads.
+- A drawing inside another drawing is refused: its size was read wrong, so a line of 0.1 mm could pass as 1 mm. `rotate()` with no angle, a broken receipt and a
+  record that is not UTF-8 each give one sentence.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
   channels, rules of shops, motion, and people and AI pictures. 179 claims with their quotes.
 - Ngay Ngan 1.1 has an italic in nine weights and a variable file. It leans 10 degrees and keeps the widths of the upright. The upright looks the same as in

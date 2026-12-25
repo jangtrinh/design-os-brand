@@ -162,12 +162,16 @@ Sizes are millimetres, angles are degrees.
 | `sun`, `sun_high`, `sun_soft`, `light`, `sky` | Where the sun stands, how soft it is, how strong it and the sky are. Leave them out to match the other pictures |
 | `items` | What stands on the table |
 
-An item is one of two things:
+An item is one of four things:
 
 - `pack`: a positions file, as the surface field `poses` names it, with `pose`, `at`, `turn` and `look` (`rough`, `coat`, `grain`). Plain `shapes` of the position, such as the bags
   inside, are drawn too; `filling` gives them all one colour, when their own colours were shaded for the proof sheet.
 - `label`: a surface id, with `maker`: a Python file of the brand that builds the object. It defines `make(item, plan)` and finds `stage.py` as `studio`
   and the shapes of `objects.py` there: turned glass, a label round a jar, grains, a strip, wood, cord.
+- `goods`: a thing from the record, as described under "Clothes and things to use".
+- `maker` alone: the same Python file for something that carries no print, such as a piece of fruit.
+
+`stage.py` runs the Python file that `maker` names. Read that file before you render the brand of somebody else.
 
 Keep one light, one lens and one table for a whole range. Paper white should read near `#f3f1ec` and a brand colour in the sun near its own value;
 measure a pixel before changing the light.
