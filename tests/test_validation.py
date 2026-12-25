@@ -33,6 +33,11 @@ def test_a_finished_brand_passes_and_says_what_an_owner_still_owes(brand):
     assert validation.words({**result, "open": []}) == f"ok\nwaiting for the owner: {', '.join(wanted)}"
 
 
+def test_artwork_without_a_layout_passes_while_its_files_are_current(brand):
+    without_a_layout(brand)
+    assert validation.judge(brand)["problems"] == []
+
+
 def record(brand):
     change(brand, rec.FILE, lambda d: d["surfaces"][0].pop("process"))
 
@@ -156,12 +161,27 @@ def print_current(brand):
         file.write(b"\n")
 
 
+def without_a_layout(brand):
+    change(brand, rec.FILE, lambda d: d["surfaces"][0].pop("layout"))
+
+
+def proof_of_artwork_without_a_layout(brand):
+    without_a_layout(brand)
+    proof_current(brand)
+
+
+def print_of_artwork_without_a_layout(brand):
+    without_a_layout(brand)
+    print_current(brand)
+
+
 FAULTS = [("record", record), ("files", files), ("files", missing_form), ("approvals", approvals), ("mark", mark),
           ("mark", mark_with_a_picture), ("mark", broken_form_that_no_surface_uses), ("mark", empty_form_that_no_surface_uses), ("colour", colour),
           ("colour", colour_without_the_profile), ("type", letters), ("type", broken_font), ("artwork-current", artwork_current),
           ("artwork-current", unknown_field), ("artwork-current", missing_flood_colour), ("artwork-current", broken_layout),
           ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("goods", goods_line_too_thin), ("launch", launch_picture_not_made), ("motion", page_without_a_still_version),
-          ("proof-current", proof_current), ("print-current", print_current)]
+          ("proof-current", proof_current), ("print-current", print_current),
+          ("proof-current", proof_of_artwork_without_a_layout), ("print-current", print_of_artwork_without_a_layout)]
 
 
 @pytest.mark.parametrize("name, fault", FAULTS, ids=[fault.__name__ for _, fault in FAULTS])

@@ -1,4 +1,5 @@
 """A small JSON Schema checker for the keywords the brand record uses. Any other keyword is an error."""
+import math
 import re
 
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool}
@@ -34,7 +35,8 @@ def check(schema, value):
 
 
 def _is_number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    """JSON as Python reads it may hold NaN and Infinity. Every comparison with NaN is false, so it would pass each limit."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def _walk(root, node, value, path):

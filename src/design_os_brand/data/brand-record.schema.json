@@ -179,7 +179,11 @@
               "additionalProperties": false,
               "required": ["limit", "value", "evidence"],
               "properties": {
-                "limit": { "$ref": "#/$defs/id" },
+                "limit": {
+                  "enum": ["bleed", "colour-difference", "glue-ink-overlap", "print-contrast-large-text", "print-contrast-text", "safe-from-cut",
+                           "safe-from-fold", "smallest-gap", "smallest-gap-several-inks", "smallest-part", "smallest-part-several-inks",
+                           "smallest-text", "smallest-text-several-inks", "smallest-text-white", "total-ink"]
+                },
                 "value": { "type": "number", "exclusiveMinimum": 0 },
                 "evidence": { "$ref": "#/$defs/text" }
               }

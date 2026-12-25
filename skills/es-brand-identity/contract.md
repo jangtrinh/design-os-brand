@@ -1,11 +1,11 @@
-<!-- sha256: dc9b3980cbf0043066b039aeb5e3bcca9237077ed2f4fa320715e646ec5164bc -->
+<!-- sha256: 293f313d436f5a162fb69e279fd1e63caffc7a3ea402fb8f8db62614b0e23dd2 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "8850af39606f3a3f697a48ce68956ecbb2b0db3604f2eb148bd7d5a0a32eb97e",
+ "source_sha256": "6b63b8bc0eb2157663fc23e8c8d5f64089d0b556533e25f885a3c30e247fd777",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the gates and the next step",
@@ -61,7 +61,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "colours": [{"role": "id: a-z, 0-9 and -", "name": "text", "srgb": "3 numbers, 0 to 1", "cmyk?": "4 numbers, 0 to 100", "spot?": "text", "screen_only?": "true"}],
   "pairs": [{"front": "id: a-z, 0-9 and -", "back": "id: a-z, 0-9 and -", "use": "text|large-text|graphic"}],
   "type": [{"role": "id: a-z, 0-9 and -", "family": "text", "file": "file in the brand folder", "licence": "text", "languages": ["language code such as vi"], "outlined_only?": "boolean"}],
-  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "only_mark?": "text", "colours?": ["id: a-z, 0-9 and -"], "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "id: a-z, 0-9 and -", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "other_amounts?": ["text"], "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
+  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "only_mark?": "text", "colours?": ["id: a-z, 0-9 and -"], "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "bleed|colour-difference|glue-ink-overlap|print-contrast-large-text|print-contrast-text|safe-from-cut|safe-from-fold|smallest-gap|smallest-gap-several-inks|smallest-part|smallest-part-several-inks|smallest-text|smallest-text-several-inks|smallest-text-white|total-ink", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "other_amounts?": ["text"], "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
   "voice": {"manner": ["text"], "pairs": [{"instead_of": "text", "say": "text", "why": "text"}], "never": ["text"]},
   "drawings": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "kind": "pattern|drawing", "job": "text", "used_on": ["text"]}],
   "pictures": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "shows": "person|goods|place", "made": "camera|render|ai", "label?": "text", "allowed_by?": "text", "changed?": "text"}],

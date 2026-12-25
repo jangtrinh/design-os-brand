@@ -94,7 +94,7 @@ def _measure(folder, data, surface, art, page, room):
     wide, high = (round(v / 25.4 * DPI) for v in art.box.view_box[2:])
     _run("pdftoppm", "-scale-to-x", wide, "-scale-to-y", high, "-png", "-singlefile", file, room / "print")
     printed, seen = _open(room / "print.png"), _seen_inks(printfile._builds(data, surface), room)
-    drawing = rec.inside(folder, surface["artwork"]).read_text(encoding="utf-8")
+    drawing = rec.text_of(rec.inside(folder, surface["artwork"]))
     (room / "art.svg").write_text(FILL.sub(lambda m: f'fill="{seen[_six(m[1])]}"', drawing), encoding="utf-8")
     apart = _apart(printed, _svg(room / "art.svg", room / "art.png", wide, "-h", high), art.box)
     left, top, right, bottom = art.box.blank.bounds
@@ -117,7 +117,7 @@ def _measure(folder, data, surface, art, page, room):
 def _one_ink(source, room, wide):
     """A drawing of the mark in one dark ink. White stays white, because it is bare board."""
     path = room / "one-ink.svg"
-    path.write_text(FILL.sub(lambda m: m[0] if _six(m[1]) == "#ffffff" else f'fill="{INK}"', source.read_text(encoding="utf-8")), encoding="utf-8")
+    path.write_text(FILL.sub(lambda m: m[0] if _six(m[1]) == "#ffffff" else f'fill="{INK}"', rec.text_of(source, LookError)), encoding="utf-8")
     return _svg(path, room / "one-ink.png", wide)
 
 

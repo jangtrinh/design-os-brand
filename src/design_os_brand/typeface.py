@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont, TTLibError
@@ -15,6 +16,8 @@ VOWELS = "aăâeêioôơuưy"
 PLAIN = "abcdefghijklmnopqrstuvwxyz"
 SIGNS = "0123456789.,:;!?()-–/%&'\"“”‘’+"
 LICENCES = {"OFL-1.1": "open font license"}
+PACKED = {b"wOFF": "WOFF", b"wOF2": "WOFF2"}
+TABLES = ("head", "cmap", "hmtx", "name", "OS/2")
 
 
 def _vietnamese():
@@ -38,10 +41,43 @@ class Line:
 
 
 def _open(path, shown):
+    """A font whose tables can all be read. A web font is refused: HarfBuzz cannot unpack it and would draw every letter as an empty box."""
     try:
-        return TTFont(path, lazy=True)
+        with open(path, "rb") as file:
+            packed = PACKED.get(file.read(4))
+        if packed:
+            raise FontError(f"{shown} is a web font ({packed}); name the TTF or OTF file of the same font, because print needs its outlines")
+        font = TTFont(path, lazy=True)
     except (TTLibError, OSError):
         raise FontError(f"{shown} is not a font this tool can read") from None
+    for table in (*TABLES, next((t for t in ("glyf", "CFF ", "CFF2") if t in font), "glyf")):
+        try:
+            font[table]
+        except Exception as error:  # a damaged table fails in many ways, and each one means the same here
+            raise FontError(f"{shown} has no {table.strip()} table that can be read ({type(error).__name__}); get the file again from its maker") from None
+    if not font.getBestCmap():
+        raise FontError(f"{shown} names no letter by its Unicode number, as a font of symbols does; choose another font")
+    return font
+
+
+def _glyphs(font, place, shown):
+    try:
+        return font.getGlyphSet(location=place or None)
+    except Exception as error:  # the tables of a variable font are read here for the first time
+        raise FontError(f"{shown}: its weights cannot be read ({type(error).__name__}); get the file again from its maker") from None
+
+
+def _draw(glyphs, name, pen, shown):
+    try:
+        glyphs[name].draw(pen)
+    except Exception as error:  # a damaged drawing fails in many ways too
+        raise FontError(f"{shown}: the drawing of {name} cannot be read ({type(error).__name__}); get the file again from its maker") from None
+
+
+def _shape(drawing):
+    """A drawing without its place, because a letter that lost its mark may also stand a little aside."""
+    x0 = next(point[0] for _, some in drawing.value for point in some if point)  # a round dot may have None for a point
+    return repr([(name, [point and (round(point[0] - x0), round(point[1])) for point in some]) for name, some in drawing.value])
 
 
 def check(folder):
@@ -63,24 +99,31 @@ def _face(folder, data, face):
         else:
             found.append({"kind": "not verified", "letters": [], "advice": f"no letter list for '{language}' yet"})
     known, glyphs = font.getBestCmap(), font.getGlyphSet()
+    of_language = needed & set("".join(LETTERS.values()))  # a brand name may hold a letter of another script, such as a Greek capital alpha
     missing = sorted(c for c in needed if ord(c) not in known)
-    heights = {}
+    heights, alike = {}, {}
     for letter in sorted(needed - set(missing)):
-        pen = BoundsPen(glyphs)
-        glyphs[known[ord(letter)]].draw(pen)
+        drawing, pen = DecomposingRecordingPen(glyphs), BoundsPen(None)
+        _draw(glyphs, known[ord(letter)], drawing, face["file"])
+        drawing.replay(pen)
         heights[letter] = pen.bounds
+        if pen.bounds and letter.isalpha() and letter in of_language:  # capitals and small letters may share a drawing, toned ones may not
+            alike.setdefault((letter.isupper(), _shape(drawing)), []).append(letter)
     empty = [letter for letter, bounds in heights.items() if bounds is None]
     drawn = {letter: bounds for letter, bounds in heights.items() if bounds}
     if missing:
         found.append({"kind": "missing", "letters": missing, "advice": "choose another font or a fuller version"})
     if empty:
         found.append({"kind": "empty", "letters": empty, "advice": "the letter exists but draws nothing"})
+    for same in alike.values():
+        if len(same) > 1 and any(ord(letter) > 127 for letter in same):
+            found.append({"kind": "same drawing", "letters": same, "advice": "one drawing stands for all of these, so a mark is lost; choose another font"})
     row = {"role": face["role"], "family": face["family"], "letters_checked": len(needed)}
     if drawn:
         tallest, lowest = max(drawn, key=lambda c: drawn[c][3]), min(drawn, key=lambda c: drawn[c][1])
         row.update(tallest=tallest, lowest=lowest, line_height_needed=round(
             (drawn[tallest][3] - drawn[lowest][1]) / font["head"].unitsPerEm, 3))
-        cut = [c for c, b in drawn.items() if b[3] > font["OS/2"].usWinAscent]
+        cut = [c for c, b in drawn.items() if b[3] > font["OS/2"].usWinAscent or b[1] < -font["OS/2"].usWinDescent]
         if cut and face.get("outlined_only"):
             row["cut_if_typed_on_windows"] = cut
         elif cut:
@@ -103,6 +146,8 @@ def _rights(font, face):
 def outline(path, text, size, spacing=0.0, weight=None):
     """Shape one line with HarfBuzz and return its outlines. The baseline is y = 0 and y grows downwards."""
     text = unicodedata.normalize("NFC", text)
+    if not text.strip():
+        raise FontError(f"a line has no words: {text!r}; leave it out")
     font = _open(path, str(path))
     known = font.getBestCmap()
     lost = sorted({c for c in text if ord(c) not in known})
@@ -118,13 +163,15 @@ def outline(path, text, size, spacing=0.0, weight=None):
     buffer.add_str(text)
     buffer.guess_segment_properties()
     hb.shape(shaper, buffer)
-    glyphs, order = font.getGlyphSet(location=place or None), font.getGlyphOrder()
+    if any(info.codepoint == 0 for info in buffer.glyph_infos):
+        raise FontError(f"{path}: {text!r} cannot be drawn, a letter comes out as an empty box; use another file of this font")
+    glyphs, order = _glyphs(font, place, path), font.getGlyphOrder()
     scale, x = size / font["head"].unitsPerEm, 0.0
     shapes, box = SVGPathPen(glyphs, ntos=lambda v: f"{v:.4f}".rstrip("0").rstrip(".")), BoundsPen(glyphs)
     for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
         move = (scale, 0, 0, -scale, x + position.x_offset * scale, -position.y_offset * scale)
         for pen in (shapes, box):
-            glyphs[order[info.codepoint]].draw(TransformPen(pen, move))
+            _draw(glyphs, order[info.codepoint], TransformPen(pen, move), path)
         x += position.x_advance * scale + spacing
     return Line(shapes.getCommands(), x - spacing, box.bounds or (0, 0, 0, 0))
 

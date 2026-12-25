@@ -7,7 +7,6 @@ from pathlib import Path
 from design_os_brand import cli, compose, dieline, gates, goods, kit, label, launch, limits, record as rec, validation
 
 HERE = Path(__file__).parent
-FLOOD = ({"panels", "colour"}, set())
 DRAWN = ("SVG in mm with the layers CUT, CREASE, PLEAT, PERF (rows of small cuts to tear), GLUE and NAMES; NAMES holds one <circle id=PANEL cx= cy=> inside "
          "each panel. A glue flap is a panel called `glue` or `glue-...`; the outline in GLUE is only for the reader. size_mm is the flat form from "
          "cut line to cut line, without the empty margin of the file. examples/lung-deo/climb holds a whole one")
@@ -112,7 +111,7 @@ def _limits():
 
 
 def data():
-    layout = {"floods": _fields(FLOOD), "scenes": _fields(compose.SCENE),
+    layout = {"floods": _fields(compose.FLOOD), "scenes": _fields(compose.SCENE),
               **{f"items, kind {kind}": _fields(pair) for kind, pair in compose.FIELDS.items()}, "turn": TURN, "x and y": PLACE,
               "label, on a text item": label.FIELDS, "a fact nobody has given": BLANK}
     return {"source_sha256": source_hash(),

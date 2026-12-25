@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from design_os_brand import limits
+from design_os_brand import limits, record as rec
 
 ROOT = Path(__file__).parents[1]
 MATERIALS = ["coated-board", "uncoated-board", "corrugated-board", "adhesive-label"]
@@ -94,6 +94,18 @@ def test_exact_inches_pass():
 def test_the_printer_comes_first():
     surface = {"printer_limits": [{"limit": "bleed", "value": 5, "evidence": "mail 12 Dec"}]}
     assert limits.pick("bleed", "coated-board", surface) == {"id": "bleed", "value": 5, "basis": "printer", "evidence": "mail 12 Dec"}
+
+
+def test_a_printer_can_replace_each_number_a_surface_is_judged_by_and_no_other():
+    """A name that no check reads would be passed over without a word, and `limits` shows longer names than the record takes."""
+    fixed = ("contrast-", "net-quantity-height-", "small-pack-letter-height", "goods-", "picture-", "flash-")     # the last ones judge clothes, launch pictures and films, not a surface
+    where = rf"(-(?:{'|'.join(MATERIALS)}))?(-(?:offset|flexo|digital|gravure))?$"
+    asked = {re.sub(where, "", key) for key in limits.table() if not key.startswith(fixed)}
+    own = rec.schema()["properties"]["surfaces"]["items"]["properties"]["printer_limits"]["items"]["properties"]["limit"]
+    assert set(own["enum"]) == asked
+    for name in own["enum"]:
+        surface = {"id": "box", "process": "offset", "printer_limits": [{"limit": name, "value": 7, "evidence": "mail"}]}
+        assert limits.pick(name, "coated-board", surface)["basis"] == "printer"
 
 
 def test_the_code_holds_no_limit_of_its_own():

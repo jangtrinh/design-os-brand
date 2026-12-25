@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from design_os_brand import cli, record as rec
+from design_os_brand import artwork, cli, record as rec, typeface
 from fontmaker import make
 from shipped import FOLDERS, LABEL, change, copy, needs_press, surface_of
 
@@ -29,6 +29,19 @@ def test_the_examples_pass(example, name, capsys):
 @needs_press
 def test_the_examples_pass_on_the_press_they_name(example, capsys):
     assert run(example, "check") == 0, capsys.readouterr().out
+
+
+@pytest.mark.parametrize("word, wrong", [("Hạn", "Han"), ("Hạn", "Hàn"), ("ngày", "ngáy"), ("tháng", "thang")])
+def test_a_wrong_tone_in_the_outlines_of_a_long_line_is_found(jar, word, wrong):
+    """The notes in the file still hold the right words, and another letter keeps the line as high and as low as before."""
+    data, words = rec.load(jar), "Hạn sử dụng: 12 tháng kể từ ngày sản xuất"
+    surface, font = data["surfaces"][0], jar / next(face["file"] for face in data["type"] if face["role"] == "label")
+    right, other = (typeface.outline(font, text, 2.2).d for text in (words, words.replace(word, wrong)))
+    path = jar / surface["artwork"]
+    text = path.read_text(encoding="utf-8")
+    assert text.count(right) == 1 and right != other
+    path.write_text(text.replace(right, other), encoding="utf-8")
+    assert [f["text"] for f in artwork.check(jar, surface["id"])["findings"] if f["kind"] == "text-changed"] == [words]
 
 
 def test_the_example_artwork_is_what_the_layout_builds(example):
@@ -71,7 +84,7 @@ def test_a_record_with_a_missing_value_stops_every_command(jar, command, capsys)
 
 def test_a_file_that_cannot_be_read_is_one_sentence(jar, capsys):
     (jar / rec.FILE).write_bytes((jar / rec.FILE).read_text(encoding="utf-8").encode("utf-16"))
-    assert run(jar, "status") == 2 and "not saved as UTF-8" in capsys.readouterr().err
+    assert run(jar, "status") == 2 and "save it again as UTF-8" in capsys.readouterr().err
     (jar / rec.FILE).unlink()
     (jar / rec.FILE).mkdir()
     assert run(jar, "status") == 2

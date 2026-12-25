@@ -33,7 +33,11 @@ def main():
         print("contract: contract.md was edited or belongs to another version; run `python3 scripts/skill_files.py`, or install the matching skill")
         print(f"not judged yet: {', '.join(validation.NAMES)}")
         return 1
-    result = validation.judge(args.brand)
+    try:
+        result = validation.judge(args.brand)
+    except OSError as error:
+        print(f"cannot run: {error.filename}: {error.strerror}", file=sys.stderr)
+        return 2
     print(validation.words(result))
     return 1 if result["problems"] else 0
 

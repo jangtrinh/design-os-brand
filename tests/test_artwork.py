@@ -4,7 +4,7 @@ import pytest
 from shapely.geometry import box as square
 
 from boxes import BODY, MASTER, WASH, box, fixed_limits, kinds, lay, redraw  # noqa: F401
-from design_os_brand import artwork, bleed as edges, colour, compose, record as rec
+from design_os_brand import artwork, bleed as edges, colour, compose, record as rec, svg
 
 
 def test_good_artwork_passes(box):
@@ -138,6 +138,56 @@ def test_text_whose_outline_does_not_match_its_words(box):
     lay(box)
     redraw(box, 'data-text="Ngàn"', 'data-text="Ngàn Hoa"')
     assert kinds(artwork.check(box)) == ["text-changed"]
+
+
+def line_of(folder, words):
+    """The outline of one line of text, as it stands in the artwork file."""
+    text = (folder / "box/artwork.svg").read_text(encoding="utf-8")
+    start = text.rindex('<path d="', 0, text.index(f'data-text="{words}"')) + 9
+    return text[start:text.index('"', start)]
+
+
+def test_a_letter_that_is_gone_from_the_middle_of_a_line(box):
+    """The line keeps its width and its height, so its size alone does not tell."""
+    lay(box)
+    whole = line_of(box, "Trà Mây")
+    letters = [f"M{part}" for part in whole.split("M")[1:]]
+    redraw(box, whole, "".join(letters[:2] + letters[3:]))
+    finding, = artwork.check(box)["findings"]
+    assert finding["kind"] == "text-changed" and finding["text"] == "Trà Mây"
+
+
+def drawn(path, size):
+    return svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="{path}" fill="#000000" data-size-mm="{size}"/></svg>').shapes[0]
+
+
+def test_a_thin_dot_is_not_lost_in_small_print():
+    letter, dot = "M0 0H0.6V0.6H0Z", "M0.2 0.7H0.23V0.73H0.2Z"
+    foot = "M0 0.8H0.6V0.9H0Z"
+    assert not artwork._same_letters(drawn(foot + letter, 1.06), letter + dot + foot)
+    assert artwork._same_letters(drawn(foot + letter + dot, 1.06), letter + dot + foot)
+
+
+def test_a_curve_that_became_corners():
+    """Every point is in its place, and only the kind of the stroke changed."""
+    bowl = "M0 0C0 2 3 2 3 0Z"
+    assert artwork._same_letters(drawn(bowl, 4), bowl)
+    assert not artwork._same_letters(drawn("M0 0L0 2L3 2L3 0Z", 4), bowl)
+
+
+def test_a_speck_is_not_the_same_as_words_that_draw_nothing():
+    speck = drawn("M0 0H0.01V0.01H0Z", 2)
+    assert not artwork._same_letters(speck, "") and not artwork._same_letters(speck, "M0 0L0.01 0Z")
+
+
+@pytest.mark.parametrize("turn", [0, 90, 37.5])
+def test_the_same_letters_drawn_with_other_commands_pass(box, turn):
+    items = [{"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30},
+             {"panel": "front", "kind": "text", "x": 30, "y": 75, "size_mm": 4, "font": "body", "colour": "ink", "lines": ["Trà Mây"], "turn": turn}]
+    assert lay(box, items=items)["ok"]
+    rings, _ = svg.outline(line_of(box, "Trà Mây"))
+    redraw(box, line_of(box, "Trà Mây"), compose.path_of(svg.fill_area(rings)))
+    assert artwork.check(box)["ok"]
 
 
 def test_loose_shape(box):

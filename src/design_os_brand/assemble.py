@@ -30,7 +30,7 @@ def _needed(record, layouts, drawings):
 def spec_of(folder, drawings):
     """The spec of an existing brand folder. Approvals stay behind: they belong to the folder an owner has seen."""
     record = rec.load(folder)
-    layouts = {s["layout"]: json.loads(rec.inside(folder, s["layout"]).read_text(encoding="utf-8"))
+    layouts = {s["layout"]: json.loads(rec.text_of(rec.inside(folder, s["layout"])))
                for s in record["surfaces"] if "layout" in s}
     return {"drawings": drawings, "record": {**record, "approvals": []}, "layouts": layouts}
 

@@ -229,7 +229,7 @@ class TestReceipts:
         approve_all(brand, "taste")
         self.receipt(brand)
         (brand / "checks/mark.json").write_text(text, encoding="utf-8")
-        with pytest.raises(gates.GateError, match="cannot be read; run `design-os-brand mark` again"):
+        with pytest.raises(gates.GateError, match="is damaged; run it again with `design-os-brand mark`"):
             gates.approve(brand, "mark", "Jang", "ok")
 
     def test_receipt_for_other_record_values(self, brand, edit):

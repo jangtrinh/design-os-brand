@@ -62,16 +62,24 @@ def _number(text):
     return float(text) if isfinite(float(text)) else _no_number(text)
 
 
+def text_of(path, error=RecordError):
+    """The text of one file. `error` names the file when it is saved in another encoding."""
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise error(f"{path} is not text in UTF-8; save it again as UTF-8") from None
+    except (IsADirectoryError, PermissionError) as why:
+        raise error(f"{path} cannot be read: {why.strerror}") from None
+
+
 def load(folder):
     path = Path(folder) / FILE
     try:
-        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_no_repeats, parse_constant=_no_number, parse_float=_number)
+        return json.loads(text_of(path), object_pairs_hook=_no_repeats, parse_constant=_no_number, parse_float=_number)
     except FileNotFoundError:
         raise RecordError(f"{path} does not exist; start with `design-os-brand init`") from None
     except json.JSONDecodeError as error:
         raise RecordError(f"{path} is not valid JSON at line {error.lineno}: {error.msg}") from None
-    except UnicodeDecodeError:
-        raise RecordError(f"{path} is not saved as UTF-8; save it again as UTF-8") from None
 
 
 def save(folder, data):
@@ -173,6 +181,7 @@ def _disagreements(data):
             found.append(f"/surfaces/{index}/only_mark: this surface also has artwork of its own; take out one of the two")
         if surface["material"] != "screen" and "process" not in surface:
             found.append(f"/surfaces/{index}/process: say how it is printed; the limits of offset and flexo differ")
+        found += _repeats(surface.get("printer_limits", []), "limit", f"/surfaces/{index}/printer_limits")
     if data.get("type"):
         covered = {language for face in data["type"] for language in face["languages"]}
         for language in data["identity"]["languages"]:

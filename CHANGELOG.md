@@ -49,6 +49,12 @@
 - The overview page and the brand book take a colour that is never printed, such as the orange of a thread or a plastic. Mark it `screen_only` in the brand
   record; its swatch then says "Never printed" where the ink mix would stand.
 - A brand with one typeface shows it once in the book, for everything.
+- A web font (WOFF), a damaged font and a font of symbols are refused. Before, they could print every letter as an empty box and still pass.
+- The type check finds letters that share one drawing, so a lost Vietnamese mark is seen. It also finds marks that are cut at the lower edge.
+- The artwork check compares the letters themselves, not only the size of each line. "Hạn" that became "Han" is now a finding.
+- A printer's limit must use one of fifteen known names, once each. Before, an unknown name was ignored. A record with another name must be changed.
+- `validate` finds an old proof sheet or print file of artwork that was drawn by hand.
+- A missing or damaged file gives one line and exit code 2, not a Python error.
 
 ## 0.1.0, 2026-12-24
 
