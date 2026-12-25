@@ -4,6 +4,6 @@
  "reach": 900,
  "camera": {"look": [0, -10, 0], "turn": 0, "tilt": 79, "away": 2500, "lens": 85, "sharp": 26},
  "items": [
-  {"goods": "stain-shirt", "face": "front", "at": [0, 0, 0], "turn": -4}
+  {"goods": "stain-shirt", "face": "front", "at": [0, 0, 0], "turn": -4, "seed": 5}
  ]
 }

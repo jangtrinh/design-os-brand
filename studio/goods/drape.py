@@ -19,8 +19,7 @@ import values  # noqa: E402
 from values import placing  # noqa: E402
 
 VERSION = 4                                                          # change it when the solved shape changes
-BASE = (580.0, placing.LONG)                                                # chest (flat, side to side) and length of the drawn pattern
-LIMITS = {"chest": (380, 760), "long": (520, 900)}
+BASE = (placing.CHEST, placing.LONG)                                                # chest (flat, side to side) and length of the drawn pattern
 SLEEVES = {"short": (112, 168, 168), "long": (150, 520, 104)}        # out, down and width of the sleeve
 NECK, top_of = placing.NECK, placing.collar                          # how deep the neck seam dips, and the edge that a print is measured from
 EDGE = 6.0                                                           # mm between mesh points
@@ -30,11 +29,6 @@ def shape_of(goods, item):
     """Everything that decides the drape, checked."""
     size = values.size_of(goods)
     name = goods["id"]
-    for key, (low, high) in LIMITS.items():
-        if not isinstance(size[key], (int, float)) or not low <= size[key] <= high:
-            raise values.GoodsError(f"{name}: {key} must be {low} to {high} mm, not {size[key]}")
-    if size["sleeve"] not in SLEEVES:
-        raise values.GoodsError(f"{name}: a sleeve is {' or '.join(SLEEVES)}, not {size['sleeve']}")
     face = item.get("face") or next((p["face"] for p in goods.get("prints", ()) if p["face"] in NECK), "back")
     if face not in NECK:
         raise values.GoodsError(f"{name}: a shirt lies with its back or its front up, not {face}")
@@ -73,8 +67,8 @@ class Pattern:
         ix, iy = x - down / reach * wide, y + out / reach * wide
         self.top, self.outer, self.inner, self.pit = (np.array(p, float) * self.k for p in ((half + 18, 66), (x, y), (max(ix, half + 7), iy), (half, 268)))
         flip = np.array([-1.0, 1.0])
-        self.shoulder = np.vstack([curve((98, 0), (160, 18), (240, 34), (half + 10, 58)) * self.k, [self.top]])
-        self.armhole = np.vstack([[self.top], curve((half + 10, 58), (half - 4, 130), (half - 6, 200), (half, 268)) * self.k])
+        self.shoulder = np.vstack([curve(*placing.SHOULDER_SEAM) * self.k, [self.top]])
+        self.armhole = np.vstack([[self.top], curve(*placing.SLEEVE_SEAM) * self.k])
         self.hem = curve((half, long - 8), (half / 2, long + 4), (-half / 2, long + 4), (-half, long - 8)) * self.k
         self.side = np.array([self.pit, np.array((half, long - 8)) * self.k])
         self.under = np.array([self.inner, self.pit])
@@ -83,8 +77,8 @@ class Pattern:
 
     def neck(self, layer):
         """The collar seam and the open edge above it, for one layer."""
-        dip = NECK["back"] if (layer == 0) == (self.face == "back") else NECK["front"]
-        rib = curve((-98, 0), (-62, dip * 1.32), (62, dip * 1.32), (98, 0)) * self.k
+        side = "back" if (layer == 0) == (self.face == "back") else "front"
+        dip, rib = NECK[side], curve(*placing.neck_seam(side)) * self.k
         inner = curve((-80, -9), (-52, (dip - 22) * 1.32), (52, (dip - 22) * 1.32), (80, -9)) * self.k
         return rib, inner
 

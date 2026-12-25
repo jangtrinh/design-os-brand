@@ -16,12 +16,14 @@ blender -b --factory-startup --python-exit-code 1 --python studio/stage.py -- OU
 
 The first command stops when a pack does not close or has no artwork. The last number is the sample count; 96 is enough to judge a layout.
 
-To show a picture on the front page, keep it beside its scene and make the page again. The page drops a picture as soon as its artwork,
-dieline or scene changes, so take it again after a change.
+Keep a picture beside its scene with the command below. It writes a hash of the scene, the artwork, the colours and the places into the picture. When one of them changes,
+the front page drops the picture and the check `kit` calls it old, so take it again after a change.
 
 ```bash
-python scripts/gallery.py BRAND SCENE.json picture.png
+python scripts/gallery.py BRAND SCENE.json picture.png [HEIGHT]
 ```
+
+HEIGHT is in pixels, 1000 without it. A picture that `studio/launch.py` crops needs the full height of its scene.
 
 ```bash
 python scripts/skill_files.py
@@ -66,13 +68,15 @@ The thing takes its colour, its size and its prints from the record, so the pict
 a mug, a cup, a bottle and a cap in `studio/goods`. A shirt is cut, sewn and dropped on the table by the cloth solver of Blender, which takes a few minutes
 the first time; the settled cloth is kept in the system's folder for temporary files. `design-os-brand -C BRAND goods` measures the prints without Blender.
 
+The shape and the seams of each thing are our own drawing, not the pattern of a factory. Ask the maker for the real print area and write it into `area_mm`.
+
 ## A line drawing of a model
 
 ```bash
 python studio/lines.py MODEL.stl drawing.svg --view 32,24 --pen 0.35 --wide 120
 ```
 
-One pen for every line, and everything that is hidden is left out. Use it for a print on cloth, a stamp or a drawing in the book. The lines are shapes, so the checks
+One pen for every line, and everything that is hidden is left out. A model with holes in its surface or with faces turned inside out still draws. Use it for a print on cloth, a stamp or a drawing in the book. The lines are shapes, so the checks
 measure their real width.
 
 ## The mark in motion

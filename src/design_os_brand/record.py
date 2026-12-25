@@ -5,6 +5,7 @@ import os
 import tempfile
 import unicodedata
 from importlib import resources
+from math import isfinite
 from pathlib import Path
 
 from design_os_brand import schema as schema_checker
@@ -53,10 +54,18 @@ def _no_repeats(pairs):
     return seen
 
 
+def _no_number(text):
+    raise RecordError(f"{FILE}: {text} is no number; write the real one")
+
+
+def _number(text):
+    return float(text) if isfinite(float(text)) else _no_number(text)
+
+
 def load(folder):
     path = Path(folder) / FILE
     try:
-        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_no_repeats)
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_no_repeats, parse_constant=_no_number, parse_float=_number)
     except FileNotFoundError:
         raise RecordError(f"{path} does not exist; start with `design-os-brand init`") from None
     except json.JSONDecodeError as error:
@@ -144,6 +153,8 @@ def _disagreements(data):
         found += _repeats(thing["prints"], "id", f"/goods/{index}/prints")
     forms = {form["id"] for form in data.get("mark", {}).get("forms", [])}
     roles = {colour["role"] for colour in data.get("colours", [])}
+    if roles and data.get("mark", {}).get("name_in", next(iter(roles))) not in roles:
+        found.append(f"/mark/name_in: no colour has the role '{data['mark']['name_in']}'")
     for index, colour in enumerate(data.get("colours", [])):
         if "screen_only" in colour and {"cmyk", "spot"} & set(colour):
             found.append(f"/colours/{index}/screen_only: a colour that is never printed has no ink")

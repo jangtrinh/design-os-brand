@@ -21,8 +21,9 @@ from shapely.geometry import LineString
 from shapely.ops import linemerge, unary_union
 
 DOTS = 1400                                                     # dots of the depth picture along the longer side of the view
-NEAR = 1.5                                                      # how far behind the nearest face, in dots, a point still counts as seen
-SHORT = 9.0                                                     # a visible piece shorter than this many dots is dust
+NEAR = 0.5                                                      # how far behind the nearest face, in dots, a point still counts as seen
+SHORT = 9.0                                                     # what is visible and shorter than this many dots, with all that it joins, is dust
+TICK = 3.0                                                      # a hidden edge shows this many dots where it goes behind a face
 VIEWS = {"front": (0, 0), "right": (90, 0), "back": (180, 0), "left": (270, 0), "top": (0, 90), "under": (0, -90)}
 
 
@@ -55,42 +56,54 @@ def seen_from(view):
     return np.array([right, -np.cross(eye, right), eye])
 
 
-def depth(corners, low, dot, shape):
-    """For each dot of the view, how near the nearest face comes to the eye."""
-    out = np.full(shape, -np.inf)
-    for flat in corners:
+def nearest(corners, low, dot, shape):
+    """For each dot of the view, the face nearest to the eye, or -1; and each face as a plane, so that its depth is known beside the middle of a dot too."""
+    out, owner = np.full(shape, -np.inf), np.full(shape, -1)
+    planes = np.full((len(corners), 5), -np.inf)
+    for number, flat in enumerate(corners):
         a = (flat[:, :2] - low) / dot
         (x0, y0), (x1, y1) = np.floor(a.min(0)).astype(int), np.ceil(a.max(0)).astype(int)
         (ax, ay), (bx, by), (cx, cy) = a
         area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
         if abs(area) < 1e-9:
             continue
+        up, over = flat[1, 2] - flat[0, 2], flat[2, 2] - flat[0, 2]
+        right, down = (up * (cy - ay) - over * (by - ay)) / area, (over * (bx - ax) - up * (cx - ax)) / area
+        planes[number] = right, down, flat[0, 2] - right * ax - down * ay, flat[:, 2].min(), flat[:, 2].max()
         x, y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
         u = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / area
         v = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / area
-        inside = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
-        height = flat[0, 2] + u * (flat[1, 2] - flat[0, 2]) + v * (flat[2, 2] - flat[0, 2])
+        height = flat[0, 2] + u * up + v * over
         part = out[y0:y1 + 1, x0:x1 + 1]
-        np.maximum(part, np.where(inside, height, -np.inf), out=part)
-    return out
+        wins = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6) & (height > part)
+        part[wins] = height[wins]
+        owner[y0:y1 + 1, x0:x1 + 1][wins] = number
+    return owner, planes
 
 
 def edges(corners, angle):
-    """The edges worth a line: a corner between two faces, an open edge, and the outline where the model turns away."""
-    normals = np.cross(corners[:, 2] - corners[:, 0], corners[:, 1] - corners[:, 0])      # the paper runs downwards, so the order is turned
-    long = np.linalg.norm(normals, axis=1)
-    corners, normals = corners[long > 1e-9], normals[long > 1e-9] / long[long > 1e-9][:, None]
+    """The edges worth a line: a corner between two faces, an open edge, and the outline where the model turns away.
+    The order of the corners of a face says nothing here, because many files get it wrong: only the place of its third corner counts."""
+    normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    corners = corners[np.linalg.norm(normals, axis=1) > 1e-9]
     meets = defaultdict(list)
-    for number, flat in enumerate(np.round(corners, 3)):
-        for one, two in ((0, 1), (1, 2), (2, 0)):
-            meets[tuple(sorted((tuple(flat[one]), tuple(flat[two]))))].append(number)
+    for flat in np.round(corners, 3):
+        for one, two, third in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+            meets[tuple(sorted((tuple(flat[one]), tuple(flat[two]))))].append(flat[third])
     least = np.cos(np.radians(angle))
-    for (one, two), faces in meets.items():
-        near = normals[faces]
-        corner = len(faces) != 2 or near[0] @ near[1] < least
-        outline = len(faces) == 2 and (near[0, 2] > 1e-6) != (near[1, 2] > 1e-6)
-        if (corner or outline) and near[:, 2].max() > -1e-6:
-            yield np.array(one), np.array(two)
+    for (one, two), thirds in meets.items():
+        one, two = np.array(one), np.array(two)
+        along = two - one
+        if not along.any():
+            continue
+        if len(thirds) == 2:
+            away = [third - one - along * ((third - one) @ along / (along @ along)) for third in thirds]        # from the edge into each face
+            flat = -(away[0] @ away[1]) / (np.linalg.norm(away[0]) * np.linalg.norm(away[1]) or 1)
+            sides = [along[0] * (third - one)[1] - along[1] * (third - one)[0] for third in thirds]
+            one_side = sides[0] * sides[1] >= 0 and any(abs(side) > 1e-9 for side in sides)                      # both faces lie on one side on the paper
+            if flat >= least and not one_side:
+                continue
+        yield one, two
 
 
 def lines(triangles, view, angle=24.0):
@@ -102,33 +115,60 @@ def lines(triangles, view, angle=24.0):
         raise ModelError("the model has no size in this view")
     low = low - 3 * dot
     wide, tall = (np.ceil((high - low) / dot) + 4).astype(int)
-    front, out = depth(corners, low, dot, (tall, wide)), []
+    (owner, planes), out = nearest(corners, low, dot, (tall, wide)), []
     for one, two in edges(corners, angle):
-        long = np.linalg.norm((two - one)[:2])
-        if long < dot / 2:
+        long = np.linalg.norm((two - one)[:2]) / dot
+        if long < 1e-6:                                             # it points at the eye
             continue
-        steps = max(2, int(long / dot * 1.2))
+        steps = max(1, int(long * 1.2))
         spots = one + (two - one) * ((np.arange(steps) + 0.5) / steps)[:, None]
-        at, seen = np.round((spots[:, :2] - low) / dot).astype(int), np.zeros(steps, bool)
+        x, y = ((spots[:, :2] - low) / dot).T
+        seen = np.zeros(steps, bool)
         for right in (-1, 0, 1):
             for down in (-1, 0, 1):
-                seen |= spots[:, 2] >= front[np.clip(at[:, 1] + down, 0, tall - 1), np.clip(at[:, 0] + right, 0, wide - 1)] - NEAR * dot
+                face = owner[np.clip(np.round(y).astype(int) + down, 0, tall - 1), np.clip(np.round(x).astype(int) + right, 0, wide - 1)]
+                plane = planes[face]
+                front = np.clip(plane[:, 0] * x + plane[:, 1] * y + plane[:, 2], plane[:, 3], plane[:, 4])
+                seen |= (face < 0) | (spots[:, 2] >= front - NEAR * dot)
         turns = np.flatnonzero(np.diff(np.r_[False, seen, False].astype(int)))
         for start, stop in zip(turns[::2], turns[1::2]):
-            if (stop - start) * long / steps > min(SHORT * dot, long * 0.9):
+            whole, joins, size = stop - start == steps, start == 0 or stop == steps, (stop - start) * long / steps
+            if whole or size > (TICK if joins else SHORT):
                 out.append(LineString([(one + (two - one) * share / steps)[:2] for share in (start, stop)]))
+    out = _without_dust(out, SHORT * dot)
     if not out:
         raise ModelError("no line can be seen; try a smaller --angle or another --view")
     found = unary_union(out)
     return found if found.geom_type == "LineString" else linemerge(found)
 
 
+def _without_dust(pieces, least):
+    """The pieces that belong to something as long as `least`. A round hole is many short pieces, so a piece alone says nothing."""
+    home = {}
+
+    def root(key):
+        while home.setdefault(key, key) != key:
+            key = home[key]
+        return key
+    ends = [[tuple(np.round(at, 3)) for at in piece.coords] for piece in pieces]
+    for one, two in ends:
+        home[root(one)] = root(two)
+    total = defaultdict(float)
+    for piece, (one, _) in zip(pieces, ends):
+        total[root(one)] += piece.length
+    return [piece for piece, (one, _) in zip(pieces, ends) if total[root(one)] >= least]
+
+
 def drawing(found, pen, ink, wide=None):
     """The lines as shapes of one width, in an SVG whose unit is a millimetre."""
     left, top, right, bottom = found.bounds
-    if wide:
+    if not pen > 0:
+        raise ModelError(f"--pen {pen} draws nothing; write a width in mm")
+    if wide is not None and not right > left:
+        raise ModelError("the model is only one line high in this view, so --wide cannot size it; turn the view")
+    if wide is not None:
         if wide <= pen:
-            raise ModelError(f"--wide {wide} leaves no room for a pen of {pen} mm")
+            raise ModelError(f"--wide {wide:g} leaves no room for a pen of {pen} mm")
         k = (wide - pen) / (right - left)
         found = scaled(found, k, k, origin=(left, top))
         left, top, right, bottom = found.bounds

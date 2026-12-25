@@ -2,15 +2,15 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "882cd42586e8c14fb8c7ca1115561bce3863f98b8137105a6229eaf3bc6cdbc5",
+  "sections_sha256": "bd579b76022b4ef16d5a50ebccbfade214ddd723c72a535c25770d4a6c44f870",
   "files": [
     {
       "path": "goods/shirt.jpg",
-      "sha256": "8e82c88da7434066b166e73711b844c7388b77ce74eb7ddd4fbf6f5364a83560"
+      "sha256": "c10484bfad8612c4bb235e400275b272810f6e07a44c556b6fc7141b67a04e77"
     },
     {
       "path": "goods/bag.jpg",
-      "sha256": "5eb2d4d04bb58ec12fd793eb15878a5839b5336f12e0dcbc91ce65646f96373b"
+      "sha256": "c837bf4b3ed6a1aa721b3e5350478d2488683e39fdb3a837053abfee9d7f8649"
     },
     {
       "path": "stage/seen.json",
@@ -35,6 +35,22 @@
     {
       "path": "motion/mark.mp4",
       "sha256": "63124a7791598492ac2c7a68c97a0aedf718aeb3ec09f7b6c15f909b2c439ec9"
+    },
+    {
+      "path": "stage/family.jpg",
+      "sha256": "a751e85c16a8f56dccdba112b9344f92e38d5b1b2dbf6dd6f3cefe734bd0737d"
+    },
+    {
+      "path": "stage/bags.jpg",
+      "sha256": "94653b25fc09a714ce8480a8bd30d3b1b676d7bd73c5f8f5d403d90201634844"
+    },
+    {
+      "path": "screen/post-1.png",
+      "sha256": "5d5a1c7fc38630c9c126caf527a556b188e96974d8320f4d1cae36706f1a12f4"
+    },
+    {
+      "path": "screen/avatar.png",
+      "sha256": "187dd570b8873ad1d7438ccbea44d64bbeaffbf4bc6a58433b5763d3451952d7"
     },
     {
       "path": "label/layout.json",

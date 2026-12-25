@@ -22,7 +22,10 @@
           250,
           330.0
         ],
-        "inks": 2
+        "inks": 2,
+        "not verified": [
+          "the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so"
+        ]
       },
       "list-bag/front": {
         "process": "screen-print",
@@ -30,10 +33,16 @@
           138,
           327.8
         ],
-        "inks": 2
+        "inks": 2,
+        "not verified": [
+          "the largest print that the maker of this bag takes; write it into `area_mm`, with the page or the mail that says so"
+        ]
       }
     },
-    "told": [],
+    "told": [
+      "not verified: stain-shirt/front, the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so",
+      "not verified: list-bag/front, the largest print that the maker of this bag takes; write it into `area_mm`, with the page or the mail that says so"
+    ],
     "findings": []
   }
 }

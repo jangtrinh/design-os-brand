@@ -29,9 +29,6 @@ def layout(goods, seen="front"):
     if goods["kind"] != "bag":
         raise values.GoodsError(f"{goods['id']}: bag.py makes a bag, not a {goods['kind']}")
     wide, high, handle, strap = (float(size[k]) for k in ("wide", "high", "handle", "strap"))
-    if wide < 150 or high < 150 or handle < 80 or not 10 <= strap <= wide / 8:
-        raise values.GoodsError(f"{goods['id']}: a bag needs wide and high of 150 mm or more, a handle of 80 mm or more "
-                                f"and a strap from 10 mm to an eighth of the width; got {size}")
     if seen not in ("front", "back"):
         raise values.GoodsError(f"{goods['id']}: this bag has a front and a back and no {seen} panel; set `face` to front or back")
     faces = []

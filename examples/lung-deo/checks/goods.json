@@ -2,11 +2,11 @@
   "check": "goods",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "a0ecceca60f5a2338814e34aa53f7c55b8c61dbc81708bf4ea0560497344f65a",
+  "sections_sha256": "15dbb64171925b1ee833c8df51d5a18a1476fc2e2604134081063ea55193c1bb",
   "files": [
     {
       "path": "goods/shirt-back.svg",
-      "sha256": "812c6725ad92f4c77aca6fc8a9446000e93ea7b8ce8319fa11c4b1c4161147ad"
+      "sha256": "8b62d8fbce0cd4da728c7f81fff084921f86d4bc94af73795018280503208412"
     },
     {
       "path": "goods/shirt-chest.svg",
@@ -26,7 +26,10 @@
           260,
           380.0
         ],
-        "inks": 1
+        "inks": 1,
+        "not verified": [
+          "the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so"
+        ]
       },
       "road-shirt/chest": {
         "process": "screen-print",
@@ -34,7 +37,10 @@
           86,
           40.0
         ],
-        "inks": 1
+        "inks": 1,
+        "not verified": [
+          "the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so"
+        ]
       },
       "bend-mug/round": {
         "process": "sublimation",
@@ -44,12 +50,18 @@
         ],
         "inks": 3,
         "not verified": [
-          "no sourced smallest gap for sublimation; ask the maker and write it into printer_limits"
+          "no sourced smallest gap for sublimation; ask the maker and write it into printer_limits",
+          "no sourced smallest letter for sublimation; ask the maker and write it into printer_limits",
+          "the largest print that the maker of this mug takes; write it into `area_mm`, with the page or the mail that says so"
         ]
       }
     },
     "told": [
-      "not verified: bend-mug/round, no sourced smallest gap for sublimation; ask the maker and write it into printer_limits"
+      "not verified: road-shirt/back, the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so",
+      "not verified: road-shirt/chest, the largest print that the maker of this shirt takes; write it into `area_mm`, with the page or the mail that says so",
+      "not verified: bend-mug/round, no sourced smallest gap for sublimation; ask the maker and write it into printer_limits",
+      "not verified: bend-mug/round, no sourced smallest letter for sublimation; ask the maker and write it into printer_limits",
+      "not verified: bend-mug/round, the largest print that the maker of this mug takes; write it into `area_mm`, with the page or the mail that says so"
     ],
     "findings": []
   }

@@ -44,7 +44,7 @@ def ready(brand, edit, studio):
     (brand / "launch").mkdir()
     (brand / "mark/master.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 10"><path d="M0 0H30V10H0Z" fill="#1a3326"/></svg>', encoding="utf-8")
     for face in rec.load(brand)["type"]:
-        shutil.copy(ROOT / "examples/lung-deo/fonts/NationalPark-Bold.ttf", brand / face["file"])
+        shutil.copy(ROOT / "fonts/ngay-ngan/ttf/NgayNgan-Regular.ttf", brand / face["file"])
     for name, colour, size in (("photo", "#e8e4d8", (1440, 2560)), ("small", "#e8e4d8", (720, 1280)), ("dark", "#202020", (1440, 2560))):
         Image.new("RGB", size, colour).save(brand / f"launch/{name}.jpg")
     ink = next(one["role"] for one in rec.load(brand)["colours"] if sum(one["srgb"]) < 1)
@@ -371,3 +371,18 @@ def test_a_clear_shape_does_not_hide_a_name_that_cannot_be_read(ready, edit, stu
     rows(ready, lambda t: t["pictures"][0].update(picture="launch/photo.jpg", ink="ink"))
     make(studio, ready)
     assert kinds(ready) == [] and any("#9be08a is weak" in line for line in launch_check.check(ready)["told"])
+
+
+def test_the_colour_of_the_name_counts_in_the_master_and_not_in_another_form(ready, edit, studio):
+    two_colours(ready)
+    (ready / "mark/light.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><rect x="0" y="0" width="100" height="26" fill="#1a3326"/>'
+                                          '<rect x="0" y="30" width="80" height="10" fill="#dddddd"/></svg>', encoding="utf-8")
+    edit(ready, lambda data: data["mark"].update(name_in=next(c["role"] for c in data["colours"] if "ink" in c["role"]), forms=[{"id": "light", "file": "mark/light.svg", "use": "on dark photos"}]))
+    rows(ready, lambda t: t["pictures"][0].update(picture="launch/photo.jpg", ink="ink", mark_form="light"))
+    make(studio, ready)
+    assert kinds(ready) == ["contrast"]                          # its name is light on light, and the dark shape must not hide that
+
+
+def test_a_name_in_a_colour_that_does_not_exist_is_refused(ready, edit):
+    edit(ready, lambda data: data["mark"].update(name_in="gold"))
+    assert rec.problems(rec.load(ready)) == ["/mark/name_in: no colour has the role 'gold'"]

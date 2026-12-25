@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone
 
-from design_os_brand import __version__, blanks, launch, record as rec
+from design_os_brand import __version__, blanks, kit, launch, record as rec
 
 GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
 LAUNCH = "launch"                                               # only for a record that holds one of its parts
@@ -70,7 +70,7 @@ def moving_files(data, folder=None):
 
 
 def files_of(data, gate, folder=None):
-    """Files a gate always binds, read from the record so nobody has to remember them. With the folder, the launch table adds every picture it names."""
+    """Files a gate always binds, read from the record so nobody has to remember them. With the folder, the launch table, each list and each page add every file they name."""
     if gate == "taste":
         return [hero["file"] for hero in data["taste"]["heroes"]]
     if gate == "mark":
@@ -82,7 +82,7 @@ def files_of(data, gate, folder=None):
     if gate == LAUNCH:
         named = [*data.get("drawings", []), *data.get("pictures", []), *data.get("places", {}).get("seen_in", []), *(one for thing in data.get("goods", []) for one in thing["prints"])]
         table = [] if "launch" not in data else launch.files(folder, data) if folder else [data["launch"]]
-        return list(dict.fromkeys([*(one["file"] for one in named), *table, *moving_files(data, folder)]))
+        return list(dict.fromkeys([*(one["file"] for one in named), *table, *moving_files(data, folder), *(kit.needed(folder, data) if folder else [])]))
     return []
 
 

@@ -61,7 +61,7 @@ def test_the_shape_is_one_closed_wall_with_thickness():
 
 
 @pytest.mark.parametrize("change, word", [
-    ({"size": {"wide": 20}}, "too small"),
+    ({"size": {"wide": 20}}, "from 40 to 160 mm"),
     ({"size": {"tall": 90}}, "no size called"),
     ({"face": "back"}, "no face called"),
     ({"process": "woven"}, "nobody puts"),
@@ -120,7 +120,7 @@ def test_a_bag_shows_the_chosen_face_and_keeps_the_other(tmp_path):
     ({"at": (0, 40)}, "front", "sewn end of a handle"),
     ({"face": "side"}, "front", "no side panel"),
     ({}, "side", "no side panel"),
-    ({"size": {"wide": 100}}, "front", "150 mm or more"),
+    ({"size": {"wide": 100}}, "front", "from 150 to 800 mm"),
     ({"size": {"strap": 90}}, "front", "strap"),
 ])
 def test_what_a_bag_cannot_be_is_named(tmp_path, change, seen, word):
@@ -174,3 +174,12 @@ def test_a_handle_is_sewn_to_the_face_and_stays_above_the_table(hang):
 def test_the_same_seed_gives_the_same_folds():
     body = bag.layout({"id": "x", "kind": "bag"})
     assert bag.creases(body, 4, False) == bag.creases(body, 4, False) != bag.creases(body, 5, False)
+
+
+def test_the_wall_is_straight_wherever_a_print_may_stand():
+    for kind in cup.KINDS:
+        body = cup.shape({"id": "x", "kind": kind})
+        low, up = body["band"]
+        outer = [spot for piece, skin in cup.profile(body) if skin == 0 for spot in piece]
+        curved = [z for r, z in outer if r < body["radius"] - 1e-6]
+        assert not [z for z in curved if low - 1e-6 < z < up - 0.6 and z < body["top"]], kind

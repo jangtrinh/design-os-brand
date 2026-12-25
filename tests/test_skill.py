@@ -9,7 +9,7 @@ import sys
 import pytest
 from PIL import Image
 
-from design_os_brand import contract, pictures, validation
+from design_os_brand import contract, pictures, shots, validation
 from shipped import FOLDERS, ROOT
 
 SKILL = ROOT / "skills/es-brand-identity"
@@ -126,7 +126,7 @@ def test_the_front_page_drops_a_picture_when_its_pack_changes(tmp_path):
 
 
 def test_a_picture_follows_the_helpers_of_its_maker_and_every_drawing_it_does_not_name(tmp_path):
-    tool, folder = script("gallery"), tmp_path / "cham-pha"
+    folder = tmp_path / "cham-pha"
     shutil.copytree(ROOT / "examples/cham-pha", folder)
     stage = folder / "stage"
     stage.mkdir(exist_ok=True)
@@ -135,10 +135,10 @@ def test_a_picture_follows_the_helpers_of_its_maker_and_every_drawing_it_does_no
         (stage / f"{name}.py").write_text("size = 1\n", encoding="utf-8")
     scene = stage / "table.json"
     scene.write_text(json.dumps({"items": [{"maker": "stage/maker.py"}]}), encoding="utf-8")
-    names = {path.relative_to(folder.resolve()).as_posix() for path in tool.sources(folder.resolve(), scene.resolve())}
+    names = {path.relative_to(folder.resolve()).as_posix() for path in shots.sources(folder.resolve(), scene.resolve())[0]}
     assert names >= {"stage/maker.py", "stage/helper.py", "stage/other.py", "stage/third.py", "label/artwork.svg"} and "stage/unused.py" not in names
     scene.write_text(json.dumps({"items": [{"maker": "stage/maker.py", "label": "jar-label", "geometry": "stage/unused.py"}]}), encoding="utf-8")
-    assert "stage/unused.py" in {path.relative_to(folder.resolve()).as_posix() for path in tool.sources(folder.resolve(), scene.resolve())}
+    assert "stage/unused.py" in {path.relative_to(folder.resolve()).as_posix() for path in shots.sources(folder.resolve(), scene.resolve())[0]}
 
 
 def test_the_brand_page_is_dropped_when_a_rule_or_the_range_changes(tmp_path, monkeypatch):

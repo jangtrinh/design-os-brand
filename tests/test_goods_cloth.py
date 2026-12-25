@@ -103,3 +103,20 @@ def test_cap_takes_usual_sizes_and_a_mark_on_the_front():
 def test_cap_refuses(goods, item, says):
     with pytest.raises(values.GoodsError, match=says):
         cap.shape_of(goods, item)
+
+
+@pytest.mark.parametrize("face", ["back", "front"])
+def test_the_check_and_the_cut_piece_share_their_seams(face):
+    pattern, outline = drape.Pattern(drape.shape_of(shirt(chest=640, long=760), {"face": face})), values.placing.body(face, 640, 760)
+    for seam in (pattern.shoulder[:-1], pattern.armhole[1:], pattern.side, pattern.neck(0)[0]):
+        assert max(abs(values.placing.room(outline, *spot)) for spot in seam) < 0.1
+    assert values.placing.room(outline, 0, 430) == pytest.approx(320, abs=2) and values.placing.room(outline, 400, 400) < 0
+
+
+def test_what_blender_reads_needs_no_library():
+    """Blender brings its own Python, with numpy and without the libraries of this package."""
+    import ast
+    for path in (Path(values.placing.__file__), Path(values.__file__)):
+        names = {alias.name.split(".")[0] for line in ast.walk(ast.parse(path.read_text(encoding="utf-8"))) if isinstance(line, ast.Import) for alias in line.names}
+        names |= {line.module.split(".")[0] for line in ast.walk(ast.parse(path.read_text(encoding="utf-8"))) if isinstance(line, ast.ImportFrom)}
+        assert names <= {"functools", "math", "hashlib", "json", "sys", "tempfile", "pathlib", "design_os_brand"}, path.name

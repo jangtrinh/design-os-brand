@@ -10,6 +10,7 @@ from pathlib import Path
 from design_os_brand import (artwork, blanks, checks, compose, dieline, fold, gates, kit, launch, limits, mark, poses, printfile, proof, record as rec, svg, tokens,
                              typeface)
 
+NOBODY = "not verified"                                         # how a check begins a line about something that it could not judge
 NEEDED = ("mark", "colours", "pairs", "type", "surfaces")
 UNREADABLE = (compose.LayoutError, dieline.DielineError, fold.FoldError, kit.KitError, launch.LaunchError, limits.LimitError, mark.MarkError, poses.PoseError, printfile.PrintError,
               rec.RecordError, svg.SvgError, tokens.TokenError, typeface.FontError)
@@ -77,6 +78,7 @@ def _check(name):
         for one in found:
             where = " ".join(str(one[k]) for k in ("surface", "place", "panel", "role", "pair", "part", "text") if k in one)
             yield f"{name}: {where}{': ' if where else ''}{one['kind']}, {one.get('advice', 'see the full result')}"
+        yield from (f"{name}: {line}" for line in result.get("told", []) if line.startswith(NOBODY))
         if not found:
             yield from (f"{name}: {r['surface']}: {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
     return lines
@@ -170,8 +172,6 @@ def open_lines(folder):
               if not hero["file"].lower().endswith(gates.PICTURES)]
     if "launch" in data:
         found += [f"post {post['id']} waits for: {'; '.join(launch.waiting(post))}" for post in launch.table(folder, data).get("posts", []) if launch.waiting(post)]
-    if gates.LAUNCH in gates.used(data) and "launch" not in data and "places" not in data:
-        found.append("places: nobody has written yet where people see each part of the kit; the `launch` gate waits for it")
     for surface in data.get("surfaces", []):
         if not artwork.lacks(folder, surface):
             left = blanks.of(artwork.load(folder, surface))
@@ -181,12 +181,15 @@ def open_lines(folder):
 
 def judge(folder):
     """What must be fixed, one `<check>: <what to fix>` per line; checks not judged yet; gates still waiting for an owner; open facts."""
+    unjudged = []
     for n, stage in enumerate(STAGES):
-        found = [line for run in stage.values() for line in run(folder)]
+        lines = [line for run in stage.values() for line in run(folder)]
+        found = [line for line in lines if f": {NOBODY}" not in line]
+        unjudged += [line for line in lines if f": {NOBODY}" in line]
         if found:
             return {"problems": found, "not_judged": [name for later in STAGES[n + 1:] for name in later], "waiting": [], "open": []}
     return {"problems": [], "not_judged": [], "waiting": [r["gate"] for r in gates.status(folder) if r["state"] != "approved"],
-            "open": open_lines(folder)}
+            "open": [*open_lines(folder), *unjudged]}
 
 
 def words(result):

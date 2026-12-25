@@ -2,7 +2,7 @@
 
     python source/goods.py [FOLDER]        writes goods/ in the brand folder, or the folder named
 
-The person behind reads the back of the shirt, the driver wears the other half of the joke on the chest. The road leaves the full stop of the last word.
+The person behind reads the back of the shirt, the driver wears the other half of the joke on the chest. The road comes in from the side, below the words and clear of them.
 """
 import math
 import sys
@@ -40,12 +40,11 @@ def rows(area, tops, road, look):
 
 
 def back():
-    """One ink. The words stand at the shoulders; the road runs from their full stop down to the hem."""
+    """One ink. The words stand at the shoulders; the road comes in from the right below them and runs down to the hem."""
     wide, high, size = 260.0, 380.0, 38.5
     first, second = high - 40, high - 86
     said = letters("thì chỉ đường", size, 0, second)
-    stop = (said.bounds[2] + 7.5, second + 3)
-    way = smooth([stop, (246, 270), (196, 258), (120, 250), (82, 234), (104, 215), (172, 204), (212, 184), (190, 158), (112, 142), (58, 116), (78, 78), (150, 54), (186, 22), (182, -16)])
+    way = smooth([(272, 268), (238, 264), (196, 258), (120, 250), (82, 234), (104, 215), (172, 204), (212, 184), (190, 158), (112, 142), (58, 116), (78, 78), (150, 54), (186, 22), (182, -16)])
     road = taper(way, 6.6, 46)
     tops = [lambda x: 262 - 0.10 * x + 9 * math.sin(x / 46 + 1.0), lambda x: 178 + 0.12 * x + 9 * math.sin(x / 52 + 3.6), lambda x: 104 - 0.10 * x + 11 * math.sin(x / 60 + 0.4)]
     area = box(0, 0, wide, high)
@@ -59,7 +58,7 @@ def chest():
 
 
 def mug():
-    """The land climbs round the mug to the rim, where the lips meet the end of the road."""
+    """The land climbs round the mug, and the road ends on the crest of the last hill."""
     wide, high = 208.0, 84.0
     area, wider = box(0, 0, wide, high), box(-9, 0, wide + 9, high)                  # rows run past the edge, then the page cuts them
     far = lambda x: 34 + 0.225 * x + 4.0 * math.sin(x / 24 + 2.6)

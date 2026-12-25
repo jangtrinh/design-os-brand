@@ -138,13 +138,16 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-03 | A brand with only a pack has no seventh gate and no `kit` check |
 | KT-04 | `launch` finds an old, missing, hand-edited or wrongly sized picture, words on a busy ground or under an app's buttons, and a number without a source |
 | KT-05 | A post with an open condition or a blank is told as waiting; no command posts, and no command writes that a condition is met |
-| KT-06 | `goods` measures each print at its real width against the limits of its process, refuses one that stands on a seam, a handle or a curve, and tells what no source could say |
+| KT-06 | `goods` measures each print at its real width against the limits of its process, refuses one that stands on a seam, a handle, a curve or another print, and tells what no source could say |
 | KT-07 | The approval of the launch covers the table, each finished picture and each photo behind it; a later `met` does not reopen it |
 | KT-08 | `studio/launch.py` never writes over a file that it did not make, and never stretches a photo |
-| KT-09 | On a launch picture each colour of the mark is judged by itself; when `mark.name_in` says which one carries the name, that one must be clear and the others are told |
+| KT-09 | On a launch picture each colour of the mark is judged by itself; when `mark.name_in` says which one carries the name, that one must be clear in the master and the others are told. In another form of the mark every colour must be clear |
 | KT-10 | `motion` measures every film against the flash limits of WCAG 2.2, for light and for red, and says "not verified" on a machine without ffmpeg |
 | KT-11 | The mark in motion ends on the approved mark: the SVG is the file that the table makes, and the last picture of the film matches the drawing |
 | KT-12 | A page that moves and has no version for people who switched motion off does not pass |
+| KT-13 | `goods` finds an ink that nobody can see on the thing below it, a colour that is never printed, a page that would be pulled out of shape, and ink outside the page |
+| KT-14 | A rendered picture carries the hash of its scene, prints, colours, places and packs; `kit` calls it old when one of them changes, and tells which picture has no hash |
+| KT-15 | The approval of the launch covers every file that a page or a list names, and it refuses a file that does not exist or is empty |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |

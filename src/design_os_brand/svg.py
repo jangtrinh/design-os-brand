@@ -21,6 +21,8 @@ GROUPS = {"svg", "g"}
 BANNED = {"style", "class", "filter", "mask", "clip-path", "opacity", "fill-opacity", "href", "marker-end"}
 HEX = re.compile(r"^#([0-9a-f]{3}|[0-9a-f]{6})$")
 NUMBER = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+SIDE = re.compile(r"([0-9]*\.?[0-9]+(?:e[+-]?[0-9]+)?)([a-z]*)", re.I)     # a length such as 60, 60mm or 60.5px; a share of the page says nothing
+SAME_SHAPE = 0.005                                              # a tolerance of the sum, for sizes written with few digits
 MOVE = re.compile(r"(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)")
 
 
@@ -42,6 +44,7 @@ class Shape:
 class Drawing:
     view_box: tuple
     shapes: list
+    stretch: float = 0                                          # how much `width` and `height` pull the page out of its shape
 
 
 class _Flat(BasePen):
@@ -76,24 +79,55 @@ class _Flat(BasePen):
 
 
 def read(path):
-    return read_text(Path(path).read_text(encoding="utf-8"))
+    return read_text(_text(path))
 
 
-def read_text(text):
+def _text(path):
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise SvgError(f"{Path(path).name} does not exist") from None
+    except (OSError, UnicodeDecodeError):
+        raise SvgError(f"{Path(path).name} is no SVG file") from None
+
+
+def page(path):
+    """The four numbers of the page, without reading what is drawn on it."""
+    box, stretch = _page(_root(_text(path)))
+    if stretch:
+        raise SvgError(f"{Path(path).name}: `width` and `height` have another shape than the `viewBox`, so the drawing would be pulled out of shape; take them out or correct them")
+    return box
+
+
+def _root(text):
     if "<!DOCTYPE" in text or "<!ENTITY" in text:
         raise SvgError("DOCTYPE and ENTITY are not allowed")
     try:
-        root = ElementTree.fromstring(text)
+        return ElementTree.fromstring(text)
     except ElementTree.ParseError as error:
         raise SvgError(f"the file is not valid SVG: {error}") from None
+
+
+def _page(root):
+    """The page, and by how much `width` and `height` pull it: 0 when they agree with it or are not there."""
     box = [float(n) for n in NUMBER.findall(root.get("viewBox", ""))]
     if root.tag != SVG + "svg" or len(box) != 4 or box[2] <= 0 or box[3] <= 0:
         raise SvgError("the svg element needs a viewBox with a real size")
+    sides = [SIDE.fullmatch(root.get(name, "").strip()) for name in ("width", "height")]
+    if not all(sides) or sides[0][2] != sides[1][2] or not float(sides[1][1]):
+        return tuple(box), 0
+    pull = float(sides[0][1]) / float(sides[1][1]) / (box[2] / box[3])
+    return tuple(box), 0 if abs(pull - 1) < SAME_SHAPE else round(pull, 3)
+
+
+def read_text(text):
+    root = _root(text)
+    box, stretch = _page(root)
     problems, found = [], []
     _walk(root, Identity, None, "nonzero", (), problems, found)
     if problems:
         raise SvgError("; ".join(dict.fromkeys(problems)))
-    return Drawing(tuple(box), found)
+    return Drawing(box, found, stretch)
 
 
 def _attributes(node, tag, problems):

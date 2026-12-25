@@ -24,7 +24,7 @@ from PIL import Image
 from page import LETTERS, Page, hex_of, needs, rec
 
 import gallery
-from design_os_brand import artwork, early, proof
+from design_os_brand import artwork, early, proof, shots
 
 W, H, PHOTO, SIDE = 2400, 1740, 1130, 72
 COLUMNS = (470, 700, 460, 434)                   # mark, inks, letters, pattern with the rules
@@ -82,7 +82,7 @@ def digest(brand):
 def _shown(brand, data, plan):
     """What the picture shows: the files of its scene, or the packs that are drawn."""
     if "scene" in plan:
-        return gallery.digest(brand, rec.inside(brand, plan["scene"]))
+        return shots.digest(brand, rec.inside(brand, plan["scene"]))
     packs = [proof.standing(brand, s) for s in data["surfaces"] if s["material"] != "screen" and not artwork.lacks(brand, s)]
     return "".join(pack[0] for pack in packs if pack)
 

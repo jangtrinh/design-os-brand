@@ -106,7 +106,7 @@ Rejected when: L15 fails.
 ## 21. Every part has a place
 Statement: whatever was made for the brand is seen somewhere, or the record says why not.
 Keep it (API): put `data-part` on the element that shows a part, list the shots of a film, name both in `places`; run `design-os-brand kit`.
-Rejected when: `kit` finds `no-place`, `unknown-part`, `no-such-file` or `left-out-but-shown`.
+Rejected when: `kit` finds `no-place`, `unknown-part`, `no-such-file`, `old-picture` or `left-out-but-shown`.
 
 ## 22. The brand sounds like one person
 Statement: each line could be said aloud by the owner, and no line needs a fact that nobody has.
@@ -126,7 +126,7 @@ Rejected when: `kit` finds `person-not-asked`, `ai-not-said` or `label-not-shown
 ## 25. Clothes start from the life of the wearer
 Statement: somebody would wear it or use it without knowing the brand.
 Keep it (API): follow [concepts.md](concepts.md), part 7; ask the maker for the process and its smallest line before drawing. Write each thing into `goods` with what somebody uses it for.
-Rejected when: `goods` finds `line`, `gap`, `letter`, `other-ink`, `larger-than-the-print-area` or `cannot-stand-there`, or K5 fails.
+Rejected when: `goods` finds `line`, `gap`, `letter`, `other-ink`, `larger-than-the-print-area`, `cannot-stand-there`, `prints-overlap`, `cannot-be-seen`, `never-printed`, `stretched-page`, `cut-off` or `empty`, or K5 fails.
 
 ## 26. A page pulls the reader on
 Statement: one sentence and one button open it, and each part answers a doubt that the last one left.

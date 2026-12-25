@@ -12,11 +12,12 @@ from pathlib import Path
 
 from shapely.geometry import Point
 
-from design_os_brand import compose, poses, record as rec
+from design_os_brand import compose, poses, record as rec, svg
 
 DOTS_PER_MM = 16
 WIDEST = 4096                                                  # dots across one print on cloth or on a mug
 MAKERS = {"shirt": "shirt", "bag": "bag", "cap": "cap", "mug": "cup", "cup": "cup", "bottle": "cup"}
+SHOWN = {"pack", "label", "goods", "maker"}                     # what puts something on the table; an item without one of them is a slip of the pen
 NEAR = 0.02
 
 
@@ -68,7 +69,10 @@ def picture(folder, data, ident, out):
 
 
 def page_of(source):
-    return [float(v) for v in source.read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0].split()]
+    try:
+        return list(svg.page(source))
+    except svg.SvgError as error:
+        raise SystemExit(str(error)) from None
 
 
 def thing(folder, data, ident, out):
@@ -78,12 +82,14 @@ def thing(folder, data, ident, out):
         raise SystemExit(f"{ident}: `goods` has no such thing; it has {', '.join(one['id'] for one in data.get('goods', [])) or 'nothing yet'}")
     if row["kind"] not in MAKERS:
         raise SystemExit(f"{ident}: the studio has no maker for a {row['kind']}; it has {', '.join(MAKERS)}")
-    prints = []
+    prints, cloth = [], next((compose.hex_of(c["srgb"]) for c in data["colours"] if c["role"] == row["colour"]), None)
+    if cloth is None:
+        raise SystemExit(f"{ident}: no colour has the role {row['colour']}; there are {', '.join(c['role'] for c in data['colours'])}")
     for one in row["prints"]:
         source, file = rec.inside(folder, one["file"]), out / f"{ident}-{one['id']}.png"
+        page = page_of(source)
         subprocess.run(["rsvg-convert", "-w", str(min(WIDEST, round(one["width_mm"] * DOTS_PER_MM))), str(source), "-o", str(file)], check=True)
-        prints.append({key: one[key] for key in ("id", "face", "process", "width_mm", "at")} | {"png": str(file.resolve()), "svg": str(source.resolve()), "page": page_of(source)})
-    cloth = next(compose.hex_of(c["srgb"]) for c in data["colours"] if c["role"] == row["colour"])
+        prints.append({key: one[key] for key in ("id", "face", "process", "width_mm", "at")} | {"png": str(file.resolve()), "svg": str(source.resolve()), "page": page})
     return {"id": ident, "kind": row["kind"], "cloth": cloth, "size": row.get("size", {}), "prints": prints}
 
 
@@ -92,7 +98,9 @@ def main(brand, scene, out):
     out.mkdir(parents=True, exist_ok=True)
     data, plan = rec.load(brand), json.loads(Path(scene).read_text(encoding="utf-8"))
     stage, used, items = poses.Stage(brand, data), set(), []
-    for item in plan["items"]:
+    for number, item in enumerate(plan["items"]):
+        if not SHOWN & set(item):
+            raise SystemExit(f"item {number} of the scene shows nothing: it has {', '.join(item)}, and it needs {', '.join(sorted(SHOWN))}")
         if "pack" in item:
             file = json.loads((brand / item["pack"]).read_text(encoding="utf-8"))["poses"]
             pose = next((p for p in file if p.get("name") == item["pose"]), None) if "pose" in item else file[0]

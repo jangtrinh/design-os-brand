@@ -2,8 +2,9 @@
 import json
 
 import pytest
+from PIL import Image
 
-from design_os_brand import checks, early, gates, kit, record as rec, validation, words
+from design_os_brand import checks, early, gates, kit, record as rec, shots, validation, words
 
 TILE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{}</svg>'
 WHOLE = '<circle cx="0" cy="10" r="4" fill="#1a3326"/><circle cx="20" cy="10" r="4" fill="#1a3326"/>'
@@ -121,8 +122,8 @@ def test_the_launch_waits_for_the_mark_and_the_colours_but_not_for_the_box(kitte
 
 def test_missing_places_hold_back_the_launch_gate_and_nothing_else(kitted, edit):
     edit(kitted, lambda d: (d.pop("places"), d["surfaces"][0].pop("artwork")))
-    assert list(validation._kit(kitted)) == [] and kit.check(kitted)["ok"] and "not verified: nobody has written yet" in kit.check(kitted)["told"][0]
-    assert any(line.startswith("places: nobody has written") for line in validation.open_lines(kitted)) and "places" in " ".join(gates.empty(rec.load(kitted), "launch"))
+    assert [line.split(" in ")[0] for line in validation._kit(kitted)] == ["kit: not verified: nobody has written yet"] and kit.check(kitted)["ok"]
+    assert "places" in " ".join(gates.empty(rec.load(kitted), "launch"))
     edit(kitted, lambda d: (d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}), d["pictures"][0].pop("label")))
     assert [line.split(",")[0] for line in validation._kit(kitted)] == ["kit: pictures/maker: ai-not-said"]
 
@@ -221,3 +222,76 @@ def test_a_picture_that_a_list_names_must_exist(kitted, edit):
     assert kinds(kitted) == [("no-such-file", "goods/shirt.jpg")]
     put(kitted, "goods/shirt.jpg", "a picture")
     assert kinds(kitted) == []
+
+
+@pytest.mark.parametrize("line, name", [
+    ("film/film.mp4 0:12", "film/film.mp4"), ("book.pdf#page=8", "book.pdf"), ("shop/shirt.webp?v=2", "shop/shirt.webp"), (" shop/turn.gif ", "shop/turn.gif"), ("cut.mov", "cut.mov"),
+    ("page 3 of book.pdf", "page 3 of book.pdf")])
+def test_a_line_of_a_list_names_its_file_however_it_is_written(kitted, edit, line, name):
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
+    put(kitted, "shop.json", json.dumps({line: ["mark/master"]}))
+    assert kinds(kitted) == [("no-such-file", name)]
+    file = name.split()[-1]
+    put(kitted, file, "")
+    assert kinds(kitted) == [("no-such-file", name if name == file else file)] or kinds(kitted) == [("no-such-file", name)]      # an empty file shows nothing
+    put(kitted, file, "a picture")
+    assert kinds(kitted) == [] and kit.needed(kitted, rec.load(kitted)) == [file]
+
+
+def test_a_web_address_in_a_list_is_told_and_not_looked_up(kitted, edit):
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
+    put(kitted, "shop.json", json.dumps({"https://example.com/shirt.jpg": ["mark/master"]}))
+    assert kinds(kitted) == [] and any("https://example.com/shirt.jpg" in line for line in kit.check(kitted)["told"])
+
+
+def test_a_page_whose_picture_is_gone_is_named(kitted):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI").replace("<img ", '<img src="../pictures/gone.jpg?v=2" '))
+    assert kinds(kitted) == [("no-such-file", "pictures/gone.jpg")]
+
+
+@pytest.fixture
+def filmed(kitted, edit):
+    """The kit with a list that names a film frame, and with the owner's yes to all of it."""
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
+    put(kitted, "shop.json", json.dumps({"shop/shirt.jpg": ["mark/master"]}))
+    put(kitted, "shop/shirt.jpg", "a picture")
+    return kitted
+
+
+def test_an_approval_covers_the_files_that_a_list_names(filmed, monkeypatch):
+    monkeypatch.setattr(gates, "CHECKS", {gate: [] for gate in (*gates.GATES, gates.LAUNCH)})
+    owner = rec.load(filmed)["identity"]["owners"][0]
+    for gate in (*gates.GATES[:4], gates.LAUNCH):
+        gates.approve(filmed, gate, owner, "Yes")
+    assert gates.status(filmed)[-1]["state"] == "approved"
+    put(filmed, "shop/shirt.jpg", "another picture")
+    assert gates.status(filmed)[-1] == {"gate": "launch", "state": "changed", "why": "shop/shirt.jpg changed after approval"}
+    (filmed / "shop/shirt.jpg").unlink()
+    with pytest.raises(gates.GateError, match="shop/shirt.jpg does not exist"):
+        gates.approve(filmed, gates.LAUNCH, owner, "Yes")
+
+
+def test_a_render_goes_old_when_its_print_its_colour_or_its_place_changes(kitted, edit):
+    edit(kitted, lambda d: (d.update(goods=[{"id": "shirt", "object": "A shirt", "kind": "shirt", "use": "Worn at work", "colour": "paper", "prints": [
+        {"id": "back", "file": "goods/back.svg", "face": "back", "process": "screen-print", "width_mm": 34, "at": [0, 60], "colours": ["ink"], "where": "Between the shoulders"}]}]),
+        d["pictures"].append({"id": "worn", "file": "goods/shirt.jpg", "shows": "goods", "made": "render"})))
+    put(kitted, "goods/back.svg", TILE.format(WHOLE))
+    put(kitted, "goods/shirt.json", json.dumps({"items": [{"goods": "shirt"}]}))
+    picture = Image.new("RGB", (8, 8))
+
+    def sign():
+        picture.save(kitted / "goods/shirt.jpg", comment=shots.digest(kitted, kitted / "goods/shirt.json").encode("ascii"))
+    picture.save(kitted / "goods/shirt.jpg")
+    assert shots.state(kitted, "goods/shirt.jpg") == "not signed" and any("pictures/worn does not carry" in line for line in kit.check(kitted)["told"])
+    sign()
+    assert shots.state(kitted, "goods/shirt.jpg") == "current"
+    for spoil in (lambda: put(kitted, "goods/back.svg", TILE.format(WHOLE.replace("4", "3"))),
+                  lambda: edit(kitted, lambda d: d["goods"][0]["prints"][0].update(at=[0, 90])),
+                  lambda: edit(kitted, lambda d: next(c for c in d["colours"] if c["role"] == "paper").update(srgb=[0.2, 0.2, 0.2])),
+                  lambda: edit(kitted, lambda d: d["goods"][0].update(size={"chest": 640}))):
+        sign()
+        assert ("old-picture", "pictures/worn") not in kinds(kitted)
+        spoil()
+        assert ("old-picture", "pictures/worn") in kinds(kitted)
+    (kitted / "goods/shirt.json").unlink()
+    assert shots.state(kitted, "goods/shirt.jpg") == "no scene"

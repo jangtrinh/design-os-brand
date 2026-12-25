@@ -61,3 +61,45 @@ def test_a_file_that_is_no_model_says_so(tmp_path, body, says):
     (tmp_path / "a.stl").write_text(body, encoding="utf-8")
     with pytest.raises(studio_lines.ModelError, match=says):
         studio_lines.load(tmp_path / "a.stl")
+
+
+def plate(around, radius=1.0):
+    """A plate of 200 by 100 by 2 mm with a round hole of many sides."""
+    turn = np.linspace(0, 2 * np.pi, around, endpoint=False)
+    hole = np.stack([100 + radius * np.cos(turn), 50 + radius * np.sin(turn)], 1)
+    far = np.stack([100 + 100 * np.clip(np.cos(turn) * 1.5, -1, 1), 50 + 50 * np.clip(np.sin(turn) * 1.5, -1, 1)], 1)
+    out = []
+    for n in range(around):
+        m = (n + 1) % around
+        for z in (0, 2):
+            a, b, c, d = (np.array([*p, z]) for p in (hole[n], hole[m], far[m], far[n]))
+            out += [(a, b, c), (a, c, d)]
+        for ring in (hole, far):
+            a, b = (np.array([*p, 0]) for p in (ring[n], ring[m]))
+            out += [(a, b, b + (0, 0, 2)), (a, b + (0, 0, 2), a + (0, 0, 2))]
+    return np.array(out, float)
+
+
+@pytest.mark.parametrize("around", [32, 160, 512])
+def test_a_round_hole_is_drawn_however_many_sides_it_has(around):
+    whole = studio_lines.lines(plate(around), (0, 90))
+    middle = [line for line in getattr(whole, "geoms", [whole]) if line.length < 20]
+    assert sum(line.length for line in middle) == pytest.approx(2 * np.pi, rel=0.02)
+
+
+def test_the_order_of_the_corners_of_a_face_changes_nothing():
+    sound = block(0, 0, 0, 30, 20, 10)
+    for turned in (sound[:, ::-1], np.concatenate([sound[:3, ::-1], sound[3:]]), np.concatenate([sound[:4], sound[4:5, ::-1], sound[5:]])):
+        assert studio_lines.lines(turned, (35, 30)).length == pytest.approx(studio_lines.lines(sound, (35, 30)).length, rel=0.001)
+
+
+def test_what_stands_behind_a_thin_sheet_is_hidden():
+    sheet = block(0, 0, 0, 200, 0.2, 100)
+    alone = studio_lines.lines(sheet, (0, 0)).length
+    assert studio_lines.lines(np.concatenate([sheet, block(60, 0.2, 30, 80, 40, 40)]), (0, 0)).length == pytest.approx(alone, rel=0.001)
+
+
+@pytest.mark.parametrize("model, pen, says", [(block(0, 0, 0, 30, 20, 10), 0, "draws nothing"), (block(0, 0, 0, 0, 20, 10)[[4, 5]] * 0 + [[0, 0, 0], [0, 0, 5], [0, 5, 0]], 0.3, "only one line high")])
+def test_a_drawing_that_cannot_be_made_says_why(model, pen, says):
+    with pytest.raises(studio_lines.ModelError, match=says):
+        studio_lines.drawing(studio_lines.lines(model, (0, 0)), pen, "#111111", wide=60)

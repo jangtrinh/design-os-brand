@@ -15,7 +15,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import drape  # noqa: E402
 import values  # noqa: E402
 
-LIMITS = {"round": (500, 660), "front": (85, 130)}
 SEAMS = [radians(a) for a in (58, 118, 180, -118, -58)]
 PANELS = (("front", -58, 58, 0), ("side", 58, 118, 90), ("back", 118, 242, 180), ("right", -118, -58, -90))
 VISOR_TURN, VISOR_LONG, VISOR_HALF = radians(62), 74.0, 1.8
@@ -125,9 +124,6 @@ def shape_of(goods, item):
     """The size and the face of the cap, with every print checked against its panel."""
     size = values.size_of(goods)
     name = goods["id"]
-    for key, (low, high) in LIMITS.items():
-        if not isinstance(size[key], (int, float)) or not low <= size[key] <= high:
-            raise values.GoodsError(f"{name}: {key} must be {low} to {high} mm, not {size[key]}")
     face = item.get("face", "front")
     if face not in values.FACES["cap"]:
         raise values.GoodsError(f"{name}: a cap has no face called {face}")

@@ -27,8 +27,10 @@ def brand(finished, tmp_path):
 
 def test_a_finished_brand_passes_and_says_what_an_owner_still_owes(brand):
     result, wanted = validation.judge(brand), list(gates.used(rec.load(brand)))
-    assert wanted[:6] == list(gates.GATES) and result == {"problems": [], "not_judged": [], "waiting": wanted, "open": []}
-    assert validation.words(result) == f"ok\nwaiting for the owner: {', '.join(wanted)}"
+    untold = result.pop("open")
+    assert wanted[:6] == list(gates.GATES) and result == {"problems": [], "not_judged": [], "waiting": wanted}
+    assert all(": not verified: " in line for line in untold) and any("goods: not verified: " in line for line in untold)
+    assert validation.words({**result, "open": []}) == f"ok\nwaiting for the owner: {', '.join(wanted)}"
 
 
 def record(brand):

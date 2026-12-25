@@ -35,6 +35,11 @@ def srgb_of(lab):
     return tuple(round(_curved(sum(m * v for m, v in zip(row, xyz))), 4) for row in TO_RGB)
 
 
+def dyed(ink, below):
+    """What a dye without white makes of the colour below it: each of the three lights passes both."""
+    return [_curved(_linear(a) * _linear(b)) for a, b in zip(ink, below)]
+
+
 def luminance(srgb):
     return sum(k * _linear(v) for k, v in zip((0.2126, 0.7152, 0.0722), srgb))
 

@@ -27,8 +27,6 @@ def shape(goods):
     if kind not in KINDS:
         raise values.GoodsError(f"{goods['id']}: cup.py makes a {', '.join(KINDS)}, not a {kind}")
     radius, high = size["wide"] / 2, size["high"]
-    if radius < 20 or high < (150 if kind == "bottle" else 50):
-        raise values.GoodsError(f"{goods['id']}: a {kind} of {size['wide']} by {high} mm is too small to build; make it wider or higher")
     top, first, last = placing.wall(kind, size)
     return {"kind": kind, "radius": radius, "high": high, "top": top, "band": (top - last, top - first), "round": 2 * pi * radius, "wall": WALL[kind]}
 
@@ -72,7 +70,7 @@ def profile(body):
         top, neck = body["top"], min(21.0, r * 0.62)
         shoulder = [(neck + (r - neck) * cos(radians(a)), top + (SHOULDER - 5) * sin(radians(a))) for a in range(0, 91, 5)]
         return [([(0, 2.0), (r - 9, 2.0), (r - 5, 0), *arc((r - 4, 4), 4, -90, 0), *shoulder, (neck, high - CAP)], 0)]
-    foot, lip = (5.0 if body["kind"] == "mug" else 9.0), wall / 2
+    foot, lip = placing.CURVE[body["kind"]], wall / 2
     floor = 7.0 if body["kind"] == "mug" else 6.0
     under = [(0, 1.6), (r - foot - 4, 1.6), (r - foot - 2.5, 0), (r - foot, 0)]
     outer = [*arc((r - foot, foot), foot, -90, 0), (r, high - lip)]
@@ -237,12 +235,13 @@ def _handle(body, skin):
 
 
 def _drink(body, colour):
-    """What is in it: a dark flat surface that climbs a little where it meets the wall, with a paler ring of foam there."""
+    """What is in it: a dark flat surface that climbs a little where it meets the wall, with a paler ring there: foam on a dark drink, hardly any on a pale one."""
     r, level = body["radius"] - body["wall"], body["high"] - 13.0
     liquid = studio.material("drink", colour=colour, rough=0.03, IOR=1.34)  # noqa: F821
     edge = studio.material("drink edge", colour=colour, rough=0.25)  # noqa: F821
     tone = edge.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
-    tone.default_value = tuple(min(1.0, v * 3.2 + 0.015) for v in tone.default_value[:3]) + (1.0,)
+    pale = 1.1 + 2.1 * 2.718 ** (-sum(tone.default_value[:3]) / 0.09)
+    tone.default_value = tuple(min(1.0, v * pale + 0.005) for v in tone.default_value[:3]) + (1.0,)
     line = [(r + 0.05, level + 0.9), (r - 0.4, level + 0.25), (r - 1.2, level)]
     _turned("drink edge", [(line, 0), ([(r - 1.2, level), (r - 3.0, level - 0.01)], 0)], [edge], r)
     _turned("drink", [([(r - 3.0, level - 0.01), (r * 0.5, level), (0, level)], 0)], [liquid], r)

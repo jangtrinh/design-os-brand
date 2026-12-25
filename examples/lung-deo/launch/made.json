@@ -1,7 +1,7 @@
 {
  "launch/bai-mo-ban.jpg": {
-  "from": "610c1ac844b330db8366ed5eb1b11245770fef72eb568f8d34c7717c2fe18731",
-  "sha256": "85b6d402c8702909b12c4f4b470cc012b2c89139ac5dffb042895faf04268b40",
+  "from": "94f2caa87babb1760cd055060d53c25f2f34781b370be419c81f0b5f56652f91",
+  "sha256": "6f30c7fff3d70a2c1c2ae3441cddfbd687a0cb547f4cc9cb7394020632de69c9",
   "boxes": [
    {
     "what": "Lái lên đèo",
@@ -40,8 +40,8 @@
   "stretched": 1.0
  },
  "launch/story.jpg": {
-  "from": "4c5e9b21122a55beaa9fdf0daaf75c9886e2a28d2e7fcb874ddf10996959fd24",
-  "sha256": "388404d4b60ca35515d459e6fd7a21467e450ed41ee68237c22f68435870fd7d",
+  "from": "41cb2a113ace1f88633666273bae9eddefa297a062a83a632bce341772385aae",
+  "sha256": "a2047ab04863a52952438e9e15ceb2706f8ed9b575bb34da338fff4e66c043bc",
   "boxes": [
    {
     "what": "Lái lên đèo",
@@ -80,8 +80,8 @@
   "stretched": 1.0
  },
  "launch/link.jpg": {
-  "from": "0af215e538a8bc43add9218ebf7540973aaf677cf3d605e03e5a0a4c686e899f",
-  "sha256": "5ae25bcf8cfd3b266f4ffd1dab8219650fbc666879aec65f336f54f1a87aa562",
+  "from": "5a4e8b537f0e70ca5b5fb11424cb8c7e2197718959ab90149e2f60f37e39a041",
+  "sha256": "204e0be20c47d56edb7e5c5b486ff2dccb75a428067836bbef13fe0264fad419",
   "boxes": [
    {
     "what": "mark",
@@ -133,8 +133,8 @@
   "stretched": 0.47
  },
  "launch/quang-cao-vuong.jpg": {
-  "from": "8c060ed32846aca66a099cac4eac38c9e8777c0601d697f48d8f5b8d06c8c4cf",
-  "sha256": "0a8a8928aa5afdc477463fe17e65343af63768ad8ca98cd1872341aaad3958c4",
+  "from": "a6d6789b4be322b0a730a1c9881b874102ef81e4ad14633fe0094fc083246163",
+  "sha256": "481e4e6a927bb40ccfa46739c8d2dee7d7fdb841a6f74c81c28fc7281e7d700a",
   "boxes": [
    {
     "what": "Lái lên đèo",

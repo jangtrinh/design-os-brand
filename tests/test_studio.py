@@ -66,3 +66,19 @@ def test_board_without_ink_is_paper_and_not_a_hole(brand):
     paper = tuple(int(compose.hex_of(next(c["srgb"] for c in rec.load(brand)["colours"] if c["role"] == "paper"))[i:i + 2], 16) for i in (1, 3, 5))
     assert image.getpixel((5, 5)) == (0x11, 0x22, 0x33, 255)
     assert image.getpixel((image.width - 5, image.height - 5)) == (*paper, 255)
+
+
+@pytest.mark.parametrize("item, says", [({"good": "shirt"}, "shows nothing"), ({"goods": "shirt"}, "no colour has the role gold")])
+def test_a_scene_that_shows_nothing_or_a_colour_nobody_wrote_says_so(brand, item, says):
+    edited = rec.load(brand)
+    edited["goods"] = [{"id": "shirt", "object": "A shirt", "kind": "shirt", "use": "Worn", "colour": "gold", "prints": []}]
+    rec.save(brand, edited)
+    (brand / "scene.json").write_text(json.dumps({"items": [item]}), encoding="utf-8")
+    with pytest.raises(SystemExit, match=says):
+        export.main(brand, brand / "scene.json", brand / "out")
+
+
+@pytest.mark.parametrize("page", ['viewBox="0,0,34,24"', "viewBox='0 0 34 24'"])
+def test_a_page_is_read_however_it_is_written(tmp_path, page):
+    (tmp_path / "a.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" {page}/>', encoding="utf-8")
+    assert export.page_of(tmp_path / "a.svg") == [0, 0, 34, 24]
