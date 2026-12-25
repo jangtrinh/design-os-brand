@@ -85,7 +85,7 @@ def nearest(corners, low, dot, shape):
 
 
 def edges(corners, angle):
-    """The edges worth a line: a corner between two faces, an open edge, and the outline where the model turns away.
+    """The edges worth a line: a corner between two faces, an open edge, and the outline where the model turns away. The third value marks the outline.
     The order of the corners of a face says nothing here, because many files get it wrong: only the place of its third corner counts."""
     normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
     corners = corners[np.linalg.norm(normals, axis=1) > 1e-9]
@@ -95,6 +95,7 @@ def edges(corners, angle):
             meets[tuple(sorted((tuple(flat[one]), tuple(flat[two]))))].append(flat[third])
     least = np.cos(np.radians(angle))
     for (one, two), thirds in meets.items():
+        smooth = False
         one, two = np.array(one), np.array(two)
         along = two - one
         if not along.any():
@@ -104,9 +105,10 @@ def edges(corners, angle):
             flat = -(away[0] @ away[1]) / (np.linalg.norm(away[0]) * np.linalg.norm(away[1]) or 1)
             sides = [along[0] * (third - one)[1] - along[1] * (third - one)[0] for third in thirds]
             one_side = sides[0] * sides[1] >= 0 and any(abs(side) > 1e-9 for side in sides)                      # both faces lie on one side on the paper
-            if flat >= least and not one_side:
+            smooth = flat >= least
+            if smooth and not one_side:
                 continue
-        yield one, two
+        yield one, two, smooth
 
 
 def lines(triangles, view, angle=24.0):
@@ -118,8 +120,8 @@ def lines(triangles, view, angle=24.0):
         raise ModelError("the model has no size in this view")
     low = low - 3 * dot
     wide, tall = (np.ceil((high - low) / dot) + 4).astype(int)
-    (owner, planes), out = nearest(corners, low, dot, (tall, wide)), []
-    for one, two in edges(corners, angle):
+    (owner, planes), out, turned, legs = nearest(corners, low, dot, (tall, wide)), [], set(), []
+    for one, two, smooth in edges(corners, angle):
         long = np.linalg.norm((two - one)[:2]) / dot
         if long < 1e-6:                                             # it points at the eye
             continue
@@ -136,13 +138,25 @@ def lines(triangles, view, angle=24.0):
         turns = np.flatnonzero(np.diff(np.r_[False, seen, False].astype(int)))
         for start, stop in zip(turns[::2], turns[1::2]):
             whole, joins, size = stop - start == steps, start == 0 or stop == steps, (stop - start) * long / steps
-            if whole or size > (TICK if joins else SHORT):
-                out.append(LineString([(one + (two - one) * share / steps)[:2] for share in (start, stop)]))
+            if not whole and size <= (TICK if joins else SHORT):
+                continue
+            piece = LineString([(one + (two - one) * share / steps)[:2] for share in (start, stop)])
+            if smooth and not whole and size <= SHORT:
+                legs.append(piece)
+                continue
+            out.append(piece)
+            if smooth:
+                turned.update(_ends(piece))
+    out += [leg for leg in legs if turned & set(_ends(leg))]       # alone at the rim of a small hole it is the wall that goes down, not an outline
     out = _without_dust(out, SHORT * dot)
     if not out:
         raise ModelError("no line can be seen; try a smaller --angle or another --view")
     found = unary_union(out)
     return found if found.geom_type == "LineString" else linemerge(found)
+
+
+def _ends(piece):
+    return [tuple(np.round(at, 3)) for at in piece.coords]
 
 
 def _without_dust(pieces, least):
@@ -153,7 +167,7 @@ def _without_dust(pieces, least):
         while home.setdefault(key, key) != key:
             key = home[key]
         return key
-    ends = [[tuple(np.round(at, 3)) for at in piece.coords] for piece in pieces]
+    ends = [_ends(piece) for piece in pieces]
     for one, two in ends:
         home[root(one)] = root(two)
     total = defaultdict(float)

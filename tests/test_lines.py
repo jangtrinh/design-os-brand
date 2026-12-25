@@ -87,6 +87,13 @@ def test_a_round_hole_is_drawn_however_many_sides_it_has(around):
     assert sum(line.length for line in middle) == pytest.approx(2 * np.pi, rel=0.02)
 
 
+@pytest.mark.parametrize("around", [48, 720])
+def test_the_rim_of_a_small_hole_has_no_legs(around):
+    whole = studio_lines.lines(plate(around, 3), (32, 24))
+    middle = [line for line in whole.geoms if line.distance(whole.envelope.centroid) < 5]
+    assert len(middle) == 5                                                     # the rim above, and what is seen of the rim below, cut where they meet
+
+
 def test_the_order_of_the_corners_of_a_face_changes_nothing():
     sound = block(0, 0, 0, 30, 20, 10)
     for turned in (sound[:, ::-1], np.concatenate([sound[:3, ::-1], sound[3:]]), np.concatenate([sound[:4], sound[4:5, ::-1], sound[5:]])):
