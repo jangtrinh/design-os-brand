@@ -98,7 +98,7 @@ def _face(folder, data, face):
             needed |= set(LETTERS[language])
         else:
             found.append({"kind": "not verified", "letters": [], "advice": f"no letter list for '{language}' yet"})
-    known, glyphs = {code: name for code, name in font.getBestCmap().items() if font.getGlyphID(name)}, font.getGlyphSet()
+    known, glyphs = font.getBestCmap(), font.getGlyphSet()
     of_language = needed & set("".join(LETTERS.values()))  # a brand name may hold a letter of another script, such as a Greek capital alpha
     missing = sorted(c for c in needed if ord(c) not in known)
     heights, alike = {}, {}

@@ -1,7 +1,6 @@
 import pytest
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
-from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 import fontmaker
 from design_os_brand import record as rec, typeface
@@ -75,9 +74,8 @@ def test_a_brand_name_in_another_script_may_share_a_drawing(brand):
 def test_a_letter_that_stands_for_the_empty_box_is_missing(brand):
     path = fontmaker.make(brand / "fonts/body.ttf")
     font = TTFont(path)
-    table = CmapSubtable.newSubtable(12)  # the older kinds of table leave such a letter out by themselves
-    table.platformID, table.platEncID, table.language, table.cmap = 3, 10, 0, {**font.getBestCmap(), ord("ỵ"): ".notdef"}
-    font["cmap"].tables = [table]
+    for table in font["cmap"].tables:
+        table.cmap[ord("ỵ")] = ".notdef"
     font.save(path)
     finding, = typeface.check(brand)["findings"]
     assert finding["kind"] == "missing" and finding["letters"] == ["ỵ"]

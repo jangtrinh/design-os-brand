@@ -1,11 +1,11 @@
-<!-- sha256: bcb1453a2d8ae549888df3cf06c7dcdbc43e5b9b66fe2b96f0e9992fa556dbe3 -->
+<!-- sha256: c83e6481005f14b30022c8d3ae45d141637c876bd92edb9a2cedbd6dbef39413 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "03af8e085f52d5fa037be9ddb7e728bf0bf3861668b70dc9f54a064fa0ae7f0a",
+ "source_sha256": "de7a7de470122e8cd40ba9e9c8d2ec56d372ebd4836b4d7154bd31e1caaf2434",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the six gates and the next step",
