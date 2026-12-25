@@ -4,6 +4,7 @@ A list of inks cannot answer that. A white word is lost on a white shirt and cle
 really below it: the thing itself, or the ink that was put down before.
 """
 from shapely.geometry import box
+from shapely.ops import unary_union
 
 from design_os_brand import colour, compose, limits
 
@@ -24,6 +25,13 @@ def _below(open_, earlier, ground):
     yield ground, open_.area
 
 
+def _apart(area, scale):
+    """Each separate shape of one path by itself, so that four letters are not hidden behind a fifth. Those too small to judge alone are judged together."""
+    parts = [part for part in getattr(area, "geoms", [area]) if part.area > 0]
+    small = [part for part in parts if part.area * scale ** 2 < TOUCH_MM2]
+    return [part for part in parts if part.area * scale ** 2 >= TOUCH_MM2] + ([unary_union(small)] if small else [])
+
+
 def unseen(data, thing, one, drawing):
     """(findings, what only an eye can judge) for one print. Two colours count as one when they are as near as a print may come to its colour on the screen."""
     known = {compose.hex_of(row["srgb"]).lower(): row for row in data["colours"]}
@@ -33,7 +41,7 @@ def unseen(data, thing, one, drawing):
     left, top, wide, high = drawing.view_box
     scale, page, dye = one["width_mm"] / wide, box(left, top, left + wide, top + high), one["process"] in DYE
     look = {fill: colour.dyed(row["srgb"], cloth) if dye else row["srgb"] for fill, row in known.items()} | {None: cloth}
-    shapes = [(shape.area.intersection(page), shape.fill.lower()) for shape in drawing.shapes if shape.fill.lower() in known]
+    shapes = [(part, shape.fill.lower()) for shape in drawing.shapes if shape.fill.lower() in known for part in _apart(shape.area.intersection(page), scale)]
     least, clear, lost, best = limits.pick("colour-difference"), limits.pick("contrast-graphic", "screen"), {}, {}
     for n, (area, fill) in enumerate(shapes):
         over = [other for other, _ in shapes[n + 1:] if other.intersects(area)]

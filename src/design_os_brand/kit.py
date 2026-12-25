@@ -7,6 +7,7 @@ A part inside a `template` or a `hidden` element is not counted: people must com
 A picture that a page loads or a list names is shown there, with or without data-part, and the record must say what it is.
 """
 import json
+from xml.etree import ElementTree
 
 from design_os_brand import launch, named, record as rec, shots, onpage, tiles, words as say
 
@@ -126,8 +127,18 @@ def _launch(folder, data):
     return shown, texts
 
 
+def _live_text(folder, name):
+    """The words of a drawing that holds them as text, or None when it holds none that can be read."""
+    try:
+        raw = rec.inside(folder, name).read_text(encoding="utf-8")
+        root = None if "<!ENTITY" in raw else ElementTree.fromstring(raw)
+    except (OSError, UnicodeDecodeError, ElementTree.ParseError):
+        return None
+    return None if root is None else " ".join("".join(node.itertext()) for node in root.iter() if node.tag.split("}")[-1] == "text").strip() or None
+
+
 def _on_packs(folder, data):
-    """The words that this tool sets on each surface."""
+    """The words on each surface: those that this tool sets from a layout, or else the text in the artwork; nothing when nobody can read them."""
     for surface in data.get("surfaces", []):
         if "layout" in surface:
             try:
@@ -136,6 +147,8 @@ def _on_packs(folder, data):
             except (OSError, ValueError, AttributeError, TypeError) as error:
                 raise KitError(f"surface {surface['id']}: {surface['layout']} cannot be read: {error}") from None
             yield surface["id"], " ".join(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False) for line in lines)
+        elif "artwork" in surface:
+            yield surface["id"], _live_text(folder, surface["artwork"])
 
 
 def check(folder):
@@ -179,11 +192,14 @@ def check(folder):
     found += [{"kind": "left-out-but-shown", "part": part, "advice": "`places.left_out` says nobody sees it, and a place shows it; correct one of the two"}
               for part in left_out if part in seen]
     found += [*_named(data, known, left_out), *_old(folder, data, behind), *_pictures(folder, data, seen, words, texts), *_patterns(folder, data)]
+    packs = list(_on_packs(folder, data)) if data.get("voice") else []
+    unread = [surface for surface, text in packs if text is None]
     if data.get("voice"):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
-                  for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in say.refused(data["voice"], text)]
+                  for where, text in [*words.items(), *packs] if text is not None for phrase in say.refused(data["voice"], text)]
     count = {place: sum(place in at for at in seen.values()) for place in listed}
-    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed, web)], "findings": found}
+    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed, web),
+            *([f"not verified: nobody read the words on {', '.join(unread)}: there is no layout and the artwork holds no live text; read it for what the brand never writes"] if unread else [])], "findings": found}
 
 
 def _named(data, known, left_out):

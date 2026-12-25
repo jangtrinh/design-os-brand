@@ -1,4 +1,6 @@
 """What is wrong with the launch pictures and the posts, what nobody could judge, and what each post still waits for."""
+from datetime import date
+
 from design_os_brand import blanks, compose, gates, kit, launch, limits, record as rec, onpage, words
 
 SEEN_WIDE = 390                                                 # a phone in points; only for sizes that are told, nothing is judged by it
@@ -16,7 +18,8 @@ def _picture(folder, data, row, note):
         return
     measured = " ".join(one["what"] for one in note["boxes"] if "size" in one).split() == " ".join(row["words"]).split()
     measured &= (row.get("mark") == "none") != any("size" not in one for one in note["boxes"])
-    if note["sha256"] != rec.digest(path) or note["from"] == launch.digest(folder, data, row) and not measured:
+    edited = "seal" in note and note["seal"] != launch.seal(note)                 # the measured numbers are bound to the picture and the table
+    if edited or note["sha256"] != rec.digest(path) or note["from"] == launch.digest(folder, data, row) and not measured:
         yield {"kind": "changed-by-hand", "advice": "change the table and make the picture again; a picture or a list that is edited by hand is lost at the next change"}
         return
     if note["from"] != launch.digest(folder, data, row):
@@ -67,18 +70,25 @@ def _measured(row, note):
     return {**({"smallest_words_px_on_a_phone": round(min(said), 1)} if said else {}), **({"mark_px_on_a_phone": round(marks[0], 1)} if marks else {})}
 
 
+def _numbers(rows):
+    """(where, number, unit, whether a fact says the same, the fact without a unit that covers it) for each number that people will read."""
+    known = {pair: fact["says"] for fact in rows["facts"] for pair in words.numbers(fact["says"])}
+    for where, text in _said(rows):
+        for number, unit in words.numbers(blanks.BLANK.sub(" . ", text)):
+            yield where, number, unit, (number, unit) in known, None if unit in words.MEASURES else known.get((number, ""))
+
+
 def _facts(rows):
-    """Numbers and blanks. A number is matched with what it counts, so 50 g is no source for 50 people."""
-    known, texts = [pair for fact in rows["facts"] for pair in words.numbers(fact["says"])], _said(rows)
+    """Numbers and blanks. A number is matched with what it counts, so 50 g is no source for 50 people, and a sign or a unit must be the same."""
     for fact in rows["facts"]:
         for name in blanks.BLANK.findall(f"{fact['says']} {fact['from']}"):
             yield {"kind": "blank-in-a-fact", "place": "facts", "text": name, "advice": "a fact with a blank is no source; take it out until somebody knows it"}
-    for where, text in texts:
-        for number, unit in words.numbers(blanks.BLANK.sub(" . ", text)):
-            if (number, unit) not in known and (number, "") not in known:
-                near = [f"{number} {other}" for n, other in known if n == number]
-                yield {"kind": "number-without-source", "place": where, "text": f"{number} {unit}".strip(),
-                       "advice": f"{'the facts only have ' + ', '.join(near) + '; ' if near else ''}write it into `facts` with where it was read, or take it out"}
+    known = [pair for fact in rows["facts"] for pair in words.numbers(fact["says"])]
+    for where, number, unit, same, bare in _numbers(rows):
+        if not same and bare is None:
+            near = [f"{number} {other}".strip() for n, other in known if n == number]
+            yield {"kind": "number-without-source", "place": where, "text": f"{number} {unit}".strip(),
+                   "advice": f"{'the facts only have ' + ', '.join(near) + '; ' if near else ''}write it into `facts` with where it was read, or take it out"}
 
 
 def _said(rows):
@@ -98,6 +108,8 @@ def _posts(folder, data, rows):
             elif name not in made and onpage.unknown(folder, data, [onpage.plain(folder, name)]):
                 yield {"kind": "picture-nobody-described", "place": post["id"], "text": name, "advice": "write it into `pictures`: what it shows, how it was made, and who in it said yes"}
         met, known = post.get("met"), [*data["identity"]["owners"], post["posted_by"]]
+        if met and met["on"] > date.today().isoformat():
+            yield {"kind": "met-on-a-day-to-come", "place": post["id"], "text": met["on"], "advice": "nobody can have said it yet; write the day on which the person said it"}
         if met and met["who"] not in known:
             yield {"kind": "nobody-we-know", "place": post["id"], "text": met["who"], "advice": f"only a person can say that a need is met: {', '.join(dict.fromkeys(known))}"}
         if met and set(met["needs"]) - set(post["needs"]):
@@ -149,5 +161,9 @@ def _told(data, rows, notes, wait, measured):
               for ink, ratio in _inks(data, row, one)[1].items() if ratio < limits.pick("contrast-graphic", "screen")["value"]]
     lines += [f"not verified: {row['file']}, nobody measured whether the mark can be seen: it is no SVG file, or an older version of the tool made the picture; make it again with `python studio/launch.py`" for row in rows["pictures"]
               if row.get("mark") != "none" and any("size" not in one and "inks" not in one for one in notes.get(row["file"], {}).get("boxes", []))]
+    lines += [f"not verified: {where}, `{f'{number} {unit}'.strip()}` is covered by the fact \"{bare}\", which does not say {number} of what; read the two together"
+              for where, number, unit, same, bare in _numbers(rows) if bare is not None and not (same and unit)]
+    older = [row["file"] for row in rows["pictures"] if row["file"] in notes and "seal" not in notes[row["file"]]]
+    lines += [f"not verified: {', '.join(older)}, made by an older version of the tool, so nobody can tell whether the numbers in {launch.MADE} were edited; make the pictures again"] if older else []
     lines += [f"not verified: {where}, the number written as `{one}` has no fact to be matched with" for where, text in _said(rows) for one in words.number_words(text)]
     return lines + [f"{name} waits for: {'; '.join(why)}" for name, why in wait.items() if why]

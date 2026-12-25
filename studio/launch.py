@@ -176,8 +176,9 @@ def make(brand, row, made=()):
         elif held:
             one["inks"] = {ink: behind(bare, one["box"], one["box"][3] - one["box"][1], ink) for ink in held}
         one["box"] = [round(v, 1) for v in one["box"]]
-    return {"from": launch.digest(brand, sheet.data, row), "sha256": rec.digest(target), "boxes": sheet.boxes,
+    note = {"from": launch.digest(brand, sheet.data, row), "sha256": rec.digest(target), "boxes": sheet.boxes,
             **({"stretched": sheet.stretched} if sheet.stretched else {})}
+    return {**note, "seal": launch.seal(note)}
 
 
 def face(font):

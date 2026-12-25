@@ -153,6 +153,11 @@ def digest(folder, data, row):
     return hashlib.sha256(b"".join(hashlib.sha256(part).digest() for part in parts)).hexdigest()
 
 
+def seal(note):
+    """One hash over everything that is written down about a picture, so that a number edited by hand is seen."""
+    return rec.canonical_digest({key: value for key, value in note.items() if key != "seal"})
+
+
 def made_file(data):
     return data["launch"].rpartition("/")[0] + "/" * ("/" in data["launch"]) + MADE
 

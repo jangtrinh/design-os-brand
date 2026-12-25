@@ -282,3 +282,21 @@ def test_a_print_stands_clear_of_seams_handles_and_curves(dressed, kind, size, f
 def test_where_a_print_stands_on_another_thing_is_told(dressed):
     change(dressed, rec.FILE, lambda d: d["goods"][0].update(kind="keyring"))
     assert any("where the print stands on a keyring" in line for line in goods.check(dressed)["told"])
+
+
+
+
+@pytest.mark.parametrize("panel, lost", [(8, "4 shapes"), (31, None)])
+def test_each_separate_shape_of_one_path_is_looked_at_by_itself(three, panel, lost):
+    folder, shape = three
+    word = f'<path fill="{ink(folder, "white")}" d="' + "".join(f"M{x} 6H{x + 3}V18H{x}Z" for x in (4, 10, 16, 22, 28)) + '"/>'
+    draw(folder, shape("deep", 2, 2, panel, 20) + word)
+    found = [row for row in goods.check(folder)["findings"] if row["kind"] == "cannot-be-seen"]
+    assert [row["text"] for row in found] == (["white"] if lost else []) and (not lost or lost in found[0]["advice"])
+
+
+def test_dots_too_small_to_see_alone_are_still_looked_at_together(three):
+    folder, shape = three
+    dots = f'<path fill="{ink(folder, "white")}" d="' + "".join(f"M{x} 6h.6v.6h-.6Z" for x in range(4, 30, 2)) + '"/>'
+    draw(folder, shape("deep", 2, 14, 30, 6) + dots)
+    assert [(row["kind"], row["text"]) for row in goods.check(folder)["findings"] if row["kind"] == "cannot-be-seen"] == [("cannot-be-seen", "white")]

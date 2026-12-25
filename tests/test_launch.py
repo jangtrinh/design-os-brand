@@ -3,6 +3,7 @@ import json
 import shutil
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -121,6 +122,7 @@ def test_a_picture_edited_by_hand_and_a_wrong_size_are_named(ready):
     assert kinds(ready) == ["changed-by-hand"]
     made = json.loads(note.read_text(encoding="utf-8"))
     made["launch/story.png"]["sha256"] = rec.digest(file)
+    made["launch/story.png"]["seal"] = launch.seal(made["launch/story.png"])
     note.write_text(json.dumps(made), encoding="utf-8")
     assert kinds(ready) == ["wrong-size"]
 
@@ -324,7 +326,7 @@ def test_an_approved_launch_opens_again_when_a_picture_is_swapped(shown, name):
 
 
 def test_an_approved_launch_stays_approved_while_people_confirm_one_post_after_the_other(shown):
-    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-26", "words": "I hold it", "needs": ["A sample in hand"]}))
+    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-20", "words": "I hold it", "needs": ["A sample in hand"]}))
     checks.run_check(shown, "launch")
     assert state(shown) == "approved"
     rows(shown, lambda t: t["posts"][0].update(words="In a few days."))
@@ -334,7 +336,7 @@ def test_an_approved_launch_stays_approved_while_people_confirm_one_post_after_t
 def test_a_post_is_ready_only_without_faults_and_with_the_owners_yes(shown, studio, tmp_path):
     ready = lambda: [name for name, why in launch_check.held(shown) if not any(why.values())]           # noqa: E731
     assert ready() == []
-    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-26", "words": "I hold it", "needs": ["A sample in hand"]}))
+    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-20", "words": "I hold it", "needs": ["A sample in hand"]}))
     assert ready() == ["soon"]
     drawn = studio[1].page(shown, tmp_path / "calendar.html")
     assert drawn.count("<b>Đăng được</b>") == 1
@@ -346,6 +348,7 @@ def test_a_post_is_ready_only_without_faults_and_with_the_owners_yes(shown, stud
 def test_a_brand_with_only_a_voice_still_gets_its_print_files(brand, edit):
     pair = {"instead_of": "Buy", "say": "Open", "why": "calm"}
     edit(brand, lambda data: data.update(voice={"manner": ["Short"], "never": ["cheap"], "pairs": [pair] * 3}))
+    (brand / "box/artwork.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><text>Tea</text></svg>', encoding="utf-8")
     result = kit.check(brand)
     assert result["ok"] and result["told"] == ["not verified: nobody has written yet in `places` where people see each part of the kit; the `launch` gate waits for it"]
     assert "places" in " ".join(gates.empty(rec.load(brand), "launch"))
@@ -500,3 +503,54 @@ def test_a_post_carries_only_pictures_that_the_record_knows(ready, edit):
     assert [(one["kind"], one["place"], one["text"]) for one in result["findings"]] == [("picture-nobody-described", "soon", "launch/person.jpg")] and result["faulty"] == ["soon"]
     edit(ready, lambda data: data["pictures"].append({"id": "person", "file": "launch/person.jpg", "shows": "person", "made": "camera", "allowed_by": "Her, on paper"}))
     assert kinds(ready) == []
+
+
+@pytest.mark.parametrize("fact, post", [("The box holds 50.", "50% less sugar."), ("The box holds 50.", "Only $50 now."), ("The box holds 50.", "Only 50\u20ab now."), ("The box holds 50.", "A 50 g box."),
+                                        ("50 %", "50 g"), ("$50", "\u20ac50"), ("50 g", "50 percent more.")])
+def test_a_sign_a_currency_or_a_unit_must_match(ready, fact, post):
+    rows(ready, lambda t: (t.update(facts=[{"says": fact, "from": "the label"}]), t["pictures"][0].update(words=["Tea"]), t["posts"][0].update(words=post)))
+    assert "number-without-source" in kinds(ready)
+
+
+@pytest.mark.parametrize("fact, post", [("Half a kilo is 50 per cent.", "50% more."), ("It costs $50.", "Now $50."), ("We made 50 boxes.", "50 boxes.")])
+def test_a_number_with_the_same_sign_or_thing_is_sourced_and_nothing_is_to_read(ready, fact, post):
+    rows(ready, lambda t: (t["facts"].append({"says": fact, "from": "the label"}), t["posts"][0].update(words=post)))
+    result = launch_check.check(ready)
+    assert result["ok"] and not [line for line in result["told"] if "is covered by" in line]
+
+
+def test_a_number_that_a_bare_fact_covers_is_told_with_that_fact(ready):
+    rows(ready, lambda t: (t["facts"].append({"says": "The shelf takes 50.", "from": "a count"}), t["posts"][0].update(words="50 happy customers.")))
+    result = launch_check.check(ready)
+    assert result["ok"] and any(line == "not verified: soon, `50 happy` is covered by the fact \"The shelf takes 50.\", which does not say 50 of what; read the two together" for line in result["told"])
+
+
+@pytest.mark.parametrize("text, found", [("Hundreds of shops", "hundreds"), ("Ten times stronger", "ten times"), ("Sold twice as fast", "twice"), ("Thousands of fans", "thousands"),
+                                         ("H\u00e0ng tr\u0103m kh\u00e1ch", "h\u00e0ng tr\u0103m"), ("Ngon g\u1ea5p \u0111\u00f4i", "g\u1ea5p \u0111\u00f4i"), ("M\u1ea5y ch\u1ee5c h\u1ed9p", "m\u1ea5y ch\u1ee5c")])
+def test_a_number_written_in_words_is_told(text, found):
+    assert words.number_words(text) == [found]
+
+
+@pytest.mark.parametrize("text", ["Gi\u1ea3m ph\u1ea7n tr\u0103m n\u00e0o", "Tr\u0103m n\u0103m", "G\u1ea5p h\u1ed9p l\u1ea1i", "N\u0103m m\u1edbi, ba lo\u1ea1i", "Sometimes, at times", "A doubles court? No: halfway"])
+def test_words_that_count_nothing_are_left_alone(text):
+    assert words.number_words(text) == []
+
+
+def test_a_confirmation_from_a_day_that_has_not_come_is_a_fault(ready):
+    later = (date.today() + timedelta(days=2)).isoformat()
+    rows(ready, lambda t: t["posts"][1]["met"].update(on=later))
+    assert [(one["kind"], one["place"]) for one in launch_check.check(ready)["findings"]] == [("met-on-a-day-to-come", "open")]
+
+
+def test_a_number_edited_in_the_list_of_made_pictures_is_found(ready, studio):
+    rows(ready, lambda t: t["pictures"][0].update(picture="launch/dark.jpg"))
+    make(studio, ready)
+    note = ready / "launch/made.json"
+    made = json.loads(note.read_text(encoding="utf-8"))
+    for one in made["launch/story.png"]["boxes"]:
+        one.update(contrast=9) if "contrast" in one else None
+    note.write_text(json.dumps(made), encoding="utf-8")
+    assert kinds(ready) == ["changed-by-hand"]
+    made["launch/story.png"].pop("seal")
+    note.write_text(json.dumps(made), encoding="utf-8")
+    assert any(line.startswith("not verified: launch/story.png, made by an older version") for line in launch_check.check(ready)["told"])

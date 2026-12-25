@@ -34,6 +34,7 @@ def kitted(brand, edit):
     edit(brand, add)
     put(brand, "drawings/clouds.svg", TILE.format(WHOLE))
     put(brand, "pictures/maker.jpg", "a picture")
+    put(brand, "box/artwork.svg", TILE.format('<text x="1" y="9">Trà Mây</text>'))
     put(brand, "page/index.html", PAGE.format(words="Picked on 3 April at 900 m", label="Picture made with AI"))
     return brand
 
@@ -407,3 +408,16 @@ def test_a_finished_launch_picture_on_a_page_still_needs_the_words_of_its_photo(
     assert [(one["kind"], one["place"]) for one in kit.check(kitted)["findings"]] == [("label-not-shown", "shop")]
     table(kitted, words=["Tea", "Picture made with AI"])
     assert kinds(kitted) == []
+
+
+def test_words_drawn_in_artwork_without_a_layout_are_read_or_said_to_be_unread(kitted, edit):
+    assert not [line for line in kit.check(kitted)["told"] if "tea-box" in line]
+    edit(kitted, lambda d: d["surfaces"][0].update(layout="box/layout.json"))
+    put(kitted, "box/layout.json", json.dumps({"items": []}))                      # a layout that sets no words has been read
+    assert not [line for line in kit.check(kitted)["told"] if "tea-box" in line]
+    edit(kitted, lambda d: d["surfaces"][0].pop("layout"))
+    put(kitted, "box/artwork.svg", TILE.format('<text x="1" y="9">A <tspan>cheap</tspan> tea</text>'))
+    assert kinds(kitted) == [("refused-words", "cheap")]
+    put(kitted, "box/artwork.svg", TILE.format(WHOLE))
+    assert kinds(kitted) == [] and [line for line in kit.check(kitted)["told"] if "tea-box" in line] == [
+        "not verified: nobody read the words on tea-box: there is no layout and the artwork holds no live text; read it for what the brand never writes"]
