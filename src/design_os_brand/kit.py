@@ -4,52 +4,18 @@ A page is read, not believed. It names the parts it shows with data-part="drawin
 A film, a book or a shop has a list: a JSON file with {"where, such as 0:12 or page 8": ["mark/master", ...]}.
 Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed.
 A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click.
+A picture that a page loads or a list names is shown there, with or without data-part, and the record must say what it is.
 """
 import json
-from html.parser import HTMLParser
 
-from design_os_brand import launch, named, record as rec, shots, tiles, words as say
+from design_os_brand import launch, named, record as rec, shots, onpage, tiles, words as say
 
 BY_ID = {"surfaces": "id", "drawings": "id", "pictures": "id", "goods": "id", "colours": "role", "type": "role"}
-SILENT = ("script", "style", "template")
-INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
-EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
 PICTURES = (".jpg", ".jpeg", ".png", ".webp")
 
 
 class KitError(Exception):
     """A page, a list or a pattern cannot be read. The message says what to do."""
-
-
-class _Page(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.parts, self.words, self.open = {}, [], []
-
-    def handle_starttag(self, tag, attrs):
-        have = dict(attrs)
-        unseen = tag in SILENT or "hidden" in have or any(quiet for _, quiet in self.open)
-        for part in (have.get("data-part") or "").split() * (not unseen):
-            self.parts.setdefault(part, []).append(have.get("id") or tag)
-        self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
-        self.words += [" "] * (tag not in INSIDE)
-        if tag not in EMPTY:
-            self.open.append((tag, unseen))
-
-    def handle_startendtag(self, tag, attrs):
-        self.handle_starttag(tag, attrs)
-        if tag not in EMPTY:
-            self.handle_endtag(tag)
-
-    def handle_endtag(self, tag):
-        self.words += [" "] * (tag not in INSIDE)
-        last = next((n for n in range(len(self.open) - 1, -1, -1) if self.open[n][0] == tag), None)
-        if last is not None:
-            del self.open[last:]
-
-    def handle_data(self, data):
-        if not any(quiet for _, quiet in self.open):
-            self.words.append(data)
 
 
 def parts(data):
@@ -69,8 +35,17 @@ def _needs(folder, place):
 
 
 def _there(folder, name):
-    path = rec.inside(folder, name)
+    path = named.on_disk(folder, name)
     return path.is_file() and path.stat().st_size > 0
+
+
+def _lost(folder, place, have, lost):
+    """One finding for each file that a place names and the folder lacks."""
+    other = {name.casefold(): name for name in named.there(folder)}
+    for name, at in {**lost, **{name: place["file"] for name in have if not _there(folder, name)}}.items():
+        near = other.get(name.casefold(), name)
+        yield {"kind": "no-such-file", "place": place["id"], "text": name, "advice": "people are sent to this file, and the brand folder has none with something in it"
+               + (f"; the folder has {near}, so write the capitals as on the disk" if near != name else "") + (f"; {at} names it" if at != place["file"] else "")}
 
 
 def needed(folder, data):
@@ -78,11 +53,11 @@ def needed(folder, data):
     found = []
     for place in data.get("places", {}).get("seen_in", []):
         try:
-            have, lost = _needs(folder, place)
+            have, lost, _ = _needs(folder, place)
         except KitError:
             continue
         found += [*have, *(name for name in lost if not name.startswith("../"))]
-    return list(dict.fromkeys(found))
+    return list(dict.fromkeys([*found, *onpage.drawn_from(folder, data, found)]))
 
 
 def _text(folder, place):
@@ -93,7 +68,7 @@ def _text(folder, place):
 
 
 def _page(folder, place):
-    page = _Page()
+    page = onpage.Page()
     page.feed(_text(folder, place))
     return page
 
@@ -114,6 +89,15 @@ def _read(folder, place):
     return shown, " ".join(rows)
 
 
+def _pictured(folder, data, place):
+    """The pictures that a page loads, or that the lines of a list name."""
+    if place["kind"] == "page":
+        values = _page(folder, place).loads
+    else:
+        values = [where for at in _read(folder, place)[0].values() for where in at]
+    return [name for name in onpage.files(folder, place["file"], values) if onpage.raster(name)]
+
+
 def _launch(folder, data):
     """What the launch pictures show, as the parts of one more place, and the words that go out with each part."""
     shown, texts = {}, {}
@@ -132,7 +116,7 @@ def _launch(folder, data):
 
 
 def _on_packs(folder, data):
-    """The words that this tool sets on each surface."""
+    """The words on each surface: those that this tool sets from a layout, or else the text in the artwork; nothing when nobody can read them."""
     for surface in data.get("surfaces", []):
         if "layout" in surface:
             try:
@@ -141,21 +125,35 @@ def _on_packs(folder, data):
             except (OSError, ValueError, AttributeError, TypeError) as error:
                 raise KitError(f"surface {surface['id']}: {surface['layout']} cannot be read: {error}") from None
             yield surface["id"], " ".join(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False) for line in lines)
+        elif "artwork" in surface:
+            yield surface["id"], onpage.live_text(folder, surface["artwork"])
 
 
 def check(folder):
     """Read every place, then name what has none, what is unknown, what does not join and what the brand would not say."""
     data = rec.load(folder)
-    known, found, seen, words, behind = parts(data), [], {}, {}, {}
-    places = data.get("places", {"seen_in": []})
+    known, found, seen, words, behind, web = parts(data), [], {}, {}, {}, {}
+    places, as_part, nobody = data.get("places", {"seen_in": []}), onpage.as_parts(folder, data), []
+    found += [{"kind": "no-such-file", "place": f"pictures/{one['id']}", "text": one["file"], "advice": "`pictures` names this file, and the brand folder has none with something in it"}
+              for one in data.get("pictures", []) if not _there(folder, one["file"])]
     for place in places["seen_in"]:
         shown, words[place["id"]] = _read(folder, place)
-        have, lost = _needs(folder, place)
-        found += [{"kind": "no-such-file", "place": place["id"], "text": name, "advice": "people are sent to this file, and the brand folder has none with something in it"
-                   + (f"; {at} names it" if at != place["file"] else "")} for name, at in {**lost, **{name: place["file"] for name in have if not _there(folder, name)}}.items()]
+        have, lost, away = _needs(folder, place)
+        found += _lost(folder, place, have, lost)
+        found += [{"kind": "only-on-this-computer", "place": place["id"], "text": address, "advice": "it works only on this computer or its own network; copy the file into the brand folder and write its path"
+                   + (f"; {at} names it" if at != place["file"] else "")} for address, at in away.items() if named.only_here(address)]
+        web[place["id"]] = [address for address in away if not named.only_here(address)]
         if rec.inside(folder, ".").as_posix() in _text(folder, place):
             found.append({"kind": "only-on-this-computer", "place": place["id"], "text": place["file"], "advice": "it names a file by its place on this computer; write the path from the brand folder"})
         behind.update(dict.fromkeys(have, place["id"]))
+        pictured = _pictured(folder, data, place)
+        for name in pictured:
+            if name in as_part:
+                seen.setdefault(as_part[name], {}).setdefault(place["id"], [name])
+        rendered = {onpage.plain(folder, row["file"]) for row in launch.table(folder, data)["pictures"]} if "launch" in data else set()
+        found += [{"kind": "picture-nobody-described", "place": place["id"], "text": name,
+                   "advice": "people see it there, and the record does not say what it is: write it into `pictures`, with what it shows and how it was made, or into `drawings` when it only decorates"}
+                  for name in onpage.unknown(folder, data, pictured) if name not in rendered and name not in as_part]
         for part, where in shown.items():
             if part in known:
                 seen.setdefault(part, {})[place["id"]] = where
@@ -172,11 +170,14 @@ def check(folder):
     found += [{"kind": "left-out-but-shown", "part": part, "advice": "`places.left_out` says nobody sees it, and a place shows it; correct one of the two"}
               for part in left_out if part in seen]
     found += [*_named(data, known, left_out), *_old(folder, data, behind), *_pictures(folder, data, seen, words, texts), *_patterns(folder, data)]
+    packs = list(_on_packs(folder, data)) if data.get("voice") else []
+    unread = [surface for surface, text in packs if text is None]
     if data.get("voice"):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
-                  for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in say.refused(data["voice"], text)]
+                  for where, text in [*words.items(), *packs] if text is not None for phrase in say.refused(data["voice"], text)]
     count = {place: sum(place in at for at in seen.values()) for place in listed}
-    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed)], "findings": found}
+    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed, web),
+            *([f"not verified: nobody read the words on {', '.join(unread)}: there is no layout and the artwork holds no live text; read it for what the brand never writes"] if unread else [])], "findings": found}
 
 
 def _named(data, known, left_out):
@@ -217,7 +218,7 @@ def _patterns(folder, data):
                        "advice": "draw what runs over one edge again at the other edge, one tile away"}
 
 
-def _told(folder, data, seen, listed):
+def _told(folder, data, seen, listed, web):
     """What this check cannot judge. Each line says what a person must look at."""
     if not listed:
         yield "not verified: nobody has written yet in `places` where people see each part of the kit; the `launch` gate waits for it"
@@ -233,9 +234,8 @@ def _told(folder, data, seen, listed):
         why = {"no scene": "has no scene beside it", "not signed": "does not carry what it was made from; keep it with `scripts/gallery.py`"}.get(shots.state(folder, one["file"]) if one["made"] == "render" else "")
         if why:
             yield f"not verified: pictures/{one['id']} {why}, so nobody can tell whether it still shows the print files; compare them by eye"
-    places = data.get("places", {}).get("seen_in", [])
-    web = dict.fromkeys((place["id"], where) for place in places if place["kind"] == "list" for at in _read(folder, place)[0].values() for where in at if named.WEB.match(where.strip()))
-    yield from (f"not verified: {place} sends people to {where}, and this check stays offline; open it" for place, where in web)
+    yield from (f"not verified: {place} sends people to {addresses[0]}{f' and {len(addresses) - 1} more' * (len(addresses) > 1)}, and this check stays offline; open it"
+                for place, addresses in web.items() if addresses)
     lists = {place["id"] for place in data.get("places", {}).get("seen_in", []) if place["kind"] == "list"}
     yield from (f"not verified: {place} shows pictures/{one['id']}; look there for its words: {one['label']}"
                 for one in data.get("pictures", []) if "label" in one for place in seen.get(f"pictures/{one['id']}", {}) if place in lists)

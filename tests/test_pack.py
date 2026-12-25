@@ -115,7 +115,8 @@ def test_what_a_brand_has_beyond_its_packs_goes_in_too(pack, tmp_path):
     files = {file.relative_to(out).as_posix() for file in out.rglob("*") if file.is_file()}
     table = json.loads((source / data["launch"]).read_text(encoding="utf-8"))
     assert {f"do-dung/{thing['id']}-{one['id']}.svg" for thing in data["goods"] for one in thing["prints"]} <= files
-    assert {f"ra-mat/{Path(row['file']).name}" for row in table["pictures"]} <= files and {"chuyen-dong/mark.svg", "chuyen-dong/mark.mp4", "chuyen-dong/film.mp4"} <= files
+    carried = [name for post in table["posts"] for name in post["pictures"]]                  # some of them stand outside `launch`
+    assert {f"ra-mat/{name}" for name in [*(row["file"] for row in table["pictures"]), *carried]} <= files and {"chuyen-dong/mark.svg", "chuyen-dong/mark.mp4", "chuyen-dong/film.mp4"} <= files
     assert {"trang/web/index.html", "trang/goods/mug.jpg"} <= files                            # the page finds its pictures where it looks for them
     maker, posts = (out / "do-dung/GUI-XUONG.md").read_text(encoding="utf-8"), (out / "ra-mat/LICH-DANG.md").read_text(encoding="utf-8")
     assert all(line in maker for thing in data["goods"] for line in thing["ask_the_maker"]) and "Xưởng cho biết vùng in lớn nhất" in maker and "chuyển nhiệt" in maker
@@ -138,3 +139,27 @@ def test_a_brand_with_only_packs_gets_none_of_these_folders(pack, brand, tmp_pat
     for part in ("goods", "launch", "motion", "places"):
         made.data.pop(part, None)
     assert pack.pack_more.fill(made) == {} and not any((tmp_path / name).exists() for name in ("do-dung", "ra-mat", "chuyen-dong", "trang"))
+
+
+def test_every_picture_of_every_post_is_handed_over_under_a_name_of_its_own(pack, tmp_path):
+    source = Path(shutil.copytree(ROOT / "examples/lung-deo", tmp_path / "brand"))
+    table = json.loads((source / "launch/launch.json").read_text(encoding="utf-8"))
+    for name, colour in (("launch/facebook/cover.jpg", "red"), ("launch/instagram/cover.jpg", "blue"), ("photos/hand.jpg", "green")):
+        (source / name).parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (8, 8), colour).save(source / name)
+    table["pictures"] = [{**table["pictures"][0], "file": f"launch/{channel}/cover.jpg"} for channel in ("facebook", "instagram")]
+    for post, name in zip(table["posts"], ("launch/facebook/cover.jpg", "launch/instagram/cover.jpg", "photos/hand.jpg")):
+        post["pictures"] = [name]
+    table["posts"] = table["posts"][:3]
+    (source / "launch/launch.json").write_text(json.dumps(table, ensure_ascii=False), encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    made = pack.Pack(source, out)
+    made.names = {**made.names, "launch": "ra-mat"}
+    pack.pack_more._launch(made, pack.pack_more.NAMES[made.language])
+    named = [line.strip("- `") for line in (out / "ra-mat/LICH-DANG.md").read_text(encoding="utf-8").splitlines() if line.startswith("- `")]
+    assert sorted(named) == ["launch/facebook/cover.jpg", "launch/instagram/cover.jpg", "photos/hand.jpg"]
+    assert all((out / "ra-mat" / name).read_bytes() == (source / name).read_bytes() for name in named)
+    (source / "photos/hand.jpg").unlink()
+    with pytest.raises(SystemExit, match="carries photos/hand.jpg, and the brand folder has no such file"):
+        pack.pack_more._launch(made, pack.pack_more.NAMES[made.language])

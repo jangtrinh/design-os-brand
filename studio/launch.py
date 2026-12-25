@@ -16,9 +16,11 @@ The table is the file that `launch` names in the brand record. `design-os-brand 
     ink, ground, mark, mark_share     colour roles, the corner of the mark, and its width as a share of the page. `mark_form` takes a form of the mark instead
                of the master, for a ground where the master cannot be seen
 
-It never writes over a file that it did not make itself.
+It never writes over a file that it did not make itself, and `made.json` tells which those are: a picture that somebody changed is kept and named.
+`--templates` takes a new or empty folder, or one that holds only templates of this tool that nobody has changed.
 """
 import argparse
+import hashlib
 import html
 import io
 import json
@@ -35,6 +37,7 @@ from design_os_brand import colour, launch, mark, svg, typeface
 
 SMALL, LEAD, READ = 0.42, 1.14, 1.42             # small words over large ones, and the steps between lines
 MARGIN = 0.065                                   # of the shorter side, where the size gives no free edge
+SIGNED = "<!-- studio/launch.py "                 # a template ends with this and the hash of what stands before it
 BIG, MARK = 0.105, 0.24
 
 
@@ -156,6 +159,8 @@ def make(brand, row, made=()):
     target = rec.inside(brand, row["file"])
     if target.is_file() and row["file"] not in made:
         raise launch.LaunchError(f"{row['file']} is already there and this tool did not make it; move it away, or give the picture another name")
+    if target.is_file() and made[row["file"]]["sha256"] != rec.digest(target):
+        raise launch.LaunchError(f"{row['file']} was changed after this tool made it, so it is kept; move it away, or give the picture another name")
     sheet = Sheet(brand, row).build()
     whole, sheet.out = sheet.out, sheet.out[:sheet.bare]
     ground = drawn(sheet.svg(), sheet.wide)
@@ -171,8 +176,9 @@ def make(brand, row, made=()):
         elif held:
             one["inks"] = {ink: behind(bare, one["box"], one["box"][3] - one["box"][1], ink) for ink in held}
         one["box"] = [round(v, 1) for v in one["box"]]
-    return {"from": launch.digest(brand, sheet.data, row), "sha256": rec.digest(target), "boxes": sheet.boxes,
+    note = {"from": launch.digest(brand, sheet.data, row), "sha256": rec.digest(target), "boxes": sheet.boxes,
             **({"stretched": sheet.stretched} if sheet.stretched else {})}
+    return {**note, "seal": launch.seal(note)}
 
 
 def face(font):
@@ -196,6 +202,38 @@ def template(brand, row):
     return sheet.svg()
 
 
+def signed(text):
+    return f"{text}{SIGNED}{hashlib.sha256(text.encode()).hexdigest()} -->\n"
+
+
+def ours(path):
+    """Whether this tool wrote the template and nobody has changed it since."""
+    try:
+        text = path.read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+    return signed(text.rpartition(SIGNED)[0]) == text
+
+
+def templates(brand, data, rows, out):
+    if out.exists() and not out.is_dir():
+        raise launch.LaunchError(f"{out} is a file; name a new folder")
+    other = next((path for path in sorted(out.rglob("*")) if path.is_file() and not path.name.startswith(".") and not ours(path)), None)
+    if other:
+        raise launch.LaunchError(f"{other} is not a template that this tool made and nobody changed, so nothing is written; name an empty folder")
+    every = launch.handed(row["file"] for row in launch.table(brand, data)["pictures"])
+    stems = [Path(to).with_suffix(".svg") for to in every.values()]
+    for row in rows:
+        to = Path(every[row["file"]])
+        if stems.count(to.with_suffix(".svg")) > 1:                    # a.jpg and a.png
+            to = to.with_name(f"{to.stem}-{to.suffix[1:]}{to.suffix}")
+        path = out / to.with_suffix(".svg")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(signed(template(brand, row)), encoding="utf-8", newline="")
+        print("wrote", path)
+    print("install these fonts before you open a template:", ", ".join(dict.fromkeys(one["file"] for one in (data["type"][0], data["type"][-1]))))
+
+
 def main():
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("brand", type=Path)
@@ -213,22 +251,19 @@ def main():
     if missing:
         raise SystemExit("cannot run yet. Still missing:\n" + "\n".join(f"  {line}" for line in missing))
     if args.templates:
-        args.templates.mkdir(parents=True, exist_ok=True)
-        for row in rows:
-            path = args.templates / f"{Path(row['file']).stem}.svg"
-            path.write_text(template(args.brand, row), encoding="utf-8")
-            print("wrote", path)
-        print("install these fonts before you open a template:", ", ".join(dict.fromkeys(one["file"] for one in (data["type"][0], data["type"][-1]))))
+        templates(args.brand, data, rows, args.templates)
         return
     kept, made = rec.inside(args.brand, launch.made_file(data)), launch.made(args.brand, data)
+    names = [row["file"] for row in launch.table(args.brand, data)["pictures"]]
     for row in rows:
         try:
             made[row["file"]] = make(args.brand, row, made)
         except (typeface.FontError, svg.SvgError, rec.RecordError, OSError) as error:
             raise launch.LaunchError(f"{row['file']}: {error}") from None
+        except (subprocess.CalledProcessError, ValueError, OverflowError, MemoryError, Image.DecompressionBombError):
+            raise launch.LaunchError(f"{row['file']}: the picture cannot be drawn; check `size`, `big` and `mark_share` in the table") from None
+        kept.write_text(json.dumps({name: made[name] for name in names if name in made}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")   # after each one, so a stop loses none
         print("wrote", row["file"], *launch.size_of(row)["px"])
-    names = [row["file"] for row in launch.table(args.brand, data)["pictures"]]
-    kept.write_text(json.dumps({name: made[name] for name in names if name in made}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

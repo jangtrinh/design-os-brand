@@ -2,8 +2,13 @@
 import re
 import unicodedata
 
-NUMBER = re.compile(r"(\d+(?:[.,:/]\d+)*)\s*(%|°\s*[a-z]|[^\W\d_]+)?")
-COUNTED = re.compile(r"(?<!\w)(nghìn|ngàn|triệu|tỷ|tỉ|nửa|thousand|million|billion|half|dozen|double)(?!\w)")
+NUMBER = re.compile(r"(?:(us\$|[$€£¥₫])\s?)?(\d+(?:[.,:/]\d+)*)\s*(%|‰|°\s*[a-z]|[$€£¥₫]|per\s?cent(?!\w)|phần\s+trăm(?!\w)|[^\W\d_]+)?")
+SAME = {"percent": "%", "phầntrăm": "%", "us$": "$", "usd": "$", "eur": "€", "đ": "₫", "đồng": "₫", "vnd": "₫"}    # one sign, written several ways
+MEASURES = {"%", "‰", "$", "€", "£", "¥", "₫", "°c", "°f", "g", "gram", "kg", "mg", "oz", "lb", "ml", "cl", "l", "lít", "mm", "cm", "m", "km", "inch", "h", "px"}
+COUNTED = re.compile(r"(?<!\w)("
+                     r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand)\s+times|hundreds?|thousands?|millions?|billions?|dozens?|half|twice|thrice|doubled?|tripled?"
+                     r"|(?:hàng|vài|mấy|cả|gần|hơn|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?:chục|trăm)|gấp\s+(?:đôi|ba|bốn|năm|sáu|mười|rưỡi|nhiều\s+lần)|(?:hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+lần|nghìn|ngàn|triệu|tỷ|tỉ|nửa"
+                     r")(?!\w)")
 TONES = "\u0300\u0301\u0303\u0309\u0323"
 SYLLABLE = re.compile(r"[^\W\d_][^\W\d_\u0300-\u036f]*(?:[\u0300-\u036f]+[^\W\d_]*)*")
 JOINED = r"[\w\u0300-\u036f]"
@@ -27,11 +32,14 @@ def refused(voice, text):
 
 
 def numbers(text):
-    """Each number with the word right after it: 50 g, 80 °C, 3 people. A date or a time stands alone."""
-    found = NUMBER.findall(unicodedata.normalize("NFC", text).casefold())
-    return list(dict.fromkeys((number, "" if "/" in number or ":" in number else "".join(unit.split())) for number, unit in found))
+    """Each number with its sign or the word right after it: 50 g, $50, 80 °C, 3 people. A date or a time stands alone."""
+    found = []
+    for before, number, after in NUMBER.findall(unicodedata.normalize("NFC", text).casefold()):
+        unit = "" if "/" in number or ":" in number else "".join((before or after).split())
+        found.append((number, SAME.get(unit, unit)))
+    return list(dict.fromkeys(found))
 
 
 def number_words(text):
     """Numbers written as words. No check can match them with a fact."""
-    return list(dict.fromkeys(COUNTED.findall(unicodedata.normalize("NFC", text).casefold())))
+    return list(dict.fromkeys(" ".join(found.split()) for found in COUNTED.findall(unicodedata.normalize("NFC", text).casefold())))

@@ -1,13 +1,16 @@
 """A file that a list or a page names is found however it is written there, and one that is missing is told."""
 import json
+import os
+import unicodedata
+from pathlib import Path
 
 import pytest
 
 from design_os_brand import gates, kit, named, record as rec
-from test_kit import PAGE, kinds, kitted, put  # noqa: F401
+from test_kit import PAGE, kitted, links as kinds, put  # noqa: F401
 
 LINES = ["shop/a.jpg", "shop/a.jpg 0:12", "shop/a.jpg, 0:12", "shop/a.jpg:0:12", "(shop/a.jpg)", '"shop/a.jpg"', "[a shirt](shop/a.jpg)", "page 3: ./shop/a.jpg", "shop/a.jpg?v=2", "shop/a.jpg#t=3",
-         "SHOP/A.JPG", "/shop/a.jpg", "drawings/../shop/a.jpg", "shop/b.png shop/a.jpg", "shop/b.png;shop/a.jpg", "shop%2Fa.jpg"]
+         "/shop/a.jpg", "drawings/../shop/a.jpg", "shop/b.png shop/a.jpg", "shop/b.png;shop/a.jpg", "shop%2Fa.jpg"]
 LOADS = ['<img src="{}">', "<img src='{}'>", "<img src={}>", '<img srcset="other.png 1x, {} 2x">', '<div style="background:url({})"></div>', "<style>.a{{background:url('{}')}}</style>", '<svg><image href="{}"/></svg>',
          '<object data="{}"></object>', '<embed src="{}">', '<meta property="og:image" content="{}">', '<video poster="{}"></video>', '<a href="{}">see</a>', '<picture><source srcset="{}"></picture>']
 
@@ -104,3 +107,59 @@ def test_a_place_on_this_computer_is_named_and_the_record_stays_readable(shop, m
 def test_the_record_and_the_receipts_are_never_part_of_a_place(shop):
     put(shop, "checks/kit.json", "{}")
     assert not {rec.FILE, "checks/kit.json"} & set(named.there(shop))
+
+
+def told(folder):
+    return [line for line in kit.check(folder)["told"] if "stays offline" in line]
+
+
+@pytest.mark.parametrize("address", ["file:///Users/me/Desktop/a.jpg", "file:/srv/a.jpg", "http://localhost:4173/a.jpg", "//localhost/a.jpg", "http://127.0.0.1/a.jpg",
+                                     "http://[::1]:80/a.jpg", "https://192.168.1.4/a.jpg", "http://10.0.0.2/a.jpg", "http://studio.local/a.jpg", "http://nas/a.jpg"])
+def test_an_address_that_works_only_here_is_a_fault(shop, address):
+    put(shop, "shop.json", "{}")
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<img src="{address}">')
+    assert kinds(shop) == [("only-on-this-computer", address)] and kit.needed(shop, rec.load(shop)) == []
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI"))
+    put(shop, "shop.json", json.dumps({f"{address} 0:12": ["mark/master"]}))
+    assert kinds(shop) == [("only-on-this-computer", address)]
+
+
+def test_a_web_address_on_a_page_is_told_once_for_each_place(shop):
+    put(shop, "shop.json", "{}")
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + '<img src="https://example.com/a.jpg"><a href="//example.org/b">b</a>'
+        '<img src="data:image/png;base64,iVBOR//w0KGgo=">')
+    assert kinds(shop) == [] and len(told(shop)) == 1 and "https://example.com/a.jpg and 1 more" in told(shop)[0]
+
+
+@pytest.mark.parametrize("written", ["../Pics/An.JPG", "../pics/An.jpg", "../Pics/an.jpg"])
+def test_capitals_that_differ_from_the_disk_break_the_link(shop, written):
+    put(shop, "shop.json", "{}")
+    put(shop, "pics/an.jpg", "a picture")
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<img src="{written}">')
+    found = kit.check(shop)["findings"]
+    assert [(one["kind"], one["text"]) for one in found] == [("no-such-file", written[3:])] and "the folder has pics/an.jpg" in found[0]["advice"]
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI"))
+    put(shop, "shop.json", json.dumps({"SHOP/B.PNG": ["mark/master"]}))
+    assert kinds(shop) == [("no-such-file", "SHOP/B.PNG")]
+
+
+@pytest.mark.parametrize("disk, written", [("NFD", "NFC"), ("NFC", "NFD")])
+def test_accents_stored_apart_name_the_same_file(shop, monkeypatch, disk, written):
+    put(shop, "shop.json", "{}")
+    put(shop, "page/" + unicodedata.normalize(disk, "\u0111\u1eb9p.jpg"), "a picture")
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<img src="{unicodedata.normalize(written, chr(0x111) + chr(0x1eb9) + "p.jpg")}">')
+    assert kinds(shop) == []
+    if (shop / "page" / "\u0111\u1eb9p.jpg").is_file():                             # a disk that takes both spellings as one file
+        assert approve_all(shop, monkeypatch) == "approved" and rec.problems(rec.load(shop)) == []
+
+
+def test_a_name_stored_apart_is_found_on_a_disk_that_keeps_the_two_spellings_apart(shop, monkeypatch):
+    """Some disks take one spelling for the other and some do not. This makes every disk the second kind."""
+    def exact(path):
+        return os.path.lexists(path) and all(part.name in os.listdir(part.parent) for part in (path, *path.parents) if part.parent != part)
+    put(shop, "shop.json", "{}")
+    put(shop, "page/" + unicodedata.normalize("NFD", "\u0111\u1eb9p.css"), "p{}")
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<link rel="stylesheet" href="{chr(0x111) + chr(0x1eb9)}p.css">')
+    monkeypatch.setattr(Path, "is_file", lambda path: exact(path) and os.path.isfile(path))
+    monkeypatch.setattr(Path, "exists", exact)
+    assert kinds(shop) == []

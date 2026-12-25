@@ -1,6 +1,9 @@
 """The launch table: the pictures are made from it, and each planted fault is named."""
 import json
 import shutil
+import subprocess
+import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -119,6 +122,7 @@ def test_a_picture_edited_by_hand_and_a_wrong_size_are_named(ready):
     assert kinds(ready) == ["changed-by-hand"]
     made = json.loads(note.read_text(encoding="utf-8"))
     made["launch/story.png"]["sha256"] = rec.digest(file)
+    made["launch/story.png"]["seal"] = launch.seal(made["launch/story.png"])
     note.write_text(json.dumps(made), encoding="utf-8")
     assert kinds(ready) == ["wrong-size"]
 
@@ -322,7 +326,7 @@ def test_an_approved_launch_opens_again_when_a_picture_is_swapped(shown, name):
 
 
 def test_an_approved_launch_stays_approved_while_people_confirm_one_post_after_the_other(shown):
-    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-26", "words": "I hold it", "needs": ["A sample in hand"]}))
+    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-20", "words": "I hold it", "needs": ["A sample in hand"]}))
     checks.run_check(shown, "launch")
     assert state(shown) == "approved"
     rows(shown, lambda t: t["posts"][0].update(words="In a few days."))
@@ -332,7 +336,7 @@ def test_an_approved_launch_stays_approved_while_people_confirm_one_post_after_t
 def test_a_post_is_ready_only_without_faults_and_with_the_owners_yes(shown, studio, tmp_path):
     ready = lambda: [name for name, why in launch_check.held(shown) if not any(why.values())]           # noqa: E731
     assert ready() == []
-    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-26", "words": "I hold it", "needs": ["A sample in hand"]}))
+    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-20", "words": "I hold it", "needs": ["A sample in hand"]}))
     assert ready() == ["soon"]
     drawn = studio[1].page(shown, tmp_path / "calendar.html")
     assert drawn.count("<b>Đăng được</b>") == 1
@@ -344,6 +348,7 @@ def test_a_post_is_ready_only_without_faults_and_with_the_owners_yes(shown, stud
 def test_a_brand_with_only_a_voice_still_gets_its_print_files(brand, edit):
     pair = {"instead_of": "Buy", "say": "Open", "why": "calm"}
     edit(brand, lambda data: data.update(voice={"manner": ["Short"], "never": ["cheap"], "pairs": [pair] * 3}))
+    (brand / "box/artwork.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><text>Tea</text></svg>', encoding="utf-8")
     result = kit.check(brand)
     assert result["ok"] and result["told"] == ["not verified: nobody has written yet in `places` where people see each part of the kit; the `launch` gate waits for it"]
     assert "places" in " ".join(gates.empty(rec.load(brand), "launch"))
@@ -394,3 +399,169 @@ def test_the_colour_of_the_name_counts_in_the_master_and_not_in_another_form(rea
 def test_a_name_in_a_colour_that_does_not_exist_is_refused(ready, edit):
     edit(ready, lambda data: data["mark"].update(name_in="gold"))
     assert rec.problems(rec.load(ready)) == ["/mark/name_in: no colour has the role 'gold'"]
+
+
+def run(studio, monkeypatch, *words):
+    """The studio tool as a person starts it."""
+    monkeypatch.setattr("sys.argv", ["launch.py", *map(str, words)])
+    studio[0].main()
+
+
+def test_a_picture_that_a_person_replaced_is_kept(ready, studio, monkeypatch):
+    put(ready, "launch/story.png", "#0000ff")
+    before = (ready / "launch/story.png").read_bytes()
+    with pytest.raises(launch.LaunchError, match="was changed after this tool made it, so it is kept; move it away"):
+        run(studio, monkeypatch, ready)
+    assert (ready / "launch/story.png").read_bytes() == before
+
+
+def test_a_stop_at_one_picture_keeps_the_list_of_those_already_made(ready, studio, monkeypatch):
+    rows(ready, lambda t: t["pictures"].append({**t["pictures"][0], "file": "launch/second.png"}))
+    put(ready, "launch/second.png", "#0000ff")                                     # somebody else's
+    rows(ready, lambda t: t["pictures"][0].update(words=["Tea is here"]))
+    with pytest.raises(launch.LaunchError, match="second.png is already there"):
+        run(studio, monkeypatch, ready)
+    run(studio, monkeypatch, ready, "story")                                       # the new story is still known as ours
+
+
+def test_a_table_called_as_the_list_of_the_tool_is_refused(ready, edit):
+    (ready / "launch/launch.json").rename(ready / "launch/Made.json")
+    edit(ready, lambda data: data.update(launch="launch/Made.json"))
+    with pytest.raises(launch.LaunchError, match="give the table another name"):
+        launch.table(ready)
+
+
+def test_templates_never_write_over_the_files_of_somebody_else(ready, studio, monkeypatch, tmp_path):
+    out = tmp_path / "out"
+    run(studio, monkeypatch, ready, "--templates", out)
+    run(studio, monkeypatch, ready, "--templates", out)                            # its own files may be made again
+    made = out / "story.svg"
+    made.write_text(made.read_text(encoding="utf-8").replace("Tea is up", "My own words"), encoding="utf-8")
+    with pytest.raises(launch.LaunchError, match="story.svg.*name an empty folder"):
+        run(studio, monkeypatch, ready, "--templates", out)
+    assert "My own words" in made.read_text(encoding="utf-8")
+    source = (ready / "mark/master.svg").read_bytes()
+    with pytest.raises(launch.LaunchError, match="name an empty folder"):
+        run(studio, monkeypatch, ready, "--templates", ready / "mark")
+    assert (ready / "mark/master.svg").read_bytes() == source
+
+
+def test_templates_of_two_pictures_with_one_name_are_two_files(ready, studio, monkeypatch, tmp_path):
+    rows(ready, lambda t: t["pictures"].append({**t["pictures"][0], "file": "launch/shop/story.png"}))
+    run(studio, monkeypatch, ready, "--templates", tmp_path / "out")
+    assert sorted(f.relative_to(tmp_path / "out").as_posix() for f in (tmp_path / "out").rglob("*.svg")) == ["shop/story.svg", "story.svg"]
+
+
+def test_a_font_that_is_gone_is_named_and_no_tool_breaks(ready, studio, monkeypatch, tmp_path):
+    font = rec.load(ready)["type"][0]["file"]
+    (ready / font).unlink()
+    assert [one["advice"] for one in launch_check.check(ready)["findings"]] == [f"{font} is not there"]
+    with pytest.raises(SystemExit, match=f"{font} is not there"):
+        run(studio, monkeypatch, ready)
+    assert "cannot-be-made" in studio[1].page(ready, tmp_path / "calendar.html")
+
+
+@pytest.mark.parametrize("number", ["1e999", "NaN", "-Infinity"])
+def test_a_number_that_is_none_is_refused_in_the_table(ready, number):
+    path = ready / "launch/launch.json"
+    path.write_text(path.read_text(encoding="utf-8").replace('"limit": "instagram-story-ad"', f'"px": [{number}, 600], "from": "a page"'), encoding="utf-8")
+    with pytest.raises(launch.LaunchError, match="is no number"):
+        launch.table(ready)
+
+
+def test_a_day_past_the_calendar_is_refused(ready):
+    rows(ready, lambda t: (t.update(day="9999-12-31"), t["posts"][1].update(day=3)))
+    with pytest.raises(launch.LaunchError, match="past the last day of the calendar"):
+        launch.table(ready)
+
+
+def test_a_picture_too_large_to_draw_says_so(ready, studio, monkeypatch):
+    rows(ready, lambda t: t["pictures"][0].update(size={"px": [200000, 200000], "from": "a page"}))
+    (ready / "launch/story.png").unlink()
+    with pytest.raises(launch.LaunchError, match="story.png: the picture cannot be drawn"):
+        run(studio, monkeypatch, ready)
+
+
+@pytest.mark.parametrize("text", ['{"facts": [', '["posts"]', '{"posts": [1]}'])
+def test_a_table_broken_after_the_approval_shows_as_changed(shown, text):
+    (shown / "launch/launch.json").write_text(text, encoding="utf-8")
+    assert state(shown) == "changed"
+
+
+def test_the_calendar_says_why_the_record_cannot_be_used(shown, tmp_path):
+    data = json.loads((shown / "brand.json").read_text(encoding="utf-8"))
+    data["approvals"][0]["words"] = "Changed"
+    (shown / "brand.json").write_text(json.dumps(data), encoding="utf-8")
+    said = subprocess.run([sys.executable, str(ROOT / "studio/calendar_page.py"), str(shown), str(tmp_path / "out.html")], capture_output=True, text=True, encoding="utf-8")
+    assert said.returncode == 1 and said.stderr.startswith("cannot run: approval 1") and "Traceback" not in said.stderr
+
+
+def test_a_post_carries_only_pictures_that_the_record_knows(ready, edit):
+    put(ready, "launch/person.jpg", "#ff0000")
+    rows(ready, lambda t: t["posts"][0].update(pictures=["launch/person.jpg"]))
+    result = launch_check.check(ready)
+    assert [(one["kind"], one["place"], one["text"]) for one in result["findings"]] == [("picture-nobody-described", "soon", "launch/person.jpg")] and result["faulty"] == ["soon"]
+    edit(ready, lambda data: data["pictures"].append({"id": "person", "file": "launch/person.jpg", "shows": "person", "made": "camera", "allowed_by": "Her, on paper"}))
+    assert kinds(ready) == []
+
+
+@pytest.mark.parametrize("fact, post", [("The box holds 50.", "50% less sugar."), ("The box holds 50.", "Only $50 now."), ("The box holds 50.", "Only 50\u20ab now."), ("The box holds 50.", "A 50 g box."),
+                                        ("50 %", "50 g"), ("$50", "\u20ac50"), ("50 g", "50 percent more.")])
+def test_a_sign_a_currency_or_a_unit_must_match(ready, fact, post):
+    rows(ready, lambda t: (t.update(facts=[{"says": fact, "from": "the label"}]), t["pictures"][0].update(words=["Tea"]), t["posts"][0].update(words=post)))
+    assert "number-without-source" in kinds(ready)
+
+
+@pytest.mark.parametrize("fact, post", [("Half a kilo is 50 per cent.", "50% more."), ("It costs $50.", "Now $50."), ("We made 50 boxes.", "50 boxes.")])
+def test_a_number_with_the_same_sign_or_thing_is_sourced_and_nothing_is_to_read(ready, fact, post):
+    rows(ready, lambda t: (t["facts"].append({"says": fact, "from": "the label"}), t["posts"][0].update(words=post)))
+    result = launch_check.check(ready)
+    assert result["ok"] and not [line for line in result["told"] if "is covered by" in line]
+
+
+def test_a_number_that_a_bare_fact_covers_is_told_with_that_fact(ready):
+    rows(ready, lambda t: (t["facts"].append({"says": "The shelf takes 50.", "from": "a count"}), t["posts"][0].update(words="50 happy customers.")))
+    result = launch_check.check(ready)
+    assert result["ok"] and any(line == "not verified: soon, `50 happy` is covered by the fact \"The shelf takes 50.\", which does not say 50 of what; read the two together" for line in result["told"])
+
+
+@pytest.mark.parametrize("text, found", [("Hundreds of shops", "hundreds"), ("Ten times stronger", "ten times"), ("Sold twice as fast", "twice"), ("Thousands of fans", "thousands"),
+                                         ("H\u00e0ng tr\u0103m kh\u00e1ch", "h\u00e0ng tr\u0103m"), ("Ngon g\u1ea5p \u0111\u00f4i", "g\u1ea5p \u0111\u00f4i"), ("M\u1ea5y ch\u1ee5c h\u1ed9p", "m\u1ea5y ch\u1ee5c")])
+def test_a_number_written_in_words_is_told(text, found):
+    assert words.number_words(text) == [found]
+
+
+@pytest.mark.parametrize("text", ["Gi\u1ea3m ph\u1ea7n tr\u0103m n\u00e0o", "Tr\u0103m n\u0103m", "G\u1ea5p h\u1ed9p l\u1ea1i", "N\u0103m m\u1edbi, ba lo\u1ea1i", "Sometimes, at times", "A doubles court? No: halfway"])
+def test_words_that_count_nothing_are_left_alone(text):
+    assert words.number_words(text) == []
+
+
+def test_a_confirmation_from_a_day_that_has_not_come_is_a_fault(ready):
+    later = (date.today() + timedelta(days=3)).isoformat()                        # later than today in every time zone
+    rows(ready, lambda t: t["posts"][1]["met"].update(on=later))
+    assert [(one["kind"], one["place"]) for one in launch_check.check(ready)["findings"]] == [("met-on-a-day-to-come", "open")]
+
+
+def test_a_number_edited_in_the_list_of_made_pictures_is_found(ready, studio):
+    rows(ready, lambda t: t["pictures"][0].update(picture="launch/dark.jpg"))
+    make(studio, ready)
+    note = ready / "launch/made.json"
+    made = json.loads(note.read_text(encoding="utf-8"))
+    for one in made["launch/story.png"]["boxes"]:
+        one.update(contrast=9) if "contrast" in one else None
+    note.write_text(json.dumps(made), encoding="utf-8")
+    assert kinds(ready) == ["changed-by-hand"]
+    made["launch/story.png"].pop("seal")
+    note.write_text(json.dumps(made), encoding="utf-8")
+    assert any(line.startswith("not verified: launch/story.png, made by an older version") for line in launch_check.check(ready)["told"])
+
+
+@pytest.mark.parametrize("fact, post", [("On sale 12/1.", "Open 12/1."), ("Open at 9:00.", "Come at 9:00.")])
+def test_a_sourced_date_or_time_leaves_nothing_to_read(ready, fact, post):
+    rows(ready, lambda t: (t["facts"].append({"says": fact, "from": "the shop"}), t["posts"][0].update(words=post)))
+    result = launch_check.check(ready)
+    assert result["ok"] and not [line for line in result["told"] if "is covered by" in line]
+
+
+def test_ten_times_is_told_in_vietnamese_too():
+    assert words.number_words("Ngon g\u1ea5p r\u01b0\u1ee1i, b\u1ec1n m\u01b0\u1eddi l\u1ea7n") == ["g\u1ea5p r\u01b0\u1ee1i", "m\u01b0\u1eddi l\u1ea7n"]

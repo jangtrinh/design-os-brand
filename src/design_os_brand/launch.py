@@ -6,7 +6,8 @@ import hashlib
 import json
 from datetime import date, timedelta
 from importlib import resources
-from posixpath import normpath
+from math import isfinite
+from posixpath import commonpath, dirname, normpath, relpath
 
 from PIL import Image, UnidentifiedImageError
 
@@ -31,6 +32,12 @@ def _once(pairs):
     return dict(pairs)
 
 
+def _number(text):
+    if not isfinite(float(text)):
+        raise ValueError(f"{text} is no number; write the real one")
+    return float(text)
+
+
 def _texts(value):
     if isinstance(value, str):
         yield value
@@ -53,6 +60,13 @@ def _problems(data, rows):
             date.fromisoformat(day or "2026-01-01")
         except ValueError:
             yield f"{place}: {day} is not a day of the calendar"
+    for post in rows.get("posts", []):
+        try:
+            date.fromisoformat(rows.get("day") or "2026-01-01") + timedelta(days=int(post["day"]))
+        except OverflowError:
+            yield f"/posts/{post['id']}/day: {post['day']} days from the launch day is past the last day of the calendar; correct `day`"
+        except ValueError:
+            pass                                                    # named above
     yield from (f"/posts/{post['id']}/met/{key}: nobody can read this; write down what the person said, in their own words"
                 for post in rows.get("posts", []) if "met" in post for key in ("who", "words") if not any(one.isalnum() for one in post["met"][key]))
 
@@ -63,15 +77,24 @@ def table(folder, data=None):
     if "launch" not in data:
         raise LaunchError(f"{rec.FILE} names no launch table; write \"launch\": \"launch/launch.json\"")
     try:
-        rows = json.loads(rec.inside(folder, data["launch"]).read_text(encoding="utf-8"), object_pairs_hook=_once)
+        rows = json.loads(rec.inside(folder, data["launch"]).read_text(encoding="utf-8"), object_pairs_hook=_once, parse_float=_number, parse_constant=_number)
     except (OSError, ValueError) as error:
         raise LaunchError(f"{data['launch']} cannot be read: {error}") from None
     found = schema_checker.check(schema(), rows) or list(_problems(data, rows))
+    if _name(data["launch"]) == _name(made_file(data)):
+        raise LaunchError(f"{data['launch']} is the name under which this tool writes its own list; give the table another name, such as launch.json")
     if found:
         raise LaunchError(f"{data['launch']} has problems:\n  " + "\n  ".join(found))
     for post in rows.get("posts", []):
         post["day"] = int(post["day"])
     return rows
+
+
+def handed(names):
+    """Where each picture goes when it leaves the brand folder: its own path without the folders that all of them share, so that two never meet."""
+    plain = {name: normpath(name) for name in names}
+    shared = commonpath([dirname(path) or "." for path in plain.values()]) if plain else ""
+    return {name: relpath(path, shared or ".") for name, path in plain.items()}
 
 
 def size_of(row):
@@ -110,6 +133,7 @@ def lacks(folder, data, row):
     roles, forms = {one["role"] for one in data["colours"]}, [form["id"] for form in data["mark"].get("forms", [])]
     lines = [f"`{key}` is {row[key]}, and no colour has that role" for key in ("ink", "ground") if key in row and row[key] not in roles]
     lines += [f"`mark_form` is {row['mark_form']}, and the mark has no form with that id"] if "mark_form" in row and row["mark_form"] not in forms else []
+    lines += [f"{name} is not there" for name in dict.fromkeys(face["file"] for face in data["type"]) if not rec.inside(folder, name).is_file()]
     for name in dict.fromkeys([mark_file(data, row), *([row["picture"]] if "picture" in row else [])]):
         path = rec.inside(folder, name)
         if not path.is_file():
@@ -127,6 +151,11 @@ def digest(folder, data, row):
     said = json.dumps([row, size_of(row), data["colours"], data["mark"]["clear_space"]], ensure_ascii=False, sort_keys=True)
     parts = [said.encode(), *(rec.inside(folder, name).read_bytes() for name in files)]
     return hashlib.sha256(b"".join(hashlib.sha256(part).digest() for part in parts)).hexdigest()
+
+
+def seal(note):
+    """One hash over everything that is written down about a picture, so that a number edited by hand is seen."""
+    return rec.canonical_digest({key: value for key, value in note.items() if key != "seal"})
 
 
 def made_file(data):
@@ -151,8 +180,12 @@ def files(folder, data):
 
 def approved(folder, data):
     """The table without what people confirm later, so that an approval lasts while the posts go out one by one."""
-    rows = json.loads(rec.inside(folder, data["launch"]).read_text(encoding="utf-8"))
-    return rec.canonical_digest({**rows, "posts": [{key: value for key, value in post.items() if key != "met"} for post in rows.get("posts", [])]})
+    path = rec.inside(folder, data["launch"])
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        return rec.canonical_digest({**rows, "posts": [{key: value for key, value in post.items() if key != "met"} for post in rows.get("posts", [])]})
+    except (ValueError, TypeError, AttributeError):
+        return rec.digest(path)                                     # a table that nobody can read is not the one the owner saw
 
 
 def carried(rows, name):
