@@ -387,3 +387,16 @@ def test_a_still_picture_written_into_the_page_is_no_film(moving, edit):
     Image.new("P", (1, 1)).save(one, "GIF")
     shown(moving, edit, f'<img src="data:image/gif;base64,{base64.b64encode(one.getvalue()).decode()}">')
     assert kinds(moving) == []
+
+
+@pytest.mark.parametrize("flashing, expected", [(False, []), (True, [("flashes", "page/img/dot.gif")])])
+def test_a_picture_that_a_style_in_another_folder_names_is_found_from_there(moving, edit, flashing, expected):
+    shown(moving, edit, '<link rel="stylesheet" href="css/look.css">')
+    for name in ("css", "img"):
+        (moving / "page" / name).mkdir()
+    (moving / "page/css/look.css").write_text("b{background:url(../img/dot.gif)}", encoding="utf-8")
+    if flashing:
+        blink(moving / "page/img/dot.gif")
+    else:
+        Image.new("P", (1, 1)).save(moving / "page/img/dot.gif")
+    assert [(one["kind"], one["where"].split(" at ")[0]) for one in motion_check.check(moving)["findings"]] == expected

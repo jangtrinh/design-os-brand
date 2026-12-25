@@ -116,7 +116,9 @@ def _plays(folder, one):
     loaded, _ = named.read(folder, one["file"], REMARK.sub("", text))
     found = {name: False for name in loaded if name.lower().endswith(VIDEO) or name.lower().endswith(flashes.PICTURES) and flashes.moves(rec.inside(folder, name))}
     away = []
-    addresses = [*page.played, *((address, False, False) for address in CSS_URL.findall(REMARK.sub("", whole)))]
+    # a file that a style names is found by `named`, from the folder of the style; only what is not a file is left to find here
+    styled = [address for address in CSS_URL.findall(REMARK.sub("", whole)) if named.WEB.match(address.strip())]
+    addresses = [*page.played, *((address, False, False) for address in styled)]
     addresses = [one for one in addresses if not _still_inside(one[0])]
     for address, video, loops in addresses:
         bare = re.split(r"[?#]", address.strip())[0]
