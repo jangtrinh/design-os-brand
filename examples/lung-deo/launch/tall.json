@@ -1,0 +1,31 @@
+{
+ "size": [
+  1440,
+  2560
+ ],
+ "table": "#dfe6d6",
+ "reach": 1200,
+ "camera": {
+  "look": [
+   46,
+   30,
+   88
+  ],
+  "turn": 20,
+  "tilt": 12,
+  "away": 900,
+  "lens": 85,
+  "sharp": 20
+ },
+ "items": [
+  {
+   "pack": "climb/poses.json",
+   "pose": "Lưng đèo",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

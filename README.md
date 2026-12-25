@@ -113,6 +113,7 @@ Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesi
 | Send to print | `print` | A PDF in exact inks, with cut and fold lines on their own spot inks |
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |
 | Go past the pack | `kit` | Each thing you made and where people see it, patterns that do not join, AI pictures without a label, words the brand refuses |
+| Launch | `launch` | Launch pictures with a wrong size, words that cannot be read, numbers without a source, posts that still wait for something |
 | Before you hand over | `validate`, `look` | One line for each problem, and one picture of everything an eye must judge |
 
 Each number in a check comes from a source. `design-os-brand limits bleed` shows the number and the claims behind it. The printer's own
@@ -163,10 +164,15 @@ python studio/book.py BRAND book.pdf
 python studio/pack.py BRAND OUT PICTURES
 ```
 
+```bash
+python studio/launch.py BRAND
+```
+
 The book holds the why, the mark, inks, letters, rules, every pack, the screen set, the flat print files and the drawings for the maker. Its last
 page says what nobody has tested yet. The folder holds the book and every file behind it, and its first page says what is still a draft.
 The [studio guide](studio/README.md) shows how the pictures are made. Only the pictures need Blender. Without them, the page and the book show each
 pack as a drawing, folded from its dieline. The print files come with a page for the printer: inks, board, size, glue and what to confirm.
+The third command makes every launch picture from one table, in the size each channel asks for.
 
 ## Use with your AI agent
 

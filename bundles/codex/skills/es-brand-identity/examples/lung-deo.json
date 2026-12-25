@@ -3,7 +3,6 @@
  "record": {
   "format": "design-os-brand/1",
   "identity": {"name": "Lưng Đèo", "languages": ["vi"], "category": "Trà đóng gói", "offer": "Trà xanh búp, hộp giấy 50 g", "owners": ["Jang"]},
-  "approvals": [],
   "foundation": {
    "audience": "Người đi làm muốn pha một ấm trà ngon mà không cần học cách pha",
    "promise": "Trà vùng cao pha dễ, vị đậm, không gắt",
@@ -60,11 +59,40 @@
    {"id": "coasters", "object": "Bốn tấm lót ly Nối đường, 90 × 90 mm, tờ in tráng bồi lên bìa dày 1,5 mm; nửa trái là mặt trước, nửa phải là mặt sau", "material": "coated-board", "process": "offset", "mark_width_mm": 58, "press": {"condition": "ISO coated, offset 4 màu", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 390.0, "height": 190.0}, "svg": "coasters/dieline.svg"}, "layout": "coasters/layout.json", "artwork": "coasters/artwork.svg", "poses": "coasters/poses.json"},
    {"id": "refill-bag", "object": "Túi trà Đi tiếp 50 g, giấy ghép màng, đáy phẳng, tờ phẳng chưa gấp; giới hạn in tạm theo bìa tráng", "material": "coated-board", "process": "offset", "mark_width_mm": 38, "press": {"condition": "Tạm theo bìa tráng, offset 4 màu và 1 mực pha; chưa xác nhận cho giấy ghép màng", "profile_name": "Coated FOGRA39 (ISO 12647-2:2004)", "profile_sha256": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77"}, "dieline": {"generator": "design-os-brand", "style": "drawn", "size_mm": {"width": 236.0, "height": 217.0}, "svg": "refill/dieline.svg"}, "label": {"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "exempt", "nutrition_reason": "Trà không thêm thành phần khác thuộc nhóm được miễn ghi thành phần dinh dưỡng", "other_amounts": ["3 g"]}, "layout": "refill/layout.json", "artwork": "refill/artwork.svg", "poses": "refill/poses.json", "mark_form": "one-ink"}
   ],
+  "voice": {
+   "manner": ["Nói việc làm được trước, lời khen để người uống tự nói", "Câu ngắn. Mỗi câu một ý", "Có số thì đưa số, và số phải pha được, cân được", "Gọi người đọc là bạn, tự xưng là mình"],
+   "pairs": [
+    {"instead_of": "Tinh hoa trà Việt", "say": "Búp một tôm hai lá. Pha 3 g với nước 80 °C.", "why": "Hãng nào cũng nói được câu đầu. Câu sau thì pha được ngay."},
+    {"instead_of": "Thanh lọc cơ thể", "say": "Vị đậm, không gắt.", "why": "Mình không nói trà chữa bệnh. Vị thì ai uống cũng tự kiểm được."},
+    {"instead_of": "Bao bì sang trọng, đẳng cấp", "say": "Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp.", "why": "Kể cái hộp làm gì thì người ta muốn thử."},
+    {"instead_of": "Mua ngay kẻo lỡ", "say": "Hết trà, giữ hộp. Có túi 50 g để đổ thêm.", "why": "Không hối. Nói điều có lợi cho người đã mua."}
+   ],
+   "never": ["tinh hoa", "đẳng cấp", "thanh lọc", "kẻo lỡ", "siêu phẩm"]
+  },
+  "drawings": [
+   {"id": "pass", "file": "halfway/landscape.svg", "kind": "drawing", "job": "Con đường và luống chè chạy liền qua mọi mặt, nên hai món đặt cạnh nhau là nối được", "used_on": ["surfaces/halfway-box", "surfaces/coasters", "surfaces/refill-bag"]}
+  ],
+  "pictures": [
+   {"id": "half-way-up", "file": "launch/tall.jpg", "shows": "goods", "made": "render"},
+   {"id": "two-positions", "file": "launch/wide.jpg", "shows": "goods", "made": "render"}
+  ],
+  "launch": "launch/launch.json",
+  "places": {
+   "seen_in": [
+    {"id": "calendar", "kind": "list", "file": "launch/seen.json"}
+   ],
+   "left_out": [
+    {"part": "mark/one-ink", "why": "Chỉ dùng khi in hẹp hơn 57 mm, người xem thấy nó trên gói nhỏ chứ không thấy riêng"},
+    {"part": "surfaces/levels-strip-back", "why": "Mặt sau của dải bậc, úp xuống khi hộp mở"},
+    {"part": "colours/black", "why": "Chỉ dùng cho chữ nhỏ bắt buộc ở mặt sau hộp"}
+   ]
+  },
   "rules": [
    {"id": "road-keeps-winding", "statement": "Con đường in luôn trắng và uốn khúc. Trong logo, nó hẹp dần khi lên cao", "basis": "proposed", "owner": "Jang"},
    {"id": "rows-follow-the-hill", "statement": "Luống chè ôm theo sườn đồi và nhường chỗ cho con đường", "basis": "proposed", "owner": "Jang"},
    {"id": "one-number", "statement": "Số trên mặt trước chỉ nói khối lượng trà, không có số nào khác", "basis": "proposed", "owner": "Jang"}
-  ]
+  ],
+  "approvals": []
  },
  "layouts": {
   "box/layout.json": {

@@ -1,0 +1,274 @@
+{
+ "facts": [
+  {
+   "says": "50 g",
+   "from": "brand.json, surfaces/climb-box và refill-bag, label.net_amount"
+  },
+  {
+   "says": "3 g, 150 ml, 80 °C, 2 phút",
+   "from": "cách pha in ở hông hộp, climb/layout.json"
+  }
+ ],
+ "pictures": [
+  {
+   "file": "launch/bai-mo-ban.jpg",
+   "for": "Bài mở bán, bảng tin",
+   "size": {
+    "limit": "instagram-feed-ad"
+   },
+   "layout": "over",
+   "picture": "launch/tall.jpg",
+   "crop": [
+    0,
+    0.235,
+    1
+   ],
+   "stand": "top",
+   "words": [
+    "Lái lên đèo",
+    "Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+   ],
+   "mark": "none",
+   "ink": "pine",
+   "shows": [
+    "surfaces/climb-box",
+    "mark/master",
+    "type/display",
+    "type/text",
+    "colours/pine",
+    "colours/leaf",
+    "colours/bud",
+    "colours/paper",
+    "pictures/half-way-up"
+   ]
+  },
+  {
+   "file": "launch/story.jpg",
+   "for": "Story ngày mở bán",
+   "size": {
+    "limit": "instagram-story-ad"
+   },
+   "layout": "over",
+   "picture": "launch/tall.jpg",
+   "stand": "top",
+   "words": [
+    "Lái lên đèo",
+    "Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+   ],
+   "mark": "none",
+   "ink": "pine",
+   "shows": [
+    "surfaces/climb-box",
+    "mark/master",
+    "type/display",
+    "type/text",
+    "colours/pine",
+    "colours/leaf",
+    "colours/bud",
+    "colours/paper",
+    "pictures/half-way-up"
+   ]
+  },
+  {
+   "file": "launch/link.jpg",
+   "for": "Ảnh hiện ra khi dán đường dẫn",
+   "size": {
+    "limit": "facebook-link"
+   },
+   "layout": "over",
+   "picture": "launch/wide.jpg",
+   "stand": "bottom",
+   "share": 0.38,
+   "big": 0.115,
+   "words": [
+    "Lái lên đèo",
+    "Hộp trà mở bằng một cái vô lăng."
+   ],
+   "mark": "top-left",
+   "ink": "pine",
+   "shows": [
+    "surfaces/climb-box",
+    "mark/master",
+    "type/display",
+    "type/text",
+    "colours/pine",
+    "colours/leaf",
+    "colours/bud",
+    "colours/paper",
+    "pictures/two-positions"
+   ]
+  },
+  {
+   "file": "launch/quang-cao-vuong.jpg",
+   "for": "Quảng cáo Google, khung vuông",
+   "size": {
+    "limit": "google-ads-display-square"
+   },
+   "layout": "over",
+   "picture": "launch/tall.jpg",
+   "crop": [
+    0,
+    0.385,
+    1
+   ],
+   "stand": "top",
+   "words": [
+    "Lái lên đèo"
+   ],
+   "mark": "none",
+   "ink": "pine",
+   "shows": [
+    "surfaces/climb-box",
+    "mark/master",
+    "type/display",
+    "type/text",
+    "colours/pine",
+    "colours/leaf",
+    "colours/bud",
+    "colours/paper"
+   ]
+  },
+  {
+   "file": "launch/ca-nha.jpg",
+   "for": "Bài giới thiệu cả nhà trà",
+   "size": {
+    "limit": "instagram-feed-ad"
+   },
+   "layout": "above",
+   "picture": "stage/family.jpg",
+   "share": 0.5,
+   "ground": "pine",
+   "ink": "paper",
+   "words": [
+    "Bảy món, một con đường",
+    "Món nào cũng có dốc xanh và đường trắng uốn khúc."
+   ],
+   "mark": "none",
+   "shows": [
+    "surfaces/tea-box",
+    "surfaces/halfway-box",
+    "surfaces/levels-box",
+    "surfaces/levels-strip",
+    "surfaces/sachet-bag",
+    "surfaces/sachet-tag",
+    "surfaces/coasters",
+    "surfaces/refill-bag",
+    "colours/pine-ink",
+    "type/label",
+    "drawings/pass"
+   ]
+  },
+  {
+   "file": "launch/di-tiep.jpg",
+   "for": "Bài nhắc mua túi thêm",
+   "size": {
+    "limit": "instagram-feed-ad"
+   },
+   "layout": "above",
+   "picture": "stage/refill.jpg",
+   "share": 0.54,
+   "ground": "paper",
+   "ink": "pine",
+   "words": [
+    "Hết trà, giữ hộp",
+    "Túi Đi tiếp 50 g. Gập miệng túi thấp dần, con đường vẫn liền."
+   ],
+   "mark": "none",
+   "shows": [
+    "surfaces/refill-bag",
+    "colours/paper"
+   ],
+   "big": 0.135
+  }
+ ],
+ "posts": [
+  {
+   "id": "hen-gio",
+   "day": -7,
+   "channel": "Facebook, Instagram",
+   "words": "Hộp trà này không có nắp để giật.\nNó có một cái vô lăng.\n\nTuần sau mình cho xem nó mở ra sao.\n\nẢnh dựng trên máy từ đúng file in.",
+   "pictures": [
+    "launch/quang-cao-vuong.jpg"
+   ],
+   "needs": [
+    "Đã ráp một hộp bằng bìa thật và núm trượt được qua cả ba khúc cua"
+   ],
+   "posted_by": "Jang",
+   "watch": "Số người hỏi mở bằng cách nào"
+  },
+  {
+   "id": "mo-ban",
+   "day": 0,
+   "channel": "Facebook, Instagram",
+   "words": "Lái lên đèo.\n\nĐẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp.\nTrà xanh một tôm hai lá, 50 g.\n\nGiá [GIÁ]. Mua ở [NƠI BÁN].\n\nẢnh dựng trên máy từ đúng file in.",
+   "pictures": [
+    "launch/bai-mo-ban.jpg"
+   ],
+   "needs": [
+    "Hàng đã về kho và đếm xong",
+    "Nhãn đã có số công bố thật và địa chỉ thật",
+    "Chụp thêm ảnh thật của hộp"
+   ],
+   "posted_by": "Jang",
+   "watch": "Số đơn trong ngày"
+  },
+  {
+   "id": "mo-ban-story",
+   "day": 0,
+   "channel": "Instagram Story",
+   "words": "Lái lên đèo. Mua ở [NƠI BÁN].",
+   "pictures": [
+    "launch/story.jpg"
+   ],
+   "needs": [
+    "Bài mở bán đã đăng"
+   ],
+   "posted_by": "Jang"
+  },
+  {
+   "id": "cach-pha",
+   "day": 3,
+   "channel": "Facebook, Instagram",
+   "words": "Ba con số để pha một ấm, in ngay ở hông hộp:\n\n3 g trà cho 150 ml nước.\n80 °C, tức là nước sôi để nguội bớt.\n2 phút, rồi rót cạn.\n\nLướt sang phải, con đường chạy liền qua cả ba tấm.",
+   "pictures": [
+    "screen/post-1.png",
+    "screen/post-2.png",
+    "screen/post-3.png"
+   ],
+   "needs": [
+    "Người pha trà đã pha thử đúng ba con số này và uống thấy ngon"
+   ],
+   "posted_by": "Jang",
+   "watch": "Số lượt lưu bài"
+  },
+  {
+   "id": "ca-nha",
+   "day": 10,
+   "channel": "Facebook, Instagram",
+   "words": "Bảy món, một con đường.\n\nĐặt cạnh nhau, đường trắng trên hộp, trên gói và trên tấm lót ly đều uốn cùng một kiểu.\nMón nào bạn muốn cầm trước?\n\nẢnh dựng trên máy từ đúng file in.",
+   "pictures": [
+    "launch/ca-nha.jpg"
+   ],
+   "needs": [
+    "Mỗi món đã có một mẫu thật"
+   ],
+   "posted_by": "Jang",
+   "watch": "Món được nhắc tên nhiều nhất"
+  },
+  {
+   "id": "di-tiep",
+   "day": 21,
+   "channel": "Facebook, Instagram",
+   "words": "Hộp Lái lên đèo hết trà thì đừng bỏ.\n\nTúi Đi tiếp 50 g, đổ vào là lái tiếp.\nGiá [GIÁ TÚI].",
+   "pictures": [
+    "launch/di-tiep.jpg"
+   ],
+   "needs": [
+    "Đã đổ thử một túi vào khay và khay vẫn trượt êm",
+    "Túi đã có hàng"
+   ],
+   "posted_by": "Jang",
+   "watch": "Số người mua lần hai"
+  }
+ ]
+}

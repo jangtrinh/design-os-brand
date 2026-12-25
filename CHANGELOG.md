@@ -9,6 +9,8 @@
 - The check `kit`: each part that was made must be seen somewhere or have a reason; patterns must join; an AI picture needs its words beside it; a
   person must have agreed; words the brand refuses are found on pages, in lists and on packs.
 - A surface can name the `colours` it prints. A shirt in one ink is no longer checked for inks it does not have.
+- The check `launch` and the tools `studio/launch.py` and `studio/calendar_page.py`: one table makes every launch picture in the size its channel asks for,
+  editable templates, and a calendar page to post from. The check measures the words on the picture, finds numbers without a source and lists what each post waits for.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
   channels, rules of shops, motion, and people and AI pictures. 171 claims with their quotes.
 - Ngay Ngan, a typeface for Vietnamese in nine weights and one variable file, in `fonts/ngay-ngan/`. It is open under the SIL Open Font License 1.1.

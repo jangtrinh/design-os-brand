@@ -2046,6 +2046,42 @@
    ]
   },
   {
+   "id": "picture-facebook-link-height",
+   "title": "Facebook link preview, height",
+   "value": "630",
+   "unit": "px",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "facebook-link-image-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://developers.facebook.com/documentation/sharing/webmasters/images"
+    }
+   ]
+  },
+  {
+   "id": "picture-facebook-link-width",
+   "title": "Facebook link preview, width",
+   "value": "1200",
+   "unit": "px",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "facebook-link-image-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://developers.facebook.com/documentation/sharing/webmasters/images"
+    }
+   ]
+  },
+  {
    "id": "picture-google-ads-display-horizontal-height",
    "title": "Google display ad, horizontal picture, height",
    "value": "628",
@@ -2199,6 +2235,60 @@
    "applies_to": "screen",
    "claims": [
     "instagram-story-ad-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-story-ad-safe-bottom",
+   "title": "Instagram Story image ad, free of words at the bottom",
+   "value": "35",
+   "unit": "percent",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-story-ad-safe"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-story-ad-safe-side",
+   "title": "Instagram Story image ad, free of words at each side",
+   "value": "6",
+   "unit": "percent",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-story-ad-safe"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-story-ad-safe-top",
+   "title": "Instagram Story image ad, free of words at the top",
+   "value": "14",
+   "unit": "percent",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-story-ad-safe"
    ],
    "sources": [
     {

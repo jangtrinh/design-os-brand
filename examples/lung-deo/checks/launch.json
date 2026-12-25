@@ -1,0 +1,138 @@
+{
+  "check": "launch",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "04d866adaeb304b142ec9311c4e8a37da33e8e374b6af1aacc7b2d33d0648b7b",
+  "files": [
+    {
+      "path": "launch/launch.json",
+      "sha256": "6df9c069fe37ba297015b76ce70cbb0607234b2762b97f257a8d63c7512c02b7"
+    },
+    {
+      "path": "launch/made.json",
+      "sha256": "dfea742eca65a17c83fa42bdbcb8656a255421555ba6e53b67faead60f1079ea"
+    },
+    {
+      "path": "mark/master.svg",
+      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
+    },
+    {
+      "path": "mark/one-ink.svg",
+      "sha256": "bf7728690c17ede69d87ecca12a1efc2060b774346010ff3ca5cad419e1eef30"
+    },
+    {
+      "path": "fonts/NationalPark-Bold.ttf",
+      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53"
+    },
+    {
+      "path": "fonts/NationalPark-Regular.ttf",
+      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58"
+    },
+    {
+      "path": "fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
+    },
+    {
+      "path": "launch/bai-mo-ban.jpg",
+      "sha256": "85b6d402c8702909b12c4f4b470cc012b2c89139ac5dffb042895faf04268b40"
+    },
+    {
+      "path": "launch/tall.jpg",
+      "sha256": "7c5139c141f3045601ef27b5dacbe5ff0a9ee7f3fd9c1a75211cbee4b5d0c7c1"
+    },
+    {
+      "path": "launch/story.jpg",
+      "sha256": "388404d4b60ca35515d459e6fd7a21467e450ed41ee68237c22f68435870fd7d"
+    },
+    {
+      "path": "launch/link.jpg",
+      "sha256": "5ae25bcf8cfd3b266f4ffd1dab8219650fbc666879aec65f336f54f1a87aa562"
+    },
+    {
+      "path": "launch/wide.jpg",
+      "sha256": "0f9923f106d81b5c7d658701ad725448e3de897298488e3910027e16b3056ae5"
+    },
+    {
+      "path": "launch/quang-cao-vuong.jpg",
+      "sha256": "0a8a8928aa5afdc477463fe17e65343af63768ad8ca98cd1872341aaad3958c4"
+    },
+    {
+      "path": "launch/ca-nha.jpg",
+      "sha256": "c25057ee48ec855672f72837a5883fee0ce423260d5caddab41160a11f89c6b8"
+    },
+    {
+      "path": "stage/family.jpg",
+      "sha256": "bea17ff4e4197991114522ff5ab31b17e166d30c16dd5703d01d68685f0be0fa"
+    },
+    {
+      "path": "launch/di-tiep.jpg",
+      "sha256": "de5cd53b845dd26a34dd36f5fa2bc9defc7d8bbdd57c58c414e6077b5905363b"
+    },
+    {
+      "path": "stage/refill.jpg",
+      "sha256": "032d0fc92ad37f4c95aa03b44f027e0c2b672042b847a5d063a2dfd7e93738f5"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "pictures": 6,
+    "posts": 6,
+    "days": {
+      "hen-gio": "day -7",
+      "mo-ban": "launch day",
+      "mo-ban-story": "launch day",
+      "cach-pha": "day +3",
+      "ca-nha": "day +10",
+      "di-tiep": "day +21"
+    },
+    "waiting": {
+      "hen-gio": [
+        "Đã ráp một hộp bằng bìa thật và núm trượt được qua cả ba khúc cua"
+      ],
+      "mo-ban": [
+        "blank [GIÁ]",
+        "blank [NƠI BÁN]",
+        "Hàng đã về kho và đếm xong",
+        "Nhãn đã có số công bố thật và địa chỉ thật",
+        "Chụp thêm ảnh thật của hộp"
+      ],
+      "mo-ban-story": [
+        "blank [NƠI BÁN]",
+        "Bài mở bán đã đăng"
+      ],
+      "cach-pha": [
+        "Người pha trà đã pha thử đúng ba con số này và uống thấy ngon"
+      ],
+      "ca-nha": [
+        "Mỗi món đã có một mẫu thật"
+      ],
+      "di-tiep": [
+        "blank [GIÁ TÚI]",
+        "Đã đổ thử một túi vào khay và khay vẫn trượt êm",
+        "Túi đã có hàng"
+      ]
+    },
+    "may_go_out": [],
+    "measured": {
+      "launch/bai-mo-ban.jpg": {
+        "smallest_words_px_on_a_phone": 17.2
+      },
+      "launch/story.jpg": {
+        "smallest_words_px_on_a_phone": 17.2
+      },
+      "launch/link.jpg": {
+        "smallest_words_px_on_a_phone": 9.9
+      },
+      "launch/quang-cao-vuong.jpg": {
+        "smallest_words_px_on_a_phone": 41.0
+      },
+      "launch/ca-nha.jpg": {
+        "smallest_words_px_on_a_phone": 17.2
+      },
+      "launch/di-tiep.jpg": {
+        "smallest_words_px_on_a_phone": 22.1
+      }
+    },
+    "findings": []
+  }
+}

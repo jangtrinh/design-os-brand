@@ -135,8 +135,8 @@ Rejected when: K2 or K3 fails.
 
 ## 27. A picture speaks for itself on a phone
 Statement: the words can be read, nothing of the app covers them, and every sign says its own value.
-Keep it (API): draw each picture for its own size from one table; look at it 390 pixels wide with the caption covered.
-Rejected when: K1 or K7 fails.
+Keep it (API): write each picture as one row of the `launch` table and make it with `python studio/launch.py`; look at it 390 pixels wide with the caption covered.
+Rejected when: `launch` finds `contrast`, `outside-the-safe-area`, `wrong-size` or `number-without-source`, or K1 or K7 fails.
 
 ## 28. One way to move
 Statement: the brand has a single move, taken from the mark, and the page says as much without it.

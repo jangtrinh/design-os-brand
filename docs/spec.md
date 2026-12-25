@@ -132,6 +132,8 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-01 | `kit` names each part that nobody sees, and accepts it only with a written reason |
 | KT-02 | `kit` finds a pattern whose copies do not meet, a person who was not asked, an AI picture without its words, and a refused word |
 | KT-03 | A brand with only a pack has no seventh gate and no `kit` check |
+| KT-04 | `launch` finds an old, missing, hand-edited or wrongly sized picture, words on a busy ground or under an app's buttons, and a number without a source |
+| KT-05 | A post with an open condition or a blank is told as waiting; no command posts, and no command writes that a condition is met |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |

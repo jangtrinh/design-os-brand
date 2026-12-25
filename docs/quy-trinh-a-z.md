@@ -322,8 +322,8 @@ Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắ
 Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại.
 ```
 
-- **AI làm**: Mở trang trợ giúp của chính kênh đó để lấy cỡ ảnh và vùng an toàn, ghi đường dẫn và ngày xem vào bảng. Mỗi tấm vẽ cho đúng khung của nó, vì cắt lại thì mất ý. Không ai sửa tay một tấm đã xong.
-- **Bạn nhận**: Một bảng, và mỗi dòng một tấm ảnh
+- **AI làm**: Ghi bảng vào `launch/launch.json` và khai nó ở `launch`. Lấy cỡ ảnh theo tên trong `design-os-brand limits picture`. Kênh nào chưa có thì ghi số điểm ảnh kèm trang trợ giúp đã đọc. Rồi chạy `python studio/launch.py BRAND` và `design-os-brand -C BRAND launch`. Khung đứng và khung ngang thì chụp ảnh mới cho đúng khung. Không ai sửa tay một tấm đã xong.
+- **Bạn nhận**: `launch/launch.json`, mỗi dòng một tấm ảnh, và khuôn mẫu còn sửa được chữ
 - **Xong khi**: Ảnh nào cũng đúng cỡ của kênh, không chữ nào nằm dưới nút của ứng dụng, và đọc được chữ trên điện thoại.
 - **Bạn quyết**: Câu chữ, và cho xem gì trước
 - **Repo lo việc này**: design-os-brand, design-os-vietnamese
@@ -336,7 +336,7 @@ Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [c�
 Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, kênh, câu chữ, tấm ảnh, và điều gì phải đúng rồi mới được đăng. Không bài nào tự đăng khi chưa có tôi.
 ```
 
-- **AI làm**: Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng chép từ nguồn. Giá, ngày hay kết quả chưa ai biết thì để ô trống có tên.
+- **AI làm**: Thêm `posts` vào cùng bảng đó. Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện ghi ở `needs` phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng ghi vào `facts` kèm nguồn. Giá hay kết quả chưa ai biết thì để ô trống có tên. `python studio/calendar_page.py BRAND OUT.html` làm ra trang để chép và đăng. Đừng tự điền `met`.
 - **Bạn nhận**: Một lịch, có sẵn chữ của từng bài
 - **Xong khi**: Bài nào cũng có điều kiện, và không bài nào kể chuyện chưa xảy ra.
 - **Bạn quyết**: Ngày ra mắt, và ai là người đăng

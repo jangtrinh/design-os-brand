@@ -1,11 +1,11 @@
-<!-- sha256: fc9816fc52c8f388b969d28774466699a5d8157a0c96115fdbb1aae7bc0e5515 -->
+<!-- sha256: c58ee05dd9e3f1fa9e1e69ff6f902b9be32693e8a92c7e36261d0ae4bd2c4974 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "988bdc4064339506e02e3c0e5c1f66a849a65da026d09ade33526b252ae34bc8",
+ "source_sha256": "d0453354254b22060b2c93c463c8bbe1e5fd07ec535633e687fa43df7f26a9e7",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the gates and the next step",
@@ -16,6 +16,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "artwork": "bleed, folds, glue, text, label and mark",
   "tokens": "write the design tokens and check them",
   "kit": "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses",
+  "launch": "every launch picture at its size, words that can be read, numbers with a source, and what each post waits for",
   "box [--surface SURFACE]": "draw the dieline",
   "compose [--surface SURFACE]": "build artwork from the layout",
   "proof [--surface SURFACE]": "make the sheet an owner approves from",
@@ -40,11 +41,15 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "system": {"waits for": ["colour", "type"], "opens again when these parts change, or a file they name": ["colours", "pairs", "type", "surfaces"]},
   "packaging": {"waits for": ["artwork"], "opens again when these parts change, or a file they name": ["surfaces"]},
   "release": {"waits for": ["tokens"], "opens again when these parts change, or a file they name": ["rules"]},
-  "launch": {"waits for": ["kit"], "opens again when these parts change, or a file they name": ["voice", "drawings", "pictures", "places"]}
+  "launch": {"waits for": ["kit", "launch"], "opens again when these parts change, or a file they name": ["voice", "drawings", "pictures", "launch", "places"]}
  },
- "the seventh gate": "launch is asked for only when the record holds voice, drawings, pictures or places. It waits for foundation, taste, mark and system, not for the packaging",
- "places": "The kit around the pack: every part has a place where people see it, every pattern has a job and joins, and no page says what the brand refuses.  A page is read, not believed. It names the parts it shows with data-part=\"drawings/road mark/master\" on the element that shows them. A film, a book or a shop has a list: a JSON file with {\"where, such as 0:12 or page 8\": [\"mark/master\", ...]}.",
- "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["kit"], ["proof-current", "print-current"]],
+ "the seventh gate": "launch is asked for only when the record holds voice, drawings, pictures, launch or places. It waits for foundation, taste, mark and system, not for the packaging",
+ "places": "The kit around the pack: every part has a place where people see it, every pattern has a job and joins, and no page says what the brand refuses.  A page is read, not believed. It names the parts it shows with data-part=\"drawings/road mark/master\" on the element that shows them. A film, a book or a shop has a list: a JSON file with {\"where, such as 0:12 or page 8\": [\"mark/master\", ...]}. Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed.",
+ "launch table": {
+  "about": "The launch table: one file with every picture and every post, and what must be true before each post goes out.  studio/launch.py makes the pictures from the table and writes what it measured into made.json beside them. This check reads both. It never posts.",
+  "fields": {"day": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, "facts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["says", "from"], "properties": {"says": {"$ref": "#/$defs/text"}, "from": {"$ref": "#/$defs/text"}}}}, "pictures": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["file", "for", "size", "words", "shows"], "properties": {"file": {"$ref": "#/$defs/path"}, "for": {"$ref": "#/$defs/text"}, "size": {"type": "object", "additionalProperties": false, "properties": {"limit": {"$ref": "#/$defs/id"}, "px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}, "from": {"$ref": "#/$defs/text"}, "safe": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0, "maximum": 0.45}}, "seen_wide": {"type": "number", "exclusiveMinimum": 0}}}, "words": {"type": "array", "items": {"$ref": "#/$defs/text"}}, "shows": {"type": "array", "items": {"$ref": "#/$defs/text"}}, "layout": {"enum": ["over", "above", "beside"]}, "picture": {"$ref": "#/$defs/path"}, "crop": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}}, "stand": {"enum": ["top", "bottom", "top-right", "bottom-right"]}, "share": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "big": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "ink": {"$ref": "#/$defs/id"}, "ground": {"$ref": "#/$defs/id"}, "mark": {"enum": ["top-left", "top-right", "bottom-left", "bottom-right", "none"]}, "mark_share": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}}}, "posts": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["id", "day", "channel", "words", "pictures", "needs", "posted_by"], "properties": {"id": {"$ref": "#/$defs/id"}, "day": {"type": "integer"}, "channel": {"$ref": "#/$defs/text"}, "words": {"$ref": "#/$defs/text"}, "pictures": {"type": "array", "items": {"$ref": "#/$defs/path"}}, "needs": {"$ref": "#/$defs/texts"}, "posted_by": {"$ref": "#/$defs/text"}, "watch": {"$ref": "#/$defs/text"}, "met": {"type": "object", "additionalProperties": false, "required": ["who", "on", "words"], "properties": {"who": {"$ref": "#/$defs/text"}, "on": {"$ref": "#/$defs/text"}, "words": {"$ref": "#/$defs/text"}}}}}}}
+ },
+ "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["kit", "launch"], ["proof-current", "print-current"]],
  "brand.json, part by part": {
   "identity": {"name": "text", "languages": ["language code such as vi"], "category": "text", "offer": "text", "owners": ["text"]},
   "today": {"mark?": "file in the brand folder", "used_on": ["text"], "keep": ["text"], "leave": ["text"]},
@@ -58,6 +63,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "voice": {"manner": ["text"], "pairs": [{"instead_of": "text", "say": "text", "why": "text"}], "never": ["text"]},
   "drawings": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "kind": "pattern|drawing", "job": "text", "used_on": ["text"]}],
   "pictures": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "shows": "person|goods|place", "made": "camera|render|ai", "label?": "text", "allowed_by?": "text", "changed?": "text"}],
+  "launch": "file in the brand folder",
   "places": {"seen_in": [{"id": "id: a-z, 0-9 and -", "kind": "page|list", "file": "file in the brand folder"}], "left_out?": [{"part": "text", "why": "text"}]},
   "unknown": ["text"],
   "rules": [{"id": "id: a-z, 0-9 and -", "statement": "text", "basis": "decided|measured|source|proposed", "owner": "text", "evidence?": "text"}]
@@ -176,11 +182,12 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "apple-music-album-cover": "3000 x 3000",
   "apple-music-motion-1x1": "3840 x 3840",
   "apple-music-motion-3x4": "2048 x 2732",
+  "facebook-link": "1200 x 630",
   "google-ads-display-horizontal": "1200 x 628",
   "google-ads-display-square": "1200 x 1200",
   "google-ads-display-vertical": "900 x 1600",
   "instagram-feed-ad": "1440 x 1800",
-  "instagram-story-ad": "1440 x 2560",
+  "instagram-story-ad": "1440 x 2560; free of words, bottom 35 %; free of words, side 6 %; free of words, top 14 %",
   "linkedin-page-cover": "1512 x 256",
   "linkedin-page-logo": "400 x 400",
   "youtube-banner": "2560 x 1440",

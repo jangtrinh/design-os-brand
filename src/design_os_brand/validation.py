@@ -1,17 +1,17 @@
 """The last look before a hand-over: every file made by the tool is what the sources make now, and every check passes.
 
-Checks, in stages: record; files; approvals, mark, colour, type; artwork-current, tokens; artwork; kit; proof-current, print-current.
+Checks, in stages: record; files; approvals, mark, colour, type; artwork-current, tokens; artwork; kit, launch; proof-current, print-current.
 Each stage is made from the one before it. When a stage fails, the later ones are not judged, and `judge` names them.
 Offline. It changes nothing in the brand folder.
 """
 import tempfile
 from pathlib import Path
 
-from design_os_brand import (artwork, blanks, checks, compose, dieline, fold, gates, kit, limits, mark, poses, printfile, proof, record as rec, svg, tokens,
+from design_os_brand import (artwork, blanks, checks, compose, dieline, fold, gates, kit, launch, limits, mark, poses, printfile, proof, record as rec, svg, tokens,
                              typeface)
 
 NEEDED = ("mark", "colours", "pairs", "type", "surfaces")
-UNREADABLE = (compose.LayoutError, dieline.DielineError, fold.FoldError, kit.KitError, limits.LimitError, mark.MarkError, poses.PoseError, printfile.PrintError,
+UNREADABLE = (compose.LayoutError, dieline.DielineError, fold.FoldError, kit.KitError, launch.LaunchError, limits.LimitError, mark.MarkError, poses.PoseError, printfile.PrintError,
               rec.RecordError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
@@ -37,6 +37,8 @@ def _files_of(data):
         yield "/today/mark", data["today"]["mark"]
     yield from ((f"/{part}/{one['id']}", one["file"]) for part in ("drawings", "pictures") for one in data.get(part, []))
     yield from ((f"/places/seen_in/{one['id']}", one["file"]) for one in data.get("places", {}).get("seen_in", []))
+    if "launch" in data:
+        yield "/launch", data["launch"]
     for surface in data["surfaces"]:
         yield from ((f"/surfaces/{surface['id']}/{key}", surface[key]) for key in ("layout", "artwork", "poses") if key in surface)
         if "dieline" in surface:
@@ -82,6 +84,11 @@ def _kit(folder):
     """Only a brand that goes past the pack has a kit to judge."""
     if gates.LAUNCH in gates.used(rec.load(folder)):
         yield from _check("kit")(folder)
+
+
+def _launch(folder):
+    if "launch" in rec.load(folder):
+        yield from _check("launch")(folder)
 
 
 def _mark(folder):
@@ -143,7 +150,7 @@ def _print(folder):
 STAGES = ({"record": _record}, {"files": _files},
           {"approvals": _approvals, "mark": _mark, "colour": _check("colour"), "type": _check("type")},
           {"artwork-current": _artwork, "tokens": _check("tokens")}, {"artwork": _check("artwork")},
-          {"kit": _kit},
+          {"kit": _kit, "launch": _launch},
           {"proof-current": _proof, "print-current": _print})
 NAMES = tuple(name for stage in STAGES for name in stage)
 

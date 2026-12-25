@@ -1,9 +1,10 @@
 """Validate on a brand built from an example: it passes, and one broken input for each check gives a line from that check and no other."""
+import json
 import shutil
 
 import pytest
 
-from design_os_brand import assemble, compose, gates, profiles, record as rec, validation
+from design_os_brand import assemble, compose, gates, kit, profiles, record as rec, validation
 from fontmaker import make
 from shipped import FOLDERS, LABEL, change, copy, needs_press, surface_of
 
@@ -109,6 +110,14 @@ def kit_without_a_place(brand):
     (brand / "film.json").write_text('{"0:04": ["mark/master"]}', encoding="utf-8")
 
 
+def launch_picture_not_made(brand):
+    (brand / "launch.json").write_text(json.dumps({"facts": [], "pictures": [
+        {"file": "story.png", "for": "a Story", "size": {"limit": "instagram-story-ad"}, "words": ["Tea"], "shows": ["mark/master"]}]}), encoding="utf-8")
+    (brand / "film.json").write_text('{"0:04": ["mark/master"]}', encoding="utf-8")
+    change(brand, rec.FILE, lambda d: d.update(launch="launch.json", places={"seen_in": [{"id": "film", "kind": "list", "file": "film.json"}], "left_out": [
+        {"part": part, "why": "shown later"} for part in kit.parts(d) if part != "mark/master"]}))
+
+
 def tokens(brand):
     (brand / "tokens/brand.tokens.json").write_text("{}", encoding="utf-8")
 
@@ -132,7 +141,7 @@ FAULTS = [("record", record), ("files", files), ("files", missing_form), ("appro
           ("mark", mark_with_a_picture), ("mark", broken_form_that_no_surface_uses), ("mark", empty_form_that_no_surface_uses), ("colour", colour),
           ("colour", colour_without_the_profile), ("type", letters), ("type", broken_font), ("artwork-current", artwork_current),
           ("artwork-current", unknown_field), ("artwork-current", missing_flood_colour), ("artwork-current", broken_layout),
-          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("proof-current", proof_current), ("print-current", print_current)]
+          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("launch", launch_picture_not_made), ("proof-current", proof_current), ("print-current", print_current)]
 
 
 @pytest.mark.parametrize("name, fault", FAULTS, ids=[fault.__name__ for _, fault in FAULTS])

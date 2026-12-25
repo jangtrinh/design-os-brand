@@ -666,12 +666,12 @@
     "vi": "Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại."
    },
    "do": {
-    "en": "Open the size and the safe area on the channel's own help page, and write the address and the date into the table. Draw each picture for its own shape; a cropped one loses the point. Nobody edits a finished picture by hand.",
-    "vi": "Mở trang trợ giúp của chính kênh đó để lấy cỡ ảnh và vùng an toàn, ghi đường dẫn và ngày xem vào bảng. Mỗi tấm vẽ cho đúng khung của nó, vì cắt lại thì mất ý. Không ai sửa tay một tấm đã xong."
+    "en": "Write the table as `launch/launch.json` and name it in `launch`. Take a size by its name from `design-os-brand limits picture`; for a channel that is not there, write the pixels and the help page you read. Then run `python studio/launch.py BRAND` and `design-os-brand -C BRAND launch`. Render a new photo for a tall or a wide shape. Nobody edits a finished picture by hand.",
+    "vi": "Ghi bảng vào `launch/launch.json` và khai nó ở `launch`. Lấy cỡ ảnh theo tên trong `design-os-brand limits picture`. Kênh nào chưa có thì ghi số điểm ảnh kèm trang trợ giúp đã đọc. Rồi chạy `python studio/launch.py BRAND` và `design-os-brand -C BRAND launch`. Khung đứng và khung ngang thì chụp ảnh mới cho đúng khung. Không ai sửa tay một tấm đã xong."
    },
    "makes": {
-    "en": "One table, and one picture for each row",
-    "vi": "Một bảng, và mỗi dòng một tấm ảnh"
+    "en": "`launch/launch.json`, one picture for each row, and templates with live text",
+    "vi": "`launch/launch.json`, mỗi dòng một tấm ảnh, và khuôn mẫu còn sửa được chữ"
    },
    "done": {
     "en": "Every picture has the exact size of its channel, no word stands under a button of the app, and the words can be read on a phone.",
@@ -697,8 +697,8 @@
     "vi": "Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, kênh, câu chữ, tấm ảnh, và điều gì phải đúng rồi mới được đăng. Không bài nào tự đăng khi chưa có tôi."
    },
    "do": {
-    "en": "Count days from the launch day, so that a delay moves the whole plan. Write the condition as a fact somebody can check, such as a printed sample in hand. Copy numbers from their source, and leave a named blank for a price, a date or a result that nobody has.",
-    "vi": "Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng chép từ nguồn. Giá, ngày hay kết quả chưa ai biết thì để ô trống có tên."
+    "en": "Add `posts` to the same table. Count days from the launch day, so that a delay moves the whole plan. Write each condition in `needs` as a fact somebody can check, such as a printed sample in hand. Write each number into `facts` with its source, and leave a named blank for a price or a result that nobody has. `python studio/calendar_page.py BRAND OUT.html` makes the page to post from. Never fill `met` yourself.",
+    "vi": "Thêm `posts` vào cùng bảng đó. Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện ghi ở `needs` phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng ghi vào `facts` kèm nguồn. Giá hay kết quả chưa ai biết thì để ô trống có tên. `python studio/calendar_page.py BRAND OUT.html` làm ra trang để chép và đăng. Đừng tự điền `met`."
    },
    "makes": {
     "en": "One calendar, with the text of every post",

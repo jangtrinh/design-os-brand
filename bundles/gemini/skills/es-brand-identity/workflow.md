@@ -409,8 +409,8 @@ Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [c�
 We launch [product] on [date]. Put every picture we need for [channels] in one table: channel, size, words, what it shows. Make them all from that table. When I change a word, change the table and make them again.
 ```
 
-- **The agent**: Open the size and the safe area on the channel's own help page, and write the address and the date into the table. Draw each picture for its own shape; a cropped one loses the point. Nobody edits a finished picture by hand.
-- **You get**: One table, and one picture for each row
+- **The agent**: Write the table as `launch/launch.json` and name it in `launch`. Take a size by its name from `design-os-brand limits picture`; for a channel that is not there, write the pixels and the help page you read. Then run `python studio/launch.py BRAND` and `design-os-brand -C BRAND launch`. Render a new photo for a tall or a wide shape. Nobody edits a finished picture by hand.
+- **You get**: `launch/launch.json`, one picture for each row, and templates with live text
 - **Done when**: Every picture has the exact size of its channel, no word stands under a button of the app, and the words can be read on a phone.
 - **You decide**: The words, and what is shown first
 - **Helped by**: design-os-brand, design-os-vietnamese
@@ -427,7 +427,7 @@ Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, 
 Plan the posts for four weeks around the launch. For each one give the day, the channel, the words, the picture, and what must be true before it goes out. Nothing goes out without me.
 ```
 
-- **The agent**: Count days from the launch day, so that a delay moves the whole plan. Write the condition as a fact somebody can check, such as a printed sample in hand. Copy numbers from their source, and leave a named blank for a price, a date or a result that nobody has.
+- **The agent**: Add `posts` to the same table. Count days from the launch day, so that a delay moves the whole plan. Write each condition in `needs` as a fact somebody can check, such as a printed sample in hand. Write each number into `facts` with its source, and leave a named blank for a price or a result that nobody has. `python studio/calendar_page.py BRAND OUT.html` makes the page to post from. Never fill `met` yourself.
 - **You get**: One calendar, with the text of every post
 - **Done when**: Each post has a condition, and none claims something that has not happened.
 - **You decide**: The launch day, and who posts

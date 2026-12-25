@@ -2,6 +2,7 @@
 
 A page is read, not believed. It names the parts it shows with data-part="drawings/road mark/master" on the element that shows them.
 A film, a book or a shop has a list: a JSON file with {"where, such as 0:12 or page 8": ["mark/master", ...]}.
+Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed.
 """
 import json
 import re
@@ -68,6 +69,18 @@ def _read(folder, place):
     return shown, " ".join(rows)
 
 
+def _launch(folder, data):
+    """What the launch pictures show, as the parts of one more place."""
+    if "launch" not in data:
+        return {}
+    from design_os_brand import launch
+    shown = {}
+    for row in launch.table(folder, data)["pictures"]:
+        for name in row["shows"]:
+            shown.setdefault(name, []).append(row["file"])
+    return shown
+
+
 def _plain(text):
     return " ".join(unicodedata.normalize("NFC", text).casefold().split())
 
@@ -124,17 +137,21 @@ def check(folder):
                 seen.setdefault(part, {})[place["id"]] = where
             else:
                 found.append({"kind": "unknown-part", "place": place["id"], "part": part, "advice": f"the record has no such part; {rec.FILE} decides the names"})
+    for part, where in _launch(folder, data).items():
+        if part in known:                                       # the launch check names the others
+            seen.setdefault(part, {})["launch"] = where
+    listed = [place["id"] for place in places["seen_in"]] + ["launch"] * ("launch" in data)
     left_out = {row["part"]: row["why"] for row in places.get("left_out", [])}
     found += [{"kind": "no-place", "part": part, "advice": "nobody sees it; show it on a page or in a list, or say why not in `places.left_out`"}
-              for part in known if places["seen_in"] and part not in seen and part not in left_out]
+              for part in known if listed and part not in seen and part not in left_out]
     found += [{"kind": "left-out-but-shown", "part": part, "advice": "`places.left_out` says nobody sees it, and a place shows it; correct one of the two"}
               for part in left_out if part in seen]
     found += [*_pictures(data, seen, words), *_patterns(folder, data)]
     if data.get("voice"):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
                   for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in refused(data["voice"], text)]
-    count = {place["id"]: sum(place["id"] in at for at in seen.values()) for place in places["seen_in"]}
-    unseen = [] if places["seen_in"] else [{"surface": "places", "why": "nobody has written yet where people see each part of the kit"}]
+    count = {place: sum(place in at for at in seen.values()) for place in listed}
+    unseen = [] if listed else [{"surface": "places", "why": "nobody has written yet where people see each part of the kit"}]
     return {"ok": not found and not unseen, "surfaces": unseen, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "findings": found}
 
 
@@ -151,7 +168,7 @@ def _pictures(data, seen, words):
 
 
 def _is_page(data, ident):
-    return next(place["kind"] for place in data["places"]["seen_in"] if place["id"] == ident) == "page"
+    return any(place["id"] == ident and place["kind"] == "page" for place in data.get("places", {}).get("seen_in", []))
 
 
 def _patterns(folder, data):

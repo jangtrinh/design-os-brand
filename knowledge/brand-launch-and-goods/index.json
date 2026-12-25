@@ -1856,11 +1856,19 @@
       {
         "link_type": "cites",
         "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-facebook-link-height"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-facebook-link-width"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 3
   },
   {
     "id": "fluent-flashes",
@@ -2392,11 +2400,23 @@
       {
         "link_type": "cites",
         "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-story-ad-safe-bottom"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-story-ad-safe-side"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-instagram-story-ad-safe-top"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 4
   },
   {
     "id": "instagram-story-ad-size",
@@ -5966,6 +5986,52 @@
     "links_in_count": 0
   },
   {
+    "id": "picture-facebook-link-height",
+    "path": "limits/picture-facebook-link-height.md",
+    "sha256": "794bc64e8780e82cf73cb8c6b5893cb7ec25ba6d3885bec1c1ce900d5fb855a4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "facebook-link-image-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-facebook-link-width",
+    "path": "limits/picture-facebook-link-width.md",
+    "sha256": "bbdbfd1ac9070c433b2ca9e3668ddff36e2fd5dbe9c9e0227ef8e8be5d8d3cbc",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "facebook-link-image-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
     "id": "picture-google-ads-display-horizontal-height",
     "path": "limits/picture-google-ads-display-horizontal-height.md",
     "sha256": "49e590ccb15f001efe9b2816f10dee05eaed1ff897972bbed49e9a796f941d65",
@@ -6165,6 +6231,75 @@
       {
         "link_type": "limit-from",
         "target_id": "instagram-story-ad-size"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-story-ad-safe-bottom",
+    "path": "limits/picture-instagram-story-ad-safe-bottom.md",
+    "sha256": "35c0226c4076942e53600bb3d13a525c44b4ba4cb377480f90a5a8f22befb81d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-story-ad-safe"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-story-ad-safe-side",
+    "path": "limits/picture-instagram-story-ad-safe-side.md",
+    "sha256": "36c486e7f30d311afe40de0c24033d4bdd2e3296c38dde01c90d76b394e488db",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-story-ad-safe"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-instagram-story-ad-safe-top",
+    "path": "limits/picture-instagram-story-ad-safe-top.md",
+    "sha256": "906b6bf44960e1f22fa7f9b39e0e594725f251e6313661da9697a9be8569c9db",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "instagram-story-ad-safe"
       }
     ],
     "links_in": [],

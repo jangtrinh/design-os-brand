@@ -92,6 +92,7 @@ follows, in order, and stops at the first fault.
 | `artwork` finds `text-inks` | Give that text a colour made of one ink |
 | `approvals` says changed | Show the owner what changed and ask again |
 | A viewer sees something crude in the mark | Drop the idea and start from another one |
+| `launch` finds `contrast` or `outside-the-safe-area` | Move the words with `stand`, `share` or `crop` in the table, and make the picture again. Never edit the picture |
 | `kit` finds `no-place` | Show the part where it belongs, or write in `places.left_out` why nobody sees it |
 
 ## References

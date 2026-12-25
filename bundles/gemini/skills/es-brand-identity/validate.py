@@ -10,6 +10,7 @@ Checks, in stages. When a stage fails, the later ones are named as not judged ye
   artwork-current, tokens               the artwork and the token file are what the sources make now
   artwork                               bleed, folds, glue, text, label and mark pass
   kit                                   each part of the kit has a place, patterns join, AI pictures are labelled, refused words are absent
+  launch                                launch pictures have their size, readable words and numbers with a source
   proof-current, print-current          the proof sheet and the print file are what the sources make now
 Exit code 0: ok. 1: something must be fixed. 2: cannot run.
 """

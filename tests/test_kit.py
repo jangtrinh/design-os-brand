@@ -97,7 +97,7 @@ def test_a_pattern_must_join_where_two_copies_meet(tmp_path, shapes, expected):
 
 def test_the_seventh_gate_is_asked_for_only_when_there_is_something_to_launch(brand, kitted, edit):
     assert [row["gate"] for row in gates.status(kitted)] == [*gates.GATES, "launch"]
-    edit(kitted, lambda d: [d.pop(part) for part in gates.SECTIONS["launch"]])
+    edit(kitted, lambda d: [d.pop(part, None) for part in gates.SECTIONS["launch"]])
     assert [row["gate"] for row in gates.status(kitted)] == gates.GATES
 
 

@@ -4,11 +4,11 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, kit, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
+from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, kit, launch, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
                              record as rec, svg, tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
-          fold.FoldError, kit.KitError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
+          fold.FoldError, kit.KitError, launch.LaunchError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
 def _line(finding):
@@ -44,7 +44,7 @@ def _status(args):
     elif unsaid:
         lines += ["", f"next: ask the owner, and write the answer into {rec.FILE} in place of {', '.join(unsaid)}"]
     elif waiting:
-        first = " ".join(f"`design-os-brand {name}`" for name in gates.CHECKS[waiting])
+        first = " ".join(f"`design-os-brand {name}`" for name in gates.checks_of(rec.load(args.brand), waiting))
         lines += ["", f"next: {'run ' + first + ', then ' if first else ''}show the owner the {waiting} work and record their own words with",
                   f'  design-os-brand approve {waiting} --who NAME --words "..."']
     left = validation.open_lines(args.brand)
@@ -168,7 +168,8 @@ def parser():
     for name, about in (("mark", "thin parts and narrow gaps at the printed size"), ("colour", "ink, colour shift and contrast"),
                         ("type", "every letter of each language, in the font file"), ("artwork", "bleed, folds, glue, text, label and mark"),
                         ("tokens", "write the design tokens and check them"),
-                        ("kit", "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses")):
+                        ("kit", "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses"),
+                        ("launch", "every launch picture at its size, words that can be read, numbers with a source, and what each post waits for")):
         add(name, _check, about)
     for name, function, about in (("box", _box, "draw the dieline"), ("compose", _each(compose.write, "layout"), "build artwork from the layout"),
                                   ("proof", _each(proof.make, "artwork"), "make the sheet an owner approves from"),

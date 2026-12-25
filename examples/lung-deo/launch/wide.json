@@ -1,0 +1,49 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#dfe6d6",
+ "reach": 1200,
+ "camera": {
+  "look": [
+   62,
+   30,
+   112
+  ],
+  "turn": 20,
+  "tilt": 12,
+  "away": 1330,
+  "lens": 85,
+  "sharp": 20
+ },
+ "items": [
+  {
+   "pack": "climb/poses.json",
+   "pose": "Lưng đèo",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "pack": "climb/poses.json",
+   "pose": "Lên tới đỉnh",
+   "at": [
+    136,
+    30,
+    0
+   ]
+  },
+  {
+   "label": "climb-box",
+   "maker": "stage/pouch.py",
+   "at": [
+    178,
+    56,
+    53
+   ]
+  }
+ ]
+}

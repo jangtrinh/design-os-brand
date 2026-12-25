@@ -1,0 +1,251 @@
+{
+ "launch/bai-mo-ban.jpg": {
+  "from": "32f71f459088faabc565f1fcdcc4eb136bcef15c5ec1a6cfa108094120b6e143",
+  "sha256": "85b6d402c8702909b12c4f4b470cc012b2c89139ac5dffb042895faf04268b40",
+  "boxes": [
+   {
+    "what": "Lái lên đèo",
+    "box": [
+     93.6,
+     105.7,
+     870.3,
+     256.9
+    ],
+    "size": 151.2,
+    "contrast": 7.53
+   },
+   {
+    "what": "Đẩy vô lăng qua ba khúc cua,",
+    "box": [
+     93.6,
+     288.8,
+     1012.1,
+     352.3
+    ],
+    "size": 63.5,
+    "contrast": 7.46
+   },
+   {
+    "what": "khay trà trồi dần lên khỏi hộp.",
+    "box": [
+     93.6,
+     379.0,
+     1019.7,
+     442.5
+    ],
+    "size": 63.5,
+    "contrast": 7.46
+   }
+  ],
+  "stretched": 1.0
+ },
+ "launch/story.jpg": {
+  "from": "8ebc91817f4a56769590d497d170bd50bd21e466d86cd367ce1cd2703aa00c2a",
+  "sha256": "388404d4b60ca35515d459e6fd7a21467e450ed41ee68237c22f68435870fd7d",
+  "boxes": [
+   {
+    "what": "Lái lên đèo",
+    "box": [
+     93.6,
+     370.5,
+     870.3,
+     521.7
+    ],
+    "size": 151.2,
+    "contrast": 7.53
+   },
+   {
+    "what": "Đẩy vô lăng qua ba khúc cua,",
+    "box": [
+     93.6,
+     553.6,
+     1012.1,
+     617.1
+    ],
+    "size": 63.5,
+    "contrast": 7.53
+   },
+   {
+    "what": "khay trà trồi dần lên khỏi hộp.",
+    "box": [
+     93.6,
+     643.8,
+     1019.7,
+     707.3
+    ],
+    "size": 63.5,
+    "contrast": 7.46
+   }
+  ],
+  "stretched": 1.0
+ },
+ "launch/link.jpg": {
+  "from": "ccb2f597c13af13214a5a0017433490f6d0de5642bd6765526b24dc6272365b8",
+  "sha256": "5ae25bcf8cfd3b266f4ffd1dab8219650fbc666879aec65f336f54f1a87aa562",
+  "boxes": [
+   {
+    "what": "mark",
+    "box": [
+     41.0,
+     41.0,
+     328.9,
+     146.6
+    ]
+   },
+   {
+    "what": "Lái lên đèo",
+    "box": [
+     41.0,
+     425.8,
+     413.1,
+     498.3
+    ],
+    "size": 72.5,
+    "contrast": 6.88
+   },
+   {
+    "what": "Hộp trà mở bằng",
+    "box": [
+     41.0,
+     513.6,
+     292.1,
+     544.0
+    ],
+    "size": 30.4,
+    "contrast": 6.82
+   },
+   {
+    "what": "một cái vô lăng.",
+    "box": [
+     41.0,
+     556.8,
+     280.4,
+     587.2
+    ],
+    "size": 30.4,
+    "contrast": 6.75
+   }
+  ],
+  "stretched": 0.47
+ },
+ "launch/quang-cao-vuong.jpg": {
+  "from": "24aa04676d3e62990d116fb272e7c62cf6ce27e7f8945d92b82e5f15a620199b",
+  "sha256": "0a8a8928aa5afdc477463fe17e65343af63768ad8ca98cd1872341aaad3958c4",
+  "boxes": [
+   {
+    "what": "Lái lên đèo",
+    "box": [
+     78.0,
+     88.1,
+     725.3,
+     214.1
+    ],
+    "size": 126.0,
+    "contrast": 7.46
+   }
+  ],
+  "stretched": 0.83
+ },
+ "launch/ca-nha.jpg": {
+  "from": "13459ec62746be104ea87492b17f7f81380a32d1f6b030127f9ea1e63d87d79d",
+  "sha256": "c25057ee48ec855672f72837a5883fee0ce423260d5caddab41160a11f89c6b8",
+  "boxes": [
+   {
+    "what": "Bảy món, một",
+    "box": [
+     93.6,
+     984.1,
+     1096.8,
+     1135.3
+    ],
+    "size": 151.2,
+    "contrast": 9.02
+   },
+   {
+    "what": "con đường",
+    "box": [
+     93.6,
+     1156.5,
+     851.7,
+     1307.7
+    ],
+    "size": 151.2,
+    "contrast": 9.02
+   },
+   {
+    "what": "Món nào cũng có dốc xanh",
+    "box": [
+     93.6,
+     1339.6,
+     927.0,
+     1403.1
+    ],
+    "size": 63.5,
+    "contrast": 9.02
+   },
+   {
+    "what": "và đường trắng uốn khúc.",
+    "box": [
+     93.6,
+     1429.8,
+     884.2,
+     1493.3
+    ],
+    "size": 63.5,
+    "contrast": 9.02
+   }
+  ],
+  "stretched": 0.9
+ },
+ "launch/di-tiep.jpg": {
+  "from": "caf7f04609d79f2e7b2c879e52934c917eac0f366125d4c0b19cec87fed8e75d",
+  "sha256": "de5cd53b845dd26a34dd36f5fa2bc9defc7d8bbdd57c58c414e6077b5905363b",
+  "boxes": [
+   {
+    "what": "Hết trà,",
+    "box": [
+     93.6,
+     1059.6,
+     807.4,
+     1254.0
+    ],
+    "size": 194.4,
+    "contrast": 9.02
+   },
+   {
+    "what": "giữ hộp",
+    "box": [
+     93.6,
+     1281.2,
+     786.6,
+     1475.6
+    ],
+    "size": 194.4,
+    "contrast": 9.02
+   },
+   {
+    "what": "Túi Đi tiếp 50 g. Gập miệng túi",
+    "box": [
+     93.6,
+     1516.6,
+     1301.3,
+     1598.3
+    ],
+    "size": 81.6,
+    "contrast": 9.02
+   },
+   {
+    "what": "thấp dần, con đường vẫn liền.",
+    "box": [
+     93.6,
+     1632.6,
+     1278.8,
+     1714.2
+    ],
+    "size": 81.6,
+    "contrast": 9.02
+   }
+  ],
+  "stretched": 0.97
+ }
+}

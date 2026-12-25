@@ -1,0 +1,222 @@
+{
+  "check": "kit",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "04d866adaeb304b142ec9311c4e8a37da33e8e374b6af1aacc7b2d33d0648b7b",
+  "files": [
+    {
+      "path": "halfway/landscape.svg",
+      "sha256": "f2ffc6ce01eb2c228d9e6fd17209b6a1f1244363512b4c41a0f99948245d73a7"
+    },
+    {
+      "path": "launch/tall.jpg",
+      "sha256": "7c5139c141f3045601ef27b5dacbe5ff0a9ee7f3fd9c1a75211cbee4b5d0c7c1"
+    },
+    {
+      "path": "launch/wide.jpg",
+      "sha256": "0f9923f106d81b5c7d658701ad725448e3de897298488e3910027e16b3056ae5"
+    },
+    {
+      "path": "launch/seen.json",
+      "sha256": "e9451cfea5b8f019b71346ba4c5d97c621d323d1ddadf148d3b9398592e5d58d"
+    },
+    {
+      "path": "launch/launch.json",
+      "sha256": "6df9c069fe37ba297015b76ce70cbb0607234b2762b97f257a8d63c7512c02b7"
+    },
+    {
+      "path": "box/layout.json",
+      "sha256": "b020df2b76568c6bb862e3da7441927a6a18ee7021b1f175207450e54201e4f3"
+    },
+    {
+      "path": "climb/layout.json",
+      "sha256": "1407a402c85645fd85415b748d493c0eb1afc3476dbf461a6a0f0cf5d6e621b8"
+    },
+    {
+      "path": "halfway/layout.json",
+      "sha256": "96e733a07b772571dccbd0fca6bc8856f78726aa001582db2076ce718d18068a"
+    },
+    {
+      "path": "levels/layout.json",
+      "sha256": "5f6f28786af5b1d7dd3393f44f4c5c7b4bc2a2ea24a05f07a1c6a329cfe8efce"
+    },
+    {
+      "path": "levels/strip-layout.json",
+      "sha256": "70c21fc9a2de408f24a47c77cf8455e09c1a7a6b7156700dca45200f8fa57d3b"
+    },
+    {
+      "path": "levels/strip-back-layout.json",
+      "sha256": "4ea92d99dadb19ca94126cf481f060189c6ede12f2a00a0847e0f448ec961a29"
+    },
+    {
+      "path": "sachet/bag-layout.json",
+      "sha256": "8f4cf106f745fff92d1c46d01ce8963e5ec1a45cb9f93c4a713d2807fe9b12b8"
+    },
+    {
+      "path": "sachet/tag-layout.json",
+      "sha256": "3358739f7c627a48089b2d862dd6418f16ef964537b3787ee205e8f8de08b6f9"
+    },
+    {
+      "path": "coasters/layout.json",
+      "sha256": "1fa1749fb02cae17d5b067d719bac7a38a5e6e214d64d74917598bf09234573c"
+    },
+    {
+      "path": "refill/layout.json",
+      "sha256": "010ab5103175879d7dacfd406327fdf7177f0a65a828c8886c0b6854df944f27"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "surfaces": [],
+    "parts": 25,
+    "seen": {
+      "calendar": 1,
+      "launch": 21
+    },
+    "left_out": {
+      "mark/one-ink": "Chỉ dùng khi in hẹp hơn 57 mm, người xem thấy nó trên gói nhỏ chứ không thấy riêng",
+      "surfaces/levels-strip-back": "Mặt sau của dải bậc, úp xuống khi hộp mở",
+      "colours/black": "Chỉ dùng cho chữ nhỏ bắt buộc ở mặt sau hộp"
+    },
+    "where": {
+      "voice": {
+        "calendar": [
+          "mọi bài đăng"
+        ]
+      },
+      "surfaces/climb-box": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "mark/master": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "type/display": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "type/text": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "colours/pine": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "colours/leaf": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "colours/bud": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "colours/paper": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg",
+          "launch/di-tiep.jpg"
+        ]
+      },
+      "pictures/half-way-up": {
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg"
+        ]
+      },
+      "pictures/two-positions": {
+        "launch": [
+          "launch/link.jpg"
+        ]
+      },
+      "surfaces/tea-box": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/halfway-box": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/levels-box": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/levels-strip": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/sachet-bag": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/sachet-tag": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/coasters": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/refill-bag": {
+        "launch": [
+          "launch/ca-nha.jpg",
+          "launch/di-tiep.jpg"
+        ]
+      },
+      "colours/pine-ink": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "type/label": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "drawings/pass": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      }
+    },
+    "findings": []
+  }
+}

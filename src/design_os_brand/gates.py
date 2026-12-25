@@ -8,15 +8,16 @@ GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
 LAUNCH = "launch"                                               # only for a record that holds one of its parts
 AFTER = {LAUNCH: GATES[:4]}                                     # what it waits for: a shirt needs the mark and the colours, not the box
 CHECKS = {"foundation": [], "taste": [], "mark": ["mark"], "system": ["colour", "type"],
-          "packaging": ["artwork"], "release": ["tokens"], LAUNCH: ["kit"]}
+          "packaging": ["artwork"], "release": ["tokens"], LAUNCH: ["kit", "launch"]}
 SECTIONS = {"foundation": ["identity", "foundation"], "taste": ["taste"], "mark": ["mark", "surfaces"],
             "system": ["colours", "pairs", "type", "surfaces"], "packaging": ["surfaces"], "release": ["rules"],
-            LAUNCH: ["voice", "drawings", "pictures", "places"]}
-MAY_BE_EMPTY = ("voice", "drawings", "pictures")
+            LAUNCH: ["voice", "drawings", "pictures", "launch", "places"]}
+MAY_BE_EMPTY = ("voice", "drawings", "pictures", "launch")
 CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "surfaces"],
                   "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours", "type"],
                   "tokens": ["identity", "mark", "colours", "pairs", "type"],
-                  "kit": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]]}
+                  "kit": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]],
+                  "launch": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]]}
 # A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
 AT_MARK = ("id", "object", "material", "process", "mark_width_mm", "mark_form", "printer_limits")
 AT_SYSTEM = ("id", "material", "process", "press", "printer_limits", "colours")
@@ -31,6 +32,11 @@ class GateError(Exception):
 def used(data):
     """The gates this record needs: the six, and the seventh when it holds a part that only the seventh covers."""
     return GATES + ([LAUNCH] if any(data.get(part) for part in SECTIONS[LAUNCH]) else [])
+
+
+def checks_of(data, gate):
+    """The checks a gate waits for. The launch table has one of its own, for a brand that has a table."""
+    return [name for name in CHECKS[gate] if name != "launch" or "launch" in data]
 
 
 def view(data, sections, name):
@@ -65,7 +71,7 @@ def files_of(data, gate):
     if gate == "packaging":
         return [p for s in data["surfaces"] if "artwork" in s for p in pack_files(s)]
     if gate == LAUNCH:
-        return [one["file"] for one in [*data.get("drawings", []), *data.get("pictures", []), *data.get("places", {}).get("seen_in", [])]]
+        return [one["file"] for one in [*data.get("drawings", []), *data.get("pictures", []), *data.get("places", {}).get("seen_in", [])]] + ([data["launch"]] if "launch" in data else [])
     return []
 
 
@@ -165,7 +171,7 @@ def empty(data, gate):
     """What the record still lacks before this gate can be shown to an owner, one line for each part with its fields."""
     shape = rec.schema()["properties"]
     lines = [f"`{name}`{' for each one' if 'items' in shape[name] else ''}: {', '.join(shape[name].get('items', shape[name])['required'])}"
-             for name in SECTIONS[gate] if not data.get(name) and name not in MAY_BE_EMPTY]
+             for name in SECTIONS[gate] if not data.get(name) and name not in MAY_BE_EMPTY and not (name == "places" and data.get("launch"))]
     if gate == "packaging" and not lines:
         for surface in data["surfaces"]:
             lack = [part for part in ("dieline", "artwork") if surface["material"] != "screen" and part not in surface]
@@ -202,9 +208,9 @@ def approve(folder, gate, who, words, extra_files=()):
         if row["gate"] in before and row["state"] != "approved":
             raise GateError(f"{row['gate']} is {row['state']} and comes before {gate}")
     _require_content(data, gate)
-    for name in CHECKS[gate]:
+    for name in checks_of(data, gate):
         _require_receipt(folder, data, name)
-    paths = files_of(data, gate) + [f"checks/{name}.json" for name in CHECKS[gate]] + list(extra_files)
+    paths = files_of(data, gate) + [f"checks/{name}.json" for name in checks_of(data, gate)] + list(extra_files)
     files = []
     for path in dict.fromkeys(paths):
         target = rec.inside(folder, path)
