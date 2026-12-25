@@ -117,7 +117,7 @@ h1,h2,.end p{color:var(--c-pine)}
 #hop .shown figure:nth-child(1) img{border-radius:0;margin-inline:auto}
 #hop .shown figure:nth-child(2){margin-top:clamp(4rem,11vw,12rem)}
 #hop .shown figure:nth-child(3){margin-top:clamp(2rem,6vw,7rem)}
-#hop .shown figure:nth-child(2) img{aspect-ratio:4/5;object-fit:cover;object-position:50% 68%;object-view-box:inset(24% 10% 8% 14%)}
+#hop .shown figure:nth-child(2) img{aspect-ratio:4/5;object-fit:cover;object-position:50% 68%}
 .is-full.chapter{padding-bottom:0}
 .is-row .shown{grid-auto-columns:min(80vw,max(37vw,22rem))}
 .end{padding-block:calc(var(--gap)*1.2)}
@@ -137,14 +137,19 @@ h1,h2,.end p{color:var(--c-pine)}
 .js .lead .moves.enter{translate:0 0;clip-path:inset(calc(100% - 2px) 0 0 0)}
 .js .lead .moves.enter.in{clip-path:inset(0 0 0 0);transition:clip-path var(--slow) var(--ease)}
 }
-#hop .shown figure:nth-child(3) img{object-view-box:inset(9% 6% 9% 6%)}
-#hop .shown figure:nth-child(4) img{object-view-box:inset(5% 12% 3% 17%)}
+#hop .shown figure:nth-child(3) img{aspect-ratio:5/3;object-fit:cover}
+#hop .shown figure:nth-child(4) img{aspect-ratio:5/8;object-fit:cover}
 @media (max-width:56rem){
 #hop .shown figure:nth-child(2){width:66%}
 #hop .shown figure:nth-child(3){width:86%}
 #hop .shown figure:nth-child(4){width:62%}
 }
-@media (max-width:40rem){
+@media (min-width:48rem) and (max-width:56rem){
+/* from edge to edge, so that the small words drawn in the three pictures stay readable */
+.is-join .shown{padding-inline:0}
+.is-join .shown figure img{border-radius:0!important}
+}
+@media (max-width:47.99rem){
 /* the road runs across the three numbers, so they stay side by side and the reader swipes */
 .is-join .shown{grid-auto-columns:72vw;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--c-pine) transparent;padding-bottom:1rem}
 #hop .shown figure:nth-child(n+2){width:88%}

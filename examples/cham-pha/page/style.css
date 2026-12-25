@@ -39,9 +39,8 @@ h2{font-size:clamp(2.5rem,1rem + 5vw,6.5rem);max-width:11em}
 #ao .shown figure:nth-child(3){grid-column:9/span 4;margin-bottom:3.4rem}
 }
 }
-/* the picks are cut nearer, so that their words can be read */
+/* the picks get almost as much room as the jar, so that their words can be read */
 #cho-cham .shown{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-#cho-cham .shown figure:nth-child(2) img{object-view-box:inset(8% 14% 5% 10%)}
 .lead + .end{padding-top:4.5rem}
 @media (max-width:56rem){
 #cho-cham .shown{grid-template-columns:minmax(0,1fr)}

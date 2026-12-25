@@ -31,6 +31,7 @@ def peak(height, at, rise, middle, spread):
 
 def path(area, high):
     rings = [area] if area.geom_type == "Polygon" else [g for g in getattr(area, "geoms", []) if g.geom_type == "Polygon"]
+    rings = [one for one in rings if one.area > 200]      # a splinter left beside the road reads as dirt
     return "".join("M" + "L".join(f"{x:.0f} {high - y:.0f}" for x, y in ring.coords[:-1]) + "Z"
                    for one in rings for ring in (one.exterior, *one.interiors))
 

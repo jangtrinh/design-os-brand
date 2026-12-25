@@ -125,6 +125,16 @@ BROKEN = [
     ("end.says", 3, "must be words"),
     ("end.button", {}, "'button' is not a key"),
     ("style", "page/none.css", "is not in the brand folder"),
+    ("top.show.picture", "stage\\tea.jpg", "from the brand folder"),
+    ("top", [], "must be an object"),
+    ("top.show.enter", "yes", "true or false"),
+    ("top.show", {"mark": False, "alt": "x"}, "write true"),
+    ("chapters.0.id", "Một Hai", "its own name"),
+    ("chapters", [], "at least one chapter"),
+    ("chapters.0.lead", {}, "add 'still' or 'moves'"),
+    ("chapters.0.lead", {"still": "gone.svg"}, "is not in the brand folder"),
+    ("chapters.0.lead", {"still": "mark.svg", "loop": True}, "'loop' is not a key"),
+    ("end.lead", {"moves": "mark.svg"}, "must be a list"),
 ]
 
 
@@ -170,9 +180,37 @@ def test_a_picture_that_cannot_be_read(tmp_path, capsys):
     ("h1{background:url(https://example.invalid/a.png)}", "must be a path"),
     ("h1{background:url(../gone.png)}", "names no file"),
     ("</style><script>", "closing style tag"),
+    ("h1{scroll-behavior:smooth}", "for everybody"),
+    ('h1::after{content:"\\2014"}', "a backslash"),
 ])
 def test_the_css_of_the_brand_is_held(tmp_path, capsys, css, words):
     refused(brand(tmp_path, css=css), capsys, words)
+
+
+def test_an_empty_file_a_flat_drawing_and_a_table_that_is_not_there(tmp_path, capsys):
+    folder = brand(tmp_path)
+    (folder / "shot.png").write_bytes(b"")
+    refused(folder, capsys, "is not in the brand folder")
+    Image.new("RGB", (4, 4)).save(folder / "shot.png")
+    (folder / "mark.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0"/>', encoding="utf-8")
+    refused(folder, capsys, "has no size")
+    (folder / "page/page.json").unlink()
+    refused(folder, capsys, "is not there")
+
+
+@pytest.mark.parametrize("spoil,words", [
+    (lambda data: data.pop("type"), "no `type`"),
+    (lambda data: data["type"][0].update(file="gone.ttf"), "is not in the brand folder"),
+    (lambda data: data.update(pairs=[]), "pair of colours for text"),
+    (lambda data: data["motion"].pop("times"), "record motion"),
+    (lambda data: data.update(surfaces=[{"id": "bag"}]), "has no artwork"),
+    (lambda data: data.pop("mark"), "give the record a mark"),
+], ids=["type", "font", "pair", "times", "artwork", "mark"])
+def test_a_record_that_cannot_carry_a_page(tmp_path, capsys, spoil, words):
+    data = record()
+    spoil(data)
+    rows = change("top.show", {"surface": "bag", "alt": "x"}) if words == "has no artwork" else None
+    refused(brand(tmp_path, data, rows), capsys, words)
 
 
 def test_motion_comes_from_the_record_and_never_bounces(tmp_path, capsys):
