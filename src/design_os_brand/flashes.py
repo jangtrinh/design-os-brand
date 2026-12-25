@@ -3,17 +3,25 @@
 The picture is measured in small squares, at the size at which WCAG describes it: 1024 by 768. A square flashes too often when it holds more than twice
 `flash-count` changes inside one second. The film fails when such squares cover more than `flash-area` of a field of 341 by 256 pixels.
 Red is measured on linear light, and black counts as a colour without hue. The rules assume a usual screen at a usual distance.
+
+A film with a changing frame rate is read by the clock, at one constant rate. A picture that moves (GIF, WebP, PNG) is played as a browser plays it.
 """
 import json
+import math
 import subprocess
+from fractions import Fraction
+from pathlib import Path
 from shutil import which
 
 import numpy as np
+from PIL import Image
 
 from design_os_brand import limits
 
 SEEN, FIELD, SQUARE = (1024, 768), (341, 256), 8                # pixels; the first two are WCAG's, the square is the grain of this measurement
 WHITE = (0.1978, 0.4683)                                        # u' v' of white, for a square without light
+FASTEST = 120                                                   # frames in a second: the finest grain in time of this measurement
+PICTURES = (".gif", ".webp", ".png", ".apng")
 
 
 class FilmError(Exception):
@@ -24,33 +32,91 @@ def ready():
     return bool(which("ffmpeg") and which("ffprobe"))
 
 
-def _about(path):
-    asked = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate", "-of", "json", str(path)],
-                           capture_output=True, text=True, timeout=60)
+def moves(path):
+    """Whether a picture file holds more than one picture."""
     try:
-        one = json.loads(asked.stdout)["streams"][0]
-        up, down = (int(v) for v in one["avg_frame_rate"].split("/"))
-        return one["width"], one["height"], up / down
-    except (ValueError, KeyError, IndexError, ZeroDivisionError):
+        with Image.open(path) as picture:
+            return getattr(picture, "is_animated", False)
+    except OSError:
+        return False
+
+
+def _about(path):
+    """Width, height, the constant rate to read by, and the length in seconds."""
+    asked = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate:format=duration",
+                            "-of", "json", str(path)], capture_output=True, text=True, timeout=60)
+    try:
+        said = json.loads(asked.stdout)
+        one = said["streams"][0]
+        # the higher of the two, so that no frame of a film with a changing rate is left out
+        rate = max(Fraction(one[key]) for key in ("avg_frame_rate", "r_frame_rate") if not one[key].endswith("/0"))
+        if not (rate > 0 and one["width"] > 0 and one["height"] > 0):
+            raise ValueError
+        return one["width"], one["height"], min(rate, Fraction(FASTEST)), float(said.get("format", {}).get("duration", 0))
+    except (ValueError, KeyError, IndexError):
         raise FilmError(f"{path} is no film that ffprobe can read") from None
 
 
-def _frames(path):
-    """Each frame as linear light in squares, with the frames in a second."""
-    wide, high, rate = _about(path)
+def _squares(wide, high):
     k = min(SEEN[0] / wide, SEEN[1] / high) / SQUARE
-    across, down = max(1, round(wide * k)), max(1, round(high * k))
-    run = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", f"scale={across}:{down}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-                           stdout=subprocess.PIPE)
+    return max(1, round(wide * k)), max(1, round(high * k))
+
+
+def _linear():
     value = np.arange(256) / 255
-    linear = np.where(value <= 0.04045, value / 12.92, ((value + 0.055) / 1.055) ** 2.4)
+    return np.where(value <= 0.04045, value / 12.92, ((value + 0.055) / 1.055) ** 2.4)
+
+
+def _film(path, again):
+    """Each frame of a film in squares, with the frames in a second. `again` plays a short film over, as a page does that loops it."""
+    wide, high, rate, length = _about(path)
+    across, down = _squares(wide, high)
+    over = ["-stream_loop", str(math.ceil(1 / length))] if again and length > 0 else []
+    run = subprocess.Popen(["ffmpeg", "-loglevel", "error", *over, "-i", str(path), "-vf", f"fps={rate},scale={across}:{down}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           stdout=subprocess.PIPE)
     size = across * down * 3
     try:
         while len(raw := run.stdout.read(size)) == size:
-            yield rate, linear[np.frombuffer(raw, np.uint8).reshape(down, across, 3)]
+            yield float(rate), np.frombuffer(raw, np.uint8).reshape(down, across, 3)
+        if run.wait(timeout=60):
+            raise FilmError(f"ffmpeg stopped before the end of {path}; make the film again")
     finally:
         run.stdout.close()
         run.wait(timeout=60)
+
+
+def _picture(path):
+    """The same for a picture that moves. ffmpeg cannot read every kind of them."""
+    try:
+        with Image.open(path) as picture:
+            held, loop = [], picture.info.get("loop", 1)
+            for number in range(picture.n_frames):
+                picture.seek(number)
+                picture.load()
+                shown = picture.info.get("duration") or 0
+                seen = Image.new("RGBA", picture.size, "white")
+                seen.alpha_composite(picture.convert("RGBA"))
+                # a browser shows a picture that asks for 10 ms or less for 100 ms
+                held.append((np.asarray(seen.convert("RGB").resize(_squares(*picture.size), Image.BOX)), shown if shown > 10 else 100))
+    except (OSError, ValueError, SyntaxError) as error:
+        raise FilmError(f"{path} is no picture that can be read: {error}") from None
+    length = sum(shown for _, shown in held) / 1000
+    over = math.ceil(1 / length) + 1                             # once through, and one second more: a second may lie across the seam
+    plays = over if loop == 0 else min(over, loop + 1) if path.suffix.lower() == ".gif" else min(over, loop)
+    tick, end = 0, 0.0
+    for _ in range(max(1, plays)):
+        for frame, shown in held:
+            end += shown / 1000
+            while tick / FASTEST < end - 1e-9:
+                yield float(FASTEST), frame
+                tick += 1
+
+
+def _frames(path, again=False):
+    """Each frame as linear light in squares, with the frames in a second."""
+    path, linear = Path(path), _linear()
+    for rate, frame in _picture(path) if path.suffix.lower() in PICTURES and moves(path) else _film(path, again):
+        yield rate, linear[frame]
 
 
 class _Light:
@@ -99,10 +165,10 @@ def _fullest(marked):
     return float((whole[a:, b:] - whole[:-a, b:] - whole[a:, :-b] + whole[:-a, :-b]).max()) / (wide * high)
 
 
-def measure(path):
-    """The worst second of the film for light and for red: the share of a field that flashes too often, and when."""
+def measure(path, again=False):
+    """The worst second of the film for light and for red: the share of a field that flashes too often, and when. `again`: a page loops it."""
     most, worst, past, length = limits.pick("flash-count", "screen")["value"] * 2, {"light": (0.0, 0.0), "red": (0.0, 0.0)}, {"light": [], "red": []}, 0
-    for number, (rate, rgb) in enumerate(_frames(path)):
+    for number, (rate, rgb) in enumerate(_frames(path, again)):
         if not number:
             seen, second = {"light": _Light(rgb.shape[:2]), "red": _Red()}, max(1, round(rate))
             count = {kind: np.zeros(rgb.shape[:2], int) for kind in seen}

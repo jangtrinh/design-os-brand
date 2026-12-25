@@ -5,6 +5,7 @@
     python studio/motion.py BRAND --sheet OUT.png    also puts eight moments on one sheet, to look at
 
 It needs rsvg-convert and ffmpeg. The film starts still, ends on the approved mark, and holds it for `hold` seconds.
+It does not write over a file that the record names, or over one that it did not make.
 """
 import argparse
 import subprocess
@@ -19,9 +20,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from design_os_brand import motion, record as rec  # noqa: E402
 
 
+def run(command, **more):
+    """rsvg-convert or ffmpeg. Its own words go to the screen; the error says which of the two to look at."""
+    try:
+        subprocess.run(command, check=True, **more)
+    except (OSError, subprocess.SubprocessError):
+        raise motion.MotionError(f"{command[0]} stopped or is not installed; read its message above, or install it") from None
+
+
 def draw(scene, second, out):
     """One moment as a PNG."""
-    subprocess.run(["rsvg-convert", "-o", str(out)], input=motion.picture(scene, second).encode(), check=True, timeout=60)
+    run(["rsvg-convert", "-o", str(out)], input=motion.picture(scene, second).encode(), timeout=60)
     return out
 
 
@@ -29,12 +38,12 @@ def film(scene, out):
     """Every frame drawn, then put together; frames after the last move are one picture."""
     plan = scene["plan"]
     moves, whole = round(plan["seconds"] * motion.FPS), round((plan["seconds"] + plan["hold"]) * motion.FPS)
-    with tempfile.TemporaryDirectory() as room, ThreadPoolExecutor(6) as many:
+    with tempfile.TemporaryDirectory() as room, ThreadPoolExecutor(6) as many, motion.whole(out) as part:
         list(many.map(lambda n: draw(scene, n / motion.FPS, Path(room) / f"{n:05}.png"), range(moves + 1)))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(motion.FPS), "-i", f"{room}/%05d.png",
-                        "-vf", f"tpad=stop_mode=clone:stop_duration={(whole - moves - 1) / motion.FPS:.4f},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(motion.FPS), "-i", f"{room}/%05d.png",
+                        "-vf", f"tpad=stop_mode=clone:stop_duration={max(0, whole - moves - 1) / motion.FPS:.4f},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                         "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-movflags", "+faststart", str(out)], check=True, timeout=600)
+                        "-metadata", f"comment={motion.NOTE}", "-movflags", "+faststart", str(part)], timeout=600)
 
 
 def sheet(scene, out):
@@ -45,7 +54,7 @@ def sheet(scene, out):
         page = Image.new("RGB", (4 * wide + 50, 2 * high + 30), "white")
         for n, shot in enumerate(shots):
             page.paste(shot.resize((wide, high)), (10 + n % 4 * (wide + 10), 10 + n // 4 * (high + 10)))
-        page.save(out)
+        motion.save_sheet(page, out)
 
 
 def main():
@@ -58,12 +67,20 @@ def main():
         if "mark" not in data.get("motion", {}):
             raise motion.MotionError("the record names no table in motion.mark")
         scene, beside = motion.scene(say.brand, data), rec.inside(say.brand, data["motion"]["mark"])
-        beside.with_suffix(".svg").write_text(motion.animated(scene), encoding="utf-8")
-        film(scene, beside.with_suffix(".mp4"))
+        targets = [(beside.with_suffix(".svg"), motion.made_svg), (beside.with_suffix(".mp4"), motion.made_mark_film), *([(say.sheet, motion.made_sheet)] if say.sheet else [])]
+        for out, ours in targets:
+            why = motion.refused(say.brand, data, out, ours)
+            if why:
+                raise motion.MotionError(why)
+        with motion.whole(beside.with_suffix(".svg")) as part:                  # it moves into place only when the film is made too
+            part.write_text(motion.animated(scene), encoding="utf-8")
+            film(scene, beside.with_suffix(".mp4"))
         if say.sheet:
             sheet(scene, say.sheet)
     except (motion.MotionError, rec.RecordError) as error:
         sys.exit(str(error))
+    except (OSError, ValueError) as error:
+        sys.exit(f"cannot make the films: {error}")
     print(f"wrote {beside.with_suffix('.svg')} and {beside.with_suffix('.mp4')}")
 
 

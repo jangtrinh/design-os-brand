@@ -5,11 +5,21 @@ A step has `at` and `lasts` in seconds; without `lasts` it takes the large time 
 `open`: {"colour": ROLE, "gap": MM, "line": [[x, y], ...]}: a gap in the shape of that colour starts closed and opens along the line. `gap` is its widest place.
 `arrive`: {"pieces": [[left, top, right, bottom], ...], "from": [x, y], "turn": DEGREES, "each": SECONDS}: each path of the mark whose middle lies in a box
 comes from there, one after the other. All places are in the units of the mark's own file. Nothing else is moved and nothing is redrawn.
+
+Here is also what keeps the tools that write films from writing over a file that is not theirs.
 """
 import json
+import math
+import os
 import re
+import subprocess
+import tempfile
+from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 from xml.etree import ElementTree
+
+from PIL import Image
 
 from shapely import voronoi_polygons
 from shapely.geometry import LineString, MultiPoint, box
@@ -20,6 +30,9 @@ from design_os_brand import compose, record as rec, svg
 FPS, SLICES = 30, 48                                            # frames in a second; pieces in which a gap opens
 SPILL = 0.15                                                    # how far two of those pieces overlap, so that no hairline shows between them
 KEYS = {"size", "wide", "ground", "seconds", "hold", "steps"}
+NOTE = "design-os-brand, the mark in motion"                    # the comment in the film of the mark
+SHEET = "design-os-brand, a sheet to look at"
+OWN_SVG = re.compile(r'<svg xmlns="http://www.w3.org/2000/svg" viewBox="[^"<>]*"><style>@media \(prefers-reduced-motion:no-preference\)\{@keyframes go\{')
 
 
 class MotionError(Exception):
@@ -33,6 +46,125 @@ class Part:
     at: float
     lasts: float
     away: tuple = ()                                            # x, y, degrees, and the point that it turns about
+
+
+def _comment(path):
+    """The comment in a film, "" when it has none, or nothing when this is no film."""
+    asked = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of", "json", str(path)], capture_output=True, timeout=60)
+    return None if asked.returncode else json.loads(asked.stdout).get("format", {}).get("tags", {}).get("comment", "")
+
+
+def made_svg(path):
+    with open(path, "rb") as held:
+        return bool(OWN_SVG.match(held.read(400).decode("utf-8", "replace")))
+
+
+def made_mark_film(path):
+    """A film with the tool's comment. One from before the comment has the encoder's setting that the tool uses, and stands beside an SVG that the tool made."""
+    said, beside = _comment(path), path.with_suffix(".svg")
+    return said == NOTE or said == "" and b"crf=14.0" in path.read_bytes() and beside.is_file() and made_svg(beside)
+
+
+def made_film(path):
+    """A film of `studio/film.py` holds the hash of what it was made from as its comment."""
+    return bool(re.fullmatch(r"[0-9a-f]{64}", _comment(path) or ""))
+
+
+def made_sheet(path):
+    try:
+        with Image.open(path) as picture:
+            return picture.info.get("comment") in (SHEET, SHEET.encode())
+    except OSError:
+        return False
+
+
+def _texts(value):
+    if isinstance(value, str):
+        yield value
+    for one in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
+        yield from _texts(one)
+
+
+def _same(a, b):
+    """One file, however it is written: this computer may not tell capitals apart."""
+    return str(a).casefold() == str(b).casefold() or os.path.exists(a) and os.path.exists(b) and os.path.samefile(a, b)
+
+
+def refused(folder, data, out, ours):
+    """Why a tool must not write `out`, or nothing. `ours` says whether a file that is there was made by that tool."""
+    root, out = rec.inside(folder, "."), Path(out).resolve()
+    name = out.relative_to(root).as_posix() if out.is_relative_to(root) else str(out)
+    # a film is what a tool makes, and a list is what a film writes, so naming one of those gives the file no other purpose
+    places = [one for one in data.get("places", {}).get("seen_in", []) if one.get("kind") != "list"]
+    others = {**data, "approvals": [], "places": places, "motion": {**data.get("motion", {}), "films": []}}
+    if any(_same(out, os.path.normpath(os.path.join(root, text))) for text in _texts(others)):
+        return f"{name} is a file that the record names; give the table or the picture another name"
+    if out.exists() and not ours(out):
+        return f"{name} is there and this tool did not make it; move it away, or give the table another name"
+    return None
+
+
+@contextmanager
+def whole(out):
+    """A place to write beside `out`. It takes the place of `out` only when the writing went well."""
+    handle, name = tempfile.mkstemp(dir=Path(out).parent, prefix=".made-", suffix=Path(out).suffix)
+    os.close(handle)
+    try:
+        yield Path(name)
+        os.chmod(name, 0o644)
+        os.replace(name, out)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+def save_sheet(page, out):
+    """A sheet of moments, signed so that the next run may write over it."""
+    from PIL.PngImagePlugin import PngInfo
+    signed = PngInfo()
+    signed.add_text("comment", SHEET)
+    with whole(out) as part:
+        page.save(part, pnginfo=signed, comment=SHEET.encode())
+
+
+def size_fault(size):
+    """Why this is no size for a film, or nothing."""
+    good = isinstance(size, list) and len(size) == 2 and all(type(v) is int and v > 0 and v % 2 == 0 for v in size)
+    return None if good else f"{json.dumps(size)} is no size for a film; write [width, height] and use even numbers, such as [1920, 1080]"
+
+
+def number(value, least=0, more=False):
+    """A real number from `least` up, or more than `least`. A text or `true` is none."""
+    return type(value) in (int, float) and math.isfinite(value) and (value > least if more else value >= least)
+
+
+def _spot(value, many=2):
+    return isinstance(value, list) and len(value) == many and all(number(v, -math.inf) for v in value)
+
+
+def _boxes(value):
+    return isinstance(value, list) and bool(value) and all(_spot(one, 4) for one in value)
+
+
+# for each value: whether it must be there, what it must be, and the words for that
+PLAN = {"ground": (True, lambda v: isinstance(v, str), "the role of a colour"), "seconds": (True, lambda v: number(v, more=True), "a number above 0"),
+        "hold": (False, number, "a number from 0 up"), "wide": (False, lambda v: number(v, more=True), "a number above 0"),
+        "steps": (True, lambda v: isinstance(v, list) and bool(v), "a list of steps")}
+STEP = {"at": (True, number, "a number of seconds from 0 up"), "lasts": (False, lambda v: number(v, more=True), "a number of seconds above 0")}
+MOVE = {"open": {"colour": (True, lambda v: isinstance(v, str), "the role of a colour"), "gap": (True, lambda v: number(v, more=True), "a width above 0"),
+                 "line": (True, lambda v: isinstance(v, list) and len(v) > 1 and all(map(_spot, v)), "at least two places [x, y]")},
+        "arrive": {"pieces": (True, _boxes, "boxes [left, top, right, bottom]"), "from": (True, _spot, "a place [x, y]"),
+                   "turn": (False, lambda v: number(v, -math.inf), "a number of degrees"), "each": (False, number, "a number of seconds from 0 up")}}
+
+
+def _wrong(found, rules):
+    return [f"`{key}`: write {words}" for key, (needed, good, words) in rules.items() if (needed or key in found) and not good(found.get(key))]
+
+
+def _step_faults(step):
+    if not isinstance(step, dict) or ("open" in step) == ("arrive" in step):
+        return ["each step needs `at` and either `open` or `arrive`"]
+    move = "open" if "open" in step else "arrive"
+    return _wrong(step, STEP) + (_wrong(step[move], MOVE[move]) if isinstance(step[move], dict) else [f"`{move}`: write a table"])
 
 
 def eased(curve, share):
@@ -64,6 +196,10 @@ def table(folder, data):
     unknown = sorted(set(found) - KEYS) if isinstance(found, dict) else []
     if missing or unknown:
         raise MotionError(f"{data['motion']['mark']}: " + (f"missing {', '.join(missing)}" if missing else f"unknown {', '.join(unknown)}; it takes {', '.join(sorted(KEYS))}"))
+    wrong = _wrong(found, PLAN) + ([f"`size`: {size_fault(found['size'])}"] if "size" in found and size_fault(found["size"]) else [])
+    wrong = wrong or [f"step {n}: {line}" for n, step in enumerate(found["steps"], 1) for line in _step_faults(step)]
+    if wrong:
+        raise MotionError(f"{data['motion']['mark']}: " + "; ".join(wrong))
     return {"size": [1920, 1080], "wide": 0.5, "hold": 1.0, **found}
 
 
@@ -74,17 +210,37 @@ def _colour(data, role):
     raise MotionError(f"the record has no colour {role}")
 
 
+def _markup(node):
+    """One path of the master as text of its own, with every attribute escaped and its namespaces declared."""
+    path = ElementTree.Element("path", node.attrib)
+    return ElementTree.tostring(path, encoding="unicode").removesuffix(" />") + "/>"
+
+
+def _draws_nothing(node):
+    """What a drawing program keeps beside the drawing: notes of its own, a title, an empty list of definitions."""
+    space, _, tag = node.tag.rpartition("}")
+    return space not in ("", "{http://www.w3.org/2000/svg") or tag in ("title", "desc", "metadata") or tag == "defs" and not len(node)
+
+
 def _paths(folder, data):
     """The paths of the master as text, each with its shape, and the box of the drawing."""
-    text = rec.inside(folder, data["mark"]["master"]).read_text(encoding="utf-8")
-    root = ElementTree.fromstring(text)
-    found = []
-    for node in root:
-        if node.tag.rsplit("}", 1)[-1] != "path":
-            raise MotionError("the master holds more than plain paths; export the mark as filled paths without groups")
-        markup = "<path " + " ".join(f'{key}="{value}"' for key, value in node.attrib.items()) + "/>"
-        found.append((markup, svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{root.get("viewBox")}">{markup}</svg>').shapes[0]))
-    return found, [float(v) for v in re.split(r"[\s,]+", root.get("viewBox").strip())]
+    name = data["mark"]["master"]
+    try:
+        root = ElementTree.fromstring(rec.inside(folder, name).read_text(encoding="utf-8"))
+        view = [float(v) for v in re.split(r"[\s,]+", root.get("viewBox", "").strip())]
+        if len(view) != 4 or not (view[2] > 0 and view[3] > 0):
+            raise ValueError("it has no viewBox of four numbers")
+        found = []
+        for node in root:
+            if _draws_nothing(node):
+                continue
+            if node.tag.rsplit("}", 1)[-1] != "path":
+                raise MotionError("the master holds more than plain paths; export the mark as filled paths without groups")
+            markup = _markup(node)
+            found.append((markup, svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{root.get("viewBox")}">{markup}</svg>').shapes[0]))
+    except (OSError, ValueError, IndexError, ElementTree.ParseError, svg.SvgError) as error:
+        raise MotionError(f"{name} cannot be read; export the mark again as filled paths: {error}") from None
+    return found, view
 
 
 def _covers(step, paths, data, curve):
@@ -124,8 +280,6 @@ def scene(folder, data):
     (paths, view), still, moving, covers = _paths(folder, data), None, [], []
     gone = set()
     for step in plan["steps"]:
-        if ("open" in step) == ("arrive" in step) or "at" not in step:
-            raise MotionError("each step needs `at` and either `open` or `arrive`")
         step = {"lasts": said["times"]["large_ms"] / 1000, **step}
         if "open" in step:
             covers += _covers(step, paths, data, said["ease"])

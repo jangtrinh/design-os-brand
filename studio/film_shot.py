@@ -24,8 +24,13 @@ class FilmError(Exception):
 
 
 def raster(body, wide, high):
-    done = subprocess.run(["rsvg-convert", "--unlimited"], input=f'<svg xmlns="http://www.w3.org/2000/svg" width="{wide}" height="{high}" viewBox="0 0 {wide} {high}">{body}</svg>'.encode(),
-                          capture_output=True, check=True, timeout=60)
+    try:
+        done = subprocess.run(["rsvg-convert", "--unlimited"], input=f'<svg xmlns="http://www.w3.org/2000/svg" width="{wide}" height="{high}" viewBox="0 0 {wide} {high}">{body}</svg>'.encode(),
+                              capture_output=True, check=True, timeout=60)
+    except subprocess.CalledProcessError as error:
+        raise FilmError(f"rsvg-convert cannot draw a shot: {error.stderr.decode('utf-8', 'replace').strip()}") from None
+    except (OSError, subprocess.TimeoutExpired):
+        raise FilmError("rsvg-convert did not run; install it, or make the pictures of the film smaller") from None
     return Image.open(io.BytesIO(done.stdout)).convert("RGBA")
 
 

@@ -8,7 +8,7 @@ from PIL import Image
 
 from design_os_brand import kit, motion_check, record as rec
 from shipped import ROOT
-from test_motion import moving  # noqa: F401
+from test_motion import breaks, held, moving, tool  # noqa: F401
 
 sys.path.insert(0, str(ROOT / "studio"))
 import film  # noqa: E402
@@ -123,3 +123,88 @@ def test_a_falling_line_does_not_cross_the_line_above_it(filmed, edit):
     shot.words = [shot.words[1]]
     seen = [shot.at_time(late + shot.slow * share).convert("L").point(lambda v: 255 * (v < 160)).getbbox() for share in (0.45, 0.6, 1)]
     assert all(box[1] >= low - size * 1.0 for box in seen if box) and seen[-1]
+
+
+@pytest.mark.parametrize("name, mine", [("film/film.mp4", "my own film"), ("film/film-tall.mp4", "my own tall film"), ("film/seen.json", '{"book p. 3": []}')])
+def test_a_file_that_the_film_did_not_make_stays(filmed, name, mine):
+    put(filmed, tall=[180, 320])
+    (filmed / name).write_text(mine, encoding="utf-8")
+    before = held(filmed)
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and name in done.stderr and "did not make" in done.stderr and held(filmed) == before
+
+
+def test_a_film_is_made_again_over_itself(filmed):
+    put(filmed, tall=[180, 320])
+    assert tool(filmed, script="film.py").returncode == 0
+    assert tool(filmed, script="film.py").returncode == 0
+    for _ in range(2):
+        assert tool(filmed, "--stills", str(filmed / "stills.png"), script="film.py").returncode == 0
+
+
+def test_stills_do_not_replace_a_picture_of_the_brand(filmed):
+    before = held(filmed)
+    done = tool(filmed, "--stills", str(filmed / "film/sky.jpg"), script="film.py")
+    assert done.returncode == 1 and "record names" in done.stderr and held(filmed) == before
+
+
+def test_a_failed_film_leaves_the_old_one(filmed, tmp_path):
+    assert tool(filmed, script="film.py").returncode == 0
+    before = held(filmed)
+    done = tool(filmed, script="film.py", path=breaks(tmp_path))
+    assert done.returncode == 1 and "ffmpeg stopped" in done.stderr and "Command '" not in done.stderr and held(filmed) == before
+
+
+@pytest.mark.parametrize("sizes", [{"size": [321, 181]}, {"tall": [181, 320]}])
+def test_an_odd_film_size_is_said_before_anything_is_drawn(filmed, sizes):
+    put(filmed, **sizes)
+    before = held(filmed)
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and "even numbers" in done.stderr and held(filmed) == before
+
+
+@pytest.mark.parametrize("text, says", [
+    ("{", "film/film.json is not valid JSON"), ("[]", "film/film.json is not valid JSON"), ('{"ground": "paper", "ink": "ink", "size": [320, 180], "shots": []}', "`shots`"),
+    ('{"ground": "paper", "ink": "ink", "size": [320, 180], "shots": ["mark"]}', "shot 1"), ('{"ground": "paper", "ink": "ink", "shots": [{"mark": true}]}', "no `size`"),
+])
+def test_a_table_that_cannot_be_used_is_a_sentence(filmed, text, says):
+    (filmed / "film/film.json").write_text(text, encoding="utf-8")
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and done.stderr.startswith("cannot run: ") and says in done.stderr
+
+
+@pytest.mark.parametrize("change, says", [
+    ({"seconds": "4"}, "`seconds`"), ({"seconds": 0}, "`seconds`"), ({"tall": {"seconds": 0}}, "`seconds`"), ({"tall": 1}, "`tall`"), ({"words": "Tea"}, "`words`"),
+])
+def test_a_wrong_value_in_a_shot_is_a_sentence(filmed, change, says):
+    put(filmed, [{**SHOTS[0], **change}], tall=[180, 320])
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and done.stderr.startswith("cannot run: shot 1: ") and says in done.stderr
+
+
+@pytest.mark.parametrize("text", ["{", "7", '{"shots": [1]}'])
+def test_the_check_names_a_film_table_that_cannot_be_read(filmed, monkeypatch, text):
+    run(monkeypatch, filmed)
+    (filmed / "film/film.json").write_text(text, encoding="utf-8")
+    assert [one["kind"] for one in motion_check.check(filmed)["findings"]] in (["table"], ["old-film"])
+
+
+def test_the_tall_film_is_called_old_like_the_wide_one(filmed, monkeypatch):
+    put(filmed, tall=[180, 320])
+    run(monkeypatch, filmed)
+    assert motion_check.check(filmed)["findings"] == []
+    put(filmed, [{**SHOTS[0], "words": ["Tea"]}, SHOTS[1]], tall=[180, 320])
+    found = motion_check.check(filmed)["findings"]
+    assert [(one["kind"], one["where"]) for one in found] == [("old-film", "film/film.mp4"), ("old-film", "film/film-tall.mp4")]
+
+
+@pytest.mark.parametrize("shots, more, says", [
+    (SHOTS, {"ink": "blue"}, "`ink`: the record has no colour blue"), ([{**SHOTS[0], "ground": "blue"}], {}, "`ground`: the record has no colour blue"),
+    ([{"mark": True}], {}, "names no table in motion.mark"),
+])
+def test_a_name_that_the_record_does_not_have_is_a_sentence(filmed, edit, shots, more, says):
+    put(filmed, shots, **more)
+    if "motion.mark" in says:
+        edit(filmed, lambda d: d["motion"].pop("mark"))
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and says in done.stderr

@@ -1,15 +1,22 @@
 """The mark in motion and the safety of films: each fault is planted once, and the check must name it."""
+import base64
+import io
 import json
+import os
+import shutil
 import subprocess
 import sys
 from shutil import which
+from xml.etree import ElementTree
 
 import pytest
+from PIL import Image
 
 from design_os_brand import checks, flashes, gates, motion, motion_check, record as rec, svg
-from shipped import ROOT
+from shipped import FOLDERS, ROOT
 
 sys.path.insert(0, str(ROOT / "studio"))
+import film as studio_film  # noqa: E402
 import motion as studio_motion  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not (which("ffmpeg") and which("rsvg-convert")), reason="needs ffmpeg and rsvg-convert")
@@ -118,6 +125,7 @@ def test_a_page_that_moves_needs_a_still_version(moving, edit, page, beside, exp
     (moving / "page").mkdir()
     (moving / "page/index.html").write_text(f"<!doctype html><title>Trà Mây</title>{page}", encoding="utf-8")
     (moving / "page/look.css").write_text(beside, encoding="utf-8")
+    flash(moving / "page/a.mp4", 1)
     edit(moving, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}))
     assert kinds(moving) == expected
 
@@ -128,3 +136,267 @@ def test_the_receipt_goes_stale_when_the_film_changes(moving):
     flash(moving / "motion/mark.mp4", 1)
     with pytest.raises(gates.GateError, match="motion"):
         gates._require_receipt(moving, rec.load(moving), "motion")
+
+
+@pytest.mark.parametrize("notes", ["", '<title>Tea &amp; Co</title><defs/><sodipodi:namedview id="view"/>'])
+def test_a_mark_saved_by_a_drawing_program_is_not_refused(moving, notes):
+    master = DOTS.replace('viewBox="0 0 100 40">', 'viewBox="0 0 100 40" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
+                          'xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.0.dtd">' + notes)
+    master = master.replace('<path d="M0 0', '<path inkscape:label="Tea &amp; &lt;Co&gt;" data-name="&quot;Tea&quot; &amp; Co" d="M0 0')
+    (moving / "mark/master.svg").write_text(master, encoding="utf-8")
+    make(moving)
+    ElementTree.fromstring((moving / "motion/mark.svg").read_text(encoding="utf-8"))
+    assert kinds(moving) == []
+
+
+def tool(folder, *more, script="motion.py", path=None):
+    env = {**os.environ, **({"PATH": f"{path}{os.pathsep}{os.environ['PATH']}"} if path else {})}
+    done = subprocess.run([sys.executable, str(ROOT / "studio" / script), str(folder), *more], capture_output=True, text=True, env=env)
+    assert "Traceback" not in done.stderr, done.stderr
+    return done
+
+
+def breaks(room):
+    """An ffmpeg that empties the file it was to write, and fails."""
+    fake = room / "broken/ffmpeg"
+    fake.parent.mkdir()
+    fake.write_text('#!/bin/sh\ncat > /dev/null\nfor last; do :; done\n: > "$last"\nexit 1\n', encoding="utf-8")
+    fake.chmod(0o755)
+    return fake.parent
+
+
+def held(folder):
+    return {str(path.relative_to(folder)): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+
+
+def test_a_table_beside_the_mark_does_not_destroy_it(moving, edit):
+    shutil.copy(moving / "motion/mark.json", moving / "mark/master.json")
+    edit(moving, lambda d: d["motion"].update(mark="mark/master.json"))
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and "mark/master.svg" in done.stderr and "record names" in done.stderr and held(moving) == before
+    assert kinds(moving) == ["in-the-way"]
+
+
+@pytest.mark.parametrize("name, mine", [("motion/mark.svg", "<svg xmlns='http://www.w3.org/2000/svg'/>"), ("motion/mark.mp4", "my own film")])
+def test_a_file_that_the_tool_did_not_make_stays(moving, name, mine):
+    (moving / name).write_text(mine, encoding="utf-8")
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and name in done.stderr and "did not make" in done.stderr and held(moving) == before
+
+
+def test_a_film_of_ones_own_is_not_taken_for_the_mark_in_motion(moving):
+    flash(moving / "motion/mark.mp4", 1)
+    assert "did not make" in tool(moving).stderr
+
+
+def test_the_tool_makes_its_own_files_again_and_those_from_before_it_signed_them(moving):
+    assert tool(moving).returncode == 0
+    bare = moving / "motion/bare.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(moving / "motion/mark.mp4"), "-map_metadata", "-1", "-c", "copy", str(bare)], check=True, timeout=60)
+    bare.replace(moving / "motion/mark.mp4")
+    done = tool(moving, "--sheet", str(moving / "sheet.png"))
+    assert done.returncode == 0, done.stderr
+    assert tool(moving, "--sheet", str(moving / "sheet.png")).returncode == 0 and kinds(moving) == []
+
+
+@pytest.mark.parametrize("folder", [one for one in FOLDERS if "mark" in rec.load(one).get("motion", {})], ids=lambda one: one.name)
+def test_the_files_in_the_examples_are_known_as_made_by_the_tools(folder):
+    beside = folder / rec.load(folder)["motion"]["mark"]
+    data = rec.load(folder)
+    films = [folder / one["file"] for one in data["motion"].get("films", [])]
+    targets = [(beside.with_suffix(".svg"), motion.made_svg), (beside.with_suffix(".mp4"), motion.made_mark_film), *((one, motion.made_film) for one in films),
+               *((one.with_name("seen.json"), studio_film.seen_by(one.with_suffix(".json"))) for one in films)]
+    assert all(path.is_file() and ours(path) for path, ours in targets)
+    assert [motion.refused(folder, data, path, ours) for path, ours in targets] == [None] * len(targets)
+
+
+def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):
+    before = held(moving)
+    done = tool(moving, "--sheet", str(moving / "mark/master.svg"))
+    assert done.returncode == 1 and "record names" in done.stderr and held(moving) == before
+
+
+def test_a_film_that_cannot_be_encoded_leaves_the_old_one(moving, tmp_path):
+    before = held(moving)
+    done = tool(moving, path=breaks(tmp_path))
+    assert done.returncode == 1 and "ffmpeg stopped" in done.stderr and "Command '" not in done.stderr and held(moving) == before
+
+
+def test_an_odd_size_is_said_before_anything_is_drawn(moving):
+    table(moving, size=[321, 181])
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and "even numbers" in done.stderr and held(moving) == before
+
+
+ARRIVE = {"pieces": [[38, -14, 54, -2]], "from": [0, -20]}
+OPEN = {"colour": "ink", "gap": 4, "line": [[0, 20], [100, 20]]}
+
+
+@pytest.mark.parametrize("changes, says", [
+    ({"seconds": "2"}, "`seconds`"), ({"seconds": 0}, "`seconds`"), ({"hold": "long"}, "`hold`"), ({"wide": 0}, "`wide`"), ({"steps": {}}, "`steps`"), ({"steps": ["open"]}, "step 1"),
+    ({"steps": [{"at": 0, "open": {"colour": "ink", "gap": 4}}]}, "step 1: `line`"), ({"steps": [{"at": "0", "arrive": ARRIVE}]}, "step 1: `at`"),
+    ({"steps": [{"at": 0, "lasts": 0, "open": OPEN}]}, "step 1: `lasts`"), ({"steps": [{"at": 0, "arrive": {"pieces": [[0, 0, 1]], "from": [0, 1]}}]}, "step 1: `pieces`"),
+    ({"steps": [{"at": 0, "arrive": {"pieces": ARRIVE["pieces"]}}]}, "step 1: `from`"),
+])
+def test_a_wrong_value_in_the_table_of_the_mark_is_a_sentence(moving, changes, says):
+    table(moving, **changes)
+    found = motion_check.check(moving)["findings"]
+    assert [one["kind"] for one in found] == ["table"] and says in found[0]["advice"]
+    with pytest.raises(motion.MotionError):
+        motion.scene(moving, rec.load(moving))
+
+
+@pytest.mark.parametrize("master", [None, b"<svg", b"\xff\xfe\x00", b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H1V1Z"/></svg>',
+                                    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0Q"/></svg>'])
+def test_a_master_that_cannot_be_used_is_a_sentence(moving, master):
+    path = moving / "mark/master.svg"
+    path.unlink() if master is None else path.write_bytes(master)
+    found = motion_check.check(moving)["findings"]
+    assert [one["kind"] for one in found] == ["table"] and "mark/master.svg" in found[0]["advice"]
+    assert "Traceback" not in tool(moving).stderr
+
+
+@pytest.mark.parametrize("held_bytes", [None, b"\xff\xfe<\x00"])
+def test_a_page_that_cannot_be_read_is_named(moving, edit, held_bytes):
+    if held_bytes:
+        (moving / "page.html").write_bytes(held_bytes)
+    edit(moving, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page.html"}]}))
+    assert kinds(moving) == ["unreadable-page"]
+
+
+@pytest.mark.parametrize("lost, kind", [(("ffmpeg", "ffprobe"), "not-measured"), (("rsvg-convert",), "not-verified")])
+def test_a_check_that_could_not_run_does_not_pass(moving, monkeypatch, lost, kind):
+    for where in (motion_check, flashes):
+        monkeypatch.setattr(where, "which", lambda name: None if name in lost else which(name))
+    result = checks.run_check(moving, "motion")
+    assert not result["ok"] and any(line.startswith("not verified: ") and "mark.mp4" in line for line in result["told"])
+    assert [one["kind"] for one in result["findings"]] == [kind] and lost[0] in result["findings"][0]["advice"]
+    with pytest.raises(gates.GateError, match="motion"):
+        gates._require_receipt(moving, rec.load(moving), "motion")
+
+
+def test_a_film_that_stops_half_way_is_not_called_measured(moving, tmp_path, monkeypatch):
+    fake = tmp_path / "half/ffmpeg"
+    fake.parent.mkdir()
+    fake.write_text(f'#!/bin/sh\n{which("ffmpeg")} "$@"\nexit 1\n', encoding="utf-8")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}{os.pathsep}{os.environ['PATH']}")
+    with pytest.raises(flashes.FilmError):
+        flashes.measure(moving / "motion/mark.mp4")
+
+
+def test_a_screen_recording_with_a_changing_frame_rate_is_counted_by_the_clock(tmp_path):
+    steady = flash(tmp_path / "steady.mp4", 5, seconds=9)
+    uneven = tmp_path / "uneven.mp4"                             # four seconds of every frame, then one frame a second
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(steady), "-vf", r"select=lt(t\,4)+not(mod(n\,60))", "-fps_mode", "vfr", "-c:v", "libx264", "-crf", "8", str(uneven)], check=True, timeout=60)
+    one = flashes.measure(uneven)
+    assert one["light"]["share"] > 0.25 and one["seconds"] == pytest.approx(9, abs=1.1)
+
+
+def shown(folder, edit, body, **files):
+    """A page of the brand that shows `body`, and the files beside it."""
+    (folder / "page").mkdir(exist_ok=True)
+    (folder / "page/index.html").write_text(f"<!doctype html><title>Trà Mây</title>{body}", encoding="utf-8")
+    edit(folder, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}))
+
+
+def blink(path, ms=100, **more):
+    """Two pictures that take turns for ever."""
+    first, second = (Image.new("RGB", (320, 180), colour) for colour in ("white", "black"))
+    first.save(path, save_all=True, append_images=[second], duration=ms, loop=0, **more)
+
+
+STILL_TOO = "<style>@media (prefers-reduced-motion: reduce){video{display:none}}</style>"
+
+
+@pytest.mark.parametrize("name, tag", [("loop.gif", "img"), ("loop.webp", "img"), ("loop.png", "img"), ("loop.mp4", "video"), ("short.mp4", "video loop")])
+def test_what_a_page_plays_is_measured_though_no_film_names_it(moving, edit, name, tag):
+    shown(moving, edit, f'{STILL_TOO}<{tag} src="{name}"></video>')
+    if name.endswith(".mp4"):
+        flash(moving / "page" / name, 5, seconds=0.4 if name == "short.mp4" else 2)
+    else:
+        blink(moving / "page" / name)
+    found = motion_check.check(moving)["findings"]
+    assert [(one["kind"], one["where"].split(" at ")[0]) for one in found] == [("flashes", f"page/{name}")]
+    assert f"page/{name}" in gates.moving_files(rec.load(moving), moving)
+
+
+def test_a_still_picture_on_a_page_is_no_film(moving, edit):
+    shown(moving, edit, '<img src="cup.png"><!-- <video src="gone.mp4"></video> -->')
+    Image.new("RGB", (32, 32), "white").save(moving / "page/cup.png")
+    assert motion_check.check(moving)["films"].keys() == {"mark"} and kinds(moving) == []
+
+
+@pytest.mark.parametrize("body", ['<video src="https://cdn.example.com/a.mp4"></video>', '<video><source src="gone.mp4"></video>', '<img src="http://example.com/a.gif?x=1">',
+                                  '<style>b{background:url("https://example.com/a.webp")}</style>'])
+def test_what_a_page_plays_from_elsewhere_is_not_verified(moving, edit, body):
+    shown(moving, edit, STILL_TOO + body)
+    result = motion_check.check(moving)
+    assert [one["kind"] for one in result["findings"]] == ["not-measured"] and any(line.startswith("not verified: page/index.html") for line in result["told"])
+
+
+def test_the_tall_film_beside_a_named_one_is_measured_and_covered(moving, edit):
+    flash(moving / "film.mp4", 1)
+    flash(moving / "film-tall.mp4", 5)
+    edit(moving, lambda d: d["motion"].update(films=[{"id": "launch", "file": "film.mp4"}]))
+    result = checks.run_check(moving, "motion")
+    assert [one["where"].split(" at ")[0] for one in result["findings"]] == ["film-tall.mp4"] and "film-tall.mp4" in gates.files_of(rec.load(moving), "launch", moving)
+    flash(moving / "film-tall.mp4", 1)
+    with pytest.raises(gates.GateError, match="older"):
+        gates._require_receipt(moving, rec.load(moving), "motion")
+
+
+@pytest.mark.parametrize("code", [
+    "<!-- todo: prefers-reduced-motion -->", "<style>/* prefers-reduced-motion */ a{}</style>", "<script>// prefers-reduced-motion\n</script>", "<script>/* prefers-reduced-motion */</script>",
+    "<p>We like prefers-reduced-motion.</p>", '<!-- <link rel="stylesheet" href="note.css"> -->', '<link rel="stylesheet" href="note.css">',
+])
+def test_a_remark_is_no_still_version(moving, edit, code):
+    shown(moving, edit, "<style>a{transition: color .2s}</style>" + code)
+    (moving / "page/note.css").write_text("/* @media (prefers-reduced-motion) */" if "<!--" not in code else "@media (prefers-reduced-motion: reduce){a{}}", encoding="utf-8")
+    assert kinds(moving) == ["no-still-version"]
+
+
+@pytest.mark.parametrize("code", [
+    '<script>var a = "https://example.com", still = matchMedia("(prefers-reduced-motion: reduce)");</script>',
+    '<style>a{background:url(//x/y)} @media (prefers-reduced-motion: reduce){a{}}</style>', '<link media="(prefers-reduced-motion: reduce)" rel="stylesheet" href="x.css">',
+])
+def test_a_still_version_is_found_beside_an_address(moving, edit, code):
+    shown(moving, edit, "<style>a{transition: color .2s}</style>" + code)
+    (moving / "page/x.css").write_text("a{}", encoding="utf-8")
+    assert kinds(moving) == []
+
+
+def test_a_mark_film_whose_last_picture_cannot_be_read_does_not_pass(moving):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=white:s=320x180:r=1:d=3", str(moving / "motion/mark.mp4")], check=True, timeout=60)
+    result = motion_check.check(moving)
+    assert [one["kind"] for one in result["findings"]] == ["not-verified"] and any("mark.mp4" in line for line in result["told"])
+
+
+def test_a_move_without_a_hold_is_made(moving):
+    table(moving, hold=0)
+    done = tool(moving)
+    assert done.returncode == 0, done.stderr
+    assert kinds(moving) == []
+
+
+def test_a_still_picture_written_into_the_page_is_no_film(moving, edit):
+    one = io.BytesIO()
+    Image.new("P", (1, 1)).save(one, "GIF")
+    shown(moving, edit, f'<img src="data:image/gif;base64,{base64.b64encode(one.getvalue()).decode()}">')
+    assert kinds(moving) == []
+
+
+@pytest.mark.parametrize("flashing, expected", [(False, []), (True, [("flashes", "page/img/dot.gif")])])
+def test_a_picture_that_a_style_in_another_folder_names_is_found_from_there(moving, edit, flashing, expected):
+    shown(moving, edit, '<link rel="stylesheet" href="css/look.css">')
+    for name in ("css", "img"):
+        (moving / "page" / name).mkdir()
+    (moving / "page/css/look.css").write_text("b{background:url(../img/dot.gif)}", encoding="utf-8")
+    if flashing:
+        blink(moving / "page/img/dot.gif")
+    else:
+        Image.new("P", (1, 1)).save(moving / "page/img/dot.gif")
+    assert [(one["kind"], one["where"].split(" at ")[0]) for one in motion_check.check(moving)["findings"]] == expected
