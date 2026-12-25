@@ -724,6 +724,11 @@
   "places": {
     "seen_in": [
       {
+        "id": "page",
+        "kind": "page",
+        "file": "page/index.html"
+      },
+      {
         "id": "calendar",
         "kind": "list",
         "file": "launch/seen.json"

@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- made by studio/site.py from the table beside this file; change the table, not this file -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lưng Đèo: Trà xanh búp, hộp giấy 50 g</title>
+<meta name="description" content="Trà vùng cao pha dễ, vị đậm, không gắt">
+<link rel="icon" href="../mark/master.svg">
+<style>
+@font-face{font-family:"f0";src:url("../fonts/NationalPark-Bold.ttf");font-display:swap}
+@font-face{font-family:"f1";src:url("../fonts/NationalPark-Regular.ttf");font-display:swap}
+@font-face{font-family:"f2";src:url("../fonts/BeVietnamPro-Medium.ttf");font-display:swap}
+:root{--c-pine:#235142;--c-pine-ink:#235143;--c-leaf:#54a44c;--c-bud:#b6cf4b;--c-black:#2b2a29;--c-paper:#ffffff;--ground:#ffffff;--ink:#235142;--display:"f0",system-ui,sans-serif;--text:"f1",system-ui,sans-serif;--label:"f2",system-ui,sans-serif}
+/* The frame of every brand page: the layouts and nothing of a brand's look. A brand's page/style.css comes after it. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:clamp(1.0625rem,.95rem + .45vw,1.375rem);line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+h1,h2,.end p{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,1rem + 6.6vw,7.5rem)}
+h2{font-size:clamp(2.125rem,1.2rem + 3.3vw,4.5rem)}
+p{text-wrap:pretty;max-width:34em}
+::selection{background:var(--ink);color:var(--ground)}
+img,video{display:block;max-width:100%;height:auto}
+figcaption{font-family:var(--label);font-size:1.125rem;line-height:1.4;padding-top:.75rem}
+figcaption span{display:block}
+.go{display:inline-block;font:1.125rem/1 var(--display);text-decoration:none;background:var(--ink);color:var(--ground);border:0;padding:1.15rem 1.75rem;min-height:3.25rem;cursor:pointer}
+@media (hover:hover){.go:hover{text-decoration:underline;text-underline-offset:.3em}}
+.go:focus-visible,.shown:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.words{display:grid;gap:1.25rem;align-content:start;padding-inline:var(--edge)}
+.on{display:block;padding:8%}
+.lead{position:relative;overflow:hidden;width:100%;min-height:11rem}
+.lead img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+:root{--edge:clamp(1.25rem,6vw,7rem);--gap:clamp(2.5rem,7vw,7rem)}
+.top,.end{padding-inline:var(--edge)}
+.end{display:grid;justify-items:center;gap:2rem;text-align:center;padding-block:var(--gap) calc(var(--gap)*1.4)}
+.end p{font-size:clamp(2.25rem,1rem + 4.4vw,5.5rem);max-width:14em}
+.chapter{padding-block:var(--gap);scroll-margin-top:1rem}
+
+/* one thing from edge to edge */
+.is-full .words{margin-bottom:var(--gap)}
+.is-full .shown img,.is-full .shown video{width:100%}
+.is-full figcaption{padding-inline:var(--edge)}
+
+/* words next to one thing, which runs to the edge of the page */
+.is-beside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center}
+.is-beside .words{padding-right:0}
+.is-beside .shown img{width:100%}
+.is-beside figcaption{padding-inline:0 var(--edge)}
+
+/* two that differ in size */
+.is-pair .words,.is-join .words,.is-row .words,.is-steps .words,.is-drop .words{margin-bottom:calc(var(--gap)*.7)}
+.is-pair .shown{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1rem,3vw,3rem);align-items:end;padding-inline:var(--edge)}
+.is-pair .shown img{width:100%}
+
+/* side by side with no gap, so that one drawing runs across them */
+.is-join .shown{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-inline:var(--edge)}
+.is-join .shown img{width:100%}
+
+/* a strip that scrolls by itself */
+.is-row .shown{display:grid;grid-auto-flow:column;grid-auto-columns:min(82vw,56rem);gap:clamp(.75rem,2vw,2rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px var(--edge) 1.5rem;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.is-row .shown figure{scroll-snap-align:start}
+.is-row .shown img,.is-row .shown video{width:100%}
+
+/* each one higher than the last */
+.is-steps .shown{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(.75rem,2vw,2rem);align-items:start;padding-inline:var(--edge)}
+.is-steps .shown figure:nth-last-child(2){margin-top:clamp(2rem,7vw,8rem)}
+.is-steps .shown figure:nth-last-child(3){margin-top:clamp(4rem,14vw,16rem)}
+.is-steps .shown img{width:100%}
+
+/* lying where they fell */
+.is-drop .shown{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.5rem);padding-inline:var(--edge);align-items:start}
+.is-drop .shown figure{grid-column:span 6}
+.is-drop .shown figure:nth-child(3n+1){grid-column:1/span 7}
+.is-drop .shown figure:nth-child(3n+2){grid-column:8/span 5;margin-top:18%}
+.is-drop .shown figure:nth-child(3n+3){grid-column:3/span 5}
+.is-drop .shown img{width:100%}
+
+@media (max-width:56rem){
+.is-beside{display:block}
+.is-beside .words{padding-right:var(--edge);margin-bottom:calc(var(--gap)*.8)}
+.is-beside figcaption,.is-full figcaption{padding-inline:var(--edge)}
+.is-pair .shown{grid-template-columns:minmax(0,1fr)}
+.is-pair .shown figure:nth-child(2){width:70%;justify-self:end}
+.is-steps .shown{grid-auto-flow:row}
+.is-steps .shown figure,.is-steps .shown figure:nth-last-child(n){margin-top:0;width:84%}
+.is-steps .shown figure:nth-last-child(2){justify-self:center}
+.is-steps .shown figure:last-child{justify-self:end}
+.is-drop .shown figure:nth-child(n){grid-column:1/span 11;margin-top:0}
+.is-drop .shown figure:nth-child(2n){grid-column:3/span 10}
+}
+
+:root{--quick:180ms;--slow:700ms;--ease:cubic-bezier(0.2,0,0.38,0.9);--travel:14vmin}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+.js .enter{translate:calc(-0.35*var(--travel)) calc(0.6*var(--travel));rotate:0deg}
+.js .enter.in{translate:0 0;rotate:0deg;transition:translate var(--slow) var(--ease) calc(var(--n,0)*var(--quick)),rotate var(--slow) var(--ease) calc(var(--n,0)*var(--quick))}}
+/* Lưng Đèo: white paper, three greens, rounded letters. The hills carry the reader, the road opens from the foot of each one. */
+.top{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2rem;min-height:min(100svh,62.5vw);padding-block:clamp(2rem,6vw,6rem) 2rem;isolation:isolate}
+.top h1{max-width:6.4em;font-size:clamp(2.75rem,5.2vw,8rem)}
+.top figure{position:absolute;inset:0;z-index:-1}
+.top figure img{width:100%;height:100%;object-fit:cover;object-position:0 100%}
+h1,h2,.end p{color:var(--c-pine)}
+.go{border-radius:999px}
+.go:focus-visible{outline-color:var(--c-leaf)}
+.shown img{border-radius:clamp(.5rem,1.4vw,1.25rem)}
+.is-full .shown img{border-radius:0}
+.is-full .words,.is-row .words,.is-steps .words,.is-join .words{justify-items:center;text-align:center}
+.is-beside .shown img{border-radius:clamp(.5rem,1.4vw,1.25rem) 0 0 clamp(.5rem,1.4vw,1.25rem);aspect-ratio:5/4;object-fit:cover;object-position:60% 50%}
+.is-join .shown img{border-radius:0}
+.is-join .shown{max-width:84rem;margin-inline:auto}
+.is-join .shown figure:first-child img{border-radius:1.25rem 0 0 1.25rem}
+.is-join .shown figure:last-child img{border-radius:0 1.25rem 1.25rem 0}
+/* the flat sheet first, then three boxes that climb */
+#hop .shown{grid-auto-flow:row;grid-template-columns:minmax(0,10fr) minmax(0,16fr) minmax(0,10fr);row-gap:var(--gap)}
+#hop .shown figure:nth-child(n){margin-top:0}
+#hop .shown figure:nth-child(1){grid-column:1/-1;text-align:center}
+#hop .shown figure:nth-child(1) img{border-radius:0;margin-inline:auto}
+#hop .shown figure:nth-child(2){margin-top:clamp(4rem,11vw,12rem)}
+#hop .shown figure:nth-child(3){margin-top:clamp(2rem,6vw,7rem)}
+#hop .shown figure:nth-child(2) img{aspect-ratio:4/5;object-fit:cover;object-position:50% 68%;object-view-box:inset(24% 10% 8% 14%)}
+.is-full.chapter{padding-bottom:0}
+.is-row .shown{grid-auto-columns:min(80vw,max(37vw,22rem))}
+.end{padding-block:calc(var(--gap)*1.2)}
+@media (max-width:56rem){
+.top{min-height:0;padding-bottom:0}
+.top figure{position:static;z-index:0;margin-inline:calc(var(--edge)*-1);align-self:stretch}
+.top figure img{height:auto;aspect-ratio:1/1;object-position:68% 100%}
+#hop .shown{grid-template-columns:minmax(0,1fr)}
+#hop .shown figure:nth-child(n){grid-column:auto;margin-top:0;width:88%}
+#hop .shown figure:nth-child(1){width:100%}
+#hop .shown figure:nth-child(3){justify-self:center}
+#hop .shown figure:nth-child(4){justify-self:end}
+.lead{min-height:12rem}
+}
+@media (prefers-reduced-motion:no-preference){
+/* the hills and the words stand still: only the road opens, from the bottom up */
+.js .lead .moves.enter{translate:0 0;clip-path:inset(calc(100% - 2px) 0 0 0)}
+.js .lead .moves.enter.in{clip-path:inset(0 0 0 0);transition:clip-path var(--slow) var(--ease)}
+}
+#hop .shown figure:nth-child(3) img{object-view-box:inset(9% 6% 9% 6%)}
+#hop .shown figure:nth-child(4) img{object-view-box:inset(5% 12% 3% 17%)}
+@media (max-width:56rem){
+#hop .shown figure:nth-child(2){width:66%}
+#hop .shown figure:nth-child(3){width:86%}
+#hop .shown figure:nth-child(4){width:62%}
+}
+@media (max-width:40rem){
+/* the road runs across the three numbers, so they stay side by side and the reader swipes */
+.is-join .shown{grid-auto-columns:72vw;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--c-pine) transparent;padding-bottom:1rem}
+#hop .shown figure:nth-child(n+2){width:88%}
+#hop .shown figure:nth-child(1){width:100%}
+}
+
+</style>
+</head>
+<body>
+<main data-part="voice colours/paper colours/pine">
+<section class="top"><h1 data-part="type/display">Trà xanh búp, vị đậm mà không gắt.</h1><a class="go" href="#cach-pha">Xem cách pha</a><figure class="shot is-picture" data-part="pictures/two-positions"><img src="../launch/wide.jpg" width="2560" height="1440" alt="Hai hộp trà Lưng Đèo trên bàn: một hộp đóng, một hộp đã đẩy khay trà lên; mặt hộp có con đường trắng và núm vô lăng" decoding="async" fetchpriority="high"></figure></section>
+<div class="lead" aria-hidden="true" data-part="motion colours/leaf colours/bud colours/pine" style="aspect-ratio:1600/440"><img src="hills-climb.svg" width="1600" height="440" alt="" decoding="async" loading="lazy" class="still"><img src="road-climb.svg" width="1600" height="440" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"></div>
+<section class="chapter is-pair" id="bup">
+<div class="words"><h2 data-part="type/display">Đêm lưng đèo lạnh, búp lớn chậm</h2><p data-part="type/text">Lớn chậm nên búp nhỏ, dày và đậm vị. Chỉ hái một tôm hai lá.</p></div>
+<div class="shown"><figure class="shot is-picture" data-part="surfaces/refill-bag"><img src="../stage/tra.jpg" width="1500" height="1000" alt="Túi trà nằm nghiêng, búp trà khô đổ ra cạnh một chén trà xanh" decoding="async" loading="lazy"><figcaption data-part="type/label"><span>Ảnh dựng trên máy từ đúng file in.</span></figcaption></figure><figure class="shot is-surface" data-part="surfaces/tea-box"><img src="../stage/tea.jpg" width="1500" height="1000" alt="Mặt trước và mặt sau hộp trà 50 g, hông hộp in cách pha" decoding="async" loading="lazy"></figure></div>
+</section>
+<section class="chapter is-join" id="cach-pha">
+<div class="words"><h2 data-part="type/display">Nhưng trà đậm, pha quá tay là gắt</h2><p data-part="type/text">Nên hộp in sẵn ba con số. Cân được, đo được, khỏi đoán.</p></div>
+<div class="shown" tabindex="0" role="region" aria-label="Nhưng trà đậm, pha quá tay là gắt"><figure class="shot is-picture"><img src="../screen/post-1.png" width="1080" height="1350" alt="3 g trà búp" decoding="async" loading="lazy"></figure><figure class="shot is-picture"><img src="../screen/post-2.png" width="1080" height="1350" alt="80 °C, nước để nguội bớt" decoding="async" loading="lazy"></figure><figure class="shot is-picture"><img src="../screen/post-3.png" width="1080" height="1350" alt="2 phút, rồi rót hết" decoding="async" loading="lazy"></figure></div>
+</section>
+<section class="chapter is-beside" id="goi">
+<div class="words"><h2 data-part="type/display">Nhưng đi làm thì ai mang cân theo</h2><p data-part="type/text">Gói Thả dây đã cân sẵn 3 g. Thả dây cho gói chìm xuống, đủ 2 phút thì kéo lên.</p></div>
+<div class="shown"><figure class="shot is-surface" data-part="surfaces/sachet-bag surfaces/sachet-tag colours/pine-ink motion"><img src="../stage/sachet.jpg" width="1500" height="1000" alt="Gói trà 3 g đứng cạnh một ly thủy tinh đang ủ gói trà, thẻ treo trên miệng ly" decoding="async" loading="lazy" class="enter"></figure></div>
+</section>
+<div class="lead" aria-hidden="true" data-part="motion colours/leaf colours/bud colours/pine" style="aspect-ratio:1600/420"><img src="hills-bends.svg" width="1600" height="420" alt="" decoding="async" loading="lazy" class="still"><img src="road-bends.svg" width="1600" height="420" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"></div>
+<section class="chapter is-steps" id="hop">
+<div class="words"><h2 data-part="type/display">Pha dễ rồi, nên hộp để chơi</h2></div>
+<div class="shown"><figure class="shot is-drawing" data-part="drawings/pass"><img src="../halfway/landscape.svg" width="695" height="227" alt="Tờ in hộp Nửa đường trải phẳng, một con đường trắng chạy suốt chiều dài" decoding="async" loading="lazy"><figcaption data-part="type/label"><span>Tờ in hộp Nửa đường trước khi gấp: đường chạy từ đầu này sang đầu kia.</span></figcaption></figure><figure class="shot is-surface" data-part="surfaces/climb-box pictures/half-way-up motion"><img src="../launch/tall.jpg" width="1440" height="2560" alt="Hộp Lái lên đèo, mặt trước có rãnh ngoằn ngoèo và núm vô lăng" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên.</span></figcaption></figure><figure class="shot is-surface" data-part="surfaces/halfway-box motion"><img src="../stage/halfway.jpg" width="1600" height="1000" alt="Hộp Nửa đường đóng và mở, khi mở thành hai sườn đèo" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Mở hộp ra thì thành con đèo.</span></figcaption></figure><figure class="shot is-surface" data-part="surfaces/levels-box surfaces/levels-strip motion"><img src="../stage/levels.jpg" width="800" height="1000" alt="Hộp mười lăm tầng đã nhấc nắp, các gói trà xếp bậc leo theo nắp" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Nhấc nắp, 15 gói trà leo theo.</span></figcaption></figure></div>
+</section>
+<section class="chapter is-full" id="tui">
+<div class="words"><h2 data-part="type/display">Nhưng hết trà thì còn cái hộp</h2><p data-part="type/text">Giữ lại. Có túi Đi tiếp 50 g để đổ thêm.</p></div>
+<div class="shown"><figure class="shot is-surface" data-part="surfaces/refill-bag pictures/refill"><img src="../stage/refill.jpg" width="1500" height="1000" alt="Túi trà Đi tiếp đứng đầy và đã gập thấp, con đường trên túi vẫn liền" decoding="async" loading="lazy"></figure></div>
+</section>
+<section class="chapter is-row" id="ban">
+<div class="words"><h2 data-part="type/display">Đổ thêm, rồi đi tiếp ra bàn, lên áo</h2></div>
+<div class="shown" tabindex="0" role="region" aria-label="Đổ thêm, rồi đi tiếp ra bàn, lên áo"><figure class="shot is-goods" data-part="goods/road-shirt pictures/shirts motion"><img src="../goods/shirt.jpg" width="1600" height="1000" alt="Áo thun xanh đậm: lưng in Ngồi sau thì chỉ đường, ngực in nửa câu còn lại" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Người ngồi sau đọc lưng áo.</span></figcaption></figure><figure class="shot is-goods" data-part="goods/bend-mug pictures/mugs motion"><img src="../goods/mug.jpg" width="1600" height="1000" alt="Hai ly sứ in đường đèo quanh thân, một ly có chữ Mỗi ngụm một khúc cua" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Uống tới đâu xoay tới đó.</span></figcaption></figure><figure class="shot is-surface" data-part="surfaces/coasters motion"><img src="../stage/coasters.jpg" width="1500" height="1000" alt="Bốn tấm lót ly ghép thành một khúc đường, một ly đặt trên" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Xoay tấm lót, ghép cạnh nào cũng liền.</span></figcaption></figure></div>
+</section>
+<section class="chapter is-full" id="ca-nha">
+<div class="words"><h2 data-part="type/display">Bảy món, một con đường</h2></div>
+<div class="shown"><figure class="shot is-picture" data-part="pictures/family mark/master"><img src="../stage/family.jpg" width="1600" height="1000" alt="Cả bộ trà Lưng Đèo trên một mặt bàn: các hộp, gói, túi, tấm lót ly và ly trà" decoding="async" loading="lazy"></figure></div>
+</section>
+<div class="lead" aria-hidden="true" data-part="motion colours/leaf colours/bud colours/pine" style="aspect-ratio:1600/560"><img src="hills-summit.svg" width="1600" height="560" alt="" decoding="async" loading="lazy" class="still"><img src="road-summit.svg" width="1600" height="560" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"></div>
+<section class="end"><p data-part="type/display">Pha một ấm, rồi đi tiếp.</p><a class="go" href="#cach-pha">Xem cách pha</a></section>
+</main>
+<script>(function(){var d=document,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var moving=d.querySelectorAll('.enter');
+if(!still&&'IntersectionObserver'in window){d.documentElement.classList.add('js');var see=new IntersectionObserver(function(all){all.forEach(function(one){if(one.isIntersecting){one.target.querySelectorAll('.enter').forEach(function(e){e.classList.add('in')});if(one.target.classList.contains('enter'))one.target.classList.add('in');see.unobserve(one.target)}})},{rootMargin:'0px 0px -12% 0px'});
+moving.forEach(function(e){see.observe(e.closest('.lead')||e.closest('figure')||e)})}
+d.querySelectorAll('video[data-play]').forEach(function(v){var b=d.createElement('button'),w=JSON.parse(v.dataset.play);b.type='button';b.className='go play';b.textContent=w[0];v.controls=false;v.after(b);
+b.onclick=function(){v.paused?v.play():v.pause()};v.onplay=function(){b.textContent=w[1]};v.onpause=function(){b.textContent=w[0]}})})();</script>
+</body>
+</html>

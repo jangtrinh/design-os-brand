@@ -1,0 +1,216 @@
+{
+ "top": {
+  "says": "Trà xanh búp, vị đậm mà không gắt.",
+  "button": {
+   "words": "Xem cách pha",
+   "to": "cach-pha"
+  },
+  "show": {
+   "picture": "launch/wide.jpg",
+   "alt": "Hai hộp trà Lưng Đèo trên bàn: một hộp đóng, một hộp đã đẩy khay trà lên; mặt hộp có con đường trắng và núm vô lăng"
+  }
+ },
+ "chapters": [
+  {
+   "id": "bup",
+   "says": "Đêm lưng đèo lạnh, búp lớn chậm",
+   "words": [
+    "Lớn chậm nên búp nhỏ, dày và đậm vị. Chỉ hái một tôm hai lá."
+   ],
+   "layout": "pair",
+   "lead": {
+    "still": "page/hills-climb.svg",
+    "moves": [
+     "page/road-climb.svg"
+    ],
+    "shows": [
+     "colours/leaf",
+     "colours/bud",
+     "colours/pine"
+    ]
+   },
+   "show": [
+    {
+     "picture": "stage/tra.jpg",
+     "alt": "Túi trà nằm nghiêng, búp trà khô đổ ra cạnh một chén trà xanh",
+     "shows": [
+      "surfaces/refill-bag"
+     ],
+     "note": "Ảnh dựng trên máy từ đúng file in."
+    },
+    {
+     "surface": "tea-box",
+     "file": "stage/tea.jpg",
+     "alt": "Mặt trước và mặt sau hộp trà 50 g, hông hộp in cách pha"
+    }
+   ]
+  },
+  {
+   "id": "cach-pha",
+   "then": "but",
+   "says": "Nhưng trà đậm, pha quá tay là gắt",
+   "words": [
+    "Nên hộp in sẵn ba con số. Cân được, đo được, khỏi đoán."
+   ],
+   "layout": "join",
+   "show": [
+    {
+     "picture": "screen/post-1.png",
+     "alt": "3 g trà búp"
+    },
+    {
+     "picture": "screen/post-2.png",
+     "alt": "80 °C, nước để nguội bớt"
+    },
+    {
+     "picture": "screen/post-3.png",
+     "alt": "2 phút, rồi rót hết"
+    }
+   ]
+  },
+  {
+   "id": "goi",
+   "then": "but",
+   "says": "Nhưng đi làm thì ai mang cân theo",
+   "words": [
+    "Gói Thả dây đã cân sẵn 3 g. Thả dây cho gói chìm xuống, đủ 2 phút thì kéo lên."
+   ],
+   "layout": "beside",
+   "show": [
+    {
+     "surface": "sachet-bag",
+     "file": "stage/sachet.jpg",
+     "alt": "Gói trà 3 g đứng cạnh một ly thủy tinh đang ủ gói trà, thẻ treo trên miệng ly",
+     "shows": [
+      "surfaces/sachet-tag",
+      "colours/pine-ink"
+     ],
+     "enter": true
+    }
+   ]
+  },
+  {
+   "id": "hop",
+   "then": "so",
+   "says": "Pha dễ rồi, nên hộp để chơi",
+   "layout": "steps",
+   "lead": {
+    "still": "page/hills-bends.svg",
+    "moves": [
+     "page/road-bends.svg"
+    ],
+    "shows": [
+     "colours/leaf",
+     "colours/bud",
+     "colours/pine"
+    ]
+   },
+   "show": [
+    {
+     "drawing": "halfway/landscape.svg",
+     "alt": "Tờ in hộp Nửa đường trải phẳng, một con đường trắng chạy suốt chiều dài",
+     "note": "Tờ in hộp Nửa đường trước khi gấp: đường chạy từ đầu này sang đầu kia."
+    },
+    {
+     "surface": "climb-box",
+     "file": "launch/tall.jpg",
+     "alt": "Hộp Lái lên đèo, mặt trước có rãnh ngoằn ngoèo và núm vô lăng",
+     "note": "Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên.",
+     "enter": true
+    },
+    {
+     "surface": "halfway-box",
+     "file": "stage/halfway.jpg",
+     "alt": "Hộp Nửa đường đóng và mở, khi mở thành hai sườn đèo",
+     "note": "Mở hộp ra thì thành con đèo.",
+     "enter": true
+    },
+    {
+     "surface": "levels-box",
+     "file": "stage/levels.jpg",
+     "alt": "Hộp mười lăm tầng đã nhấc nắp, các gói trà xếp bậc leo theo nắp",
+     "note": "Nhấc nắp, 15 gói trà leo theo.",
+     "shows": [
+      "surfaces/levels-strip"
+     ],
+     "enter": true
+    }
+   ]
+  },
+  {
+   "id": "tui",
+   "then": "but",
+   "says": "Nhưng hết trà thì còn cái hộp",
+   "words": [
+    "Giữ lại. Có túi Đi tiếp 50 g để đổ thêm."
+   ],
+   "layout": "full",
+   "show": [
+    {
+     "surface": "refill-bag",
+     "file": "stage/refill.jpg",
+     "alt": "Túi trà Đi tiếp đứng đầy và đã gập thấp, con đường trên túi vẫn liền"
+    }
+   ]
+  },
+  {
+   "id": "ban",
+   "then": "so",
+   "says": "Đổ thêm, rồi đi tiếp ra bàn, lên áo",
+   "layout": "row",
+   "show": [
+    {
+     "goods": "road-shirt",
+     "file": "goods/shirt.jpg",
+     "alt": "Áo thun xanh đậm: lưng in Ngồi sau thì chỉ đường, ngực in nửa câu còn lại",
+     "note": "Người ngồi sau đọc lưng áo.",
+     "enter": true
+    },
+    {
+     "goods": "bend-mug",
+     "file": "goods/mug.jpg",
+     "alt": "Hai ly sứ in đường đèo quanh thân, một ly có chữ Mỗi ngụm một khúc cua",
+     "note": "Uống tới đâu xoay tới đó.",
+     "enter": true
+    },
+    {
+     "surface": "coasters",
+     "file": "stage/coasters.jpg",
+     "alt": "Bốn tấm lót ly ghép thành một khúc đường, một ly đặt trên",
+     "note": "Xoay tấm lót, ghép cạnh nào cũng liền.",
+     "enter": true
+    }
+   ]
+  },
+  {
+   "id": "ca-nha",
+   "then": "so",
+   "says": "Bảy món, một con đường",
+   "layout": "full",
+   "show": [
+    {
+     "picture": "stage/family.jpg",
+     "alt": "Cả bộ trà Lưng Đèo trên một mặt bàn: các hộp, gói, túi, tấm lót ly và ly trà",
+     "shows": [
+      "mark/master"
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "says": "Pha một ấm, rồi đi tiếp.",
+  "lead": {
+   "still": "page/hills-summit.svg",
+   "moves": [
+    "page/road-summit.svg"
+   ],
+   "shows": [
+    "colours/leaf",
+    "colours/bud",
+    "colours/pine"
+   ]
+  }
+ },
+ "style": "page/style.css"
+}

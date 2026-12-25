@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- made by studio/site.py from the table beside this file; change the table, not this file -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chấm Phá: Muối ớt giã: cối thủy tinh 120 g, túi 120 g, gói 8 g</title>
+<meta name="description" content="Muối ớt giã còn thấy hạt, không phải bột đỏ">
+<link rel="icon" href="../mark/master.svg">
+<style>
+@font-face{font-family:"f0";src:url("../fonts/BricolageGrotesque-Bold.ttf");font-display:swap}
+@font-face{font-family:"f1";src:url("../fonts/BricolageGrotesque-Regular.ttf");font-display:swap}
+:root{--c-chilli:#d8301f;--c-stone:#2b2523;--c-paper:#ffffff;--c-cream:#f4ece2;--c-crack:#ccc3b9;--ground:#ffffff;--ink:#2b2523;--display:"f0",system-ui,sans-serif;--text:"f1",system-ui,sans-serif;--label:"f1",system-ui,sans-serif}
+/* The frame of every brand page: the layouts and nothing of a brand's look. A brand's page/style.css comes after it. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:clamp(1.0625rem,.95rem + .45vw,1.375rem);line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+h1,h2,.end p{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,1rem + 6.6vw,7.5rem)}
+h2{font-size:clamp(2.125rem,1.2rem + 3.3vw,4.5rem)}
+p{text-wrap:pretty;max-width:34em}
+::selection{background:var(--ink);color:var(--ground)}
+img,video{display:block;max-width:100%;height:auto}
+figcaption{font-family:var(--label);font-size:1.125rem;line-height:1.4;padding-top:.75rem}
+figcaption span{display:block}
+.go{display:inline-block;font:1.125rem/1 var(--display);text-decoration:none;background:var(--ink);color:var(--ground);border:0;padding:1.15rem 1.75rem;min-height:3.25rem;cursor:pointer}
+@media (hover:hover){.go:hover{text-decoration:underline;text-underline-offset:.3em}}
+.go:focus-visible,.shown:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.words{display:grid;gap:1.25rem;align-content:start;padding-inline:var(--edge)}
+.on{display:block;padding:8%}
+.lead{position:relative;overflow:hidden;width:100%;min-height:11rem}
+.lead img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+:root{--edge:clamp(1.25rem,6vw,7rem);--gap:clamp(2.5rem,7vw,7rem)}
+.top,.end{padding-inline:var(--edge)}
+.end{display:grid;justify-items:center;gap:2rem;text-align:center;padding-block:var(--gap) calc(var(--gap)*1.4)}
+.end p{font-size:clamp(2.25rem,1rem + 4.4vw,5.5rem);max-width:14em}
+.chapter{padding-block:var(--gap);scroll-margin-top:1rem}
+
+/* one thing from edge to edge */
+.is-full .words{margin-bottom:var(--gap)}
+.is-full .shown img,.is-full .shown video{width:100%}
+.is-full figcaption{padding-inline:var(--edge)}
+
+/* words next to one thing, which runs to the edge of the page */
+.is-beside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center}
+.is-beside .words{padding-right:0}
+.is-beside .shown img{width:100%}
+.is-beside figcaption{padding-inline:0 var(--edge)}
+
+/* two that differ in size */
+.is-pair .words,.is-join .words,.is-row .words,.is-steps .words,.is-drop .words{margin-bottom:calc(var(--gap)*.7)}
+.is-pair .shown{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1rem,3vw,3rem);align-items:end;padding-inline:var(--edge)}
+.is-pair .shown img{width:100%}
+
+/* side by side with no gap, so that one drawing runs across them */
+.is-join .shown{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-inline:var(--edge)}
+.is-join .shown img{width:100%}
+
+/* a strip that scrolls by itself */
+.is-row .shown{display:grid;grid-auto-flow:column;grid-auto-columns:min(82vw,56rem);gap:clamp(.75rem,2vw,2rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px var(--edge) 1.5rem;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.is-row .shown figure{scroll-snap-align:start}
+.is-row .shown img,.is-row .shown video{width:100%}
+
+/* each one higher than the last */
+.is-steps .shown{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(.75rem,2vw,2rem);align-items:start;padding-inline:var(--edge)}
+.is-steps .shown figure:nth-last-child(2){margin-top:clamp(2rem,7vw,8rem)}
+.is-steps .shown figure:nth-last-child(3){margin-top:clamp(4rem,14vw,16rem)}
+.is-steps .shown img{width:100%}
+
+/* lying where they fell */
+.is-drop .shown{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.5rem);padding-inline:var(--edge);align-items:start}
+.is-drop .shown figure{grid-column:span 6}
+.is-drop .shown figure:nth-child(3n+1){grid-column:1/span 7}
+.is-drop .shown figure:nth-child(3n+2){grid-column:8/span 5;margin-top:18%}
+.is-drop .shown figure:nth-child(3n+3){grid-column:3/span 5}
+.is-drop .shown img{width:100%}
+
+@media (max-width:56rem){
+.is-beside{display:block}
+.is-beside .words{padding-right:var(--edge);margin-bottom:calc(var(--gap)*.8)}
+.is-beside figcaption,.is-full figcaption{padding-inline:var(--edge)}
+.is-pair .shown{grid-template-columns:minmax(0,1fr)}
+.is-pair .shown figure:nth-child(2){width:70%;justify-self:end}
+.is-steps .shown{grid-auto-flow:row}
+.is-steps .shown figure,.is-steps .shown figure:nth-last-child(n){margin-top:0;width:84%}
+.is-steps .shown figure:nth-last-child(2){justify-self:center}
+.is-steps .shown figure:last-child{justify-self:end}
+.is-drop .shown figure:nth-child(n){grid-column:1/span 11;margin-top:0}
+.is-drop .shown figure:nth-child(2n){grid-column:3/span 10}
+}
+
+:root{--quick:150ms;--slow:420ms;--ease:cubic-bezier(0.3,0,0.8,1);--travel:14vmin}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+.js .enter{translate:calc(0.05*var(--travel)) calc(-0.9*var(--travel));rotate:-14deg}
+.js .enter.in{translate:0 0;rotate:0deg;transition:translate var(--slow) var(--ease) calc(var(--n,0)*var(--quick)),rotate var(--slow) var(--ease) calc(var(--n,0)*var(--quick))}}
+/* Chấm Phá: cream, stone and one red. Big heavy words, pictures cut like the pieces, chips that fall from chapter to chapter. */
+:root{--ground:var(--c-cream)}
+h1,h2,.end p{letter-spacing:-.025em;line-height:1}
+h2{font-size:clamp(2.5rem,1rem + 5vw,6.5rem);max-width:11em}
+.top{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(1.5rem,4vh,3rem);min-height:min(96svh,70rem);padding-block:2rem}
+.top figure{order:-1;width:100%}
+.top figure img{width:min(100%,84rem)}
+.top h1{font-size:clamp(2.25rem,1rem + 3.6vw,4.75rem);max-width:13em;line-height:1.05}
+.go{background:var(--c-chilli);color:var(--c-paper);clip-path:polygon(0 14%,92% 0,100% 68%,95% 100%,6% 92%);padding:1.35rem 2.5rem}
+.go:focus-visible{clip-path:none;outline-color:var(--c-stone)}
+/* every picture is a piece broken off */
+.shown img{clip-path:polygon(0 3%,96% 0,100% 90%,93% 100%,2% 97%)}
+.shown figure:nth-child(2n) img{clip-path:polygon(3% 0,100% 4%,98% 98%,7% 100%,0 12%)}
+.is-full .words{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:end;gap:var(--gap)}
+.is-full .shown{padding-inline:clamp(0rem,2vw,2rem)}
+.is-full .shown img{object-fit:cover}
+#hat .shown img{aspect-ratio:16/9;object-position:50% 12%}
+#do{background:var(--c-chilli);color:var(--c-paper);padding-block:var(--gap)}
+#do .words{padding-right:0}
+#do figcaption{color:var(--c-paper)}
+/* the two-line name stands on the same ground line as the shirt and the bag, as a paper tag beside them */
+#ao .shown{align-items:end;row-gap:1.25rem}
+#ao .shown figure:nth-child(1){grid-column:1/span 6}
+#ao .shown figure:nth-child(2){grid-column:7/span 4;margin-top:0}
+#ao .shown figure:nth-child(3){grid-column:11/span 2;margin:0 0 3.4rem;background:var(--c-paper);padding:10%;clip-path:polygon(0 3%,96% 0,100% 90%,93% 100%,2% 97%)}
+#do h2{font-size:clamp(2.25rem,1rem + 3.4vw,4.75rem)}
+#dong .shown{max-width:92rem;margin-inline:auto}
+.lead{aspect-ratio:auto!important;height:clamp(12rem,19vw,19rem);min-height:0}
+.end{justify-items:start;text-align:left}
+.end p{font-size:clamp(3rem,1rem + 7vw,8.5rem);max-width:9em;line-height:.98}
+.chapter + .lead + .end,.lead + .end{padding-top:1rem}
+.lead + .end{margin-top:0}
+@media (max-width:56rem){
+.is-full .words{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+#hat .shown img{aspect-ratio:4/3}
+#do .words{padding-right:var(--edge)}
+#ao .shown figure:nth-child(1){grid-column:1/-1}
+#ao .shown figure:nth-child(2){grid-column:1/span 8}
+#ao .shown figure:nth-child(3){grid-column:9/span 4;margin-bottom:3.4rem}
+}
+}
+/* the picks are cut nearer, so that their words can be read */
+#cho-cham .shown{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+#cho-cham .shown figure:nth-child(2) img{object-view-box:inset(8% 14% 5% 10%)}
+.lead + .end{padding-top:4.5rem}
+@media (max-width:56rem){
+#cho-cham .shown{grid-template-columns:minmax(0,1fr)}
+#cho-cham .shown figure:nth-child(2){width:88%}
+}
+@media (min-width:40.01rem) and (max-width:56rem){
+.top{min-height:74svh}
+}
+
+</style>
+</head>
+<body>
+<main data-part="colours/paper colours/stone">
+<section class="top"><h1 data-part="type/display">Muối ớt giã còn thấy hạt, không phải bột đỏ.</h1><a class="go" href="#cho-cham">Xem chỗ chấm</a><figure class="shot is-mark" data-part="mark/master motion"><img src="../motion/mark.svg" width="327" height="118" alt="Chấm Phá" decoding="async" fetchpriority="high"></figure></section>
+<section class="chapter is-full" id="hat">
+<div class="words"><h2 data-part="type/display">Ớt giã dở: mảnh to, mảnh nhỏ</h2><p data-part="type/label">Cạnh còn sắc. Nhìn qua cối thủy tinh là thấy từng hạt.</p></div>
+<div class="shown"><figure class="shot is-surface" data-part="surfaces/bowl-enamel"><img src="../stage/cham.jpg" width="1333" height="1000" alt="Miếng ổi xiên que đang chấm vào đĩa muối ớt bảy cạnh, phía sau là cối thủy tinh" decoding="async" loading="lazy"><figcaption data-part="type/label"><span>Ảnh dựng trên máy từ đúng file in.</span></figcaption></figure></div>
+</section>
+<div class="lead" aria-hidden="true" data-part="motion colours/chilli colours/cream" style="aspect-ratio:1600/300"><img src="chips-1.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"><img src="grit-1.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:1"></div>
+<section class="chapter is-beside" id="do">
+<div class="words"><h2 data-part="type/display">Nhưng nhìn hạt chưa biết cay cỡ nào</h2><p data-part="type/label">Đếm mảnh đỏ lớn trên bao, kể cả góc xé: mỗi mảnh là 12% ớt. Túi 120 g có hai, gói 8 g có ba.</p></div>
+<div class="shown"><figure class="shot is-surface" data-part="surfaces/pouch surfaces/sachet colours/crack"><img src="../stage/bags.jpg" width="1333" height="1000" alt="Túi 120 g ghi 24% ớt và gói 8 g ghi 36% ớt, cả hai đã xé góc đỏ, cạnh một đĩa muối ớt" decoding="async" loading="lazy"></figure></div>
+</section>
+<div class="lead" aria-hidden="true" data-part="motion colours/chilli colours/cream" style="aspect-ratio:1600/300"><img src="chips-2.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"><img src="grit-2.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:1"></div>
+<section class="chapter is-pair" id="cho-cham">
+<div class="words"><h2 data-part="type/display">Biết cay rồi thì mở ra chấm</h2><p data-part="type/label">Nhấc nắp cối ra là có đĩa bảy cạnh. Tám que tre bẻ từ một tấm, xiên miếng ổi, khỏi dính tay.</p></div>
+<div class="shown"><figure class="shot is-surface" data-part="surfaces/bowl-enamel"><img src="../stage/coi.jpg" width="1333" height="1000" alt="Hai cối thủy tinh muối ớt, một cối đậy nắp viền đỏ, và nắp cối lật ra làm đĩa chấm" decoding="async" loading="lazy"></figure><figure class="shot is-surface" data-part="surfaces/picks"><img src="../stage/picks.jpg" width="1333" height="1000" alt="Tấm tám que tre, một que đã bẻ ra xiên miếng ổi dính muối ớt" decoding="async" loading="lazy"></figure></div>
+</section>
+<section class="chapter is-full" id="dong">
+<div class="words"><h2 data-part="type/display">Nhưng đông người thì một đĩa không đủ</h2><p data-part="type/label">Mâm ghép, mỗi người cầm một mảnh. Cả mâm chỉ một mảnh đỏ.</p></div>
+<div class="shown"><figure class="shot is-surface" data-part="surfaces/tray-transfer"><img src="../stage/mam.jpg" width="1333" height="1000" alt="Mâm chấm ghép tách thành nhiều mảnh, bốn mảnh trắng và một mảnh đỏ, mỗi mảnh một nhúm muối ớt" decoding="async" loading="lazy"></figure></div>
+</section>
+<div class="lead" aria-hidden="true" data-part="motion colours/chilli colours/cream" style="aspect-ratio:1600/300"><img src="chips-3.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"><img src="grit-3.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:1"></div>
+<section class="chapter is-drop" id="ao">
+<div class="words"><h2 data-part="type/display">Nhưng chấm kiểu đó thì thế nào cũng dính áo</h2><p data-part="type/label">Nên áo in sẵn vết ớt. Vết thật rơi vào thì lẫn vào hình.</p></div>
+<div class="shown"><figure class="shot is-goods" data-part="goods/stain-shirt pictures/shirt motion"><img src="../goods/shirt.jpg" width="1600" height="1200" alt="Áo thun trắng in sẵn vết ớt từ cổ xuống bụng, chữ Mấy vết này in sẵn" decoding="async" loading="lazy" class="enter"></figure><figure class="shot is-goods" data-part="goods/list-bag pictures/bag motion"><img src="../goods/bag.jpg" width="1600" height="1200" alt="Túi vải đi chợ in năm thứ trái cây: xoài, ổi, cóc, mận, khóm" decoding="async" loading="lazy" class="enter"><figcaption data-part="type/label"><span>Túi đi chợ ghi sẵn năm thứ mua về để chấm.</span></figcaption></figure><figure class="shot is-drawing" data-part="mark/two-lines motion"><img src="../mark/two-lines.svg" width="191" height="213" alt="Tên Chấm Phá viết hai dòng, ba dấu là ba mảnh ớt đỏ" decoding="async" loading="lazy" class="enter"></figure></div>
+</section>
+<div class="lead" aria-hidden="true" data-part="motion colours/chilli" style="aspect-ratio:1600/300"><img src="heap.svg" width="1600" height="300" alt="" decoding="async" loading="lazy" class="moves enter" style="--n:0"></div>
+<section class="end"><p data-part="type/display">Mua trái về, rủ bạn tới, chấm hết.</p><a class="go" href="#cho-cham">Xem chỗ chấm</a></section>
+</main>
+<script>(function(){var d=document,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var moving=d.querySelectorAll('.enter');
+if(!still&&'IntersectionObserver'in window){d.documentElement.classList.add('js');var see=new IntersectionObserver(function(all){all.forEach(function(one){if(one.isIntersecting){one.target.querySelectorAll('.enter').forEach(function(e){e.classList.add('in')});if(one.target.classList.contains('enter'))one.target.classList.add('in');see.unobserve(one.target)}})},{rootMargin:'0px 0px -12% 0px'});
+moving.forEach(function(e){see.observe(e.closest('.lead')||e.closest('figure')||e)})}
+d.querySelectorAll('video[data-play]').forEach(function(v){var b=d.createElement('button'),w=JSON.parse(v.dataset.play);b.type='button';b.className='go play';b.textContent=w[0];v.controls=false;v.after(b);
+b.onclick=function(){v.paused?v.play():v.pause()};v.onplay=function(){b.textContent=w[1]};v.onpause=function(){b.textContent=w[0]}})})();</script>
+</body>
+</html>
