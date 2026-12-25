@@ -19,6 +19,28 @@ HOSTS = ("claude-code", "codex", "gemini", "grok-build")
 MANAGED = ("bundles", ".claude-plugin", ".grok-plugin", ".agents/plugins")
 KINDS = {".md", ".py", ".json"}
 ABOUT = "Brand identity from brief to printed box: a record, measured checks, proof sheets and print files."
+REPO = "https://github.com/jangtrinh/design-os-brand"
+SITE = "https://jangtrinh.github.io/design-os-brand/"
+ICON_SOURCE = Path("docs/favicon.svg")
+CODEX_ICON = "bundles/codex/assets/icon.svg"
+# Codex directory metadata lives in the com.openai extension, because the portable plugin schema allows no other top-level fields.
+CODEX_INTERFACE = {
+    "displayName": "DESIGN:OS Brand",
+    "shortDescription": ABOUT,
+    "longDescription": "Take one brand record from a brief to a logo, a label and a folding box, with measured checks for print colour, "
+                       "Vietnamese type and Vietnamese food labels, proof sheets, and print files a printer can make.",
+    "developerName": "DESIGN:OS",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": SITE,
+    "defaultPrompt": [
+        "Use es-brand-identity to turn this brand brief into a brand record, then build the logo, the label and the box.",
+        "Check this label for Vietnamese type and Vietnamese food label rules, and show me every finding.",
+        "Make the proof sheets and the print files for this brand, and list what still needs the owner's approval.",
+    ],
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+}
 
 
 def _project(field):
@@ -54,7 +76,10 @@ def _manifests():
     owner = {"name": MARKET, "owner": {"name": "DESIGN:OS"}}
     return {
         "bundles/claude-code/.claude-plugin/plugin.json": _json(full),
-        "bundles/codex/plugin.json": _json({**full, "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"}),
+        "bundles/codex/plugin.json": _json({**full, "repository": REPO, "homepage": SITE,
+                                            "extensions": {"com.openai": {"interface": CODEX_INTERFACE}},
+                                            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"}),
+        CODEX_ICON: (ROOT / ICON_SOURCE).read_bytes(),
         "bundles/grok-build/plugin.json": _json(full),
         "bundles/gemini/gemini-extension.json": _json({**base, "contextFileName": "GEMINI.md"}),
         "bundles/gemini/GEMINI.md": page.encode("utf-8"),

@@ -169,6 +169,8 @@ def test_an_old_extra_or_linked_bundle_file_is_noticed(tmp_path, monkeypatch, ca
     tool = script("sync_host_bundles")
     shutil.copytree(SKILL, tmp_path / tool.SKILL)
     shutil.copyfile(ROOT / "pyproject.toml", tmp_path / "pyproject.toml")
+    (tmp_path / "docs").mkdir()
+    shutil.copyfile(ROOT / "docs/favicon.svg", tmp_path / "docs/favicon.svg")
     monkeypatch.setattr(tool, "ROOT", tmp_path)
     assert tool.main(["--check"]) == 1 and tool.main([]) == 0 and tool.main(["--check"]) == 0
     page = tmp_path / "bundles/codex" / tool.SKILL / "rules.md"
