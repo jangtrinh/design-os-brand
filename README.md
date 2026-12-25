@@ -6,6 +6,9 @@ A command line tool your AI agent uses to make a logo, a label and a box, and to
 
 **[See it on the website](https://jangtrinh.github.io/design-os-brand/)** · [Tiếng Việt](https://jangtrinh.github.io/design-os-brand/vi/)
 
+<!-- Product Hunt launch badge: remove this line after 26 Dec 2026, 15:01 UTC+7. -->
+[![DESIGN:OS Brand on Product Hunt](https://img.shields.io/badge/Product%20Hunt-launching%20today-235142?style=flat-square&logo=producthunt&logoColor=white)](https://www.producthunt.com/products/design-os-brand?launch=design-os-brand)
+
 You draw the mark and choose the colours, or your coding agent does. The tool measures what can be measured: whether the thinnest line
 survives the press, how far a colour moves in print, whether the font has every Vietnamese letter, whether the ink runs past the cut and
 the label shows what the law asks. An owner approves the rest, in their own words, and a changed file reopens the approval.

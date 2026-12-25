@@ -50,6 +50,10 @@ ul, ol { padding: 0; list-style: none }
 .hero .say p:first-child { font-size: clamp(20px, min(2vw, 3.6svh), 32px); text-wrap: balance; line-height: 1.25; letter-spacing: -.025em; font-weight: 500 }
 .hero .acts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px }
 .hero .acts a { pointer-events: auto }
+/* Product Hunt launch badge, for 25-26 Dec 2026. Remove with its link in site/page.html after 26 Dec 2026, 15:01 UTC+7. */
+.hero .acts a.ph { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; align-self: center; padding: 0 14px 0 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; transition: border-color .2s }
+.hero .acts a.ph:hover { border-color: var(--ink) }
+.hero .acts a.ph svg { width: 18px; height: 18px; flex: none }
 .stage3d { position: absolute; inset: 0; z-index: 1 }
 .stage3d canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab }
 .stage3d canvas:active { cursor: grabbing }
