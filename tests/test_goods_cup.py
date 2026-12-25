@@ -3,10 +3,11 @@ import struct
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "studio"))
-from goods import cup, values  # noqa: E402
+from goods import bag, cup, values  # noqa: E402
 
 
 def png(folder, wide, high, name="art.png"):
@@ -100,3 +101,65 @@ def test_the_cache_name_changes_with_the_shape_values():
     size = values.SIZES["bag"]
     assert values.kept("bag", size, ".npz") == values.kept("bag", dict(size), ".npz")
     assert values.kept("bag", size, ".npz") != values.kept("bag", {**size, "wide": 400}, ".npz")
+
+
+def tote(folder, **given):
+    given = {"width": 240, "tall": 150, "at": (0, 120), "process": "screen-print", "face": "front", **given}
+    return goods(folder, "bag", **given)
+
+
+def test_a_bag_shows_the_chosen_face_and_keeps_the_other(tmp_path):
+    body = bag.layout(tote(tmp_path), "back")
+    assert (body["wide"], body["high"], body["handle"], body["strap"]) == (380, 420, 300, 28)
+    assert body["seen"] == [] and body["other"][0]["box"] == [-120, 120, 120, 270]
+
+
+@pytest.mark.parametrize("change, seen, word", [
+    ({"width": 370}, "front", "between its seams"),
+    ({"at": (0, 10)}, "front", "between its seams"),
+    ({"face": "side"}, "front", "no side panel"),
+    ({}, "side", "no side panel"),
+    ({"size": {"wide": 100}}, "front", "150 mm or more"),
+    ({"size": {"strap": 90}}, "front", "strap"),
+])
+def test_what_a_bag_cannot_be_is_named(tmp_path, change, seen, word):
+    with pytest.raises(values.GoodsError, match=word):
+        bag.layout(tote(tmp_path, **change), seen)
+
+
+def test_a_stretched_png_is_refused_on_a_bag(tmp_path):
+    thing = tote(tmp_path)
+    thing["prints"][0]["png"] = png(tmp_path, 100, 100, "square.png")
+    with pytest.raises(values.GoodsError, match="stretched"):
+        bag.layout(thing)
+
+
+@pytest.mark.parametrize("hang", [False, True])
+def test_folds_keep_the_width_of_a_print_and_never_cross_the_layers(hang):
+    body = bag.layout({"id": "x", "kind": "bag"})
+    at = bag.surface(body, seed=3, hang=hang)
+    u = np.linspace(190 - 120, 190 + 120, 400)
+    for v in (60, 130, 270):
+        row = at(u, np.full_like(u, v))
+        assert np.linalg.norm(np.diff(row, axis=0), axis=1).sum() == pytest.approx(240, rel=0.01)
+    uu, vv = np.meshgrid(np.linspace(0, 380, 90), np.linspace(0, 420, 90))
+    seen, other = at(uu, vv, 0), at(uu, vv, 1)
+    gap = (other[..., 1] - seen[..., 1]) if hang else (seen[..., 2] - other[..., 2])
+    assert gap.min() > 1.2 and min(seen[..., 2].min(), other[..., 2].min()) > 0
+
+
+@pytest.mark.parametrize("hang", [False, True])
+def test_a_handle_is_sewn_to_the_face_and_stays_above_the_table(hang):
+    body = bag.layout({"id": "x", "kind": "bag"})
+    at = bag.surface(body, hang=hang)
+    for layer in (0, 1):
+        line, side, run = bag.handle_path(body, at, layer, hang)
+        assert line[:, 2].min() >= bag.STRAP_THICK / 2 - 1e-6 and run[-1] > 2 * body["handle"]
+        assert np.linalg.norm(side, axis=1) == pytest.approx(body["strap"] / 2)
+        if hang or not layer:
+            assert np.linalg.norm(line[0] - at(0.3 * 380, bag.SEWN, layer)) < 5
+
+
+def test_the_same_seed_gives_the_same_folds():
+    body = bag.layout({"id": "x", "kind": "bag"})
+    assert bag.creases(body, 4, False) == bag.creases(body, 4, False) != bag.creases(body, 5, False)
