@@ -23,6 +23,11 @@ which is not the same as open source.
 
 No press profile is included. The tool reads the ones on your machine.
 
+## Our own typeface
+
+Ngay Ngan, in `fonts/ngay-ngan/`, was drawn for this project. It is under the SIL Open Font License 1.1, not PolyForm Shield. No outline comes from
+another font.
+
 ## Fonts in the examples
 
 Each font keeps its own licence file beside it.
