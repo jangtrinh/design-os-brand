@@ -198,6 +198,13 @@ def _path_data(node, tag):
     return f"M{cx - rx} {cy}A{rx} {ry} 0 1 0 {cx + rx} {cy}A{rx} {ry} 0 1 0 {cx - rx} {cy}Z"
 
 
+def outline(d):
+    """One path as rings of short lines, and as the commands it was written in."""
+    pen = _Flat()
+    parse_path(d, pen)
+    return pen.lines, pen.commands
+
+
 def fill_area(rings, even_odd=False):
     """The area a fill covers, by the winding rule, for outlines that may cross themselves."""
     rings = [r if r[0] == r[-1] else r + [r[0]] for r in rings if len(set(r)) > 2]

@@ -1,7 +1,8 @@
 """Check finished artwork on its box: bleed, safe area, glue, colours, text size, and whether the mark is still the mark."""
+import math
 from dataclasses import dataclass
 
-from shapely.affinity import affine_transform, rotate
+from shapely.affinity import affine_transform, rotate, translate
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -185,6 +186,26 @@ def _upright(area, note):
     return rotate(area, -float(note.get("turn", 0)), origin=(0, 0))
 
 
+def _points(contours, turn=0.0):
+    """Every point of an outline, stood upright and counted from the first one."""
+    points = [point for contour in contours for _, *some in contour for point in some]
+    across, down = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    x0, y0 = points[0] if points else (0, 0)
+    return [((x - x0) * across + (y - y0) * down, (y - y0) * across - (x - x0) * down) for x, y in points]
+
+
+def _same_letters(shape, d):
+    """The words as the font draws them. A line that lost one tone mark keeps its width and its height, so the shapes are compared."""
+    rings, commands = svg.outline(d)
+    turn = float(shape.data.get("turn", 0))
+    drawn, wanted = _points(shape.contours, turn), _points(commands)
+    if not shape.even_odd and len(drawn) == len(wanted) and all(math.dist(a, b) < SLACK / 2 for a, b in zip(drawn, wanted)):
+        return True
+    right, seen = svg.fill_area(rings), _upright(shape.area, shape.data)
+    moved = translate(seen, right.bounds[0] - seen.bounds[0], right.bounds[1] - seen.bounds[1])
+    return right.symmetric_difference(moved).buffer(-SLACK).is_empty
+
+
 def _text(folder, data, art):
     fonts = {f["role"]: f["file"] for f in data["type"]}
     for name, shapes in art.content.items():
@@ -196,7 +217,7 @@ def _text(folder, data, art):
                                     float(note["weight"]) if note["weight"] else None)
             left, top, right, bottom = _upright(shape.area, note).bounds
             wide, high = line.bounds[2] - line.bounds[0], line.bounds[3] - line.bounds[1]
-            if abs(right - left - wide) > SLACK or abs(bottom - top - high) > SLACK:
+            if abs(right - left - wide) > SLACK or abs(bottom - top - high) > SLACK or not _same_letters(shape, line.d):
                 yield {"kind": "text-changed", "panel": name, "text": note["text"],
                        "advice": "the outlines do not match these words; compose the artwork again"}
 
