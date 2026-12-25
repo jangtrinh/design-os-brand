@@ -4005,34 +4005,25 @@
   {
     "id": "sticker-line-moo",
     "path": "claims/sticker-line-moo.md",
-    "sha256": "00fac0bf87a905d91fd512b2c7551d431494dd84f788fdbc7bc89dcd88d2b7c8",
+    "sha256": "85dbe78ac522559a83ed4c9644a1895cebf62a510d6c68744f56ef0fa2b1df13",
     "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
     "object_type": "claim",
-    "superseded_by": null,
+    "superseded_by": "sticker-line-tradeprint",
     "domain": null,
     "trust_tier": null,
     "when": null,
     "description": null,
-    "status": "active",
+    "status": "deprecated",
     "links_out": [
       {
         "link_type": "supported-by",
         "target_id": "www-moo-com-uk-stickers-design-guidelines"
       }
     ],
-    "links_in": [
-      {
-        "link_type": "cites",
-        "source_id": "goods-and-clothes-print-limits"
-      },
-      {
-        "link_type": "limit-from",
-        "source_id": "goods-smallest-line-sticker"
-      }
-    ],
+    "links_in": [],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 2
+    "links_in_count": 0
   },
   {
     "id": "sticker-line-tradeprint",
@@ -5009,7 +5000,7 @@
   {
     "id": "goods-and-clothes-print-limits",
     "path": "goods-and-clothes-print-limits.md",
-    "sha256": "381b7e5f1781f5f7711c7c5b049c00698a169174c3f4388fef71ed83efb33b49",
+    "sha256": "3ec3c354939296f077b87ec51403244459c6016d8d8624fe3b284c8927b0aaa7",
     "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
     "object_type": "guide",
     "superseded_by": null,
@@ -5147,10 +5138,6 @@
       },
       {
         "link_type": "cites",
-        "target_id": "sticker-line-moo"
-      },
-      {
-        "link_type": "cites",
         "target_id": "sticker-line-tradeprint"
       },
       {
@@ -5203,7 +5190,7 @@
       }
     ],
     "links_in": [],
-    "source_count": 24,
+    "source_count": 23,
     "evidence_age_days": 0,
     "links_in_count": 0
   },
@@ -5652,7 +5639,7 @@
   {
     "id": "goods-smallest-line-sticker",
     "path": "limits/goods-smallest-line-sticker.md",
-    "sha256": "d7827f5a74ff9dbac0ab46927432c109c81662224124944e20ff0658ee838d5b",
+    "sha256": "8b58b0395eb5a69861cba2cdcdf9eb5ca74feb7de111bf67f139f0cb57f2079b",
     "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
     "object_type": "limit",
     "superseded_by": null,
@@ -5662,10 +5649,6 @@
     "description": null,
     "status": "active",
     "links_out": [
-      {
-        "link_type": "limit-from",
-        "target_id": "sticker-line-moo"
-      },
       {
         "link_type": "limit-from",
         "target_id": "sticker-line-tradeprint"

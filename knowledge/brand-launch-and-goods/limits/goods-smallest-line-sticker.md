@@ -10,11 +10,9 @@ basis: "printer-practice"
 applies_to: "adhesive-label"
 link_types:
   - link_type: "limit-from"
-    target_id: "sticker-line-moo"
-  - link_type: "limit-from"
     target_id: "sticker-line-tradeprint"
 ---
 
 ## Notes
 
-Decision: this limit applies only when the process is printed sticker. MOO and Tradeprint state 0.5 pt.
+Decision: this limit applies only when the process is printed sticker. Tradeprint states 0.5 pt for roll labels.

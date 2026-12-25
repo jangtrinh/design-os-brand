@@ -2,7 +2,7 @@
 id: "sticker-line-moo"
 title: "MOO asks for sticker lines of 0.5 pt or thicker."
 object_type: "claim"
-status: "active"
+status: "deprecated"
 statement: "MOO asks for sticker lines of 0.5 pt or thicker."
 claim_type: "FACT"
 confidence: "HIGH"
@@ -16,6 +16,7 @@ evidence:
 link_types:
   - link_type: "supported-by"
     target_id: "www-moo-com-uk-stickers-design-guidelines"
+superseded_by: "sticker-line-tradeprint"
 ---
 
 ## Statement

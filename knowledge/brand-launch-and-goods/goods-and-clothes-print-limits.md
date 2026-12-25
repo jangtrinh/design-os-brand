@@ -33,8 +33,6 @@ source_attribution:
     sha256: "aa38cc6ffdfb6a7a21197aefcab5844601349c93527f58898cbd02ef4c68c4b7"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/g-lynka.txt"
     sha256: "7ffb5d370fe35b190b237c01368aaf15406af5720d709ea6eca4a3312a80838f"
-  - uri: "_evidence/brand-launch-and-goods-261225/sources/g-moo-sticker.txt"
-    sha256: "126250823e47993b31c0b0c0598bc36f4c54a063eb30696eafe0e1c3deaab95a"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/g-promio.txt"
     sha256: "c13f696dacbae3bed48ed5b5c4f806d67084890f3676d000fbdba2e0e0725fdb"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/g-rapid.txt"
@@ -120,8 +118,6 @@ link_types:
     target_id: "engraving-letter-yeti"
   - link_type: "cites"
     target_id: "uv-line-brandhk"
-  - link_type: "cites"
-    target_id: "sticker-line-moo"
   - link_type: "cites"
     target_id: "sticker-line-tradeprint"
   - link_type: "cites"
@@ -252,9 +248,7 @@ Observed: each value is the strictest minimum among the printers quoted below. A
 <!-- ease:claim id=uv-line-brandhk -->
 
 ### Sticker
-- MOO asks for lines of 0.5 pt or thicker.
-<!-- ease:claim id=sticker-line-moo -->
-- Tradeprint gives the same figure for roll labels.
+- Tradeprint gives 0.5 pt as the smallest line for roll labels.
 <!-- ease:claim id=sticker-line-tradeprint -->
 - StickerCanada keeps important content 2 mm inside the cut.
 <!-- ease:claim id=sticker-bleed-stickercanada -->
