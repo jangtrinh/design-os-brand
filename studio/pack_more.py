@@ -47,10 +47,17 @@ def _launch(pack, words):
     for row in table["pictures"]:
         if not rec.inside(pack.brand, row["file"]).is_file():
             raise SystemExit(f"cannot pack: {row['file']} is not there; run `python studio/launch.py BRAND`")
-        pack.copy(row["file"], room)
+    for post in table.get("posts", []):
+        for name in post["pictures"]:
+            if not rec.inside(pack.brand, name).is_file():
+                raise SystemExit(f"cannot pack: post {post['id']} carries {name}, and the brand folder has no such file; put it there, or take it out of the post")
+    handed = launch.handed([*(row["file"] for row in table["pictures"]), *(name for post in table.get("posts", []) for name in post["pictures"])])
+    for name, to in handed.items():
+        (room / to).parent.mkdir(parents=True, exist_ok=True)
+        pack.copy(name, (room / to).parent)
     rows = [f"# {words['calendar'].format(pack.data['identity']['name'])}", "", words["rule"], ""]
     for post in sorted(table.get("posts", []), key=lambda one: one["day"]):
-        rows += [f"## {words['day'].format(post['day']) if post['day'] else words['zero']}, {post['channel']}", "", post["words"], "", *(f"- `{Path(name).name}`" for name in post.get("pictures", [])),
+        rows += [f"## {words['day'].format(post['day']) if post['day'] else words['zero']}, {post['channel']}", "", post["words"], "", *(f"- `{handed[name]}`" for name in post["pictures"]),
                  *(f"- {words['needs']}: {need}" for need in post.get("needs", [])), f"- {words['who']}: {post['posted_by']}", ""]
     if table.get("posts"):
         (room / words["posts"]).write_text("\n".join(rows).rstrip() + "\n", encoding="utf-8")
