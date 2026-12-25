@@ -1,0 +1,162 @@
+{
+ "top": {
+  "says": "Muối ớt giã còn thấy hạt, không phải bột đỏ.",
+  "button": {
+   "words": "Xem chỗ chấm",
+   "to": "cho-cham"
+  },
+  "show": {
+   "mark": true,
+   "alt": "Chấm Phá"
+  }
+ },
+ "chapters": [
+  {
+   "id": "hat",
+   "says": "Ớt giã dở: mảnh to, mảnh nhỏ",
+   "words": [
+    "Cạnh còn sắc. Nhìn qua cối thủy tinh là thấy từng hạt."
+   ],
+   "layout": "full",
+   "show": [
+    {
+     "surface": "bowl-enamel",
+     "file": "stage/cham.jpg",
+     "alt": "Miếng ổi xiên que đang chấm vào đĩa muối ớt bảy cạnh, phía sau là cối thủy tinh",
+     "note": "Ảnh dựng trên máy từ đúng file in."
+    }
+   ]
+  },
+  {
+   "id": "do",
+   "then": "but",
+   "says": "Nhưng nhìn hạt chưa biết cay cỡ nào",
+   "words": [
+    "Đếm mảnh đỏ lớn trên bao, kể cả góc xé: mỗi mảnh là 12% ớt. Túi 120 g có hai, gói 8 g có ba."
+   ],
+   "layout": "beside",
+   "lead": {
+    "moves": [
+     "page/chips-1.svg",
+     "page/grit-1.svg"
+    ],
+    "shows": [
+     "colours/chilli",
+     "colours/cream"
+    ]
+   },
+   "show": [
+    {
+     "surface": "pouch",
+     "file": "stage/bags.jpg",
+     "alt": "Túi 120 g ghi 24% ớt và gói 8 g ghi 36% ớt, cả hai đã xé góc đỏ, cạnh một đĩa muối ớt",
+     "shows": [
+      "surfaces/sachet",
+      "colours/crack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cho-cham",
+   "then": "so",
+   "says": "Biết cay rồi thì mở ra chấm",
+   "words": [
+    "Nhấc nắp cối ra là có đĩa bảy cạnh. Tám que tre bẻ từ một tấm, xiên miếng ổi, khỏi dính tay."
+   ],
+   "layout": "pair",
+   "lead": {
+    "moves": [
+     "page/chips-2.svg",
+     "page/grit-2.svg"
+    ],
+    "shows": [
+     "colours/chilli",
+     "colours/cream"
+    ]
+   },
+   "show": [
+    {
+     "surface": "bowl-enamel",
+     "file": "stage/coi.jpg",
+     "alt": "Hai cối thủy tinh muối ớt, một cối đậy nắp viền đỏ, và nắp cối lật ra làm đĩa chấm"
+    },
+    {
+     "surface": "picks",
+     "file": "stage/picks.jpg",
+     "alt": "Tấm tám que tre, một que đã bẻ ra xiên miếng ổi dính muối ớt"
+    }
+   ]
+  },
+  {
+   "id": "dong",
+   "then": "but",
+   "says": "Nhưng đông người thì một đĩa không đủ",
+   "words": [
+    "Mâm ghép, mỗi người cầm một mảnh. Cả mâm chỉ một mảnh đỏ."
+   ],
+   "layout": "full",
+   "show": [
+    {
+     "surface": "tray-transfer",
+     "file": "stage/mam.jpg",
+     "alt": "Mâm chấm ghép tách thành nhiều mảnh, bốn mảnh trắng và một mảnh đỏ, mỗi mảnh một nhúm muối ớt"
+    }
+   ]
+  },
+  {
+   "id": "ao",
+   "then": "but",
+   "says": "Nhưng chấm kiểu đó thì thế nào cũng dính áo",
+   "words": [
+    "Nên áo in sẵn vết ớt. Vết thật rơi vào thì lẫn vào hình."
+   ],
+   "layout": "drop",
+   "lead": {
+    "moves": [
+     "page/chips-3.svg",
+     "page/grit-3.svg"
+    ],
+    "shows": [
+     "colours/chilli",
+     "colours/cream"
+    ]
+   },
+   "show": [
+    {
+     "goods": "stain-shirt",
+     "file": "goods/shirt.jpg",
+     "alt": "Áo thun trắng in sẵn vết ớt từ cổ xuống bụng, chữ Mấy vết này in sẵn",
+     "enter": true
+    },
+    {
+     "goods": "list-bag",
+     "file": "goods/bag.jpg",
+     "alt": "Túi vải đi chợ in năm thứ trái cây: xoài, ổi, cóc, mận, khóm",
+     "note": "Túi đi chợ ghi sẵn năm thứ mua về để chấm.",
+     "enter": true
+    },
+    {
+     "drawing": "mark/two-lines.svg",
+     "alt": "Tên Chấm Phá viết hai dòng, ba dấu là ba mảnh ớt đỏ",
+     "shows": [
+      "mark/two-lines"
+     ],
+     "enter": true
+    }
+   ]
+  }
+ ],
+ "end": {
+  "says": "Mua trái về, rủ bạn tới, chấm hết.",
+  "lead": {
+   "moves": [
+    "page/heap.svg"
+   ],
+   "shows": [
+    "colours/chilli"
+   ]
+  }
+ },
+ "style": "page/style.css"
+}

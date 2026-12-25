@@ -525,6 +525,11 @@
   "places": {
     "seen_in": [
       {
+        "id": "page",
+        "kind": "page",
+        "file": "page/index.html"
+      },
+      {
         "id": "pictures",
         "kind": "list",
         "file": "stage/seen.json"
