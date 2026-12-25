@@ -1,5 +1,5 @@
 """What is wrong with the launch pictures and the posts, what nobody could judge, and what each post still waits for."""
-from design_os_brand import blanks, compose, gates, kit, launch, limits, record as rec, words
+from design_os_brand import blanks, compose, gates, kit, launch, limits, record as rec, onpage, words
 
 SEEN_WIDE = 390                                                 # a phone in points; only for sizes that are told, nothing is judged by it
 
@@ -95,6 +95,8 @@ def _posts(folder, data, rows):
                 yield {"kind": "no-picture", "place": post["id"], "text": name, "advice": "the table makes no such picture"}
             elif name not in made and not launch.opened(path):
                 yield {"kind": "not-a-picture", "place": post["id"], "text": name, "advice": "a post carries a picture file such as .jpg or .png"}
+            elif name not in made and onpage.unknown(folder, data, [onpage.plain(folder, name)]):
+                yield {"kind": "picture-nobody-described", "place": post["id"], "text": name, "advice": "write it into `pictures`: what it shows, how it was made, and who in it said yes"}
         met, known = post.get("met"), [*data["identity"]["owners"], post["posted_by"]]
         if met and met["who"] not in known:
             yield {"kind": "nobody-we-know", "place": post["id"], "text": met["who"], "advice": f"only a person can say that a need is met: {', '.join(dict.fromkeys(known))}"}

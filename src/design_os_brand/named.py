@@ -46,7 +46,7 @@ class _Loads(HTMLParser):
             self.found += [" ".join(pair) for pair in IN_STYLE.findall(data)]
 
 
-def _loads(name, text):
+def loads(name, text):
     """The part of a file in which a missing file is a fault. In the words of a page, `book.pdf` may be only a word."""
     end = posixpath.splitext(name)[1].lower()
     if end in (".html", ".htm", ".svg"):
@@ -64,6 +64,16 @@ def _on_disk(folder, name):
     """The file for a name, also when the disk stores its accents apart from their letters."""
     path = rec.inside(folder, name)
     return path if path.exists() else next((one for one in rec.inside(folder, ".").rglob("*") if _nfc(one.relative_to(rec.inside(folder, ".")).as_posix()) == name), path)
+
+
+def content(folder, name):
+    return _on_disk(folder, name).read_text(encoding="utf-8", errors="replace")
+
+
+def matches(folder, base, value, files):
+    """The files that the values of a page name, from the folder `base` of that page."""
+    plain = ADDRESS.sub(" ", INLINE.sub(" ", _nfc(unquote(html.unescape(value)))))
+    return list(dict.fromkeys(name for name, _ in _spots(plain, (base,), files, rec.inside(folder, ".").as_posix())))
 
 
 def only_here(address):
@@ -102,20 +112,20 @@ def _spots(text, bases, files, root):
                 yield at, word.start() + len(bare)
 
 
-def read(folder, start, text, loads=None):
+def read(folder, start, text, faults=None):
     """(every file that this text or a file it leads to names, what looks like a file and is not there, every address that leads out of the folder). The last
-    two name the file that says so. `start` is the page or the list in the brand folder; `loads` is the part of its text in which a missing file is a fault,
+    two name the file that says so. `start` is the page or the list in the brand folder; `faults` is the part of its text in which a missing file is a fault,
     and a page finds that part by itself."""
     root, files = rec.inside(folder, ".").as_posix(), there(folder)
-    found, lost, away, left = {start}, {}, {}, [(start, (posixpath.dirname(start),), text, _loads(start, text) if loads is None else loads)]
+    found, lost, away, left = {start}, {}, {}, [(start, (posixpath.dirname(start),), text, loads(start, text) if faults is None else faults)]
     while left:
         at, bases, said, loaded = left.pop()
         for name in dict.fromkeys(name for name, _ in _spots(_nfc(unquote(html.unescape(said))), bases, files, root)):
             if name not in found:
                 found.add(name)
                 if name.lower().endswith((".html", ".htm", ".css", ".svg", ".js", ".mjs")):
-                    inner = _on_disk(folder, name).read_text(encoding="utf-8", errors="replace")
-                    left.append((name, tuple(dict.fromkeys((posixpath.dirname(name), *(bases if name.lower().endswith("js") else ())))), inner, _loads(name, inner)))   # a script loads from its page
+                    inner = content(folder, name)
+                    left.append((name, tuple(dict.fromkeys((posixpath.dirname(name), *(bases if name.lower().endswith("js") else ())))), inner, loads(name, inner)))   # a script loads from its page
         plain = INLINE.sub(" ", _nfc(unquote(html.unescape(loaded))))
         away.update({address[0].rstrip(".,;"): at for address in ADDRESS.finditer(plain)})
         plain = ADDRESS.sub(" ", plain)

@@ -1,0 +1,87 @@
+"""What a person meets on a page: the parts it names, the words it says and the pictures it loads. And which pictures the brand knows about.
+
+A link that waits for a click shows nothing by itself, and neither does a `template` or a `hidden` element.
+"""
+import posixpath
+import unicodedata
+from html.parser import HTMLParser
+
+from design_os_brand import named, record as rec, shots
+
+SILENT = ("script", "style", "template")
+INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
+EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
+SHOWS = ("src", "srcset", "poster", "data", "style")                            # what a browser loads without a click
+RASTER = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".heic", ".heif", ".tif", ".tiff", ".bmp")
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts, self.words, self.open, self.loads = {}, [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        have = dict(attrs)
+        hidden = tag == "template" or "hidden" in have or any(quiet == "hidden" for _, quiet in self.open)
+        unseen = "hidden" if hidden else tag in SILENT or any(quiet for _, quiet in self.open)
+        for part in (have.get("data-part") or "").split() * (not unseen):
+            self.parts.setdefault(part, []).append(have.get("id") or tag)
+        if not hidden:
+            link = ("href", "xlink:href") if tag in ("image", "use") or tag == "link" and "stylesheet" in (have.get("rel") or "").lower() else ()
+            self.loads += [have[name] for name in (*SHOWS, *link) if have.get(name)]
+        self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
+        self.words += [" "] * (tag not in INSIDE)
+        if tag not in EMPTY:
+            self.open.append((tag, unseen))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in EMPTY:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        self.words += [" "] * (tag not in INSIDE)
+        last = next((n for n in range(len(self.open) - 1, -1, -1) if self.open[n][0] == tag), None)
+        if last is not None:
+            del self.open[last:]
+
+    def handle_data(self, data):
+        if not any(quiet for _, quiet in self.open):
+            self.words.append(data)
+        elif self.open[-1][0] == "style" and not any(quiet == "hidden" for _, quiet in self.open):
+            self.loads += [" ".join(pair) for pair in named.IN_STYLE.findall(data)]
+
+
+def raster(name):
+    return name.lower().endswith(RASTER)
+
+
+def files(folder, name, values):
+    """Every file that these values load, from the folder of `name`, with what a style or a drawing among them loads in turn."""
+    there, found, left = named.there(folder), {}, [(posixpath.dirname(name), values)]
+    while left:
+        base, said = left.pop()
+        for one in named.matches(folder, base, "\n".join(said), there):
+            if one not in found:
+                found[one] = True
+                if one.lower().endswith((".css", ".svg")):
+                    inner = named.content(folder, one)
+                    left.append((posixpath.dirname(one), [named.loads(one, inner)]))
+    return list(found)
+
+
+def plain(folder, name):
+    """One spelling for a file, however the record writes it."""
+    return unicodedata.normalize("NFC", rec.inside(folder, name).relative_to(rec.inside(folder, ".")).as_posix())
+
+
+def unknown(folder, data, names):
+    """The pictures among these files about which the brand says nothing: not in `pictures` or `drawings`, and not made by the brand itself."""
+    records = [*data.get("pictures", []), *data.get("drawings", []), *data.get("goods", [])]
+    known = {one["file"] for one in records if "file" in one} | {print_["file"] for thing in data.get("goods", []) for print_ in thing["prints"]}
+    known |= {surface["artwork"] for surface in data.get("surfaces", []) if "artwork" in surface}
+    known = {plain(folder, name) for name in known}
+    there = set(named.there(folder))
+    posters = {posixpath.splitext(plain(folder, one["file"]))[0] for one in data.get("motion", {}).get("films", [])}
+    return [name for name in names if raster(name) and name not in known and posixpath.splitext(name)[0] not in posters
+            and posixpath.splitext(name)[0] + ".svg" not in there and shots.scene_of(folder, name) is None]

@@ -491,3 +491,12 @@ def test_the_calendar_says_why_the_record_cannot_be_used(shown, tmp_path):
     (shown / "brand.json").write_text(json.dumps(data), encoding="utf-8")
     said = subprocess.run([sys.executable, str(ROOT / "studio/calendar_page.py"), str(shown), str(tmp_path / "out.html")], capture_output=True, text=True, encoding="utf-8")
     assert said.returncode == 1 and said.stderr.startswith("cannot run: approval 1") and "Traceback" not in said.stderr
+
+
+def test_a_post_carries_only_pictures_that_the_record_knows(ready, edit):
+    put(ready, "launch/person.jpg", "#ff0000")
+    rows(ready, lambda t: t["posts"][0].update(pictures=["launch/person.jpg"]))
+    result = launch_check.check(ready)
+    assert [(one["kind"], one["place"], one["text"]) for one in result["findings"]] == [("picture-nobody-described", "soon", "launch/person.jpg")] and result["faulty"] == ["soon"]
+    edit(ready, lambda data: data["pictures"].append({"id": "person", "file": "launch/person.jpg", "shows": "person", "made": "camera", "allowed_by": "Her, on paper"}))
+    assert kinds(ready) == []

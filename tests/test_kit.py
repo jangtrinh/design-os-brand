@@ -42,6 +42,11 @@ def kinds(folder):
     return [(one["kind"], one.get("part") or one.get("text")) for one in kit.check(folder)["findings"]]
 
 
+def links(folder):
+    """The findings about what is linked, without the one about a picture that nobody described."""
+    return [one for one in kinds(folder) if one[0] != "picture-nobody-described"]
+
+
 def test_a_kit_in_order_passes_and_says_how_much_was_seen(kitted):
     result = kit.check(kitted)
     assert result["ok"] and result["parts"] == 8 == result["seen"]["page"] and result["where"]["drawings/clouds"] == {"page": ["figure"]}
@@ -220,9 +225,9 @@ def test_two_places_cannot_share_a_name(kitted, edit):
 def test_a_picture_that_a_list_names_must_exist(kitted, edit):
     edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
     put(kitted, "shop.json", json.dumps({"goods/shirt.jpg": ["mark/master"], "page 8": ["mark/master"]}))
-    assert kinds(kitted) == [("no-such-file", "goods/shirt.jpg")]
+    assert links(kitted) == [("no-such-file", "goods/shirt.jpg")]
     put(kitted, "goods/shirt.jpg", "a picture")
-    assert kinds(kitted) == []
+    assert links(kitted) == []
 
 
 @pytest.mark.parametrize("line, name", [
@@ -231,11 +236,11 @@ def test_a_picture_that_a_list_names_must_exist(kitted, edit):
 def test_a_line_of_a_list_names_its_file_however_it_is_written(kitted, edit, line, name):
     edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
     put(kitted, "shop.json", json.dumps({line: ["mark/master"]}))
-    assert kinds(kitted) == [("no-such-file", name)]
+    assert links(kitted) == [("no-such-file", name)]
     put(kitted, name, "")
-    assert kinds(kitted) == [("no-such-file", name)]                # an empty file shows nothing
+    assert links(kitted) == [("no-such-file", name)]                # an empty file shows nothing
     put(kitted, name, "a picture")
-    assert kinds(kitted) == [] and kit.needed(kitted, rec.load(kitted)) == [name]
+    assert links(kitted) == [] and kit.needed(kitted, rec.load(kitted)) == [name]
 
 
 def test_a_web_address_in_a_list_is_told_and_not_looked_up(kitted, edit):
@@ -320,9 +325,85 @@ def test_an_old_picture_is_named_wherever_a_place_shows_it(kitted, edit):
     Image.new("RGB", (8, 8)).save(kitted / "stage/tea.jpg", comment=shots.digest(kitted, kitted / "stage/tea.json").encode("ascii"))
     edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": "list", "file": "shop.json"}))
     put(kitted, "shop.json", json.dumps({"stage/tea.jpg": ["mark/master"]}))
-    assert kinds(kitted) == []
+    assert links(kitted) == []
     put(kitted, next(s["artwork"] for s in rec.load(kitted)["surfaces"] if s["id"] == "tea-box"), "another artwork")
-    assert kinds(kitted) == [("old-picture", "stage/tea.jpg")]
+    assert links(kitted) == [("old-picture", "stage/tea.jpg")]
     put(kitted, "shop.json", "{}")
     put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI").replace("<img ", '<img srcset="../stage/tea.jpg 2x" '))
-    assert kinds(kitted) == [("old-picture", "stage/tea.jpg")]
+    assert links(kitted) == [("old-picture", "stage/tea.jpg")]
+
+
+AI = '<img src="../pictures/maker.jpg">'
+
+
+def second(kitted, edit, html, kind="page"):
+    """A second place, which names no part."""
+    name = "shop.json" if kind == "list" else "page/shop.html"
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "shop", "kind": kind, "file": name}))
+    put(kitted, name, html)
+
+
+@pytest.mark.parametrize("loads", [AI, '<picture><source srcset="../pictures/maker.jpg 2x"></picture>', '<video poster="../pictures/maker.jpg"></video>',
+                                   '<div style="background:url(../pictures/maker.jpg)"></div>', "<style>.a{background:url('/pictures/maker.jpg')}</style>",
+                                   '<link rel="stylesheet" href="shop.css">', '<img src="card.svg">'])
+def test_a_page_shows_a_picture_that_it_loads_whether_or_not_it_says_so(kitted, edit, loads):
+    put(kitted, "page/shop.css", "body{background:url(../pictures/maker.jpg)}")
+    put(kitted, "page/card.svg", '<svg xmlns="http://www.w3.org/2000/svg"><image href="../pictures/maker.jpg"/></svg>')
+    second(kitted, edit, loads)
+    assert [(one["kind"], one["place"]) for one in kit.check(kitted)["findings"]] == [("label-not-shown", "shop")]
+    put(kitted, "page/shop.html", loads + "<p>Picture made with AI</p>")
+    assert kinds(kitted) == []
+
+
+@pytest.mark.parametrize("unseen", ['<a href="../pictures/maker.jpg">full size</a>', '<a href="index.html">back</a>', f"<template>{AI}</template>", f"<div hidden>{AI}</div>",
+                                    "<p>pictures/maker.jpg</p>"])
+def test_a_page_does_not_show_what_nobody_comes_upon(kitted, edit, unseen):
+    second(kitted, edit, unseen)
+    assert kinds(kitted) == []
+
+
+def test_a_picture_that_is_loaded_needs_no_data_part_and_cannot_be_left_out(kitted, edit):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI").replace(" pictures/maker", "").replace("<img ", '<img src="../pictures/maker.jpg" '))
+    assert kinds(kitted) == []
+    edit(kitted, lambda d: d["places"].update(left_out=[{"part": "pictures/maker", "why": "later"}]))
+    assert kinds(kitted) == [("left-out-but-shown", "pictures/maker")]
+
+
+@pytest.mark.parametrize("kind, text", [("page", '<img src="../pics/an.jpg">'), ("list", '{"pics/an.jpg": ["mark/master"]}')])
+def test_a_picture_that_the_record_does_not_know_is_named_and_has_a_way_out(kitted, edit, kind, text):
+    put(kitted, "pics/an.jpg", "a picture")
+    second(kitted, edit, text, kind)
+    assert kinds(kitted) == [("picture-nobody-described", "pics/an.jpg")]
+    edit(kitted, lambda d: d["drawings"].append({"id": "grain", "file": "pics/an.jpg", "kind": "drawing", "job": "The grain of the paper", "used_on": ["shop"]}))
+    assert kinds(kitted) == []
+    edit(kitted, lambda d: (d["drawings"].pop(), d["pictures"].append({"id": "an", "file": "pics/an.jpg", "shows": "person", "made": "camera"})))
+    assert kinds(kitted) == [("person-not-asked", "pictures/an")]
+
+
+def test_what_the_brand_made_itself_is_known(kitted, edit):
+    Image.new("RGB", (8, 8)).save(kitted / "drawings/card.png")
+    put(kitted, "drawings/card.svg", TILE.format(""))
+    put(kitted, "stage/tea.json", json.dumps({"items": [{"label": "tea-box"}]}))
+    put(kitted, "stage/tea.jpg", "a picture")
+    edit(kitted, lambda d: d.update(motion={"films": [{"id": "film", "file": "film/film.mp4"}]}))
+    put(kitted, "film/film.jpg", "its poster")
+    second(kitted, edit, '<img src="../drawings/card.png"><img src="../stage/tea.jpg"><video poster="../film/film.jpg"></video>')
+    assert "picture-nobody-described" not in dict(kinds(kitted))
+
+
+def test_a_described_picture_without_a_file_is_named(kitted):
+    (kitted / "pictures/maker.jpg").unlink()
+    assert kinds(kitted) == [("no-such-file", "pictures/maker.jpg")]
+
+
+def test_a_finished_launch_picture_on_a_page_still_needs_the_words_of_its_photo(kitted, edit):
+    edit(kitted, lambda d: d.update(launch="launch/launch.json"))
+    table(kitted, words=["Tea"])
+    rows = json.loads((kitted / "launch/launch.json").read_text(encoding="utf-8"))
+    rows["posts"][0]["words"] = "Open. Picture made with AI"
+    put(kitted, "launch/launch.json", json.dumps(rows))
+    put(kitted, "launch/a.jpg", "a picture")
+    second(kitted, edit, '<img src="../launch/a.jpg">')
+    assert [(one["kind"], one["place"]) for one in kit.check(kitted)["findings"]] == [("label-not-shown", "shop")]
+    table(kitted, words=["Tea", "Picture made with AI"])
+    assert kinds(kitted) == []

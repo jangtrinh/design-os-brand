@@ -5,7 +5,7 @@ import unicodedata
 import pytest
 
 from design_os_brand import gates, kit, named, record as rec
-from test_kit import PAGE, kinds, kitted, put  # noqa: F401
+from test_kit import PAGE, kitted, links as kinds, put  # noqa: F401
 
 LINES = ["shop/a.jpg", "shop/a.jpg 0:12", "shop/a.jpg, 0:12", "shop/a.jpg:0:12", "(shop/a.jpg)", '"shop/a.jpg"', "[a shirt](shop/a.jpg)", "page 3: ./shop/a.jpg", "shop/a.jpg?v=2", "shop/a.jpg#t=3",
          "/shop/a.jpg", "drawings/../shop/a.jpg", "shop/b.png shop/a.jpg", "shop/b.png;shop/a.jpg", "shop%2Fa.jpg"]

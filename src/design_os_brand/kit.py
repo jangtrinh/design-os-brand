@@ -4,52 +4,18 @@ A page is read, not believed. It names the parts it shows with data-part="drawin
 A film, a book or a shop has a list: a JSON file with {"where, such as 0:12 or page 8": ["mark/master", ...]}.
 Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed.
 A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click.
+A picture that a page loads or a list names is shown there, with or without data-part, and the record must say what it is.
 """
 import json
-from html.parser import HTMLParser
 
-from design_os_brand import launch, named, record as rec, shots, tiles, words as say
+from design_os_brand import launch, named, record as rec, shots, onpage, tiles, words as say
 
 BY_ID = {"surfaces": "id", "drawings": "id", "pictures": "id", "goods": "id", "colours": "role", "type": "role"}
-SILENT = ("script", "style", "template")
-INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
-EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
 PICTURES = (".jpg", ".jpeg", ".png", ".webp")
 
 
 class KitError(Exception):
     """A page, a list or a pattern cannot be read. The message says what to do."""
-
-
-class _Page(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.parts, self.words, self.open = {}, [], []
-
-    def handle_starttag(self, tag, attrs):
-        have = dict(attrs)
-        unseen = tag in SILENT or "hidden" in have or any(quiet for _, quiet in self.open)
-        for part in (have.get("data-part") or "").split() * (not unseen):
-            self.parts.setdefault(part, []).append(have.get("id") or tag)
-        self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
-        self.words += [" "] * (tag not in INSIDE)
-        if tag not in EMPTY:
-            self.open.append((tag, unseen))
-
-    def handle_startendtag(self, tag, attrs):
-        self.handle_starttag(tag, attrs)
-        if tag not in EMPTY:
-            self.handle_endtag(tag)
-
-    def handle_endtag(self, tag):
-        self.words += [" "] * (tag not in INSIDE)
-        last = next((n for n in range(len(self.open) - 1, -1, -1) if self.open[n][0] == tag), None)
-        if last is not None:
-            del self.open[last:]
-
-    def handle_data(self, data):
-        if not any(quiet for _, quiet in self.open):
-            self.words.append(data)
 
 
 def parts(data):
@@ -102,7 +68,7 @@ def _text(folder, place):
 
 
 def _page(folder, place):
-    page = _Page()
+    page = onpage.Page()
     page.feed(_text(folder, place))
     return page
 
@@ -121,6 +87,26 @@ def _read(folder, place):
     except (json.JSONDecodeError, AttributeError, TypeError):
         raise KitError(f'{place["file"]} is not a list of places; write {{"0:12": ["mark/master"]}}') from None
     return shown, " ".join(rows)
+
+
+def _pictured(folder, data, place):
+    """The pictures that a page loads, or that the lines of a list name."""
+    if place["kind"] == "page":
+        values = _page(folder, place).loads
+    else:
+        values = [where for at in _read(folder, place)[0].values() for where in at]
+    return [name for name in onpage.files(folder, place["file"], values) if onpage.raster(name)]
+
+
+def _files_as_parts(folder, data):
+    """The part that a picture file is. A finished launch picture is also the photo it was made from, unless the words of that photo are printed on it."""
+    found = {onpage.plain(folder, one["file"]): f"{section}/{one['id']}" for section in ("drawings", "pictures") for one in data.get(section, [])}
+    labels = {onpage.plain(folder, one["file"]): one["label"] for one in data.get("pictures", []) if "label" in one}
+    for row in launch.table(folder, data)["pictures"] if "launch" in data else ():
+        source = onpage.plain(folder, row["picture"]) if "picture" in row else None
+        if source in labels and not say.holds(" ".join(row["words"]), labels[source]):
+            found[onpage.plain(folder, row["file"])] = found[source]
+    return found
 
 
 def _launch(folder, data):
@@ -156,7 +142,9 @@ def check(folder):
     """Read every place, then name what has none, what is unknown, what does not join and what the brand would not say."""
     data = rec.load(folder)
     known, found, seen, words, behind, web = parts(data), [], {}, {}, {}, {}
-    places = data.get("places", {"seen_in": []})
+    places, as_part, nobody = data.get("places", {"seen_in": []}), _files_as_parts(folder, data), []
+    found += [{"kind": "no-such-file", "place": f"pictures/{one['id']}", "text": one["file"], "advice": "`pictures` names this file, and the brand folder has none with something in it"}
+              for one in data.get("pictures", []) if not _there(folder, one["file"])]
     for place in places["seen_in"]:
         shown, words[place["id"]] = _read(folder, place)
         have, lost, away = _needs(folder, place)
@@ -167,6 +155,14 @@ def check(folder):
         if rec.inside(folder, ".").as_posix() in _text(folder, place):
             found.append({"kind": "only-on-this-computer", "place": place["id"], "text": place["file"], "advice": "it names a file by its place on this computer; write the path from the brand folder"})
         behind.update(dict.fromkeys(have, place["id"]))
+        pictured = _pictured(folder, data, place)
+        for name in pictured:
+            if name in as_part:
+                seen.setdefault(as_part[name], {}).setdefault(place["id"], [name])
+        rendered = {onpage.plain(folder, row["file"]) for row in launch.table(folder, data)["pictures"]} if "launch" in data else set()
+        found += [{"kind": "picture-nobody-described", "place": place["id"], "text": name,
+                   "advice": "people see it there, and the record does not say what it is: write it into `pictures`, with what it shows and how it was made, or into `drawings` when it only decorates"}
+                  for name in onpage.unknown(folder, data, pictured) if name not in rendered and name not in as_part]
         for part, where in shown.items():
             if part in known:
                 seen.setdefault(part, {})[place["id"]] = where
