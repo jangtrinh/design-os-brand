@@ -11,6 +11,8 @@ Name the full-size picture when you have it; without one the kept picture of the
     pattern   {"file": a drawing in the brand folder, "crop": [left, top, width] in its own units}
     sample    a word or two to set large
     inks      colour roles, in order
+    grid      optional, {"columns": 12, "gutter": 24, "margin": 0.05}; a number below 1 is a share of the page width, any other is pixels.
+              The four blocks under the picture share the whole columns evenly. It moves the columns of the book too
 """
 import hashlib
 import io
@@ -21,7 +23,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from page import LETTERS, Page, hex_of, needs, rec
+from page import LETTERS, Grid, Page, hex_of, needs, rec
 
 import gallery
 from design_os_brand import artwork, early, proof, shots
@@ -30,7 +32,7 @@ W, H, PHOTO, SIDE = 2400, 1740, 1130, 72
 COLUMNS = (470, 700, 460, 434)                   # mark, inks, letters, pattern with the rules
 TOP, TALL, SMALL, LINE = PHOTO + 76, 250, 21, 29
 WIDE = 1800                                      # pixels of the kept page
-READ = ("crop", "inks", "pattern", "sample", "scene")
+READ = ("crop", "grid", "inks", "pattern", "sample", "scene")
 
 
 def inks(page, x, wide, roles):
@@ -112,21 +114,29 @@ def kept(brand, name):
     return shot
 
 
+def places(plan):
+    """Left edge and width of the four blocks under the picture, and the side margin."""
+    if "grid" in plan:
+        grid = Grid(plan["grid"], W)
+        return grid.blocks([1] * len(COLUMNS)), grid.margin
+    gap = (W - 2 * SIDE - sum(COLUMNS)) / (len(COLUMNS) - 1)
+    return [(SIDE + sum(COLUMNS[:n]) + n * gap, wide) for n, wide in enumerate(COLUMNS)], SIDE
+
+
 def main(brand, picture=None):
     brand = Path(brand).resolve()
     plan, page = plan_of(brand), Page(brand, W, H)
     needs.stop(brand, page.data, plan, "page")
+    at, side = places(plan)
     if picture or "scene" in plan:
         page.photo(Path(picture) if picture else kept(brand, plan["scene"]), 0, 0, W, PHOTO, plan.get("crop"))
     else:
         with tempfile.TemporaryDirectory() as room:
-            page.whole(range_of(brand, room), SIDE, SIDE, W - 2 * SIDE, PHOTO - 2 * SIDE)
-    gap = (W - 2 * SIDE - sum(COLUMNS)) / (len(COLUMNS) - 1)
-    at = [SIDE + sum(COLUMNS[:n]) + n * gap for n in range(len(COLUMNS))]
-    page.mark(at[0], TOP, COLUMNS[0], TALL)
-    inks(page, at[1], COLUMNS[1] + 12, plan["inks"])
-    letters(page, at[2], COLUMNS[2], plan["sample"])
-    rules(page, at[3], COLUMNS[3], plan["pattern"])
+            page.whole(range_of(brand, room), side, SIDE, W - 2 * side, PHOTO - 2 * SIDE)
+    page.mark(at[0][0], TOP, at[0][1], TALL)
+    inks(page, at[1][0], at[1][1] + 12, plan["inks"])                # each chip leaves 12 pixels to the next
+    letters(page, at[2][0], at[2][1], plan["sample"])
+    rules(page, at[3][0], at[3][1], plan["pattern"])
     drawn = subprocess.run(["rsvg-convert", "--unlimited", "-w", str(W)], input=page.svg().encode(), capture_output=True, check=True).stdout
     shot = brand / "board/board.jpg"
     with Image.open(io.BytesIO(drawn)) as image:

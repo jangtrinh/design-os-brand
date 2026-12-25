@@ -1,10 +1,19 @@
-"""One page that shows a brand: words as outlines of its own fonts, its drawings, its pictures. The brand page and the book are made of it."""
+"""One page that shows a brand: words as outlines of its own fonts, its drawings, its pictures. The brand page and the book are made of it.
+
+A PDF can also hold the words as hidden text, in the ground colour and under the outlines, so that they can be searched and copied. Measured on one page:
+text in place of the outlines changed the picture (mean 1.2 of 255, worst 220). Hidden text under them changed no pixel; with opacity 0 librsvg drops it.
+"""
 import base64
+import html
 import io
+import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 from PIL import Image
 from shapely import line_merge
 
@@ -19,6 +28,8 @@ import needs  # noqa: E402
 LETTERS = {"vi": ("ĂÂĐÊÔƠƯ ăâđêôơư 0123456789", "Chỗ nghỉ giữa ngõ, gió vẫn thổi nhẹ"),
            "en": ("ABCDEFGHJKM abcdefghjkm 0123456789", "Quick wizards jump over the lazy fox")}
 MIX = {"vi": ("Mực pha riêng, gần với {0}", "Giấy để trắng", " và "), "en": ("Its own mixed ink, near {0}", "Bare paper", " and ")}
+LIVE_TEXT = re.compile(rb"<(?:[\w.-]+:)?text[\s/>]")               # words in a drawing that need a font of the machine
+NARROW = 200                                                       # pixels; a narrower column of a grid cannot hold words
 USES = {"vi": {"display": "chữ lớn", "text": "chữ đọc", "label": "chữ nhỏ trên bao bì"}, "en": {"display": "large words", "text": "running words", "label": "small words on packs"}}
 
 
@@ -50,10 +61,68 @@ def widened(shot, shape):
     return out
 
 
+def _spans(weights, columns):
+    """How many of the columns each block takes: near its weight, at least one, and all of them together."""
+    wanted = [weight * columns / sum(weights) for weight in weights]
+    spans = [max(1, int(one)) for one in wanted]
+    while sum(spans) < columns:
+        spans[max(range(len(spans)), key=lambda n: wanted[n] - spans[n])] += 1
+    while sum(spans) > columns:
+        spans[max((n for n in range(len(spans)) if spans[n] > 1), key=lambda n: spans[n] - wanted[n])] -= 1
+    return spans
+
+
+class Grid:
+    """`grid` of board.json: {"columns": 12, "gutter": 24, "margin": 0.05}. A number below 1 is a share of the page width, any other is pixels."""
+
+    def __init__(self, row, width):
+        if not isinstance(row, dict) or set(row) != {"columns", "gutter", "margin"}:
+            raise SystemExit('cannot run: `grid` in board.json needs `columns`, `gutter` and `margin`, and nothing else')
+        count, numbers = row["columns"], (row["gutter"], row["margin"])
+        if type(count) is not int or count < 1 or any(type(v) not in (int, float) or not v >= 0 for v in numbers):
+            raise SystemExit("cannot run: `grid` needs a whole number of `columns`, and a `gutter` and a `margin` of 0 or more")
+        self.columns, self.gutter, self.margin = count, *(v * width if v < 1 else v for v in numbers)
+        self.step = (width - 2 * self.margin - (count - 1) * self.gutter) / count
+        if self.margin > width / 4 or self.step <= 0:
+            raise SystemExit(f"cannot run: `grid` leaves no room on a page {width} pixels wide; make the margin, the gutter or the columns smaller")
+
+    def blocks(self, weights):
+        """Left edge and width of each block of a row. The weights say how wide the blocks are next to each other."""
+        if len(weights) > self.columns:
+            raise SystemExit(f"cannot run: `grid` has {self.columns} columns, and a row of the page has {len(weights)} blocks")
+        out, first = [], 0
+        for span in _spans(weights, self.columns):
+            out.append((self.margin + first * (self.step + self.gutter), span * self.step + (span - 1) * self.gutter))
+            first += span
+        if min(wide for _, wide in out) < NARROW:
+            raise SystemExit(f"cannot run: `grid` makes a column of the page narrower than {NARROW} pixels; use a smaller gutter or margin, or other `columns`")
+        return out
+
+
+def embedded(room, files):
+    """A private copy of each font, under a name no installed font has, and a setting in which rsvg-convert sees only these.
+    A variable font is fixed at its default weight, the one the outlines are drawn at."""
+    folder, names = Path(room) / "fonts", {}
+    folder.mkdir()
+    for n, file in enumerate(sorted(set(files))):
+        with TTFont(file) as font:
+            if "fvar" in font:
+                font = instancer.instantiateVariableFont(font, {axis.axisTag: axis.defaultValue for axis in font["fvar"].axes})
+            names[file] = f"BookFace{n}"
+            for row in font["name"].names:
+                if row.nameID in (1, 4, 6, 16):
+                    row.string = names[file]
+            font.save(folder / f"{names[file]}{Path(file).suffix}")
+    setting = Path(room) / "fonts.conf"
+    setting.write_text(f'<?xml version="1.0"?><fontconfig><dir>{html.escape(str(folder))}</dir><cachedir>{html.escape(str(Path(room) / "cache"))}</cachedir></fontconfig>', encoding="utf-8")
+    return names, {**os.environ, "FONTCONFIG_FILE": str(setting), "PANGOCAIRO_BACKEND": "fc"}            # without the second, a Mac ignores the first
+
+
 class Page:
     def __init__(self, brand, wide, high, ground="#ffffff"):
         self.brand, self.data, self.wide, self.high = brand, rec.load(brand), wide, high
         self.together = ()                                           # phrases that stay on one line
+        self.ground, self.told, self.typed = ground, [], []          # words said, and drawings that hold live text
         self.out = [f'<path d="M0 0H{wide}V{high}H0Z" fill="{ground}"/>']
         fonts = [rec.inside(brand, face["file"]) for face in self.data["type"]]
         self.bold, self.text = fonts[0], fonts[-1]
@@ -70,6 +139,7 @@ class Page:
         return typeface.outline(font, words, size).width
 
     def say(self, x, y, words, size, font=None, ink=None):
+        self.told.append((x, y, words, size, font or self.text))
         self.out.append(f'<path transform="translate({x:.2f} {y:.2f})" d="{typeface.outline(font or self.text, words, size).d}" fill="{ink or self.ink}"/>')
 
     def fitted(self, words, size, font, room):
@@ -132,6 +202,8 @@ class Page:
                 held = room.getvalue()
         elif white:
             held = re.sub(rb'fill="#[0-9a-fA-F]{3,6}"', b'fill="#ffffff"', held)
+        if kind == "svg+xml" and LIVE_TEXT.search(held):
+            self.typed.append(name)
         body = base64.b64encode(held).decode()
         self.out.append(f'<svg x="{x:.2f}" y="{y:.2f}" width="{wide:.2f}" height="{tall:.2f}" viewBox="{" ".join(f"{v:.3f}" for v in view)}">'
                         f'<image x="{left}" y="{top}" width="{w}" height="{h}" href="data:image/{kind};base64,{body}"/></svg>')
@@ -211,6 +283,14 @@ class Page:
         names = dict.fromkeys(face["family"].replace(" Bold", "").replace(" Medium", "") for face in self.data["type"])
         return MIX[self.language][2].join(names)
 
-    def svg(self):
+    def _hidden(self, names):
+        """Every line that was said, in the order it was said. The ground colour and all that is drawn later keep it out of sight."""
+        return "".join(f'<text x="{x:.2f}" y="{y:.2f}" font-family="{names[font]}" font-size="{size:.2f}" fill="{self.ground}">'
+                       f'{html.escape(unicodedata.normalize("NFC", words).replace(chr(160), " "))}</text>' for x, y, words, size, font in self.told)
+
+    def svg(self, names=None):
+        """`names` are the font names of `embedded`; with them the page also holds its words as text. It must go right after the ground:
+        cairo drops all that lies under a shape that covers the whole page."""
+        body = self.out if names is None else [self.out[0], self._hidden(names), *self.out[1:]]
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.wide} {self.high}" width="{self.wide}" height="{self.high}">'
-                f'{"".join(self.out)}</svg>')
+                f'{"".join(body)}</svg>')
