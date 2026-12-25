@@ -68,6 +68,10 @@ def _mark(folder, data):
     """What is wrong with the two files of the moving mark, and what could not be judged."""
     scene, said = motion.scene(folder, data), data["motion"]["mark"]
     beside = {end: rec.inside(folder, re.sub(r"\.json$", end, said)) for end in (".svg", ".mp4")}
+    for path in beside.values():
+        why = motion.refused(folder, data, path, lambda there: True)    # a film made elsewhere is judged below for what it shows
+        if why:
+            return [{"kind": "in-the-way", "where": said, "advice": why}], []
     missing = [path.name for path in beside.values() if not path.is_file()]
     if missing:
         return [{"kind": "not-made", "where": said, "advice": f"{' and '.join(missing)} not there; run `python studio/motion.py BRAND`"}], []
@@ -79,7 +83,7 @@ def _mark(folder, data):
     want, have = Image.open(io.BytesIO(drawn)).convert("RGB"), _last(beside[".mp4"])
     small = (max(1, want.width // 8), max(1, want.height // 8))
     far = np.abs(np.asarray(want.resize(small, Image.BOX), int) - np.asarray(have.resize(small, Image.BOX), int)).max() if have.size == want.size else 255
-    return ([{"kind": "ends-on-another-mark", "where": beside[".mp4"].name, "advice": "its last picture is not the approved mark; run `python studio/motion.py BRAND`"}] if far > CODED else []), []
+    return ([{"kind": "ends-on-another-mark", "where": beside[".mp4"].name, "advice": "its last picture is not the approved mark; run `python studio/motion.py BRAND`, after you move away a film that you made yourself"}] if far > CODED else []), []
 
 
 def check(folder):

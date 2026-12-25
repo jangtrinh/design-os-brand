@@ -8,7 +8,7 @@ from PIL import Image
 
 from design_os_brand import kit, motion_check, record as rec
 from shipped import ROOT
-from test_motion import moving  # noqa: F401
+from test_motion import breaks, held, moving, tool  # noqa: F401
 
 sys.path.insert(0, str(ROOT / "studio"))
 import film  # noqa: E402
@@ -123,3 +123,41 @@ def test_a_falling_line_does_not_cross_the_line_above_it(filmed, edit):
     shot.words = [shot.words[1]]
     seen = [shot.at_time(late + shot.slow * share).convert("L").point(lambda v: 255 * (v < 160)).getbbox() for share in (0.45, 0.6, 1)]
     assert all(box[1] >= low - size * 1.0 for box in seen if box) and seen[-1]
+
+
+@pytest.mark.parametrize("name, mine", [("film/film.mp4", "my own film"), ("film/film-tall.mp4", "my own tall film"), ("film/seen.json", '{"book p. 3": []}')])
+def test_a_file_that_the_film_did_not_make_stays(filmed, name, mine):
+    put(filmed, tall=[180, 320])
+    (filmed / name).write_text(mine, encoding="utf-8")
+    before = held(filmed)
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and name in done.stderr and "did not make" in done.stderr and held(filmed) == before
+
+
+def test_a_film_is_made_again_over_itself(filmed):
+    put(filmed, tall=[180, 320])
+    assert tool(filmed, script="film.py").returncode == 0
+    assert tool(filmed, script="film.py").returncode == 0
+    for _ in range(2):
+        assert tool(filmed, "--stills", str(filmed / "stills.png"), script="film.py").returncode == 0
+
+
+def test_stills_do_not_replace_a_picture_of_the_brand(filmed):
+    before = held(filmed)
+    done = tool(filmed, "--stills", str(filmed / "film/sky.jpg"), script="film.py")
+    assert done.returncode == 1 and "record names" in done.stderr and held(filmed) == before
+
+
+def test_a_failed_film_leaves_the_old_one(filmed, tmp_path):
+    assert tool(filmed, script="film.py").returncode == 0
+    before = held(filmed)
+    done = tool(filmed, script="film.py", path=breaks(tmp_path))
+    assert done.returncode == 1 and "ffmpeg" in done.stderr and held(filmed) == before
+
+
+@pytest.mark.parametrize("sizes", [{"size": [321, 181]}, {"tall": [181, 320]}])
+def test_an_odd_film_size_is_said_before_anything_is_drawn(filmed, sizes):
+    put(filmed, **sizes)
+    before = held(filmed)
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and "even numbers" in done.stderr and held(filmed) == before

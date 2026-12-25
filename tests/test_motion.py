@@ -1,5 +1,7 @@
 """The mark in motion and the safety of films: each fault is planted once, and the check must name it."""
 import json
+import os
+import shutil
 import subprocess
 import sys
 from shutil import which
@@ -8,7 +10,7 @@ from xml.etree import ElementTree
 import pytest
 
 from design_os_brand import checks, flashes, gates, motion, motion_check, record as rec, svg
-from shipped import ROOT
+from shipped import FOLDERS, ROOT
 
 sys.path.insert(0, str(ROOT / "studio"))
 import motion as studio_motion  # noqa: E402
@@ -140,3 +142,81 @@ def test_a_mark_saved_by_a_drawing_program_is_not_refused(moving, notes):
     make(moving)
     ElementTree.fromstring((moving / "motion/mark.svg").read_text(encoding="utf-8"))
     assert kinds(moving) == []
+
+
+def tool(folder, *more, script="motion.py", path=None):
+    env = {**os.environ, **({"PATH": f"{path}{os.pathsep}{os.environ['PATH']}"} if path else {})}
+    done = subprocess.run([sys.executable, str(ROOT / "studio" / script), str(folder), *more], capture_output=True, text=True, env=env)
+    assert "Traceback" not in done.stderr, done.stderr
+    return done
+
+
+def breaks(room):
+    """An ffmpeg that empties the file it was to write, and fails."""
+    fake = room / "broken/ffmpeg"
+    fake.parent.mkdir()
+    fake.write_text('#!/bin/sh\ncat > /dev/null\nfor last; do :; done\n: > "$last"\nexit 1\n', encoding="utf-8")
+    fake.chmod(0o755)
+    return fake.parent
+
+
+def held(folder):
+    return {str(path.relative_to(folder)): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+
+
+def test_a_table_beside_the_mark_does_not_destroy_it(moving, edit):
+    shutil.copy(moving / "motion/mark.json", moving / "mark/master.json")
+    edit(moving, lambda d: d["motion"].update(mark="mark/master.json"))
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and "mark/master.svg" in done.stderr and "record names" in done.stderr and held(moving) == before
+    assert kinds(moving) == ["in-the-way"]
+
+
+@pytest.mark.parametrize("name, mine", [("motion/mark.svg", "<svg xmlns='http://www.w3.org/2000/svg'/>"), ("motion/mark.mp4", "my own film")])
+def test_a_file_that_the_tool_did_not_make_stays(moving, name, mine):
+    (moving / name).write_text(mine, encoding="utf-8")
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and name in done.stderr and "did not make" in done.stderr and held(moving) == before
+
+
+def test_a_film_of_ones_own_is_not_taken_for_the_mark_in_motion(moving):
+    flash(moving / "motion/mark.mp4", 1)
+    assert "did not make" in tool(moving).stderr
+
+
+def test_the_tool_makes_its_own_files_again_and_those_from_before_it_signed_them(moving):
+    assert tool(moving).returncode == 0
+    bare = moving / "motion/bare.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(moving / "motion/mark.mp4"), "-map_metadata", "-1", "-c", "copy", str(bare)], check=True, timeout=60)
+    bare.replace(moving / "motion/mark.mp4")
+    done = tool(moving, "--sheet", str(moving / "sheet.png"))
+    assert done.returncode == 0, done.stderr
+    assert tool(moving, "--sheet", str(moving / "sheet.png")).returncode == 0 and kinds(moving) == []
+
+
+@pytest.mark.parametrize("folder", [one for one in FOLDERS if "mark" in rec.load(one).get("motion", {})], ids=lambda one: one.name)
+def test_the_files_in_the_examples_are_known_as_made_by_the_tools(folder):
+    beside = folder / rec.load(folder)["motion"]["mark"]
+    assert motion.made_svg(beside.with_suffix(".svg")) and motion.made_mark_film(beside.with_suffix(".mp4"))
+    assert all(motion.made_film(folder / one["file"]) for one in rec.load(folder)["motion"].get("films", []))
+
+
+def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):
+    before = held(moving)
+    done = tool(moving, "--sheet", str(moving / "mark/master.svg"))
+    assert done.returncode == 1 and "record names" in done.stderr and held(moving) == before
+
+
+def test_a_film_that_cannot_be_encoded_leaves_the_old_one(moving, tmp_path):
+    before = held(moving)
+    done = tool(moving, path=breaks(tmp_path))
+    assert done.returncode == 1 and "ffmpeg" in done.stderr and held(moving) == before
+
+
+def test_an_odd_size_is_said_before_anything_is_drawn(moving):
+    table(moving, size=[321, 181])
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and "even numbers" in done.stderr and held(moving) == before

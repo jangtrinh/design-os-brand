@@ -19,9 +19,11 @@ near the edge, and a film cuts through them.
 
 Words and new pictures come in the way that `motion.enter` says, in the times of the record. The tool writes the list of its shots beside the film, so that `kit` knows
 what people see in it, and sets the words of an AI picture on the shot. It says how fast people must read, and where words are weak. It does not judge either.
+It does not write over a file that the record names, or over one that it did not make.
 """
 import argparse
 import json
+import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -56,17 +58,28 @@ def frame(shots, starts, n):
 
 
 def write(shots, starts, seconds, music, note, out):
+    with motion.whole(out) as part:
+        encode(shots, starts, seconds, music, note, part)
+
+
+def encode(shots, starts, seconds, music, note, out):
     wide, high = shots[0].wide, shots[0].high
     sound = ["-i", str(music), "-af", f"afade=t=out:st={seconds - 1.5:.2f}:d=1.5", "-c:a", "aac", "-b:a", "192k", "-t", f"{seconds:.3f}"] if music else []
     run = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{wide}x{high}", "-r", str(FPS), "-i", "-", *sound,
                             "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-colorspace", "bt709",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-metadata", f"comment={note}", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     whole = round(seconds * FPS)
-    with ThreadPoolExecutor(6) as many:
-        for first in range(0, whole, 24):
-            for made in many.map(lambda n: frame(shots, starts, n), range(first, min(whole, first + 24))):
-                run.stdin.write(made.tobytes())
-    run.stdin.close()
+    try:
+        with ThreadPoolExecutor(6) as many:
+            for first in range(0, whole, 24):
+                for made in many.map(lambda n: frame(shots, starts, n), range(first, min(whole, first + 24))):
+                    run.stdin.write(made.tobytes())
+        run.stdin.close()
+    except BrokenPipeError:
+        pass                                                    # ffmpeg has stopped; its exit code is read below
+    except BaseException:
+        run.kill()
+        raise
     if run.wait(timeout=600):
         raise FilmError("ffmpeg stopped; read its message above")
 
@@ -78,7 +91,20 @@ def stills(shots, out):
     page = Image.new("RGB", (4 * (wide + 10) + 10, -(-len(tiles) // 4) * (high + 10) + 10), "white")
     for n, tile in enumerate(tiles):
         page.paste(tile.resize((wide, high), Image.LANCZOS), (10 + n % 4 * (wide + 10), 10 + n // 4 * (high + 10)))
-    page.save(out)
+    motion.save_sheet(page, out)
+
+
+def seen_by(path):
+    """Whether a list beside a film is the one that this table writes: each line starts with one of its films and a time."""
+    films = "|".join(re.escape(path.parent.joinpath(path.stem + end).name) for end in (".mp4", "-tall.mp4"))
+
+    def ours(file):
+        try:
+            held = json.loads(file.read_text(encoding="utf-8"))
+        except ValueError:
+            return False
+        return isinstance(held, dict) and all(re.match(rf"(.*/)?({films}) \d+:\d\d ", line) for line in held)
+    return ours
 
 
 def tell(name, shots, starts, worded=()):
@@ -121,8 +147,24 @@ def main():
         raise FilmError("; ".join(wrong))
     if "music" in plan and not plan.get("music_from"):
         raise FilmError("write into `music_from` where the music comes from and what its licence allows")
+    names = [one for one in ("wide", "tall") if ("size" if one == "wide" else "tall") in plan and say.only in (None, one)]
+    if not names:
+        raise FilmError(f"the table has no `{'tall' if say.only == 'tall' else 'size'}`, so there is no film to make; write [width, height]")
+    for key in ("size", "tall"):
+        if key in plan and motion.size_fault(plan[key]):
+            raise FilmError(f"`{key}`: {motion.size_fault(plan[key])}")
+    films = {name: path.with_suffix(".mp4") if name == "wide" else path.with_name(path.stem + "-tall.mp4") for name in names}
+    listed = say.only != "tall" or "size" not in plan
+    if say.stills:
+        targets = [(say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall"), motion.made_sheet) for name in names]
+    else:
+        targets = [(out, motion.made_film) for out in films.values()] + ([(path.with_name("seen.json"), seen_by(path))] if listed else [])
+    for out, ours in targets:
+        why = motion.refused(say.brand, data, out, ours)
+        if why:
+            raise FilmError(why)
     seen = {}
-    for name in [one for one in ("wide", "tall") if ("size" if one == "wide" else "tall") in plan and say.only in (None, one)]:
+    for name in names:
         shots = [Shot(say.brand, plan, row, tuple(plan["size" if name == "wide" else "tall"])) for row in plan["shots"]]
         starts = [sum(shot.seconds for shot in shots[:n]) for n in range(len(shots))]
         seconds = starts[-1] + shots[-1].seconds
@@ -130,12 +172,13 @@ def main():
         if say.stills:
             stills(shots, say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall"))
             continue
-        out = path.with_suffix(".mp4") if name == "wide" else path.with_name(path.stem + "-tall.mp4")
+        out = films[name]
         write(shots, starts, seconds, rec.inside(say.brand, plan["music"]) if "music" in plan else None, making.film(say.brand, path), out)
         print(f"wrote {out}, {seconds:.1f} s")
         seen = seen or {f"{out.relative_to(say.brand)} {int(start) // 60}:{int(start) % 60:02} {' / '.join(shot.row.get('words', [])) or ('the mark' if shot.row.get('mark') else 'no words')}": shows(data, shot.row) for shot, start in zip(shots, starts)}
-    if seen and (say.only != "tall" or "size" not in plan):
-        path.with_name("seen.json").write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if seen and listed:
+        with motion.whole(path.with_name("seen.json")) as part:
+            part.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
