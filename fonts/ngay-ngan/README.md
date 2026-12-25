@@ -2,20 +2,22 @@
 
 A sans for interfaces and reading, drawn for Vietnamese first. The name is "ngay ngắn", Vietnamese for neat and in order.
 
-![Ngay Ngan: the name, nine weights, two Vietnamese sentences and a sample of letters and signs](specimen.png)
+![Ngay Ngan: the name, nine weights upright and italic, two Vietnamese sentences and a sample of letters and signs](specimen.png)
 
 ## What is in it
 
-- Nine weights from Thin to Black, and one variable file with every weight between 100 and 900.
+- Nine weights from Thin to Black, each upright and italic. Two variable files, one upright and one italic, hold every weight between 100 and 900.
 - 683 characters: Vietnamese, the Latin letters of Europe and Turkish and Azerbaijani, currency, mathematics, arrows and fractions.
-- Figures of one width by default. No italic yet.
+- An italic that leans 10 degrees and keeps the letters, widths and kerning of the upright, so a line does not move when you slant a word.
+  Arrows and the signs of arithmetic stand upright in it.
+- Figures of one width by default.
 
 | Folder | Use it for |
 | --- | --- |
 | `ttf/` | Installing on a computer |
-| `variable/` | One file with a weight axis |
+| `variable/` | Two files with a weight axis, upright and italic |
 | `web/` | Websites, as WOFF2 |
-| `sources/` | Changing the letters. Unzip the archive and open `NgayNgan.designspace`, with nine UFO files beside it |
+| `sources/` | Changing the letters. Unzip the archive and open `NgayNgan.designspace` or `NgayNgan-Italic.designspace`. Each has its own nine UFO files |
 
 ## On a website
 
@@ -24,6 +26,13 @@ A sans for interfaces and reading, drawn for Vietnamese first. The name is "ngay
   font-family: "Ngay Ngan";
   src: url("NgayNgan%5Bwght%5D.woff2") format("woff2");
   font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Ngay Ngan";
+  src: url("NgayNgan-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
 }
 ```
 
