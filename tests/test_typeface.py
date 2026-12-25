@@ -35,6 +35,22 @@ def test_marks_cut_off_on_windows(brand):
     assert finding["kind"] == "clipped" and "Ẫ" in finding["letters"]
 
 
+def test_a_dot_below_cut_off_on_windows(brand):
+    finding, = check(brand, win_descent=200)["findings"]
+    assert finding["kind"] == "clipped" and "ỵ" in finding["letters"] and "ạ" not in finding["letters"]
+
+
+@pytest.mark.parametrize("letter, other", [("ạ", "a"), ("ế", "ê"), ("ẽ", "ẻ"), ("Ự", "Ư")])
+def test_a_letter_drawn_like_another_one_is_found(brand, letter, other):
+    finding, = check(brand, drawn_as={letter: other})["findings"]
+    assert finding["kind"] == "same drawing" and finding["letters"] == sorted([letter, other])
+
+
+def test_a_font_with_one_drawing_for_both_cases_passes(brand):
+    pairs = {c: c.upper() for c in typeface.LETTERS["vi"] if ord(c) > 127 and c.islower() and c not in "gỵ"}
+    assert check(brand, drawn_as=pairs, tall="")["findings"] == []
+
+
 def test_line_height_is_measured_from_the_tallest_and_lowest_letter(brand):
     face, = check(brand)["faces"]
     assert face["line_height_needed"] == pytest.approx(1.35) and face["tallest"] == "Ẫ"
@@ -69,6 +85,46 @@ def test_unknown_language_is_not_called_covered(brand):
 def test_file_that_is_not_a_font(brand):
     with pytest.raises(typeface.FontError, match="fonts/body.ttf"):
         typeface.check(brand)
+
+
+@pytest.mark.parametrize("flavor", ["woff", "woff2"])
+def test_a_web_font_is_refused_before_it_prints_boxes(brand, flavor):
+    path = fontmaker.make(brand / "fonts/body.ttf")
+    path.write_bytes({"woff": b"wOFF", "woff2": b"wOF2"}[flavor] + path.read_bytes()[4:])
+    for use in (lambda: typeface.check(brand), lambda: typeface.outline(path, "Trà", 10)):
+        with pytest.raises(typeface.FontError, match="body.ttf is a web font.*TTF or OTF"):
+            use()
+
+
+def test_a_real_web_font_is_refused(brand):
+    path = fontmaker.make(brand / "fonts/body.ttf", flavor="woff")
+    with pytest.raises(typeface.FontError, match="is a web font"):
+        typeface.outline(path, "Trà", 10)
+
+
+@pytest.mark.parametrize("table", ["OS/2", "cmap", "name"])
+def test_a_font_without_a_table_is_refused_by_name(brand, table):
+    with pytest.raises(typeface.FontError, match=f"fonts/body.ttf.*{table}"):
+        check(brand, without=[table])
+
+
+def test_a_font_of_symbols_is_refused(brand):
+    with pytest.raises(typeface.FontError, match="names no letter"):
+        check(brand, symbols=True)
+
+
+def test_half_a_font_file_is_refused(brand):
+    path = fontmaker.make(brand / "fonts/body.ttf")
+    path.write_bytes(path.read_bytes()[:len(path.read_bytes()) // 2])
+    with pytest.raises(typeface.FontError, match="fonts/body.ttf"):
+        typeface.check(brand)
+
+
+def test_words_the_shaper_cannot_find_are_never_drawn_as_boxes(brand, monkeypatch):
+    path = fontmaker.make(brand / "fonts/body.ttf")
+    monkeypatch.setattr(typeface.hb.Blob, "from_file_path", lambda _: typeface.hb.Blob(b""))
+    with pytest.raises(typeface.FontError, match="cannot be drawn"):
+        typeface.outline(path, "Trà", 10)
 
 
 def test_outline_width_and_place(brand):
