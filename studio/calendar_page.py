@@ -14,7 +14,7 @@ from pathlib import Path
 
 from page import hex_of, rec
 
-from design_os_brand import blanks, gates, launch, launch_check
+from design_os_brand import blanks, gates, launch, launch_check, own_files
 
 WORDS = {
     "vi": {"title": "Lịch ra mắt", "wait": "Còn chờ", "ready": "Đăng được", "copy": "Chép chữ", "copied": "Đã chép", "by": "Người đăng", "watch": "Nhìn một số", "met": "xác nhận ngày",
@@ -92,6 +92,7 @@ def main():
     ask.add_argument("brand", type=Path)
     ask.add_argument("out", type=Path)
     args = ask.parse_args()
+    own_files.guard(args.out)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(page(args.brand.resolve(), args.out.resolve()), encoding="utf-8")
     print("wrote", args.out)
@@ -100,5 +101,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (launch.LaunchError, gates.GateError, rec.RecordError) as error:
+    except KeyError as error:
+        raise SystemExit(f"cannot run: the record has no {error}; fill it in first") from None
+    except (launch.LaunchError, gates.GateError, rec.RecordError, OSError) as error:
         raise SystemExit(f"cannot run: {error}") from None

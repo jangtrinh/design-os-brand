@@ -1,6 +1,8 @@
 """The brand's own css for its web page, held to the promises of the page: still for whoever switched motion off, the times of the record, and nothing from a network."""
 import re
 
+from design_os_brand.plays import CSS_REMARK
+
 INLINE = re.compile(r"""url\(\s*(?:"data:[^"]*"|'data:[^']*'|data:[^)]*)\s*\)""", re.I)   # a file written into the css itself
 
 
@@ -11,7 +13,7 @@ class SiteError(Exception):
 def checked(path, name, brand):
     """The brand's own css. It may move things only for people who did not switch motion off, and in the times of the record."""
     css = path.read_text(encoding="utf-8")
-    bare = re.sub(r"/\*.*?\*/", " ", css, flags=re.S)
+    bare = CSS_REMARK.sub(lambda m: m[1] or " ", css)
     depth = 0
     for number, line in enumerate(re.sub(r"/\*.*?\*/", lambda m: "\n" * m[0].count("\n"), css, flags=re.S).split("\n"), 1):
         for sign in re.findall(r"[{}]", line):
@@ -26,7 +28,7 @@ def checked(path, name, brand):
                        (r"cubic-bezier|\blinear\s*\(", "an ease of its own (use var(--ease))"), (r"\\", "a backslash")):
         if re.search(found, bare, re.I):
             raise SiteError(f"{name} holds {why}; take it out")
-    if re.search(r"""["']\s*(?:[a-z][a-z0-9+.-]*:)?//""", INLINE.sub(" ", bare), re.I):
+    if any(re.search(r"""["']\s*(?:[a-z][a-z0-9+.-]*:)?//""", inside, re.I) for inside in _loaded(INLINE.sub(" ", bare))):
         raise SiteError(f"{name} loads something from a network; use a file of the brand")
     for target in re.findall(r"""url\(\s*["']?([^"')]*)""", bare, re.I):
         if target.startswith(("data:", "#")):
@@ -42,6 +44,18 @@ def checked(path, name, brand):
     if re.search(r"(?<![\w.-])\d*\.?\d+m?s\b", moving):
         raise SiteError(f"{name} has its own time; use var(--quick) or var(--slow), which come from the record")
     return css
+
+
+def _loaded(css):
+    """What stands inside url(), src() and image-set(). An address in a selector or in `content` loads nothing."""
+    for start in re.finditer(r"(?<![\w-])(?:url|src|(?:-webkit-)?image-set)\(", css, re.I):
+        depth, end = 1, len(css)
+        for sign in re.compile(r"""\"[^"]*"|'[^']*'|[()]""").finditer(css, start.end()):
+            depth += {"(": 1, ")": -1}.get(sign[0], 0)
+            if not depth:
+                end = sign.start()
+                break
+        yield css[start.end():end]
 
 
 def outside_motion(css):

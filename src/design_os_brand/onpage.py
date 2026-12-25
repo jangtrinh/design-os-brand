@@ -22,7 +22,7 @@ RASTER = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".heic", ".heif", "
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.parts, self.words, self.open, self.loads = {}, [], [], []
+        self.parts, self.words, self.aside, self.open, self.loads = {}, [], [], [], []      # aside: words that nobody sees beside a picture
 
     def handle_starttag(self, tag, attrs):
         have = dict(attrs)
@@ -33,7 +33,7 @@ class Page(HTMLParser):
         if not hidden:
             link = ("href", "xlink:href") if tag in ("image", "use") or tag == "link" and "stylesheet" in (have.get("rel") or "").lower() else ()
             self.loads += [have[name] for name in (*SHOWS, *link) if have.get(name)]
-        self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
+        self.aside += [have[name] for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
         self.words += [" "] * (tag not in INSIDE)
         if tag not in EMPTY:
             self.open.append((tag, unseen))
@@ -51,7 +51,7 @@ class Page(HTMLParser):
 
     def handle_data(self, data):
         if not any(quiet for _, quiet in self.open):
-            self.words.append(data)
+            (self.aside if any(tag == "title" for tag, _ in self.open) else self.words).append(data)
         elif self.open[-1][0] == "style" and not any(quiet == "hidden" for _, quiet in self.open):
             self.loads += [" ".join(pair) for pair in named.IN_STYLE.findall(data)]
 

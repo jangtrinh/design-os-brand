@@ -117,11 +117,11 @@ a typeface, boxes, clothes, a web page and a film. [See it on jang.work/brand](h
 | Show the owner | `proof`, `approve` | One sheet to judge, and an approval tied to the exact files |
 | Send to print | `print` | A PDF in exact inks, with cut and fold lines on their own spot inks |
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |
-| Go past the pack | `kit` | Each thing you made and where people see it, a picture on a page or in a post that the record does not describe, a link that works only on your computer, patterns that do not join, AI pictures without a label, words the brand refuses |
+| Go past the pack | `kit` | Each thing you made and where people see it, a picture on a page that the record does not describe, a link that works only on your computer, patterns that do not join, AI pictures without a label, words the brand refuses |
 | Make clothes and things to use | `goods` | Lines, gaps and letters too small for the way each shirt, bag or mug is printed, inks the file should not have, a print larger than its area or one under a handle or on a seam |
 | Move | `motion` | Films that flash, a page that moves for people who switched motion off, a moving mark that ends on another mark |
 | Show all of it | `studio/site.py`, `studio/film.py` | A web page and a short film, each made from one table |
-| Launch | `launch` | Launch pictures with a wrong size, words that cannot be read, numbers without a source, posts that still wait for something |
+| Launch | `launch` | Launch pictures with a wrong size, words that cannot be read, numbers without a source, a picture in a post that the record does not describe, posts that still wait for something |
 | Before you hand over | `validate`, `look` | One line for each problem, and one picture of everything an eye must judge |
 
 Each number in a check comes from a source. `design-os-brand limits bleed` shows the number and the claims behind it. The printer's own

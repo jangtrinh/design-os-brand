@@ -19,7 +19,7 @@ near the edge, and a film cuts through them.
 
 Words and new pictures come in the way that `motion.enter` says, in the times of the record. The tool writes the list of its shots beside the film, so that `kit` knows
 what people see in it, and sets the words of an AI picture on the shot. It says how fast people must read, and where words are weak. It does not judge either.
-It does not write over a file that the record names, or over one that it did not make.
+It does not write over a file that the record names for another purpose, over one that it did not make, or over one that somebody changed since.
 """
 import argparse
 import json
@@ -94,17 +94,9 @@ def stills(shots, out):
     own_files.save_sheet(page, out)
 
 
-def seen_by(path):
-    """Whether a list beside a film is the one that this table writes: each line starts with one of its films and a time."""
-    films = "|".join(re.escape(path.parent.joinpath(path.stem + end).name) for end in (".mp4", "-tall.mp4"))
-
-    def ours(file):
-        try:
-            held = json.loads(file.read_text(encoding="utf-8"))
-        except ValueError:
-            return False
-        return isinstance(held, dict) and all(re.match(rf"(.*/)?({films}) \d+:\d\d ", line) for line in held)
-    return ours
+def listing(path):
+    """The list that a table writes: `seen.json` beside `film.json`, and `NAME-seen.json` beside any other table, so that two films in one folder never share one."""
+    return path.with_name("seen.json" if path.stem == "film" else f"{path.stem}-seen.json")
 
 
 def tell(name, shots, starts, worded=()):
@@ -151,6 +143,8 @@ def shot_faults(row):
     for one in (row, {**row, **row.get("tall", {})}):
         if "seconds" in one and not motion.number(one["seconds"], more=True):
             found.append("`seconds`: write a number above 0")
+        if "tile" in one and not (motion.number(one["tile"], more=True) and one["tile"] <= 1):
+            found.append("`tile`: write a share above 0 and up to 1, such as 0.25")
         if not (isinstance(one.get("words", []), list) and all(isinstance(line, str) for line in one.get("words", []))):
             found.append("`words`: write a list of lines, such as [\"Tea\"]")
     return list(dict.fromkeys(found))
@@ -191,11 +185,10 @@ def main():
     films = {name: path.with_suffix(".mp4") if name == "wide" else path.with_name(path.stem + "-tall.mp4") for name in names}
     listed = say.only != "tall" or "size" not in plan
     if say.stills:
-        targets = [(say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall"), own_files.made_sheet) for name in names]
+        stops = [own_files.sheet_refused(say.brand, data, say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall")) for name in names]
     else:
-        targets = [(out, own_files.made_film) for out in films.values()] + ([(path.with_name("seen.json"), seen_by(path))] if listed else [])
-    for out, ours in targets:
-        why = own_files.refused(say.brand, data, out, ours)
+        stops = [own_files.refused(say.brand, data, out) for out in [*films.values(), *([listing(path)] if listed else [])]]
+    for why in stops:
         if why:
             raise FilmError(why)
     seen = {}
@@ -209,11 +202,13 @@ def main():
             continue
         out = films[name]
         write(shots, starts, seconds, rec.inside(say.brand, plan["music"]) if "music" in plan else None, making.film(say.brand, path), out)
+        own_files.remember(say.brand, out)
         print(f"wrote {out}, {seconds:.1f} s")
         seen = seen or {f"{out.relative_to(say.brand)} {int(start) // 60}:{int(start) % 60:02} {' / '.join(shot.row.get('words', [])) or ('the mark' if shot.row.get('mark') else 'no words')}": shows(data, shot.row) for shot, start in zip(shots, starts)}
     if seen and listed:
-        with own_files.whole(path.with_name("seen.json")) as part:
+        with own_files.whole(listing(path)) as part:
             part.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        own_files.remember(say.brand, listing(path))
 
 
 if __name__ == "__main__":

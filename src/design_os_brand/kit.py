@@ -74,10 +74,10 @@ def _page(folder, place):
 
 
 def _read(folder, place):
-    """The parts one place shows, each with where, and all the words in it."""
+    """The parts one place shows, each with where, the words that people see there, and those that stand only in the code, such as the text for a picture that does not load."""
     if place["kind"] == "page":
         page = _page(folder, place)
-        return page.parts, "".join(page.words)
+        return page.parts, "".join(page.words), "\n".join(page.aside)
     try:
         rows = json.loads(_text(folder, place))
         shown = {}
@@ -86,7 +86,7 @@ def _read(folder, place):
                 shown.setdefault(name, []).append(where)
     except (json.JSONDecodeError, AttributeError, TypeError):
         raise KitError(f'{place["file"]} is not a list of places; write {{"0:12": ["mark/master"]}}') from None
-    return shown, " ".join(rows)
+    return shown, " ".join(rows), ""
 
 
 def _pictured(folder, data, place):
@@ -96,6 +96,16 @@ def _pictured(folder, data, place):
     else:
         values = [where for at in _read(folder, place)[0].values() for where in at]
     return [name for name in onpage.files(folder, place["file"], values) if onpage.raster(name)]
+
+
+def _unseen(folder, data, place, names):
+    """A line about the pictures that a place leads to and does not show by itself: a script may load them, or another page. Only those that say something open."""
+    labelled = {onpage.plain(folder, one["file"]) for one in data.get("pictures", []) if "label" in one}
+    nobody = onpage.unknown(folder, data, names) if names else []
+    names = [name for name in names if name in labelled or name in nobody]
+    if names:
+        yield (f"not verified: {place['file']} leads to {', '.join(names[:5])}{f' and {len(names) - 5} more' if len(names) > 5 else ''}, by a script, a link or another page, "
+               "so nobody checked that the record describes them and that a label stands beside them")
 
 
 def _launch(folder, data):
@@ -132,12 +142,12 @@ def _on_packs(folder, data):
 def check(folder):
     """Read every place, then name what has none, what is unknown, what does not join and what the brand would not say."""
     data = rec.load(folder)
-    known, found, seen, words, behind, web = parts(data), [], {}, {}, {}, {}
+    known, found, seen, words, aside, behind, web, unseen = parts(data), [], {}, {}, {}, {}, {}, []
     places, as_part, nobody = data.get("places", {"seen_in": []}), onpage.as_parts(folder, data), []
     found += [{"kind": "no-such-file", "place": f"pictures/{one['id']}", "text": one["file"], "advice": "`pictures` names this file, and the brand folder has none with something in it"}
               for one in data.get("pictures", []) if not _there(folder, one["file"])]
     for place in places["seen_in"]:
-        shown, words[place["id"]] = _read(folder, place)
+        shown, words[place["id"]], aside[place["id"]] = _read(folder, place)
         have, lost, away = _needs(folder, place)
         found += _lost(folder, place, have, lost)
         found += [{"kind": "only-on-this-computer", "place": place["id"], "text": address, "advice": "it works only on this computer or its own network; copy the file into the brand folder and write its path"
@@ -154,6 +164,7 @@ def check(folder):
         found += [{"kind": "picture-nobody-described", "place": place["id"], "text": name,
                    "advice": "people see it there, and the record does not say what it is: write it into `pictures`, with what it shows and how it was made, or into `drawings` when it only decorates"}
                   for name in onpage.unknown(folder, data, pictured) if name not in rendered and name not in as_part]
+        unseen += _unseen(folder, data, place, [name for name in have if onpage.raster(name) and name not in pictured])
         for part, where in shown.items():
             if part in known:
                 seen.setdefault(part, {})[place["id"]] = where
@@ -174,9 +185,9 @@ def check(folder):
     unread = [surface for surface, text in packs if text is None]
     if data.get("voice"):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
-                  for where, text in [*words.items(), *packs] if text is not None for phrase in say.refused(data["voice"], text)]
+                  for where, text in [*((place, f"{text}\n{aside[place]}") for place, text in words.items()), *packs] if text is not None for phrase in say.refused(data["voice"], text)]
     count = {place: sum(place in at for at in seen.values()) for place in listed}
-    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed, web),
+    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed, web), *unseen,
             *([f"not verified: nobody read the words on {', '.join(unread)}: there is no layout and the artwork holds no live text; read it for what the brand never writes"] if unread else [])], "findings": found}
 
 

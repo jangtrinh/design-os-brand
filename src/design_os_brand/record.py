@@ -62,6 +62,10 @@ def _number(text):
     return float(text) if isfinite(float(text)) else _no_number(text)
 
 
+def _whole(text):
+    return int(text) if len(text) < 16 else _no_number(text)
+
+
 def text_of(path, error=RecordError):
     """The text of one file. `error` names the file when it is saved in another encoding."""
     try:
@@ -75,11 +79,14 @@ def text_of(path, error=RecordError):
 def load(folder):
     path = Path(folder) / FILE
     try:
-        return json.loads(text_of(path), object_pairs_hook=_no_repeats, parse_constant=_no_number, parse_float=_number)
+        data = json.loads(text_of(path), object_pairs_hook=_no_repeats, parse_constant=_no_number, parse_float=_number, parse_int=_whole)
     except FileNotFoundError:
         raise RecordError(f"{path} does not exist; start with `design-os-brand init`") from None
     except json.JSONDecodeError as error:
         raise RecordError(f"{path} is not valid JSON at line {error.lineno}: {error.msg}") from None
+    if not isinstance(data, dict):
+        raise RecordError(f"{path} does not hold a record in braces; start with `design-os-brand init`")
+    return data
 
 
 def save(folder, data):

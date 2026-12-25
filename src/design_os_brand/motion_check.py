@@ -16,8 +16,6 @@ from PIL import Image
 
 from design_os_brand import flashes, limits, motion, own_files, plays, record as rec, shots
 
-MOVES = re.compile(r"@keyframes|\banimation(-name)?\s*:|\btransition(-property)?\s*:|\.animate\(|requestAnimationFrame|<animate|<video[^>]*\bautoplay|scroll-behavior\s*:\s*smooth", re.I)
-STILL = re.compile(r"prefers-reduced-motion", re.I)
 CODED = 14                                                      # how far, of 255, a square of a film may lie from the drawing: what the coding of a film changes
 
 
@@ -69,7 +67,7 @@ def _old(folder, file):
 def _page(folder, one):
     """Whether a page moves, whether it has a still version, and what could not be read."""
     _, _, whole, code, unread = plays.read(folder, one)
-    return bool(MOVES.search(whole)), any(map(STILL.search, code)), unread
+    return bool(plays.MOVES.search(whole)), any(map(plays.STILL.search, code)), unread
 
 
 def _last(path):
@@ -85,7 +83,7 @@ def _mark(folder, data):
     scene, said = motion.scene(folder, data), data["motion"]["mark"]
     beside = {end: rec.inside(folder, re.sub(r"\.json$", end, said)) for end in (".svg", ".mp4")}
     for path in beside.values():
-        why = own_files.refused(folder, data, path, lambda there: True)    # a film made elsewhere is judged below for what it shows
+        why = own_files.taken(folder, data, path)
         if why:
             return [{"kind": "in-the-way", "where": said, "advice": why}], []
     missing = [path.name for path in beside.values() if not path.is_file()]
@@ -115,12 +113,14 @@ def check(folder):
         found.append({"kind": "times", "where": "motion.times", "advice": "a large change takes longer than a small one; the record says the opposite"})
     most = limits.pick("flash-area", "screen")["value"] / 100
     loops, made = {}, [file for _, file in _made(folder, data)]
+    own = re.sub(r"\.json$", ".svg", said["mark"]) if "mark" in said else None      # the film beside it is measured below
     for one in plays.pages(data):
         try:
-            shown, away = plays.played(folder, one)
+            shown, away, open_ = plays.played(folder, one)
         except (OSError, UnicodeDecodeError):
             continue                                            # the loop over the pages below names it
         loops.update({file: loop or loops.get(file, False) for file, loop in shown.items()})
+        told += [f"not verified: {one['file']} shows {line}" for line in open_ if not own or not line.startswith(f"{own}, ")]
         for address in away:
             told.append(f"not verified: {one['file']} plays {address}, which is not a file of the brand folder, so nobody has seen whether it flashes")
             found.append({"kind": "not-measured", "where": one["file"], "advice": f"put {address} in the brand folder and let the page play it from there, or take it off the page"})

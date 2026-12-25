@@ -453,3 +453,31 @@ def test_the_receipt_goes_old_when_the_words_in_an_artwork_change(kitted):
     put(kitted, art, TILE.format('<text x="1" y="9">số một</text>'))
     with pytest.raises(gates.GateError, match="older than the files"):
         gates._require_receipt(kitted, rec.load(kitted), "kit")
+
+
+@pytest.mark.parametrize("where", ['<img alt="Picture made with AI" src="../pictures/maker.jpg">', '<meta name="description" content="Picture made with AI">', "<title>Picture made with AI</title>"])
+def test_a_label_that_nobody_sees_is_not_shown(kitted, where):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="") + where)
+    assert kinds(kitted) == [("label-not-shown", "pictures/maker")]
+
+
+@pytest.mark.parametrize("where", ['<img alt="Cheap tea">', '<meta name="description" content="Cheap tea">', "<title>Cheap tea</title>"])
+def test_a_refused_word_is_found_where_only_a_machine_reads_it(kitted, where):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + where)
+    assert kinds(kitted) == [("refused-words", "cheap")]
+
+
+@pytest.mark.parametrize("body", ['<script>const all = ["../pictures/guest.jpg"]</script>', '<img data-src="../pictures/guest.jpg">', '<iframe src="more.html"></iframe>'])
+def test_a_picture_that_a_page_leads_to_and_does_not_load_itself_is_told(kitted, body):
+    put(kitted, "pictures/guest.jpg", "a picture")
+    put(kitted, "page/more.html", '<img src="../pictures/guest.jpg">')
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + body)
+    result = kit.check(kitted)
+    assert result["findings"] == [] or body.startswith("<iframe")
+    assert any(line.startswith("not verified: page/index.html leads to pictures/guest.jpg") for line in result["told"])
+
+
+@pytest.mark.parametrize("name", ["menu.docx", "prices.xlsx", "plan.pptx"])
+def test_a_document_that_is_gone_is_found(kitted, name):
+    put(kitted, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<a href="{name}">read</a>')
+    assert kinds(kitted) == [("no-such-file", f"page/{name}")]

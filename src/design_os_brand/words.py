@@ -2,11 +2,12 @@
 import re
 import unicodedata
 
-NUMBER = re.compile(r"(?:(us\$|[$€£¥₫])\s?)?(\d+(?:[.,:/]\d+)*)\s*(%|‰|°\s*[a-z]|[$€£¥₫]|per\s?cent(?!\w)|phần\s+trăm(?!\w)|[^\W\d_]+)?")
-SAME = {"percent": "%", "phầntrăm": "%", "us$": "$", "usd": "$", "eur": "€", "đ": "₫", "đồng": "₫", "vnd": "₫"}    # one sign, written several ways
+NUMBER = re.compile(r"(?:(us\$|(?<!\w)(?:usd|eur|gbp|jpy|vnd)(?=[\s\d])|[$€£¥₫])\s?)?(\d+(?:[.,:/]\d+)*)\s*(%|‰|°\s*[a-z]|[$€£¥₫]|per\s?cent(?!\w)|phần\s+trăm(?!\w)|[^\W\d_]+)?")
+SAME = {"percent": "%", "phầntrăm": "%", "us$": "$", "usd": "$", "eur": "€", "gbp": "£", "jpy": "¥", "đ": "₫", "đồng": "₫", "vnd": "₫"}    # one sign, written several ways
 MEASURES = {"%", "‰", "$", "€", "£", "¥", "₫", "°c", "°f", "g", "gram", "kg", "mg", "oz", "lb", "ml", "cl", "l", "lít", "mm", "cm", "m", "km", "inch", "h", "px"}
 COUNTED = re.compile(r"(?<!\w)("
-                     r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand)\s+times|hundreds?|thousands?|millions?|billions?|dozens?|half|twice|thrice|doubled?|tripled?"
+                     r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand)\s+times|(?:one|two|three|four|five|six|seven|eight|nine)\s+(?:out\s+of|in)\s+(?:two|three|four|five|six|seven|eight|nine|ten|twenty)"
+                     r"|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-\w+)?|(?:hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+sao|hundreds?|thousands?|millions?|billions?|dozens?|half|twice|thrice|doubled?|tripled?"
                      r"|(?:hàng|vài|mấy|cả|gần|hơn|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?:chục|trăm)|gấp\s+(?:đôi|ba|bốn|năm|sáu|mười|rưỡi|nhiều\s+lần)|(?:hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+lần|nghìn|ngàn|triệu|tỷ|tỉ|nửa"
                      r")(?!\w)")
 TONES = "\u0300\u0301\u0303\u0309\u0323"
@@ -41,5 +42,5 @@ def numbers(text):
 
 
 def number_words(text):
-    """Numbers written as words. No check can match them with a fact."""
+    """The common ways to write a number as words, not every one: `năm` is five and also a year. No check can match them with a fact."""
     return list(dict.fromkeys(" ".join(found.split()) for found in COUNTED.findall(unicodedata.normalize("NFC", text).casefold())))

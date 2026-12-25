@@ -29,7 +29,7 @@ from urllib.parse import quote
 
 from page import hex_of, rec
 
-from design_os_brand import kit
+from design_os_brand import kit, own_files
 
 from site_table import SiteError, Table, read
 
@@ -193,7 +193,10 @@ def main(argv=None):
             return 0 if old == text else 1
         if old is not None and MADE not in old:
             raise SiteError(f"{out.name} beside the table was not made by this tool; move it away first")
+        if own_files.changed(args.brand, out):
+            raise SiteError(f"{out.name} was changed after this tool made it, so it is kept; write the change into the table or the css, and move the page away")
         out.write_text(text, encoding="utf-8")
+        own_files.remember(args.brand, out)
     except (SiteError, rec.RecordError, kit.KitError) as error:
         print(error, file=sys.stderr)
         return 1

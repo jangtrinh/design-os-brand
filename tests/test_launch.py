@@ -526,7 +526,8 @@ def test_a_number_that_a_bare_fact_covers_is_told_with_that_fact(ready):
 
 
 @pytest.mark.parametrize("text, found", [("Hundreds of shops", "hundreds"), ("Ten times stronger", "ten times"), ("Sold twice as fast", "twice"), ("Thousands of fans", "thousands"),
-                                         ("H\u00e0ng tr\u0103m kh\u00e1ch", "h\u00e0ng tr\u0103m"), ("Ngon g\u1ea5p \u0111\u00f4i", "g\u1ea5p \u0111\u00f4i"), ("M\u1ea5y ch\u1ee5c h\u1ed9p", "m\u1ea5y ch\u1ee5c")])
+                                         ("H\u00e0ng tr\u0103m kh\u00e1ch", "h\u00e0ng tr\u0103m"), ("Ngon g\u1ea5p \u0111\u00f4i", "g\u1ea5p \u0111\u00f4i"), ("M\u1ea5y ch\u1ee5c h\u1ed9p", "m\u1ea5y ch\u1ee5c"),
+                                         ("Nine out of ten people", "nine out of ten"), ("From twenty farms", "twenty"), ("Kh\u00e1ch s\u1ea1n n\u0103m sao", "n\u0103m sao")])
 def test_a_number_written_in_words_is_told(text, found):
     assert words.number_words(text) == [found]
 
@@ -565,3 +566,20 @@ def test_a_sourced_date_or_time_leaves_nothing_to_read(ready, fact, post):
 
 def test_ten_times_is_told_in_vietnamese_too():
     assert words.number_words("Ngon g\u1ea5p r\u01b0\u1ee1i, b\u1ec1n m\u01b0\u1eddi l\u1ea7n") == ["g\u1ea5p r\u01b0\u1ee1i", "m\u01b0\u1eddi l\u1ea7n"]
+
+
+@pytest.mark.parametrize("said", ["$50", "$ 50", "USD 50 a box", "50 USD", "US$50", "usd50"])
+def test_one_price_written_several_ways_is_one_price(said):
+    assert words.numbers(said) == [("50", "$")]
+
+
+def test_the_calendar_and_the_record_that_it_cannot_use(shown, tmp_path):
+    def run_on(change):
+        data = json.loads((shown / "brand.json").read_text(encoding="utf-8"))
+        (tmp_path / "it").mkdir(exist_ok=True)
+        shutil.copytree(shown, tmp_path / "it", dirs_exist_ok=True)
+        (tmp_path / "it/brand.json").write_text(json.dumps(change(data)), encoding="utf-8")
+        return subprocess.run([sys.executable, str(ROOT / "studio/calendar_page.py"), str(tmp_path / "it"), str(tmp_path / "out.html")], capture_output=True, text=True, encoding="utf-8")
+    for change in (lambda data: [], lambda data: {key: value for key, value in data.items() if key != "type"}):
+        done = run_on(change)
+        assert done.returncode == 1 and done.stderr.startswith("cannot run: ") and "Traceback" not in done.stderr

@@ -20,6 +20,9 @@ from shapely.affinity import scale as scaled
 from shapely.geometry import LineString
 from shapely.ops import linemerge, unary_union
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from design_os_brand import own_files, record as rec  # noqa: E402
+
 DOTS = 1400                                                     # dots of the depth picture along the longer side of the view
 NEAR = 0.5                                                      # how far behind the nearest face, in dots, a point still counts as seen
 SHORT = 9.0                                                     # what is visible and shorter than this many dots, with all that it joins, is dust
@@ -225,9 +228,10 @@ def main():
     ask.add_argument("--ink", default="#111111")
     say = ask.parse_args()
     try:
+        own_files.guard(say.out)
         found = lines(load(say.model), say.view, say.angle)
         Path(say.out).write_text(drawing(found, say.pen, say.ink, say.wide), encoding="utf-8")
-    except (ModelError, OSError) as error:
+    except (ModelError, rec.RecordError, OSError) as error:
         sys.exit(str(error))
     print(f"wrote {say.out}, {found.length:.0f} mm of line before scaling")
 

@@ -15,7 +15,7 @@ from urllib.parse import unquote, urlsplit
 
 from design_os_brand import record as rec
 
-ENDS = "jpg jpeg png webp gif avif heic heif tif tiff bmp ico svg pdf mp4 m4v mov webm mkv mp3 m4a wav ogg aac html htm css js mjs json woff woff2 ttf otf glb gltf obj stl usdz zip".split()
+ENDS = "jpg jpeg png webp gif avif heic heif tif tiff bmp ico svg pdf mp4 m4v mov webm mkv mp3 m4a wav ogg aac html htm css js mjs json doc docx xls xlsx ppt pptx odt ods odp rtf csv txt epub eps woff woff2 ttf otf glb gltf obj stl usdz zip".split()
 WEB = re.compile(r"(?:[a-z][a-z0-9+.-]*:)?//|data:|mailto:|blob:|file:", re.I)
 ADDRESS = re.compile(r"""(?<![\w.+-])(?:file:/|(?:https?|ftp|wss?)://|(?<![^\s"'(=,;])//(?=[\w\[]))[^\s"'<>()]*""", re.I)   # one that leads out of the folder
 INLINE = re.compile(r"""data:[^\s"'<>()]*""", re.I)              # a picture written into the line itself leads nowhere

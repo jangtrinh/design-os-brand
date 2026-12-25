@@ -31,6 +31,7 @@ from pathlib import Path
 from PIL import Image
 
 import flats
+from design_os_brand import own_files
 from design_os_brand.colour import lab_of
 from board import kept, plan_of, range_of
 from page import LETTERS, Grid, Page, embedded, hex_of, needs, on_white, rec
@@ -231,6 +232,10 @@ class Book:
 
 
 def main(brand, out):
+    try:
+        own_files.guard(out)
+    except rec.RecordError as error:
+        raise SystemExit(f"cannot run: {error}") from None
     with tempfile.TemporaryDirectory() as room:
         pages, files = Book(Path(brand).resolve()).build(), []
         typed = sorted({name for page in pages for name in page.typed})

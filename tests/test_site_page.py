@@ -309,3 +309,23 @@ def test_a_pattern_fills_its_room_with_tiles_and_nothing_else_takes_tile(tmp_pat
         refused(folder, capsys, words)
     (folder / "page/page.json").write_text(json.dumps(change("chapters.0.show.0", {"drawing": "mark.svg", "alt": "Dấu", "tile": 0.1})), encoding="utf-8")
     refused(folder, capsys, "only for a drawing that the record lists with the kind")
+
+
+@pytest.mark.parametrize("css", ['a[href^="https://"]{color:red}', 'h1::after{content:"https://tea.example"}', "h1::after{content:'/*'}h2{color:red}h2::after{content:'*/'}"])
+def test_an_address_that_loads_nothing_is_no_fault(tmp_path, css):
+    assert site.main([str(brand(tmp_path, css=css))]) == 0
+
+
+@pytest.mark.parametrize("css", ["h1{background:-webkit-image-set(url('//example.invalid/a.png') 1x)}", "@font-face{src:src('https://example.invalid/a.woff2')}",
+                                 "h1::after{content:'/*'}h2{background:image-set('https://example.invalid/a.png' 1x)}h2::after{content:'*/'}"])
+def test_every_way_to_load_from_a_network_is_found(tmp_path, capsys, css):
+    refused(brand(tmp_path, css=css), capsys, "from a network")
+
+
+def test_a_page_that_somebody_changed_stays(tmp_path, capsys):
+    folder = brand(tmp_path)
+    page = folder / "page/index.html"
+    assert site.main([str(folder)]) == site.main([str(folder)]) == 0
+    page.write_text(page.read_text(encoding="utf-8").replace("</body>", "<p>My own line</p></body>"), encoding="utf-8")
+    assert site.main([str(folder)]) == 1 and "was changed after this tool made it" in capsys.readouterr().err
+    assert "My own line" in page.read_text(encoding="utf-8")

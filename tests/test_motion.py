@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 
 import pytest
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
 from design_os_brand import checks, flashes, gates, motion, motion_check, own_files, record as rec, svg
 from shipped import FOLDERS, ROOT
@@ -53,6 +54,7 @@ def make(folder):
     scene = motion.scene(folder, rec.load(folder))
     (folder / "motion/mark.svg").write_text(motion.animated(scene), encoding="utf-8")
     studio_motion.film(scene, folder / "motion/mark.mp4")
+    own_files.remember(folder, folder / "motion/mark.svg", folder / "motion/mark.mp4")
 
 
 def kinds(folder):
@@ -181,24 +183,44 @@ def test_a_table_beside_the_mark_does_not_destroy_it(moving, edit):
 @pytest.mark.parametrize("name, mine", [("motion/mark.svg", "<svg xmlns='http://www.w3.org/2000/svg'/>"), ("motion/mark.mp4", "my own film")])
 def test_a_file_that_the_tool_did_not_make_stays(moving, name, mine):
     (moving / name).write_text(mine, encoding="utf-8")
+    made = moving / own_files.MADE
+    made.write_text(json.dumps({key: value for key, value in json.loads(made.read_text(encoding="utf-8")).items() if key != name}), encoding="utf-8")
     before = held(moving)
     done = tool(moving)
     assert done.returncode == 1 and name in done.stderr and "did not make" in done.stderr and held(moving) == before
 
 
-def test_a_film_of_ones_own_is_not_taken_for_the_mark_in_motion(moving):
-    flash(moving / "motion/mark.mp4", 1)
-    assert "did not make" in tool(moving).stderr
+def cut(path, seconds="0.3"):
+    """What an owner does with a film: cut it, and keep all that the file says about itself."""
+    short = path.with_name("short.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-t", seconds, "-c", "copy", str(short)], check=True, timeout=60)
+    short.replace(path)
 
 
-def test_the_tool_makes_its_own_files_again_and_those_from_before_it_signed_them(moving):
-    assert tool(moving).returncode == 0
-    bare = moving / "motion/bare.mp4"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(moving / "motion/mark.mp4"), "-map_metadata", "-1", "-c", "copy", str(bare)], check=True, timeout=60)
-    bare.replace(moving / "motion/mark.mp4")
-    done = tool(moving, "--sheet", str(moving / "sheet.png"))
-    assert done.returncode == 0, done.stderr
-    assert tool(moving, "--sheet", str(moving / "sheet.png")).returncode == 0 and kinds(moving) == []
+@pytest.mark.parametrize("name, change", [("motion/mark.mp4", cut), ("motion/mark.svg", lambda path: path.write_text(path.read_text(encoding="utf-8") + "<!-- my own note -->", encoding="utf-8"))])
+def test_a_file_that_somebody_changed_since_stays(moving, name, change):
+    change(moving / name)
+    before = held(moving)
+    done = tool(moving)
+    assert done.returncode == 1 and f"{name} was changed after this tool made it" in done.stderr and held(moving) == before
+
+
+def test_the_tool_makes_its_own_files_again(moving):
+    sheet = moving / "sheet.png"
+    for _ in range(2):
+        done = tool(moving, "--sheet", str(sheet))
+        assert done.returncode == 0 and tool(moving).returncode == 0, done.stderr
+    assert kinds(moving) == []
+    with Image.open(sheet) as page:
+        said = page.info
+        page = page.copy()
+    page.paste("#ff0000", (0, 0, 9, 9))
+    info = PngInfo()
+    info.add_text("comment", said["comment"])
+    page.save(sheet, pnginfo=info)                                # painted over, and the note in the file is still ours
+    before = held(moving)
+    done = tool(moving, "--sheet", str(sheet))
+    assert done.returncode == 1 and "did not make it as it is now" in done.stderr and held(moving) == before
 
 
 @pytest.mark.parametrize("folder", [one for one in FOLDERS if "mark" in rec.load(one).get("motion", {})], ids=lambda one: one.name)
@@ -206,10 +228,10 @@ def test_the_files_in_the_examples_are_known_as_made_by_the_tools(folder):
     beside = folder / rec.load(folder)["motion"]["mark"]
     data = rec.load(folder)
     films = [folder / one["file"] for one in data["motion"].get("films", [])]
-    targets = [(beside.with_suffix(".svg"), own_files.made_svg), (beside.with_suffix(".mp4"), own_files.made_mark_film), *((one, own_files.made_film) for one in films),
-               *((one.with_name("seen.json"), studio_film.seen_by(one.with_suffix(".json"))) for one in films)]
-    assert all(path.is_file() and ours(path) for path, ours in targets)
-    assert [own_files.refused(folder, data, path, ours) for path, ours in targets] == [None] * len(targets)
+    targets = [beside.with_suffix(".svg"), beside.with_suffix(".mp4"), *films, *(studio_film.listing(one.with_suffix(".json")) for one in films)]
+    assert all(path.is_file() for path in targets)
+    assert [own_files.refused(folder, data, path) for path in targets] == [None] * len(targets)
+    assert not own_files.changed(folder, folder / "page/index.html")
 
 
 def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):
@@ -331,7 +353,7 @@ def test_a_still_picture_on_a_page_is_no_film(moving, edit):
 
 
 @pytest.mark.parametrize("body", ['<video src="https://cdn.example.com/a.mp4"></video>', '<video><source src="gone.mp4"></video>', '<img src="http://example.com/a.gif?x=1">',
-                                  '<style>b{background:url("https://example.com/a.webp")}</style>'])
+                                  '<style>b{background:url("https://example.com/a.gif")}</style>'])
 def test_what_a_page_plays_from_elsewhere_is_not_verified(moving, edit, body):
     shown(moving, edit, STILL_TOO + body)
     result = motion_check.check(moving)
@@ -400,3 +422,42 @@ def test_a_picture_that_a_style_in_another_folder_names_is_found_from_there(movi
     else:
         Image.new("P", (1, 1)).save(moving / "page/img/dot.gif")
     assert [(one["kind"], one["where"].split(" at ")[0]) for one in motion_check.check(moving)["findings"]] == expected
+
+
+@pytest.mark.parametrize("page, files", [
+    ("<link rel=stylesheet href=s.css>", {"s.css": "a{transition:all 1s}"}),
+    ('<link rel="stylesheet" href="s">', {"s": "a{transition:all 1s}"}),
+    ('<link rel="stylesheet" href="s.css">', {"s.css": '@import "m.css";', "m.css": "a{transition:all 1s}"}),
+    ("<style>@import url(m.css);</style>", {"m.css": "a{transition:all 1s}"}),
+    ("<script type=module src=a.js></script>", {"a.js": 'import { go } from "./b.js"; go()', "b.js": "export const go = () => document.body.animate([], 900)"}),
+])
+def test_motion_is_found_in_every_file_that_a_page_brings_in(moving, edit, page, files):
+    shown(moving, edit, page)
+    for name, text in files.items():
+        (moving / "page" / name).write_text(text, encoding="utf-8")
+    assert kinds(moving) == ["no-still-version"]
+    last = moving / "page" / list(files)[-1]
+    last.write_text(last.read_text(encoding="utf-8") + '\n@media (prefers-reduced-motion:reduce){a{transition:none}}' * last.name.startswith(("s", "m"))
+                    + '\nmatchMedia("(prefers-reduced-motion: reduce)")' * last.name.endswith("js"), encoding="utf-8")
+    assert kinds(moving) == []
+    last.unlink()
+    assert any(f"{list(files)[-1]} is not in the brand folder" in line for line in motion_check.check(moving)["told"])
+
+
+def test_a_style_that_brings_in_itself_is_read_once(moving, edit):
+    shown(moving, edit, '<link rel="stylesheet" href="s.css">')
+    (moving / "page/s.css").write_text('@import "s.css"; a{color:red}', encoding="utf-8")
+    assert kinds(moving) == []
+
+
+@pytest.mark.parametrize("body, line", [('<img src="x.svg">', "page/x.svg, a drawing that moves by itself"), ('<img src="https://cdn.example.com/tea.webp">', "https://cdn.example.com/tea.webp")])
+def test_what_may_move_and_nobody_measured_is_told(moving, edit, body, line):
+    shown(moving, edit, body)
+    (moving / "page/x.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><rect width="9" height="9"><animate attributeName="fill" values="#fff;#000" dur="0.1s"/></rect></svg>', encoding="utf-8")
+    result = motion_check.check(moving)
+    assert result["findings"] == [] and any(one.startswith("not verified: page/index.html shows ") and line in one for one in result["told"])
+
+
+def test_the_mark_in_motion_on_a_page_is_measured_by_its_film(moving, edit):
+    shown(moving, edit, '<img src="../motion/mark.svg">')
+    assert not any("moves by itself" in line for line in motion_check.check(moving)["told"])

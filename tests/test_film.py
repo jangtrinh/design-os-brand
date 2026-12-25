@@ -1,5 +1,6 @@
 """A film from one table: it holds what the table says, it is called old when something it shows changes, and a wrong table says what to change."""
 import json
+import shutil
 import subprocess
 import sys
 
@@ -8,7 +9,7 @@ from PIL import Image
 
 from design_os_brand import kit, motion_check, record as rec
 from shipped import ROOT
-from test_motion import breaks, held, moving, tool  # noqa: F401
+from test_motion import breaks, cut, held, moving, tool  # noqa: F401
 
 sys.path.insert(0, str(ROOT / "studio"))
 import film  # noqa: E402
@@ -208,3 +209,32 @@ def test_a_name_that_the_record_does_not_have_is_a_sentence(filmed, edit, shots,
         edit(filmed, lambda d: d["motion"].pop("mark"))
     done = tool(filmed, script="film.py")
     assert done.returncode == 1 and says in done.stderr
+
+
+def test_a_film_that_somebody_cut_stays_and_so_does_a_list_with_a_line_of_its_own(filmed):
+    assert tool(filmed, script="film.py").returncode == 0
+    whole = (filmed / "film/film.mp4").read_bytes()
+    cut(filmed / "film/film.mp4", "1")
+    before = held(filmed)
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and "film/film.mp4 was changed after this tool made it" in done.stderr and held(filmed) == before
+    (filmed / "film/film.mp4").write_bytes(whole)
+    seen = filmed / "film/seen.json"
+    seen.write_text(json.dumps({**json.loads(seen.read_text(encoding="utf-8")), "film/film.mp4 0:09 my own line": ["mark/master"]}), encoding="utf-8")
+    before = held(filmed)
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and "film/seen.json was changed" in done.stderr and held(filmed) == before
+
+
+def test_two_films_in_one_folder_have_a_list_each(filmed):
+    shutil.copy(filmed / "film/film.json", filmed / "film/short.json")
+    assert [tool(filmed, *more, script="film.py").returncode for more in ((), ("film/short.json",), (), ("film/short.json",))] == [0] * 4
+    lists = [json.loads((filmed / "film" / name).read_text(encoding="utf-8")) for name in ("seen.json", "short-seen.json")]
+    assert all(line.startswith("film/film.mp4 ") for line in lists[0]) and all(line.startswith("film/short.mp4 ") for line in lists[1])
+
+
+@pytest.mark.parametrize("tile", [0, -1, 2, "wide"])
+def test_a_tile_without_a_size_is_named(filmed, tile):
+    put(filmed, [{**SHOTS[0], "tile": tile}])
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and "`tile`" in done.stderr and not (filmed / "film/film.mp4").exists()

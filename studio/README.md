@@ -106,9 +106,11 @@ stills first. Without `--stills` the tool writes `film.mp4` and, when the table 
 says. The table takes `music` only with `music_from`, a line that says where it comes from and what its licence allows. Words that AI made this picture stand on the shot
 by themselves, taken from `pictures`.
 
-It writes `seen.json` beside the film, a list of what each shot shows. Name that list in `places`, and the film in `motion.films`: `kit` then counts what people see, and
-`motion` measures flashes and tells when the film is older than its table, a picture, the mark or a colour. It also measures the tall film, and whatever a page plays.
-The two tools never write over a file that the record names for another purpose, or over a film that they did not make. The examples keep the wide film; the tall one comes from the same command.
+It writes `seen.json` beside the film, a list of what each shot shows. For a table with another name, such as `film/short.json`, the list is `short-seen.json`. Name the
+list in `places`, and the film in `motion.films`: `kit` then counts what people see, and `motion` measures flashes and tells when the film is older than its table, a
+picture, the mark or a colour. It also measures the tall film, and the films and moving pictures that a page plays. A drawing that moves by itself (SVG) it only tells.
+The two tools never write over a file that the record names for another purpose, that they did not make, or that somebody changed since. `checks/made.json` holds the hash
+of each file as its tool left it; keep that list with the brand. The examples keep the wide film; the tall one comes from the same command.
 
 ## A web page
 

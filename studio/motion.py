@@ -5,7 +5,7 @@
     python studio/motion.py BRAND --sheet OUT.png    also puts eight moments on one sheet, to look at
 
 It needs rsvg-convert and ffmpeg. The film starts still, ends on the approved mark, and holds it for `hold` seconds.
-It does not write over a file that the record names, or over one that it did not make.
+It does not write over a file that the record names for another purpose, over one that it did not make, or over one that somebody changed since.
 """
 import argparse
 import subprocess
@@ -18,6 +18,8 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from design_os_brand import motion, own_files, record as rec  # noqa: E402
+
+NOTE = "design-os-brand, the mark in motion"                    # the comment in the film
 
 
 def run(command, **more):
@@ -43,7 +45,7 @@ def film(scene, out):
         run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(motion.FPS), "-i", f"{room}/%05d.png",
                         "-vf", f"tpad=stop_mode=clone:stop_duration={max(0, whole - moves - 1) / motion.FPS:.4f},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                         "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-metadata", f"comment={own_files.NOTE}", "-movflags", "+faststart", str(part)], timeout=600)
+                        "-metadata", f"comment={NOTE}", "-movflags", "+faststart", str(part)], timeout=600)
 
 
 def sheet(scene, out):
@@ -67,14 +69,14 @@ def main():
         if "mark" not in data.get("motion", {}):
             raise motion.MotionError("the record names no table in motion.mark")
         scene, beside = motion.scene(say.brand, data), rec.inside(say.brand, data["motion"]["mark"])
-        targets = [(beside.with_suffix(".svg"), own_files.made_svg), (beside.with_suffix(".mp4"), own_files.made_mark_film), *([(say.sheet, own_files.made_sheet)] if say.sheet else [])]
-        for out, ours in targets:
-            why = own_files.refused(say.brand, data, out, ours)
+        both = beside.with_suffix(".svg"), beside.with_suffix(".mp4")
+        for why in [*(own_files.refused(say.brand, data, out) for out in both), own_files.sheet_refused(say.brand, data, say.sheet) if say.sheet else None]:
             if why:
                 raise motion.MotionError(why)
-        with own_files.whole(beside.with_suffix(".svg")) as part:                  # it moves into place only when the film is made too
+        with own_files.whole(both[0]) as part:                                      # it moves into place only when the film is made too
             part.write_text(motion.animated(scene), encoding="utf-8")
-            film(scene, beside.with_suffix(".mp4"))
+            film(scene, both[1])
+        own_files.remember(say.brand, *both)
         if say.sheet:
             sheet(scene, say.sheet)
     except (motion.MotionError, rec.RecordError) as error:
