@@ -1,4 +1,4 @@
-"""Does a studio picture still show what the brand makes now?
+"""Does a studio picture, or a film, still show what the brand makes now?
 
 A picture stands beside its scene, with the same name: goods/shirt.json and goods/shirt.jpg. `scripts/gallery.py` writes into the picture a hash of
 everything it was made from. When a print file, a colour, a place or a pack changes later, the hash no longer fits and the picture is old.
@@ -68,6 +68,16 @@ def digest(folder, scene):
     if things:
         total.update(rec.canonical_digest(things).encode("ascii"))
     return total.hexdigest()
+
+
+def film(folder, table):
+    """What a film of `studio/film.py` is made from: its table, its pictures, the mark and its move, the letters, the colours and the words beside AI pictures."""
+    data, plan = rec.load(folder), json.loads(table.read_text(encoding="utf-8"))
+    files = [data["mark"]["master"], data["motion"].get("mark"), plan.get("music"), *(face["file"] for face in data["type"])]
+    files += [row.get("picture") for shot in plan["shots"] for row in (shot, shot.get("tall", {}))]
+    said = [plan, data["motion"], {row["role"]: row["srgb"] for row in data["colours"]}, {one["file"]: one["label"] for one in data.get("pictures", []) if "label" in one}]
+    parts = [hashlib.sha256(rec.inside(folder, name).read_bytes()).hexdigest() for name in files if name]
+    return rec.canonical_digest({"files": parts, "said": said})
 
 
 def state(folder, picture):

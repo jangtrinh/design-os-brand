@@ -2,7 +2,7 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "bd579b76022b4ef16d5a50ebccbfade214ddd723c72a535c25770d4a6c44f870",
+  "sections_sha256": "dd89446d9378ab99b2dac5e9ec1bad57c3f9025c9892e97491afa9204e1a7d18",
   "files": [
     {
       "path": "goods/shirt.jpg",
@@ -13,8 +13,44 @@
       "sha256": "c837bf4b3ed6a1aa721b3e5350478d2488683e39fdb3a837053abfee9d7f8649"
     },
     {
+      "path": "film/coi.jpg",
+      "sha256": "1b0248c0b3afe05f7694c2f5aa5ef3b21d2133ff8c77165cad9f7ef181a5ee75"
+    },
+    {
+      "path": "film/cham.jpg",
+      "sha256": "ec0651ce88f1c5c4d8579ca86957b05d109b7a21ad01b8931a19bf94faa5fc47"
+    },
+    {
+      "path": "film/bags.jpg",
+      "sha256": "7ea4ae2b5583dd1835a68b139f348cf3cabe7325fdd787445835ad2d54c11bb1"
+    },
+    {
+      "path": "film/picks.jpg",
+      "sha256": "820ba8b316f11b3f5a712469df38c3b9c44ddbcc1c689d80fc251273bdd6ac6f"
+    },
+    {
+      "path": "film/mam.jpg",
+      "sha256": "4ef79c1b11b8806ac000a653aef7df25d831b575a260b7dced24ee6687a923e4"
+    },
+    {
+      "path": "film/bag.jpg",
+      "sha256": "e443cc9d78c8c9e41dc2a1e7b98bbbee0727fb844c79a1341ebac7b31fc1fc24"
+    },
+    {
+      "path": "film/shirt.jpg",
+      "sha256": "a3ac7b06c66c0c13bb8ea5e0d556d5ab457d15b78aa6b3fdf160d30efa108b64"
+    },
+    {
+      "path": "film/family.jpg",
+      "sha256": "bb18e9a16b62fdf90a49111cd351f9734916f6f8a69d6787c67022c2485644b3"
+    },
+    {
       "path": "stage/seen.json",
       "sha256": "d7796c44bf9755b71131831f3cf54af4e636d71c8658c0f6ce8523d2933c5817"
+    },
+    {
+      "path": "film/seen.json",
+      "sha256": "3222682b592c985fb6cb91c6be829fe9d03f0cd04ef6dcf6a17d261a97f4b549"
     },
     {
       "path": "goods/shirt.svg",
@@ -35,6 +71,10 @@
     {
       "path": "motion/mark.mp4",
       "sha256": "63124a7791598492ac2c7a68c97a0aedf718aeb3ec09f7b6c15f909b2c439ec9"
+    },
+    {
+      "path": "film/film.mp4",
+      "sha256": "69f3b8b76494df897cc379d460fc35c5ec54f25bd995408272b4df9197a65398"
     },
     {
       "path": "stage/family.jpg",
@@ -79,9 +119,10 @@
   ],
   "result": {
     "ok": true,
-    "parts": 21,
+    "parts": 29,
     "seen": {
-      "pictures": 19
+      "pictures": 19,
+      "film": 22
     },
     "left_out": {
       "mark/one-ink": "Chỉ dùng khi tên nằm trên nền đỏ; hiện chưa món nào in tên trên nền đỏ",
@@ -92,43 +133,73 @@
         "pictures": [
           "stage/family.jpg",
           "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:35 Muối ớt giã, còn thấy hạt."
         ]
       },
       "surfaces/bowl-enamel": {
         "pictures": [
           "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào.",
+          "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
       "surfaces/pouch": {
         "pictures": [
           "stage/family.jpg",
           "stage/bags.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%.",
+          "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
       "surfaces/sachet": {
         "pictures": [
           "stage/family.jpg",
           "stage/bags.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%.",
+          "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
       "surfaces/picks": {
         "pictures": [
           "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:14 Bẻ một que, xiên một miếng / Tám que tre liền một tấm.",
+          "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
       "surfaces/tray-transfer": {
         "pictures": [
           "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:18 Mỗi người một đĩa / Năm đĩa khít thành một mâm.",
+          "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
       "colours/chilli": {
         "pictures": [
           "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
         ]
       },
       "colours/stone": {
         "pictures": [
           "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
         ]
       },
       "colours/paper": {
@@ -145,16 +216,25 @@
         "pictures": [
           "stage/family.jpg",
           "screen/post-1.png"
+        ],
+        "film": [
+          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
         ]
       },
       "colours/crack": {
         "pictures": [
           "stage/bags.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
         ]
       },
       "type/display": {
         "pictures": [
           "screen/post-1.png"
+        ],
+        "film": [
+          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
         ]
       },
       "mark/two-lines": {
@@ -165,6 +245,9 @@
       "goods/stain-shirt": {
         "pictures": [
           "goods/shirt.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:26 Áo có sẵn vết ớt / Vết thật rơi vào thì lẫn luôn."
         ]
       },
       "pictures/shirt": {
@@ -175,6 +258,9 @@
       "goods/list-bag": {
         "pictures": [
           "goods/bag.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:22 Túi là danh sách đi chợ / Mua đủ năm thứ là chấm hết."
         ]
       },
       "pictures/bag": {
@@ -185,6 +271,50 @@
       "motion": {
         "pictures": [
           "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:35 Muối ớt giã, còn thấy hạt."
+        ]
+      },
+      "pictures/film-coi": {
+        "film": [
+          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
+        ]
+      },
+      "pictures/film-cham": {
+        "film": [
+          "film/film.mp4 0:07 Xiên miếng ổi, chấm"
+        ]
+      },
+      "pictures/film-bags": {
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
+        ]
+      },
+      "pictures/film-picks": {
+        "film": [
+          "film/film.mp4 0:14 Bẻ một que, xiên một miếng / Tám que tre liền một tấm."
+        ]
+      },
+      "pictures/film-mam": {
+        "film": [
+          "film/film.mp4 0:18 Mỗi người một đĩa / Năm đĩa khít thành một mâm."
+        ]
+      },
+      "pictures/film-bag": {
+        "film": [
+          "film/film.mp4 0:22 Túi là danh sách đi chợ / Mua đủ năm thứ là chấm hết."
+        ]
+      },
+      "pictures/film-shirt": {
+        "film": [
+          "film/film.mp4 0:26 Áo có sẵn vết ớt / Vết thật rơi vào thì lẫn luôn."
+        ]
+      },
+      "pictures/film-family": {
+        "film": [
+          "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       }
     },

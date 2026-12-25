@@ -2,7 +2,7 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "1f3146bd25315f4aec50f86cacca0c2726ffabe4a430f7f5d4852ef5f5be26ba",
+  "sections_sha256": "73d58ccfebdf7705d46e93822e255ac6625237fa3ee9d5931030e9de1e93b2ba",
   "files": [
     {
       "path": "halfway/landscape.svg",
@@ -30,11 +30,47 @@
     },
     {
       "path": "goods/mug.jpg",
-      "sha256": "5eeb1cc199a92add2e9f0aeaf90a427b54c402d13113da230ae555ec58da794a"
+      "sha256": "ead3b9032e4d73d98f74a21d80be0a1d2b090dbf4c71ec6edb7d3a678fb770ee"
+    },
+    {
+      "path": "film/halfway.jpg",
+      "sha256": "c16ca24d4001bc6a67950ca7d55056738d9cb5cf2cbcd49ba582ddad26a4287a"
+    },
+    {
+      "path": "film/levels.jpg",
+      "sha256": "fcb07c09d521e9fc726bc4f089f0f2f8a6de4ec44d11055f653949870f78144b"
+    },
+    {
+      "path": "film/tra.jpg",
+      "sha256": "94169c35cc9e6da42e7eb3bbce9a4adfd7f0865902ebc5b7e3ee1b81eb3ac5ab"
+    },
+    {
+      "path": "film/refill.jpg",
+      "sha256": "280d846270faf3ee7547533c16c80691d218011f77f21f8d70709eb4da50af7b"
+    },
+    {
+      "path": "film/coasters.jpg",
+      "sha256": "e8471ef9a865b5113f7724915707f66534513ae86a477071768b62ccb1f7b465"
+    },
+    {
+      "path": "film/mug.jpg",
+      "sha256": "55bf79d04cbc5320555d64f31cfd3b699cef69512b8535fc845e533d54f315a8"
+    },
+    {
+      "path": "film/shirt.jpg",
+      "sha256": "02465c87b1285ed9201df59ee66447191908b73f91dc9e76a49c377c4c71aa26"
+    },
+    {
+      "path": "film/family.jpg",
+      "sha256": "3eefd376f4b294f722d2fe085b4a9bf7b012d0fa98173458db11086de3eca22d"
     },
     {
       "path": "launch/seen.json",
       "sha256": "059f56e00d3a7728624c8a870b33578dad1e5eef12bd4f6bce912978828843b2"
+    },
+    {
+      "path": "film/seen.json",
+      "sha256": "4c3d8431d85f5fcc7af7f4701ca00d3b7555cf7734939bdad49aecfa0caa42b7"
     },
     {
       "path": "goods/shirt-back.svg",
@@ -105,6 +141,10 @@
       "sha256": "c19cb3893c7a5256cc9ba644fc3f6ece7fa9c87511cadef7c7df4c02903b2e60"
     },
     {
+      "path": "film/film.mp4",
+      "sha256": "6eb564de7ac28232d2b066f1ad801b7d7fe132cb94103b532617bd18ca4e5785"
+    },
+    {
       "path": "box/layout.json",
       "sha256": "b020df2b76568c6bb862e3da7441927a6a18ee7021b1f175207450e54201e4f3"
     },
@@ -147,9 +187,10 @@
   ],
   "result": {
     "ok": true,
-    "parts": 32,
+    "parts": 40,
     "seen": {
       "calendar": 7,
+      "film": 28,
       "launch": 23
     },
     "left_out": {
@@ -166,6 +207,9 @@
       "goods/road-shirt": {
         "calendar": [
           "goods/shirt.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:30 và lên lưng áo"
         ]
       },
       "pictures/shirts": {
@@ -176,6 +220,9 @@
       "goods/bend-mug": {
         "calendar": [
           "goods/mug.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:27 quanh thân ly"
         ]
       },
       "pictures/mugs": {
@@ -186,11 +233,19 @@
       "motion": {
         "calendar": [
           "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt."
         ]
       },
       "mark/master": {
         "calendar": [
           "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt."
         ],
         "launch": [
           "launch/bai-mo-ban.jpg",
@@ -199,23 +254,18 @@
           "launch/quang-cao-vuong.jpg"
         ]
       },
+      "pictures/two-positions": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/link.jpg"
+        ]
+      },
       "surfaces/climb-box": {
-        "launch": [
-          "launch/bai-mo-ban.jpg",
-          "launch/story.jpg",
-          "launch/link.jpg",
-          "launch/quang-cao-vuong.jpg"
-        ]
-      },
-      "type/display": {
-        "launch": [
-          "launch/bai-mo-ban.jpg",
-          "launch/story.jpg",
-          "launch/link.jpg",
-          "launch/quang-cao-vuong.jpg"
-        ]
-      },
-      "type/text": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
@@ -224,6 +274,9 @@
         ]
       },
       "colours/pine": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
@@ -232,6 +285,9 @@
         ]
       },
       "colours/leaf": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
@@ -240,11 +296,149 @@
         ]
       },
       "colours/bud": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
           "launch/link.jpg",
           "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "type/display": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "type/text": {
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "pictures/film-halfway": {
+        "film": [
+          "film/film.mp4 0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói."
+        ]
+      },
+      "surfaces/halfway-box": {
+        "film": [
+          "film/film.mp4 0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "pictures/film-levels": {
+        "film": [
+          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
+        ]
+      },
+      "surfaces/levels-box": {
+        "film": [
+          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/levels-strip": {
+        "film": [
+          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "pictures/film-tra": {
+        "film": [
+          "film/film.mp4 0:16 Một tôm hai lá / 3 g trà, 150 ml nước 80 °C, 2 phút."
+        ]
+      },
+      "pictures/film-refill": {
+        "film": [
+          "film/film.mp4 0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm."
+        ]
+      },
+      "surfaces/refill-bag": {
+        "film": [
+          "film/film.mp4 0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg",
+          "launch/di-tiep.jpg"
+        ]
+      },
+      "pictures/film-coasters": {
+        "film": [
+          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
+        ]
+      },
+      "surfaces/coasters": {
+        "film": [
+          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "drawings/pass": {
+        "film": [
+          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "pictures/film-mug": {
+        "film": [
+          "film/film.mp4 0:27 quanh thân ly"
+        ]
+      },
+      "pictures/film-shirt": {
+        "film": [
+          "film/film.mp4 0:30 và lên lưng áo"
+        ]
+      },
+      "pictures/film-family": {
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ]
+      },
+      "surfaces/tea-box": {
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/sachet-bag": {
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/sachet-tag": {
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
         ]
       },
       "colours/paper": {
@@ -263,63 +457,12 @@
           "launch/quang-cao-vuong.jpg"
         ]
       },
-      "pictures/two-positions": {
-        "launch": [
-          "launch/link.jpg"
-        ]
-      },
-      "surfaces/tea-box": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/halfway-box": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/levels-box": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/levels-strip": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/sachet-bag": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/sachet-tag": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/coasters": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/refill-bag": {
-        "launch": [
-          "launch/ca-nha.jpg",
-          "launch/di-tiep.jpg"
-        ]
-      },
       "colours/pine-ink": {
         "launch": [
           "launch/ca-nha.jpg"
         ]
       },
       "type/label": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "drawings/pass": {
         "launch": [
           "launch/ca-nha.jpg"
         ]

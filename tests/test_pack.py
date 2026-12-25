@@ -99,3 +99,42 @@ def test_no_pictures_are_promised_when_there_are_none(pack, brand, tmp_path):
     made.pictures(), made.first()
     said = (tmp_path / "DOC-TRUOC.md").read_text(encoding="utf-8")
     assert not (tmp_path / "anh").exists() and "`anh`" not in said and "Chưa có ảnh sản phẩm." in said
+
+
+def test_what_a_brand_has_beyond_its_packs_goes_in_too(pack, tmp_path):
+    source = Path(shutil.copytree(ROOT / "examples/lung-deo", tmp_path / "brand"))
+    data = json.loads((source / "brand.json").read_text(encoding="utf-8"))
+    (source / "web").mkdir()
+    (source / "web/index.html").write_text('<img src="../goods/mug.jpg" alt="Ly"><img src="https://example.com/a.jpg">', encoding="utf-8")
+    data["places"]["seen_in"] = [{"id": "web", "kind": "page", "file": "web/index.html"}]
+    (source / "brand.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    out = tmp_path / "out"
+    made = pack.Pack(source, out)
+    out.mkdir()
+    made.more = pack.pack_more.fill(made)
+    files = {file.relative_to(out).as_posix() for file in out.rglob("*") if file.is_file()}
+    table = json.loads((source / data["launch"]).read_text(encoding="utf-8"))
+    assert {f"do-dung/{thing['id']}-{one['id']}.svg" for thing in data["goods"] for one in thing["prints"]} <= files
+    assert {f"ra-mat/{Path(row['file']).name}" for row in table["pictures"]} <= files and {"chuyen-dong/mark.svg", "chuyen-dong/mark.mp4", "chuyen-dong/film.mp4"} <= files
+    assert {"trang/web/index.html", "trang/goods/mug.jpg"} <= files                            # the page finds its pictures where it looks for them
+    maker, posts = (out / "do-dung/GUI-XUONG.md").read_text(encoding="utf-8"), (out / "ra-mat/LICH-DANG.md").read_text(encoding="utf-8")
+    assert all(line in maker for thing in data["goods"] for line in thing["ask_the_maker"]) and "Xưởng cho biết vùng in lớn nhất" in maker and "chuyển nhiệt" in maker
+    assert all(need in posts for post in table["posts"] for need in post["needs"]) and "[GIÁ]" in posts
+    made.first()
+    assert "mở `trang/web/index.html`" in (out / "DOC-TRUOC.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("gone, said", [("launch/story.jpg", "studio/launch.py"), ("motion/mark.svg", "studio/motion.py"), ("film/film.mp4", "studio/film.py")])
+def test_a_missing_part_beyond_the_packs_names_the_tool_that_makes_it(pack, tmp_path, gone, said):
+    source = Path(shutil.copytree(ROOT / "examples/lung-deo", tmp_path / "brand"))
+    (source / gone).unlink()
+    (tmp_path / "out").mkdir()
+    with pytest.raises(SystemExit, match=said):
+        pack.pack_more.fill(pack.Pack(source, tmp_path / "out"))
+
+
+def test_a_brand_with_only_packs_gets_none_of_these_folders(pack, brand, tmp_path):
+    made = pack.Pack(brand, tmp_path)
+    for part in ("goods", "launch", "motion", "places"):
+        made.data.pop(part, None)
+    assert pack.pack_more.fill(made) == {} and not any((tmp_path / name).exists() for name in ("do-dung", "ra-mat", "chuyen-dong", "trang"))

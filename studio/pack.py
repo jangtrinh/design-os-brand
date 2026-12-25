@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One folder to hand over: the book, the brand page, the marks, the print files, the measured drawings, the pictures, the screen set, inks and letters.
+What the brand has beyond its packs goes in too: clothes and things, launch pictures with their posts, what moves, and the web page.
 
     python studio/pack.py BRAND OUT [PICTURES]
 
@@ -18,6 +19,7 @@ from PIL import Image, ImageChops, ImageStat
 
 import book
 from board import current, kept
+import pack_more
 import printer
 from design_os_brand import gates
 from page import needs, rec
@@ -64,7 +66,7 @@ class Pack:
     def __init__(self, brand, out, renders=()):
         self.brand, self.out, self.renders, self.data, self.plan = brand, out, renders, rec.load(brand), book.plan_of(brand)
         self.language = "vi" if self.data["identity"]["languages"][0] == "vi" else "en"
-        self.names, self.notes = NAMES[self.language], []
+        self.names, self.notes, self.more = NAMES[self.language], [], {}
 
     def room(self, name):
         folder = self.out / self.names[name]
@@ -125,6 +127,7 @@ class Pack:
     def first(self):
         words, rows = self.names, [f"# {self.data['identity']['name']}", "", f"## {self.names['what']}", ""]
         rows += [f"- `{words[key]}`: {said}" for key, said in words["rows"].items() if (self.out / words[key]).exists()]
+        rows += [f"- `{name}`: {said}" for name, said in self.more.items()]
         rows += [f"- {words['bare']}"] if not (self.out / words["pictures"]).exists() else []
         rows += ["", *(f"- {note}" for note in self.notes)]
         waiting = [row["gate"] for row in gates.status(self.brand) if row["state"] != "approved"]
@@ -150,6 +153,7 @@ class Pack:
         self.marks(), self.prints(), self.drawings(), self.pictures(), self.look()
         for shot in self.plan.get("screens", []):
             self.copy(shot, self.room("screens"))
+        self.more = pack_more.fill(self)
         if not current(self.brand):
             raise SystemExit("cannot pack: the brand page is older than the record; run studio/board.py")
         self.copy("board/board.jpg", self.out, self.names["page"])

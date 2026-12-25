@@ -3,6 +3,7 @@
 What needs eyes is told and not judged: whether the move is recognised, and whether the page still says everything with motion switched off.
 """
 import io
+import json
 import re
 import subprocess
 from shutil import which
@@ -10,7 +11,7 @@ from shutil import which
 import numpy as np
 from PIL import Image
 
-from design_os_brand import flashes, limits, motion, record as rec
+from design_os_brand import flashes, limits, motion, record as rec, shots
 
 MOVES = re.compile(r"@keyframes|\banimation(-name)?\s*:|\btransition(-property)?\s*:|\.animate\(|requestAnimationFrame|<animate|<video[^>]*\bautoplay|scroll-behavior\s*:\s*smooth", re.I)
 STILL = re.compile(r"prefers-reduced-motion", re.I)
@@ -28,6 +29,19 @@ def films(folder, data):
     named = [(one["id"], one["file"]) for one in said.get("films", [])]
     beside = re.sub(r"\.json$", ".mp4", said.get("mark", ""))
     return named + ([("mark", beside)] if beside and rec.inside(folder, beside).is_file() else [])
+
+
+def _old(folder, file):
+    """Whether a film was made from its table as it is now. A film without a table beside it was made elsewhere, so nobody can tell."""
+    path = rec.inside(folder, file)
+    table = path.with_name(re.sub(r"(-tall)?$", "", path.stem) + ".json")
+    if not table.is_file() or "shots" not in json.loads(table.read_text(encoding="utf-8")):
+        return False
+    note = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "ffmetadata", "-"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+    try:
+        return f"comment={shots.film(folder, table)}" not in note
+    except (OSError, KeyError, ValueError):                     # something it was made from is gone
+        return True
 
 
 def _page(folder, one):
@@ -79,11 +93,16 @@ def check(folder):
         if not flashes.ready():
             told.append(f"not verified: {file}, whether it flashes; that needs ffmpeg")
             continue
+        if not rec.inside(folder, file).is_file():
+            found.append({"kind": "not-made", "where": file, "advice": "the film is not there; run `python studio/film.py BRAND`, or put it in place when it is made elsewhere"})
+            continue
         try:
             measured[name] = one = flashes.measure(rec.inside(folder, file))
         except flashes.FilmError as error:
             found.append({"kind": "unreadable-film", "where": file, "advice": str(error)})
             continue
+        if _old(folder, file):
+            found.append({"kind": "old-film", "where": file, "advice": "its table, a picture, the mark or a colour changed since it was made; run `python studio/film.py BRAND`"})
         found += [{"kind": "flashes", "where": f"{file} at {one[kind]['at']:g} s", "advice": f"more than three {'red ' * (kind == 'red')}flashes in a second over {one[kind]['share']:.0%} "
                    f"of the field of view, and {most:.0%} is the most; slow the change down or make it smaller"} for kind in ("light", "red") if one[kind]["share"] > most]
     if "mark" in said:

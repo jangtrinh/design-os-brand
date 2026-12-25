@@ -367,6 +367,54 @@
       "file": "goods/bag.jpg",
       "shows": "goods",
       "made": "render"
+    },
+    {
+      "id": "film-coi",
+      "file": "film/coi.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-cham",
+      "file": "film/cham.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-bags",
+      "file": "film/bags.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-picks",
+      "file": "film/picks.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-mam",
+      "file": "film/mam.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-bag",
+      "file": "film/bag.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-shirt",
+      "file": "film/shirt.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-family",
+      "file": "film/family.jpg",
+      "shows": "goods",
+      "made": "render"
     }
   ],
   "goods": [
@@ -466,7 +514,13 @@
       ],
       "turn": -14
     },
-    "mark": "motion/mark.json"
+    "mark": "motion/mark.json",
+    "films": [
+      {
+        "id": "film",
+        "file": "film/film.mp4"
+      }
+    ]
   },
   "places": {
     "seen_in": [
@@ -474,6 +528,11 @@
         "id": "pictures",
         "kind": "list",
         "file": "stage/seen.json"
+      },
+      {
+        "id": "film",
+        "kind": "list",
+        "file": "film/seen.json"
       }
     ],
     "left_out": [

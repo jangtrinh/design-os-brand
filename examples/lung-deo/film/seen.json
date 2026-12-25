@@ -1,9 +1,9 @@
 {
- "0:00 the mark": [
+ "film/film.mp4 0:00 the mark": [
   "mark/master",
   "motion"
  ],
- "0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp.": [
+ "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp.": [
   "pictures/two-positions",
   "surfaces/climb-box",
   "colours/pine",
@@ -12,33 +12,42 @@
   "type/display",
   "type/text"
  ],
- "0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói.": [
+ "film/film.mp4 0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói.": [
+  "pictures/film-halfway",
   "surfaces/halfway-box"
  ],
- "0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo.": [
+ "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo.": [
+  "pictures/film-levels",
   "surfaces/levels-box",
   "surfaces/levels-strip"
  ],
- "0:16 Một tôm hai lá / 3 g trà, 150 ml nước 80 °C, 2 phút.": [],
- "0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm.": [
+ "film/film.mp4 0:16 Một tôm hai lá / 3 g trà, 150 ml nước 80 °C, 2 phút.": [
+  "pictures/film-tra"
+ ],
+ "film/film.mp4 0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm.": [
+  "pictures/film-refill",
   "surfaces/refill-bag"
  ],
- "0:25 Đường chạy tiếp ra bàn": [
+ "film/film.mp4 0:25 Đường chạy tiếp ra bàn": [
+  "pictures/film-coasters",
   "surfaces/coasters",
   "drawings/pass"
  ],
- "0:27 quanh thân ly": [
+ "film/film.mp4 0:27 quanh thân ly": [
+  "pictures/film-mug",
   "goods/bend-mug"
  ],
- "0:30 và lên lưng áo": [
+ "film/film.mp4 0:30 và lên lưng áo": [
+  "pictures/film-shirt",
   "goods/road-shirt"
  ],
- "0:33 Chung một con đường": [
+ "film/film.mp4 0:33 Chung một con đường": [
+  "pictures/film-family",
   "surfaces/tea-box",
   "surfaces/sachet-bag",
   "surfaces/sachet-tag"
  ],
- "0:37 Trà xanh búp. / Vị đậm, không gắt.": [
+ "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt.": [
   "mark/master",
   "motion"
  ]

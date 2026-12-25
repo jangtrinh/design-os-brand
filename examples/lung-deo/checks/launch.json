@@ -2,7 +2,7 @@
   "check": "launch",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "1f3146bd25315f4aec50f86cacca0c2726ffabe4a430f7f5d4852ef5f5be26ba",
+  "sections_sha256": "73d58ccfebdf7705d46e93822e255ac6625237fa3ee9d5931030e9de1e93b2ba",
   "files": [
     {
       "path": "launch/launch.json",

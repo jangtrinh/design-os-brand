@@ -148,6 +148,9 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-13 | `goods` finds an ink that nobody can see on the thing below it, a colour that is never printed, a page that would be pulled out of shape, and ink outside the page |
 | KT-14 | A rendered picture carries the hash of its scene, prints, colours, places and packs; `kit` calls it old when one of them changes, and tells which picture has no hash |
 | KT-15 | The approval of the launch covers every file that a page or a list names, and it refuses a file that does not exist or is empty |
+| KT-16 | `studio/film.py` makes a film from one table, writes what each shot shows, and sets the words of an AI picture on its shot from the first frame |
+| KT-17 | `motion` calls a film old when its table, a picture in it, the mark or a colour changed after it was made; it says nothing about a film made elsewhere |
+| KT-18 | `studio/pack.py` hands over goods, launch, motion and page when the brand has them, and stops with the name of the tool when a file is missing |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |

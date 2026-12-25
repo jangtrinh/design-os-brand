@@ -25,6 +25,9 @@
 - `validate` lists in `open` each thing that a check could not verify. It never counts as a pass without a word.
 - The part `motion`, the check `motion` and the tool `studio/motion.py`: one table sets the mark in motion, as an SVG and as a film that both end on the approved mark.
   The check measures every film against the flash limits of WCAG 2.2 and stops a page that has no still version. Both examples have a moving mark.
+- `studio/film.py` makes a short film from one table, wide and tall: pictures, words, and the brand's own move. It writes the list of what people see in it, so that `kit`
+  can count it. `motion` tells when a film is older than its table, a picture, the mark or a colour.
+- The folder to hand over holds the clothes and things, the launch, the motion and the page too, each with a page for the person who makes or posts them.
 - `studio/lines.py` turns a model file into a drawing in lines of one width, with the hidden parts left out. Lines shorter than the pen can show are dropped.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
   channels, rules of shops, motion, and people and AI pictures. 179 claims with their quotes.

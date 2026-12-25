@@ -89,6 +89,20 @@ python studio/motion.py BRAND --sheet moments.png
 once, and `mark.mp4`, both beside the table. Both end on the approved mark, and `design-os-brand -C BRAND motion` checks that. A person who switched motion off sees the mark
 itself. It needs rsvg-convert and ffmpeg. The fields are described at the top of `src/design_os_brand/motion.py`.
 
+## A film
+
+```bash
+python studio/film.py BRAND --stills shots.png
+```
+
+`film/film.json` in the brand folder is the whole film: which picture stays how long, which words stand on it, and which parts of the brand it shows. Look at the sheet of
+stills first. Without `--stills` the tool writes `film.mp4` and, when the table has a `tall` size, `film-tall.mp4`. New shots and words come in the way that `motion.enter`
+says. The table takes `music` only with `music_from`, a line that says where it comes from and what its licence allows. Words that AI made this picture stand on the shot
+by themselves, taken from `pictures`.
+
+It writes `seen.json` beside the film, a list of what each shot shows. Name that list in `places`, and the film in `motion.films`: `kit` then counts what people see, and
+`motion` measures flashes and tells when the film is older than its table, a picture, the mark or a colour. The examples keep the wide film; the tall one comes from the same command.
+
 ## The launch
 
 ```bash
@@ -113,7 +127,8 @@ python studio/pack.py BRAND OUT PICTURES
 ```
 
 It puts the book, the brand page, the marks, the print files, the drawings, the pictures, the screen set, the inks and the letters with their
-licences in one folder. The first file says what is still a draft, which gates wait for the owner and what nobody has tested. A missing print file,
+licences in one folder. A brand that goes past its packs also hands over the print files of its clothes and things with a page for the maker, the launch pictures
+with the words of each post, the mark in motion and the film, and its web page with every file that the page loads. The first file says what is still a draft, which gates wait for the owner and what nobody has tested. A missing print file,
 a font without its licence or an old brand page stops it. `PICTURES` is optional: a folder with the large renders.
 
 ## A scene

@@ -1,0 +1,51 @@
+{
+ "film/film.mp4 0:00 the mark": [
+  "mark/master",
+  "motion"
+ ],
+ "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào.": [
+  "pictures/film-coi",
+  "surfaces/bowl-enamel",
+  "type/display",
+  "type/label"
+ ],
+ "film/film.mp4 0:07 Xiên miếng ổi, chấm": [
+  "pictures/film-cham"
+ ],
+ "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%.": [
+  "pictures/film-bags",
+  "surfaces/pouch",
+  "surfaces/sachet",
+  "colours/chilli",
+  "colours/stone",
+  "colours/crack"
+ ],
+ "film/film.mp4 0:14 Bẻ một que, xiên một miếng / Tám que tre liền một tấm.": [
+  "pictures/film-picks",
+  "surfaces/picks"
+ ],
+ "film/film.mp4 0:18 Mỗi người một đĩa / Năm đĩa khít thành một mâm.": [
+  "pictures/film-mam",
+  "surfaces/tray-transfer"
+ ],
+ "film/film.mp4 0:22 Túi là danh sách đi chợ / Mua đủ năm thứ là chấm hết.": [
+  "pictures/film-bag",
+  "goods/list-bag"
+ ],
+ "film/film.mp4 0:26 Áo có sẵn vết ớt / Vết thật rơi vào thì lẫn luôn.": [
+  "pictures/film-shirt",
+  "goods/stain-shirt"
+ ],
+ "film/film.mp4 0:30 Ghép từ nhiều mảnh": [
+  "pictures/film-family",
+  "surfaces/bowl-enamel",
+  "surfaces/pouch",
+  "surfaces/sachet",
+  "surfaces/picks",
+  "surfaces/tray-transfer"
+ ],
+ "film/film.mp4 0:35 Muối ớt giã, còn thấy hạt.": [
+  "mark/master",
+  "motion"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "size": [1920, 1080], "tall": [1080, 1920], "ground": "paper", "ink": "stone",
+ "shots": [
+  {"mark": true},
+  {"picture": "film/coi.jpg", "seconds": 4, "words": ["Nắp là đĩa chấm", "Nhấc ra, đặt xuống, đổ muối vào."], "share": 0.36, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["surfaces/bowl-enamel", "type/display", "type/label"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.31, 0, 0.527], "to": [0.47, 0.004, 0.52]}},
+  {"picture": "film/cham.jpg", "seconds": 3, "words": ["Xiên miếng ổi, chấm"], "share": 0.42, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": [], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.38, 0, 0.527], "to": [0.42, 0.004, 0.52]}},
+  {"picture": "film/bags.jpg", "seconds": 4.4, "words": ["Đếm mảnh đỏ ra phần trăm ớt", "Túi 120 g có 24%, gói 8 g có 36%."], "share": 0.335, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["surfaces/pouch", "surfaces/sachet", "colours/chilli", "colours/stone", "colours/crack"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.35, 0, 0.527], "to": [0.372, 0.004, 0.52]}},
+  {"picture": "film/picks.jpg", "seconds": 4, "words": ["Bẻ một que, xiên một miếng", "Tám que tre liền một tấm."], "share": 0.44, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["surfaces/picks"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.38, 0, 0.527], "to": [0.42, 0.004, 0.52]}},
+  {"picture": "film/mam.jpg", "seconds": 4, "words": ["Mỗi người một đĩa", "Năm đĩa khít thành một mâm."], "share": 0.4, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["surfaces/tray-transfer"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.38, 0, 0.527], "to": [0.44, 0.004, 0.52]}},
+  {"picture": "film/bag.jpg", "seconds": 4, "words": ["Túi là danh sách đi chợ", "Mua đủ năm thứ là chấm hết."], "share": 0.48, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["goods/list-bag"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.42, 0, 0.527], "to": [0.45, 0.004, 0.52]}},
+  {"picture": "film/shirt.jpg", "seconds": 4, "words": ["Áo có sẵn vết ớt", "Vết thật rơi vào thì lẫn luôn."], "share": 0.44, "stand": "bottom-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["goods/stain-shirt"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.4, 0, 0.527], "to": [0.44, 0.004, 0.52]}},
+  {"picture": "film/family.jpg", "seconds": 4.2, "words": ["Ghép từ nhiều mảnh"], "share": 0.36, "stand": "top-left", "from": [0, 0, 1], "to": [0.03, 0.02, 0.95], "shows": ["surfaces/bowl-enamel", "surfaces/pouch", "surfaces/sachet", "surfaces/picks", "surfaces/tray-transfer"], "tall": {"layout": "beside", "share": 0.6, "stand": "bottom-left", "from": [0.08, 0, 0.527], "to": [0.4, 0.004, 0.52]}, "big": 0.095},
+  {"mark": true, "seconds": 4.2, "words": ["Muối ớt giã, còn thấy hạt."], "big": 0.13}
+ ]
+}

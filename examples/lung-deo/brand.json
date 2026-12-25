@@ -604,6 +604,54 @@
       "file": "goods/mug.jpg",
       "shows": "goods",
       "made": "render"
+    },
+    {
+      "id": "film-halfway",
+      "file": "film/halfway.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-levels",
+      "file": "film/levels.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-tra",
+      "file": "film/tra.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-refill",
+      "file": "film/refill.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-coasters",
+      "file": "film/coasters.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-mug",
+      "file": "film/mug.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-shirt",
+      "file": "film/shirt.jpg",
+      "shows": "goods",
+      "made": "render"
+    },
+    {
+      "id": "film-family",
+      "file": "film/family.jpg",
+      "shows": "goods",
+      "made": "render"
     }
   ],
   "goods": [
@@ -719,7 +767,13 @@
         0.6
       ]
     },
-    "mark": "motion/mark.json"
+    "mark": "motion/mark.json",
+    "films": [
+      {
+        "id": "film",
+        "file": "film/film.mp4"
+      }
+    ]
   },
   "places": {
     "seen_in": [
@@ -727,6 +781,11 @@
         "id": "calendar",
         "kind": "list",
         "file": "launch/seen.json"
+      },
+      {
+        "id": "film",
+        "kind": "list",
+        "file": "film/seen.json"
       }
     ],
     "left_out": [

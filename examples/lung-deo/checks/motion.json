@@ -2,7 +2,7 @@
   "check": "motion",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "ea230624fffd7a662d0ff0b5bc158d4fe274df80c9f3148b5d1e360367e6a324",
+  "sections_sha256": "5d10857d2a6d9f6ea5b1f8525dab1aaff44c7366fd096222a7a12e1a5466569d",
   "files": [
     {
       "path": "mark/master.svg",
@@ -19,11 +19,26 @@
     {
       "path": "motion/mark.mp4",
       "sha256": "c19cb3893c7a5256cc9ba644fc3f6ece7fa9c87511cadef7c7df4c02903b2e60"
+    },
+    {
+      "path": "film/film.mp4",
+      "sha256": "6eb564de7ac28232d2b066f1ad801b7d7fe132cb94103b532617bd18ca4e5785"
     }
   ],
   "result": {
     "ok": true,
     "films": {
+      "film": {
+        "seconds": 42.0,
+        "light": {
+          "share": 0.001,
+          "at": 26.03
+        },
+        "red": {
+          "share": 0.0,
+          "at": 0.0
+        }
+      },
       "mark": {
         "seconds": 4.0,
         "light": {
