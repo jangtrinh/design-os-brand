@@ -249,6 +249,20 @@ def pixels(png):
     return data.reshape(high, wide, 4)[::-1]
 
 
+def inks(art):
+    """The few colours of a print, and for each pixel the number of the nearest one. -1 where nothing is printed."""
+    covered = art[..., 3] > 0.5
+    steps, count = np.unique(np.round(art[..., :3][covered] * 15).astype(int), axis=0, return_counts=True)
+    order = np.argsort(-count)
+    found = []
+    for colour in steps[order][count[order] > max(1, covered.sum() * 0.004)] / 15:
+        if all(np.abs(colour - other).max() > 0.2 for other in found):
+            found.append(colour)
+    found = np.array(found or [[0.0, 0.0, 0.0]])
+    nearest = np.stack([((art[..., :3] - c) ** 2).sum(-1) for c in found], -1).argmin(-1)
+    return found, np.where(covered, nearest, -1)
+
+
 def embroidery(name, one, origin, place, angle=38.0, pitch=0.42, longest=6.5):
     """Raised thread over the covered part of the print: straight rows at `angle`, cut into stitches."""
     art = pixels(one["png"])
@@ -260,23 +274,24 @@ def embroidery(name, one, origin, place, angle=38.0, pitch=0.42, longest=6.5):
     n = np.array([-d[1], d[0]])
     corners = np.array([[0, 0], [1, 0], [0, 1], [1, 1]]) * size
     reach, across = corners @ d, corners @ n
+    colours, which = inks(art)
     found = {}                                                       # thread colour -> runs as pattern points
     for row, off in enumerate(np.arange(across.min() + pitch / 2, across.max(), pitch)):
-        t = np.arange(reach.min(), reach.max(), 0.25)
+        t = np.arange(reach.min(), reach.max(), 0.2)
         spots = n * off + d * t[:, None]
         px = np.floor(spots / size * [wide, high]).astype(int)
         on = (px >= 0).all(1) & (px < [wide, high]).all(1)
-        on[on] = art[px[on, 1], px[on, 0], 3] > 0.5
-        edges = np.flatnonzero(np.diff(np.r_[0, on.astype(int), 0]))
-        for a, b in zip(edges[::2], edges[1::2]):
-            if b - a < 3:
+        ink = np.full(len(t), -1)
+        ink[on] = which[px[on, 1], px[on, 0]]
+        edges = np.r_[0, np.flatnonzero(np.diff(ink)) + 1, len(ink)]   # a thread has one colour: cut where it changes
+        for a, b in zip(edges[:-1], edges[1:]):
+            if ink[a] < 0 or b - a < 3:
                 continue
-            cuts = [a, *(c for c in range(a + int(longest / 0.25) // (1 + row % 2), b - 3, int(longest / 0.25))), b - 1]
+            step = int(longest / 0.2)
+            cuts = [a, *range(a + step // (1 + row % 2), b - 3, step), b - 1]
             for p, q in zip(cuts, cuts[1:]):
-                mid = px[(p + q) // 2]
-                shade = tuple((np.round(art[mid[1], mid[0], :3] * 16) / 16 * 255).astype(int).clip(0, 255))
-                steps = max(3, int((q - p) / 4) + 1)
-                found.setdefault(shade, []).append(spots[np.linspace(p, q, steps).round().astype(int)] + start)
+                shade = tuple((colours[ink[a]] * 255).round().astype(int).clip(0, 255))
+                found.setdefault(shade, []).append(spots[np.linspace(p, q, max(3, int((q - p) / 5) + 2)).round().astype(int)] + start)
     for shade, lines in found.items():
         flat = np.vstack(lines)
         pos, way, _ = place(flat)
