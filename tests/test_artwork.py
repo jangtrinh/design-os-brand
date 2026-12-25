@@ -167,7 +167,8 @@ def test_a_curve_that_became_corners():
 
 
 def test_a_speck_is_not_the_same_as_words_that_draw_nothing():
-    assert not artwork._same_letters(drawn("M0 0H0.01V0.01H0Z", 2), "")
+    speck = drawn("M0 0H0.01V0.01H0Z", 2)
+    assert not artwork._same_letters(speck, "") and not artwork._same_letters(speck, "M0 0L0.01 0Z")
 
 
 @pytest.mark.parametrize("turn", [0, 90, 37.5])

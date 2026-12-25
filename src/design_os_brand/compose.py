@@ -190,14 +190,14 @@ def _number(value):
 
 
 def _words(values):
-    return all(isinstance(value, str) for value in values)
+    return all(isinstance(value, str) and value.strip() for value in values)
 
 
 MUST_BE = {
     **dict.fromkeys(("x", "y", "leading", "spacing"), ("a number", _number)),
     **dict.fromkeys(("width", "size_mm"), ("a number above 0", lambda value: _number(value) and value > 0)),
     "weight": ("a number", lambda value: value is None or _number(value)),
-    **dict.fromkeys(("panels", "lines"), ("a list of text, with one or more in it", lambda value: isinstance(value, list) and value and _words(value))),
+    **dict.fromkeys(("panels", "lines"), ("a list of text, with a word in each", lambda value: isinstance(value, list) and value and _words(value))),
     **dict.fromkeys(("panel", "file", "font", "colour", "align", "label", "lang"), ("text", lambda value: isinstance(value, str))),
     "recolour": ("an object that names a colour for a colour", lambda value: isinstance(value, dict) and _words(value.values())),
 }

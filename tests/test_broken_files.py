@@ -73,26 +73,26 @@ FAULTS = {
     "layout that is a list": (written(layout, "[]"), "compose", "layout.json needs one object"),
     "layout in another encoding": (written(layout, "é".encode("latin-1")), "compose", "layout.json is not text in UTF-8"),
     "size in quotes": (edited(lambda d: d["items"][1].update(size_mm="7")), "compose", "layout.json: text: size_mm must be a number"),
-    "place that is no number": (edited(lambda d: d["items"][0].update(x=float("nan"))), "compose", "mark: x must be a number"),
-    "lines that are one text": (edited(lambda d: d["items"][1].update(lines="Trà")), "compose", "text: lines must be a list of text"),
-    "size of nothing": (edited(lambda d: d["items"][1].update(size_mm=0)), "compose", "text: size_mm must be a number above 0"),
-    "mark narrower than nothing": (edited(lambda d: d["items"][0].update(width=-20)), "compose", "mark: width must be a number above 0"),
-    "line without words": (edited(lambda d: d["items"][1].update(lines=["Trà", " "])), "compose", "a line has no words"),
-    "colour that is a list": (edited(lambda d: d["items"][1].update(colour=["a"])), "compose", "text: colour must be text"),
-    "kind that is a list": (edited(lambda d: d["items"][1].update(kind=["text"])), "compose", "kind must be one of"),
-    "new colours that are a list": (edited(lambda d: d["items"][0].update(recolour=["a"])), "compose", "mark: recolour must be"),
-    "item that is a text": (edited(lambda d: d["items"].append("mark")), "compose", "each item must be an object"),
+    "place that is no number": (edited(lambda d: d["items"][0].update(x=float("nan"))), "compose", "layout.json: mark: x must be a number"),
+    "lines that are one text": (edited(lambda d: d["items"][1].update(lines="Trà")), "compose", "layout.json: text: lines must be a list of text"),
+    "size of nothing": (edited(lambda d: d["items"][1].update(size_mm=0)), "compose", "layout.json: text: size_mm must be a number above 0"),
+    "mark narrower than nothing": (edited(lambda d: d["items"][0].update(width=-20)), "compose", "layout.json: mark: width must be a number above 0"),
+    "line without words": (edited(lambda d: d["items"][1].update(lines=["Trà", " "])), "compose", "layout.json: text: lines must be a list of text"),
+    "colour that is a list": (edited(lambda d: d["items"][1].update(colour=["a"])), "compose", "layout.json: text: colour must be text"),
+    "kind that is a list": (edited(lambda d: d["items"][1].update(kind=["text"])), "compose", "layout.json: kind must be one of"),
+    "new colours that are a list": (edited(lambda d: d["items"][0].update(recolour=["a"])), "compose", "layout.json: mark: recolour must be"),
+    "item that is a text": (edited(lambda d: d["items"].append("mark")), "compose", "layout.json: each item must be an object"),
     "flood without a colour": (edited(lambda d: d["floods"][0].pop("colour")), "compose", "layout.json: flood needs colour"),
-    "flood with a field nobody reads": (edited(lambda d: d["floods"][0].update(opacity=0.5)), "compose", "flood has an unknown field opacity"),
+    "flood with a field nobody reads": (edited(lambda d: d["floods"][0].update(opacity=0.5)), "compose", "layout.json: flood has an unknown field opacity"),
     "no dieline yet": (gone(cut), "compose", "run `design-os-brand box` first"),
     "dieline cut short": (written(cut, "<svg"), "compose", "dieline.svg is not valid SVG"),
     "dieline without a viewBox": (written(cut, SVG.format("", "")), "artwork", "dieline.svg needs a viewBox"),
     "dieline with a line that has no end": (written(cut, SVG.format(' viewBox="0 0 9 9"', '<line x1="1" y1="1"/>')), "artwork", "dieline.svg: something in the CUT layer"),
-    "dieline with a line that ends nowhere": (written(cut, SVG.format(' viewBox="0 0 9 9"', '<line x1="1" y1="1" x2="nan" y2="1"/>')), "artwork", "CUT layer"),
+    "dieline with a line that ends nowhere": (written(cut, SVG.format(' viewBox="0 0 9 9"', '<line x1="1" y1="1" x2="nan" y2="1"/>')), "artwork", "dieline.svg: something in the CUT layer"),
     "dieline on a page of no size": (written(cut, SVG.format(' viewBox="0 0 nan 9"', "")), "artwork", "dieline.svg needs a viewBox"),
     "artwork text turned by no number": (swapped(' data-weight=', ' data-turn="x" data-weight='), "artwork", "data-turn must be a number"),
     "artwork text with an empty spacing": (swapped(' data-spacing="0"', ' data-spacing=""'), "artwork", "data-spacing must be a number"),
-    "artwork text with no words": (swapped(' data-text="Muối ớt giã"', ' data-text=""'), "artwork", "a line has no words"),
+    "artwork text with no words": (swapped(' data-text="Muối ớt giã"', ' data-text=""'), "artwork", "artwork.svg: a text has no words"),
     "artwork text of a size below zero": (swapped(' data-size-mm="', ' data-size-mm="-'), "artwork", "data-size-mm must be a number above 0"),
     "artwork text without a size": (swapped(" data-size-mm=", " data-size="), "artwork", "needs data-size-mm"),
     "artwork text in a font that nobody named": (swapped(' data-font="', ' data-font="un'), "artwork", "no font with the role un"),
@@ -145,6 +145,20 @@ def test_a_folder_called_brand_json_is_a_problem_and_not_a_traceback(jar):
     (jar / rec.FILE).mkdir()
     line, = validation.judge(jar)["problems"]
     assert line.startswith("record: ") and "brand.json" in line
+
+
+def test_the_script_of_the_skill_cannot_run_on_a_file(tmp_path):
+    (tmp_path / "brand").write_text("")
+    done = subprocess.run([sys.executable, str(ROOT / "skills/es-brand-identity/validate.py"), "--repo-root", str(ROOT), str(tmp_path / "brand")],
+                          capture_output=True, text=True)
+    assert done.returncode == 2 and done.stderr.startswith("cannot run: ") and len(done.stderr.splitlines()) == 1
+
+
+def test_a_folder_in_the_place_of_the_token_file_is_no_token_file(jar):
+    file = jar / tokens.FILE
+    file.unlink(missing_ok=True)
+    file.mkdir(parents=True)
+    assert not tokens.check(jar)["ok"]
 
 
 def test_only_what_is_printed_has_a_proof_to_grow_old(jar):

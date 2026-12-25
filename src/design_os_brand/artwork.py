@@ -37,6 +37,8 @@ def lacks(folder, surface):
 def _notes(data, surface, shape):
     """What compose wrote beside a text: its font, its size, its turn. Each check reads them, so none can judge a text without them."""
     note, words = shape.data, f"{surface['artwork']}, text {shape.data['text']!r}" if "text" in shape.data else surface["artwork"]
+    if "text" in note and not note["text"].strip():
+        raise rec.RecordError(f"{surface['artwork']}: a text has no words; compose the artwork again")
     needed = ("font", "size-mm", "spacing", "weight", *(("lang",) if note.get("label") else ())) if "text" in note else ()
     for name in needed:
         if name not in note:
@@ -223,13 +225,13 @@ def _strokes(contours):
 def _same_letters(shape, d):
     """The words as the font draws them. A line that lost one tone mark keeps its width and its height, so the shapes are compared."""
     rings, commands = svg.outline(d)
-    if not rings:
-        return False
     turn, slack = float(shape.data.get("turn", 0)), min(SLACK, float(shape.data["size-mm"]) / 100)  # a dot in small print is small too
     drawn, wanted = _points(shape.contours, turn), _points(commands)
     if not shape.even_odd and _strokes(shape.contours) == _strokes(commands) and all(math.dist(a, b) < slack / 2 for a, b in zip(drawn, wanted)):
         return True
-    right, seen = svg.fill_area(rings), _upright(shape.area, shape.data)
+    right, seen = svg.fill_area(rings) if rings else Polygon(), _upright(shape.area, shape.data)
+    if right.is_empty:
+        return False
     moved = translate(seen, right.bounds[0] - seen.bounds[0], right.bounds[1] - seen.bounds[1])
     return right.symmetric_difference(moved).buffer(-slack).is_empty
 

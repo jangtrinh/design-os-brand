@@ -60,6 +60,13 @@ def _open(path, shown):
     return font
 
 
+def _glyphs(font, place, shown):
+    try:
+        return font.getGlyphSet(location=place or None)
+    except Exception as error:  # the tables of a variable font are read here for the first time
+        raise FontError(f"{shown}: its weights cannot be read ({type(error).__name__}); get the file again from its maker") from None
+
+
 def _draw(glyphs, name, pen, shown):
     try:
         glyphs[name].draw(pen)
@@ -158,7 +165,7 @@ def outline(path, text, size, spacing=0.0, weight=None):
     hb.shape(shaper, buffer)
     if any(info.codepoint == 0 for info in buffer.glyph_infos):
         raise FontError(f"{path}: {text!r} cannot be drawn, a letter comes out as an empty box; use another file of this font")
-    glyphs, order = font.getGlyphSet(location=place or None), font.getGlyphOrder()
+    glyphs, order = _glyphs(font, place, path), font.getGlyphOrder()
     scale, x = size / font["head"].unitsPerEm, 0.0
     shapes, box = SVGPathPen(glyphs, ntos=lambda v: f"{v:.4f}".rstrip("0").rstrip(".")), BoundsPen(glyphs)
     for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):

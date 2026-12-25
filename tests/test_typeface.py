@@ -5,7 +5,7 @@ from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 import fontmaker
 from design_os_brand import record as rec, typeface
-from shipped import change
+from shipped import ROOT, change
 
 
 def check(folder, **options):
@@ -92,6 +92,17 @@ def test_a_font_with_damaged_drawings_is_refused(brand):
         typeface.check(brand)
     with pytest.raises(typeface.FontError, match="body.ttf: the drawing of"):
         typeface.outline(path, "Trà", 10)
+
+
+def test_a_font_with_damaged_weights_is_refused(tmp_path):
+    path = ROOT / "fonts/ngay-ngan/variable/NgayNgan[wght].ttf"
+    whole = bytearray(path.read_bytes())
+    for name in ("fvar", "gvar"):
+        place, broken = TTFont(path).reader.tables[name], whole[:]
+        broken[place.offset:place.offset + place.length] = b"\xff" * place.length
+        (tmp_path / f"{name}.ttf").write_bytes(broken)
+        with pytest.raises(typeface.FontError, match=f"{name}.ttf"):
+            typeface.outline(tmp_path / f"{name}.ttf", "Trà", 10, weight=700)
 
 
 def test_a_font_with_one_drawing_for_both_cases_passes(brand):
