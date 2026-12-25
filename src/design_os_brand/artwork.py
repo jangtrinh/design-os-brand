@@ -34,6 +34,24 @@ def lacks(folder, surface):
     return found + [f"no file {name}" for name in named if not rec.inside(folder, name).is_file()]
 
 
+def _notes(data, surface, shape):
+    """What compose wrote beside a text: its font, its size, its turn. Each check reads them, so none can judge a text without them."""
+    note, words = shape.data, f"{surface['artwork']}, text {shape.data['text']!r}" if "text" in shape.data else surface["artwork"]
+    needed = ("font", "size-mm", "spacing", "weight", *(("lang",) if "label" in note else ())) if "text" in note else ()
+    for name in needed:
+        if name not in note:
+            raise rec.RecordError(f"{words} needs data-{name}; compose the artwork again")
+    for name in ("turn", "size-mm", "spacing", "weight"):
+        try:
+            wrong = not math.isfinite(float(note.get(name) or 0))
+        except ValueError:
+            wrong = True
+        if wrong:
+            raise rec.RecordError(f"{words}: data-{name} must be a number, and it is {note[name]!r}; compose the artwork again")
+    if needed and note["font"] not in {face["role"] for face in data.get("type", [])}:
+        raise rec.RecordError(f"{words}: the brand record has no font with the role {note['font']}")
+
+
 def load(folder, surface):
     missing = lacks(folder, surface)
     if missing:
@@ -41,8 +59,9 @@ def load(folder, surface):
     cut = surface["dieline"]
     box = dieline.read(rec.inside(folder, cut["svg"]), cut["style"], cut["size_mm"])
     drawing = svg.read(rec.inside(folder, surface["artwork"]))
-    background, content, loose = [], {}, []
+    background, content, loose, data = [], {}, [], rec.load(folder)
     for shape in drawing.shapes:
+        _notes(data, surface, shape)
         top = shape.groups[0] if shape.groups else ""
         if top == "background":
             background.append(shape)

@@ -43,6 +43,20 @@ def record(jar):
     return rec.FILE
 
 
+def artwork(jar):
+    return surface_of(jar)["artwork"]
+
+
+def swapped(old, new):
+    """The artwork of the jar with one note changed on every text."""
+    def fault(jar):
+        path = jar / artwork(jar)
+        text = path.read_text(encoding="utf-8")
+        assert old in text
+        path.write_text(text.replace(old, new), encoding="utf-8")
+    return fault
+
+
 SVG = '<svg xmlns="http://www.w3.org/2000/svg"{}><g id="CUT">{}</g></svg>'
 FAULTS = {
     "record in another encoding": (written(record, "é".encode("utf-16")), "status", "brand.json is not text in UTF-8"),
@@ -60,6 +74,10 @@ FAULTS = {
     "dieline cut short": (written(cut, "<svg"), "compose", "dieline.svg is not valid SVG"),
     "dieline without a viewBox": (written(cut, SVG.format("", "")), "artwork", "dieline.svg needs a viewBox"),
     "dieline with a line that has no end": (written(cut, SVG.format(' viewBox="0 0 9 9"', '<line x1="1" y1="1"/>')), "artwork", "CUT layer"),
+    "artwork text turned by no number": (swapped(' data-weight=', ' data-turn="x" data-weight='), "artwork", "data-turn must be a number"),
+    "artwork text without a size": (swapped(" data-size-mm=", " data-size="), "artwork", "needs data-size-mm"),
+    "artwork text in a font that nobody named": (swapped(' data-font="', ' data-font="un'), "artwork", "no font with the role un"),
+    "artwork text of the label without a language": (swapped(" data-lang=", " data-tongue="), "artwork", "needs data-lang"),
     "no mark": (gone(master), "mark", "master.svg"),
     "mark cut short": (written(master, "<svg"), "mark", "master.svg: the file is not valid SVG"),
     "mark in another encoding": (written(master, "<svg>é</svg>".encode("latin-1")), "mark", "master.svg is not text in UTF-8"),
