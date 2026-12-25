@@ -2,10 +2,11 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "studio/goods"))
-np = pytest.importorskip("numpy")
+
 import cap  # noqa: E402
 import drape  # noqa: E402
 import values  # noqa: E402
