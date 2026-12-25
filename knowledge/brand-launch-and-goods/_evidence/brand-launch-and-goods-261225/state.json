@@ -9,7 +9,7 @@
   "resolved": [],
   "required_claim_ids": [],
   "minimum_independent_sources": 2,
-  "last_weighted_delta": 0.11764705882352941,
+  "last_weighted_delta": 0.13071895424836602,
   "researcher_runtime": "claude-code",
   "consecutive_low_delta_rounds": 0
 }

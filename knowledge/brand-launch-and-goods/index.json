@@ -4003,6 +4003,70 @@
     "links_in_count": 1
   },
   {
+    "id": "sticker-gap-ecoenclose",
+    "path": "claims/sticker-gap-ecoenclose.md",
+    "sha256": "04c8b46de5730221016a95e924c01383f8ce94d87c188fd23cbb48d3a0999a8c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ecoenclose-com-artwork-stickers"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "goods-and-clothes-print-limits"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "goods-smallest-gap-sticker"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "sticker-line-ecoenclose",
+    "path": "claims/sticker-line-ecoenclose.md",
+    "sha256": "d1d658ec862338d0818cb58f7332648478c88181e4d8ba1a5ef7172a3e340130",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ecoenclose-com-artwork-stickers"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "goods-and-clothes-print-limits"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "goods-smallest-line-sticker"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
     "id": "sticker-line-moo",
     "path": "claims/sticker-line-moo.md",
     "sha256": "85dbe78ac522559a83ed4c9644a1895cebf62a510d6c68744f56ef0fa2b1df13",
@@ -5000,7 +5064,7 @@
   {
     "id": "goods-and-clothes-print-limits",
     "path": "goods-and-clothes-print-limits.md",
-    "sha256": "3ec3c354939296f077b87ec51403244459c6016d8d8624fe3b284c8927b0aaa7",
+    "sha256": "c4304a3b2c1e394d8c70da5cbf0fc8db8c61bfbbcbba7d651155af5916b3c09e",
     "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
     "object_type": "guide",
     "superseded_by": null,
@@ -5187,10 +5251,18 @@
       {
         "link_type": "cites",
         "target_id": "uv-reversed-text-brandhk"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "sticker-line-ecoenclose"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "sticker-gap-ecoenclose"
       }
     ],
     "links_in": [],
-    "source_count": 23,
+    "source_count": 24,
     "evidence_age_days": 0,
     "links_in_count": 0
   },
@@ -5337,6 +5409,29 @@
       {
         "link_type": "limit-from",
         "target_id": "screen-line-gap-lynka"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "goods-smallest-gap-sticker",
+    "path": "limits/goods-smallest-gap-sticker.md",
+    "sha256": "167f69aa5ffd6d3e54a98e62bbecf8eaf4dca4d8dc29fce18ff7dee85a5d348f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "sticker-gap-ecoenclose"
       }
     ],
     "links_in": [],
@@ -5639,7 +5734,7 @@
   {
     "id": "goods-smallest-line-sticker",
     "path": "limits/goods-smallest-line-sticker.md",
-    "sha256": "8b58b0395eb5a69861cba2cdcdf9eb5ca74feb7de111bf67f139f0cb57f2079b",
+    "sha256": "fd23d06431081ad9e8ab2ab677be110e9916d7c2f08b6b76b2af2d4eb39077bb",
     "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
     "object_type": "limit",
     "superseded_by": null,
@@ -5652,6 +5747,10 @@
       {
         "link_type": "limit-from",
         "target_id": "sticker-line-tradeprint"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "sticker-line-ecoenclose"
       }
     ],
     "links_in": [],
@@ -8567,6 +8666,33 @@
       {
         "link_type": "supported-by",
         "source_id": "ebay-photo-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "www-ecoenclose-com-artwork-stickers",
+    "path": "sources/www-ecoenclose-com-artwork-stickers.md",
+    "sha256": "74b02893ff7bcf4d0d53d2611bd3210a46ae04e86a5f2c2b058bf5c842735868",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "sticker-gap-ecoenclose"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "sticker-line-ecoenclose"
       }
     ],
     "source_count": 1,

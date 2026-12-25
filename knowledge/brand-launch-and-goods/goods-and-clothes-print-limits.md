@@ -9,6 +9,8 @@ when:
 trust_tier: "draft"
 version: "1.0.0"
 source_attribution:
+  - uri: "_evidence/brand-launch-and-goods-261225/sources/g-ecoenclose-sticker.txt"
+    sha256: "1533c7cc4bc017df14bb30700a97bb47292226fbcb59697c43559e57632f4772"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/g-alchemy.txt"
     sha256: "41476cc595058b7626d0db0d66ed3d328b23cbe567eee74457c034650142f67f"
   - uri: "_evidence/brand-launch-and-goods-261225/sources/g-brandhk-uv.txt"
@@ -144,6 +146,10 @@ link_types:
     target_id: "engraving-fine-lines-yeti"
   - link_type: "cites"
     target_id: "uv-reversed-text-brandhk"
+  - link_type: "cites"
+    target_id: "sticker-line-ecoenclose"
+  - link_type: "cites"
+    target_id: "sticker-gap-ecoenclose"
 ---
 
 # Print limits for goods and clothes
@@ -170,7 +176,7 @@ Observed: each value is the strictest minimum among the printers quoted below. A
 | Mug, sublimation | 0.5 | - | - |
 | Bottle or cup, laser engraving | 0.5291 | 0.5291 | 3.175 |
 | Flatbed UV print | 0.5 | - | - |
-| Printed sticker | 0.1763 | - | - |
+| Printed sticker | 0.3527 | 1.5875 | - |
 | Enamel pin | 0.2 | 0.5 | - |
 
 ### Screen print on cloth
@@ -248,6 +254,10 @@ Observed: each value is the strictest minimum among the printers quoted below. A
 <!-- ease:claim id=uv-line-brandhk -->
 
 ### Sticker
+- EcoEnclose gives two minimum strokes under the same label, 0.25 pt and 1 pt. The larger is used.
+<!-- ease:claim id=sticker-line-ecoenclose -->
+- It asks for spaces of at least 1/16 inch so they do not fill in.
+<!-- ease:claim id=sticker-gap-ecoenclose -->
 - Tradeprint gives 0.5 pt as the smallest line for roll labels.
 <!-- ease:claim id=sticker-line-tradeprint -->
 - StickerCanada keeps important content 2 mm inside the cut.
@@ -282,7 +292,7 @@ Observed: each value is the strictest minimum among the printers quoted below. A
 <!-- ease:claim id=uv-reversed-text-brandhk -->
 
 ### Not known
-- No gap for woven labels, sublimation, UV print or stickers, and no letter height in mm for sublimation, UV print, stickers or pins.
+- No gap for woven labels, sublimation or UV print, and no letter height in mm for sublimation, UV print, stickers or pins.
 - No limit for pad printing or fired ceramic print on mugs.
 - No smallest line, gap or letter for digital press on coated or uncoated board or paper. One digital press sheet was read, but it does not name the board, so it is not used.
 - No largest print area for bags from a page that was read, and no print area for bottles from a printer's page.
