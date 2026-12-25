@@ -41,12 +41,14 @@ def _notes(data, surface, shape):
     for name in needed:
         if name not in note:
             raise rec.RecordError(f"{words} needs data-{name}; compose the artwork again")
-    for name in ("turn", "size-mm", "spacing", "weight"):
+    for name in [name for name in ("turn", "size-mm", "spacing", "weight") if name in note]:
+        if name == "weight" and not note[name]:
+            continue  # the font has one weight, and nobody chose it
         try:
-            wrong = not math.isfinite(float(note.get(name) or 0))
+            clear = math.isfinite(float(note[name]))
         except ValueError:
-            wrong = True
-        if wrong:
+            clear = False
+        if not clear:
             raise rec.RecordError(f"{words}: data-{name} must be a number, and it is {note[name]!r}; compose the artwork again")
     if needed and note["font"] not in {face["role"] for face in data.get("type", [])}:
         raise rec.RecordError(f"{words}: the brand record has no font with the role {note['font']}")

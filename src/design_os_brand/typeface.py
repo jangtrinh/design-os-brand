@@ -125,6 +125,8 @@ def _rights(font, face):
 def outline(path, text, size, spacing=0.0, weight=None):
     """Shape one line with HarfBuzz and return its outlines. The baseline is y = 0 and y grows downwards."""
     text = unicodedata.normalize("NFC", text)
+    if not text.strip():
+        raise FontError(f"a line has no words: {text!r}; leave it out")
     font = _open(path, str(path))
     known = font.getBestCmap()
     lost = sorted({c for c in text if ord(c) not in known})

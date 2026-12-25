@@ -21,8 +21,6 @@ FIELDS = {
 PARTS = {"floods", "scenes", "items"}
 FLOOD = ({"panels", "colour"}, set())
 SCENE = ({"panels", "file", "x", "y", "width"}, {"recolour", "wraps"})
-NUMBERS = {"x", "y", "width", "size_mm", "leading", "spacing", "weight"}
-LISTS = {"panels", "lines"}
 CRUMB_MM2 = 0.05
 
 
@@ -142,7 +140,7 @@ class _Page:
     def item(self, item):
         if not isinstance(item, dict):
             raise LayoutError(f"each item must be an object with a kind, and one is {item!r}")
-        if item.get("kind") not in FIELDS:
+        if not isinstance(item.get("kind"), str) or item["kind"] not in FIELDS:
             raise LayoutError(f"kind must be one of {', '.join(FIELDS)}")
         _fields(item["kind"], item, *FIELDS[item["kind"]])
         left, top = self.panel(item["panel"]).bounds[:2]
@@ -191,6 +189,20 @@ def _number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def _words(values):
+    return all(isinstance(value, str) for value in values)
+
+
+MUST_BE = {
+    **dict.fromkeys(("x", "y", "leading", "spacing"), ("a number", _number)),
+    **dict.fromkeys(("width", "size_mm"), ("a number above 0", lambda value: _number(value) and value > 0)),
+    "weight": ("a number", lambda value: value is None or _number(value)),
+    **dict.fromkeys(("panels", "lines"), ("a list of text, with one or more in it", lambda value: isinstance(value, list) and value and _words(value))),
+    **dict.fromkeys(("panel", "file", "font", "colour", "align", "label", "lang"), ("text", lambda value: isinstance(value, str))),
+    "recolour": ("an object that names a colour for a colour", lambda value: isinstance(value, dict) and _words(value.values())),
+}
+
+
 def _fields(kind, item, needed, optional):
     if not isinstance(item, dict):
         raise LayoutError(f"each {kind} must be an object, and one is {item!r}")
@@ -198,12 +210,10 @@ def _fields(kind, item, needed, optional):
         raise LayoutError(f"{kind} has an unknown field {name}")
     for name in sorted(needed - set(item)):
         raise LayoutError(f"{kind} needs {name}")
-    for name in sorted(NUMBERS & set(item)):
-        if not _number(item[name]) and (name, item[name]) != ("weight", None):
-            raise LayoutError(f"{kind}: {name} must be a number, and it is {item[name]!r}")
-    for name in sorted(LISTS & set(item)):
-        if not isinstance(item[name], list) or not item[name] or not all(isinstance(one, str) for one in item[name]):
-            raise LayoutError(f"{kind}: {name} must be a list of text, with one or more in it")
+    for name in sorted(MUST_BE.keys() & set(item)):
+        what, fits = MUST_BE[name]
+        if not fits(item[name]):
+            raise LayoutError(f"{kind}: {name} must be {what}, and it is {item[name]!r}")
 
 
 def _plan(path):
