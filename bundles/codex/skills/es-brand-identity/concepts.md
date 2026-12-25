@@ -77,4 +77,5 @@ Two families are enough: one with a voice for a few words, one that stays clear 
 ## 7. What the material allows
 
 Ask the printer for the process and the board before you draw thin things. The strictest limit of the two applies.
-`design-os-brand limits WORD` shows each number and the claims behind it. The printer's own number replaces it, in `printer_limits`.
+`design-os-brand limits WORD` shows each number and the claims behind it. The printer's own number replaces it, in `printer_limits`,
+under the name without the material and the process: `bleed`, not `bleed-coated-board`. Any other name is refused.

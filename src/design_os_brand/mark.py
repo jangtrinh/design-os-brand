@@ -80,7 +80,7 @@ def picture(folder, result):
         raise MarkError("no surface in the record is printed, so there is no size to show the mark at")
     parts, down, frames = [], 0, []
     for row in result["surfaces"]:
-        text = rec.inside(folder, rec.mark_file(data, named[row["surface"]])).read_text(encoding="utf-8")
+        text = rec.text_of(rec.inside(folder, rec.mark_file(data, named[row["surface"]])))
         x, y, width, height = svg.read_text(text).view_box
         unit = width / 100
         body = text[text.index(">", text.index("<svg")) + 1:text.rindex("</svg>")]

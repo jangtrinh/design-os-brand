@@ -53,6 +53,6 @@ def write(folder):
 
 def check(folder):
     path = rec.inside(folder, FILE)
-    same = path.exists() and path.read_text(encoding="utf-8") == text(folder)
+    same = path.is_file() and path.read_text(encoding="utf-8", errors="replace") == text(folder)
     found = [] if same else [{"kind": "tokens", "file": FILE, "advice": "missing or out of date; run `design-os-brand tokens`"}]
     return {"ok": same, "file": FILE, "findings": found}

@@ -133,15 +133,19 @@ def _require_receipt(folder, data, name):
     command = f"`design-os-brand {name}`"
     if not path.is_file():
         raise GateError(f"the {name} check has not run; run {command} first")
-    body = json.loads(path.read_text(encoding="utf-8"))
-    fresh = body["sections_sha256"] == rec.canonical_digest(_check_view(data, name)) and all(
-        rec.inside(folder, f["path"]).is_file() and rec.digest(rec.inside(folder, f["path"])) == f["sha256"]
-        for f in body["files"])
+    try:
+        body = json.loads(rec.text_of(path, GateError))
+        fresh = body["sections_sha256"] == rec.canonical_digest(_check_view(data, name)) and all(
+            rec.inside(folder, f["path"]).is_file() and rec.digest(rec.inside(folder, f["path"])) == f["sha256"]
+            for f in body["files"])
+        good = body["ok"] is True
+        left = [f"{row['surface']} {blank}" for row in body["result"].get("surfaces", []) for blank in row.get("blanks", [])]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise GateError(f"checks/{name}.json is damaged; run it again with {command}") from None
     if not fresh:
         raise GateError(f"the {name} check is older than the files or values it read; run it again with {command}")
-    if body["ok"] is not True:
+    if not good:
         raise GateError(f"the {name} check failed; read checks/{name}.json, fix it, then run {command}")
-    left = [f"{row['surface']} {blank}" for row in body["result"].get("surfaces", []) for blank in row.get("blanks", [])]
     if left:
         raise GateError(f"{len(left)} blank(s) still hold the place of a fact: {', '.join(left)}; get the fact from the owner and write it in the layout")
 

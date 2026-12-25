@@ -104,7 +104,7 @@ def serve(workspace, source, target):
     for line in source:
         reply = _reply(workspace, line)
         if reply:
-            target.write(json.dumps({"jsonrpc": "2.0", **reply}, ensure_ascii=False) + "\n")
+            target.write(json.dumps({"jsonrpc": "2.0", **reply}) + "\n")  # plain ASCII, which every output can hold
             target.flush()
 
 

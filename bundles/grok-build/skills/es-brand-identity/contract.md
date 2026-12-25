@@ -1,11 +1,11 @@
-<!-- sha256: f258d29ca14459f0c7b1a0f8fee87f3354afdca72b652c2dea2ebbbb2b9b9ae8 -->
+<!-- sha256: c83e6481005f14b30022c8d3ae45d141637c876bd92edb9a2cedbd6dbef39413 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "3922ecf5442672b92acefea977bc883326b933c080e8866f5bfe179f5de983d2",
+ "source_sha256": "de7a7de470122e8cd40ba9e9c8d2ec56d372ebd4836b4d7154bd31e1caaf2434",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the six gates and the next step",
@@ -49,7 +49,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "colours": [{"role": "id: a-z, 0-9 and -", "name": "text", "srgb": "3 numbers, 0 to 1", "cmyk?": "4 numbers, 0 to 100", "spot?": "text", "screen_only?": "true"}],
   "pairs": [{"front": "id: a-z, 0-9 and -", "back": "id: a-z, 0-9 and -", "use": "text|large-text|graphic"}],
   "type": [{"role": "id: a-z, 0-9 and -", "family": "text", "file": "file in the brand folder", "licence": "text", "languages": ["language code such as vi"], "outlined_only?": "boolean"}],
-  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "id: a-z, 0-9 and -", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "other_amounts?": ["text"], "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
+  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "bleed|colour-difference|glue-ink-overlap|print-contrast-large-text|print-contrast-text|safe-from-cut|safe-from-fold|smallest-gap|smallest-gap-several-inks|smallest-part|smallest-part-several-inks|smallest-text|smallest-text-several-inks|smallest-text-white|total-ink", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "other_amounts?": ["text"], "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
   "unknown": ["text"],
   "rules": [{"id": "id: a-z, 0-9 and -", "statement": "text", "basis": "decided|measured|source|proposed", "owner": "text", "evidence?": "text"}]
  },

@@ -13,6 +13,8 @@ from shapely import make_valid
 from shapely.geometry import LineString, Polygon
 from shapely.ops import polygonize, unary_union
 
+from design_os_brand import record as rec
+
 SVG = "{http://www.w3.org/2000/svg}"
 CURVE_STEPS = 32
 SHAPES = {"path", "rect", "circle", "ellipse", "polygon"}
@@ -76,7 +78,11 @@ class _Flat(BasePen):
 
 
 def read(path):
-    return read_text(Path(path).read_text(encoding="utf-8"))
+    text = rec.text_of(path, SvgError)
+    try:
+        return read_text(text)
+    except SvgError as error:
+        raise SvgError(f"{Path(path).name}: {error}") from None
 
 
 def read_text(text):
@@ -196,6 +202,13 @@ def _path_data(node, tag):
     cx, cy = number("cx"), number("cy")
     rx, ry = (number("r"),) * 2 if tag == "circle" else (number("rx"), number("ry"))
     return f"M{cx - rx} {cy}A{rx} {ry} 0 1 0 {cx + rx} {cy}A{rx} {ry} 0 1 0 {cx - rx} {cy}Z"
+
+
+def outline(d):
+    """One path as rings of short lines, and as the commands it was written in."""
+    pen = _Flat()
+    parse_path(d, pen)
+    return pen.lines, pen.commands
 
 
 def fill_area(rings, even_odd=False):

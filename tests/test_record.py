@@ -39,6 +39,8 @@ def test_complete_record_passes(brand):
     (lambda d: d["mark"].update(master="../secret.svg"), "/mark/master"),
     (lambda d: d["mark"].update(min_width_px=True), "/mark/min_width_px"),
     (lambda d: d["rules"][0].update(basis="maybe"), "/rules/0/basis"),
+    (lambda d: d["surfaces"][0].update(printer_limits=[{"limit": "bleed-coated-board", "value": 5, "evidence": "mail"}]),
+     "/surfaces/0/printer_limits/0/limit"),
     (lambda d: d["surfaces"][0].update(label={"market": "VN", "goods": "food", "net_amount": 50, "net_unit": "g", "nutrition": "shown",
                                               "units": {"count": 2.5, "each": 20}}), "/surfaces/0/label/units/count"),
 ])
@@ -54,6 +56,7 @@ def test_broken_record_names_the_field(brand, edit, change, field):
     (lambda d: d["type"][0].update(languages=["en"]), "no font covers 'vi'"),
     (lambda d: d["rules"][0].update(basis="source"), "needs evidence"),
     (lambda d: d["colours"][0].update(screen_only=True, spot="Gold"), "a colour that is never printed has no ink"),
+    (lambda d: d["surfaces"][0].update(printer_limits=[{"limit": "bleed", "value": v, "evidence": "mail"} for v in (3, 5)]), "limit 'bleed' is used twice"),
 ])
 def test_parts_must_agree_with_each_other(brand, edit, change, words):
     edit(brand, change)
