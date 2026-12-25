@@ -1,8 +1,8 @@
 {
   "check": "motion",
   "ok": true,
-  "tool": "0.1.0",
-  "sections_sha256": "5d10857d2a6d9f6ea5b1f8525dab1aaff44c7366fd096222a7a12e1a5466569d",
+  "tool": "0.2.0",
+  "sections_sha256": "eba4a05144a4e5fff8eed89324aa94e116f9c26fbc5de14f76b91922c8478aed",
   "files": [
     {
       "path": "mark/master.svg",
@@ -23,6 +23,10 @@
     {
       "path": "film/film.mp4",
       "sha256": "ba961e0a3488590c12b6a18667361b2574166e4d9890c62d94f7ba47564a0626"
+    },
+    {
+      "path": "page/index.html",
+      "sha256": "00413cd066b8b60a3b360eb1b66e8a70ebdd1190caa54cff3962ec05c98fd1ec"
     }
   ],
   "result": {
@@ -51,7 +55,9 @@
         }
       }
     },
-    "told": [],
+    "told": [
+      "page/index.html: look at it with motion switched off; every word and picture must still be there"
+    ],
     "findings": []
   }
 }

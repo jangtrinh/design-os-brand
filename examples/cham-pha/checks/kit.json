@@ -1,8 +1,8 @@
 {
   "check": "kit",
   "ok": true,
-  "tool": "0.1.0",
-  "sections_sha256": "1e72bb68a4a9a376859de3b5014332c6a8b0ec13f6a37a16618066d18d2dd9fe",
+  "tool": "0.2.0",
+  "sections_sha256": "7bac2c00ffaf40a7acda8676ed0c2ace60b8d777bda94a4f818484549f2193b5",
   "files": [
     {
       "path": "goods/shirt.jpg",
@@ -45,6 +45,10 @@
       "sha256": "40de7d70874844fac514b26cefda76540d124c5724ded719e35c7101b96dcab4"
     },
     {
+      "path": "page/index.html",
+      "sha256": "506f5c36784c4b8646570765413b954146cb0179e1ce952a12d40b67fd4d3e5c"
+    },
+    {
       "path": "stage/seen.json",
       "sha256": "d7796c44bf9755b71131831f3cf54af4e636d71c8658c0f6ce8523d2933c5817"
     },
@@ -77,6 +81,74 @@
       "sha256": "e68970946a4bf97e5668d45067b2b51971cd4a3497dd128f5af3fb36e87c0de8"
     },
     {
+      "path": "fonts/BricolageGrotesque-Bold.ttf",
+      "sha256": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d"
+    },
+    {
+      "path": "fonts/BricolageGrotesque-Regular.ttf",
+      "sha256": "972a6d098c9867ae131d0ea99e221e63976b11a19d4b931c2c7ace525674e4f6"
+    },
+    {
+      "path": "mark/master.svg",
+      "sha256": "cb81324af44e92f4a145f0e969a9bd765d9769f7ed1f6f4fd9717e74dbcfaddf"
+    },
+    {
+      "path": "mark/two-lines.svg",
+      "sha256": "25cc2cd7cf724a197500f7066696602f3c013f8329e53393fb944838e1a4a59a"
+    },
+    {
+      "path": "page/chips-1.svg",
+      "sha256": "d95bc970ac5f6c96442c60d1c3df8fa4e506411c6c2dab04f950d96f38b674fe"
+    },
+    {
+      "path": "page/chips-2.svg",
+      "sha256": "efbdf9cec5a64812641d91532b8c2bc1d3386128fa244568cc1504cfd348300d"
+    },
+    {
+      "path": "page/chips-3.svg",
+      "sha256": "81617acc326d832cc49168870e17d0369566135b9aebcd86e8f37d8fce8dd450"
+    },
+    {
+      "path": "page/grit-1.svg",
+      "sha256": "f074fecd258fba796bb29670580d3c222881191af9981d4d9b1a2d0daed45e24"
+    },
+    {
+      "path": "page/grit-2.svg",
+      "sha256": "3c1e6e1bcc49122644d3d714117044dc9dff6b89b6b4751085a44baf1853278c"
+    },
+    {
+      "path": "page/grit-3.svg",
+      "sha256": "ff8fd2a4e3eb0818c01ad83eec106805423ee179fe26cc244144b481c71d67cd"
+    },
+    {
+      "path": "page/heap.svg",
+      "sha256": "e87368bed24125a927f38f997425717e696dac0eff7e0eca9c5124b42d5dec18"
+    },
+    {
+      "path": "page/style.css",
+      "sha256": "3b8bb4682cda03fc143bdcf95f198f3274f0fd5a64b8c24d88a4e88a8f3194fb"
+    },
+    {
+      "path": "stage/bags.jpg",
+      "sha256": "90b4efbc1b0ea09df4602752cc6912ed67a61cf2cbf3fc51d603328399bf68b9"
+    },
+    {
+      "path": "stage/cham.jpg",
+      "sha256": "1d31c0779a2e8e6d245c52ffa54f0d33db0593db1ad80e0d983d3faccda9fc90"
+    },
+    {
+      "path": "stage/coi.jpg",
+      "sha256": "9b85fc1aa57fb8d205d493158bbf6d57ce82bf8b8f1bff2fc4e94b4dfa2dd28f"
+    },
+    {
+      "path": "stage/mam.jpg",
+      "sha256": "028a0305c59aad3f8ee859f71f8c7a65f9a24f47d8ce9906863ba2705ca9b48e"
+    },
+    {
+      "path": "stage/picks.jpg",
+      "sha256": "d1317a5fed658af6a869e2ce3c532c366260de498ca5807ced27311d748efa63"
+    },
+    {
       "path": "screen/avatar.png",
       "sha256": "187dd570b8873ad1d7438ccbea44d64bbeaffbf4bc6a58433b5763d3451952d7"
     },
@@ -85,12 +157,16 @@
       "sha256": "5d5a1c7fc38630c9c126caf527a556b188e96974d8320f4d1cae36706f1a12f4"
     },
     {
-      "path": "stage/bags.jpg",
-      "sha256": "90b4efbc1b0ea09df4602752cc6912ed67a61cf2cbf3fc51d603328399bf68b9"
-    },
-    {
       "path": "stage/family.jpg",
       "sha256": "f6e429c67fa387ea4a66d402016a909d089f01930252bbee84b05241e5ad74e7"
+    },
+    {
+      "path": "screen/avatar.svg",
+      "sha256": "059738d39e2294b96c2358d3ca48bbec0f47fd85a32ab9a35a906f1f373277e1"
+    },
+    {
+      "path": "screen/post-1.svg",
+      "sha256": "0f3c7c68742a02f9dd816a70b27cf74103322dcec08916cf275ca85fcec52386"
     },
     {
       "path": "label/layout.json",
@@ -121,6 +197,7 @@
     "ok": true,
     "parts": 29,
     "seen": {
+      "page": 19,
       "pictures": 19,
       "film": 22
     },
@@ -129,7 +206,62 @@
       "surfaces/jar-label": "Nhãn phẳng của hũ 120 g; các ảnh bày cối thay cho hũ này"
     },
     "where": {
+      "pictures/bag": {
+        "page": [
+          "figure"
+        ],
+        "pictures": [
+          "goods/bag.jpg"
+        ]
+      },
+      "pictures/shirt": {
+        "page": [
+          "figure"
+        ],
+        "pictures": [
+          "goods/shirt.jpg"
+        ]
+      },
+      "colours/paper": {
+        "page": [
+          "main"
+        ],
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "colours/stone": {
+        "page": [
+          "main"
+        ],
+        "pictures": [
+          "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
+        ]
+      },
+      "type/display": {
+        "page": [
+          "h1",
+          "h2",
+          "h2",
+          "h2",
+          "h2",
+          "h2",
+          "p"
+        ],
+        "pictures": [
+          "screen/post-1.png"
+        ],
+        "film": [
+          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
+        ]
+      },
       "mark/master": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "stage/family.jpg",
           "motion/mark.mp4"
@@ -139,7 +271,48 @@
           "film/film.mp4 0:35 Muối ớt giã, còn thấy hạt."
         ]
       },
+      "motion": {
+        "page": [
+          "figure",
+          "div",
+          "div",
+          "div",
+          "figure",
+          "figure",
+          "figure",
+          "div"
+        ],
+        "pictures": [
+          "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:35 Muối ớt giã, còn thấy hạt."
+        ]
+      },
+      "type/label": {
+        "page": [
+          "p",
+          "figcaption",
+          "p",
+          "p",
+          "p",
+          "p",
+          "figcaption"
+        ],
+        "pictures": [
+          "stage/family.jpg",
+          "screen/post-1.png"
+        ],
+        "film": [
+          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
+        ]
+      },
       "surfaces/bowl-enamel": {
+        "page": [
+          "figure",
+          "figure"
+        ],
         "pictures": [
           "stage/family.jpg"
         ],
@@ -148,7 +321,34 @@
           "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
+      "colours/chilli": {
+        "page": [
+          "div",
+          "div",
+          "div",
+          "div"
+        ],
+        "pictures": [
+          "stage/family.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
+        ]
+      },
+      "colours/cream": {
+        "page": [
+          "div",
+          "div",
+          "div"
+        ],
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
       "surfaces/pouch": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "stage/family.jpg",
           "stage/bags.jpg"
@@ -159,6 +359,9 @@
         ]
       },
       "surfaces/sachet": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "stage/family.jpg",
           "stage/bags.jpg"
@@ -168,7 +371,21 @@
           "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
+      "colours/crack": {
+        "page": [
+          "figure"
+        ],
+        "pictures": [
+          "stage/bags.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
+        ]
+      },
       "surfaces/picks": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "stage/family.jpg"
         ],
@@ -178,6 +395,9 @@
         ]
       },
       "surfaces/tray-transfer": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "stage/family.jpg"
         ],
@@ -186,63 +406,10 @@
           "film/film.mp4 0:30 Ghép từ nhiều mảnh"
         ]
       },
-      "colours/chilli": {
-        "pictures": [
-          "stage/family.jpg"
-        ],
-        "film": [
-          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
-        ]
-      },
-      "colours/stone": {
-        "pictures": [
-          "stage/family.jpg"
-        ],
-        "film": [
-          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
-        ]
-      },
-      "colours/paper": {
-        "pictures": [
-          "stage/family.jpg"
-        ]
-      },
-      "colours/cream": {
-        "pictures": [
-          "stage/family.jpg"
-        ]
-      },
-      "type/label": {
-        "pictures": [
-          "stage/family.jpg",
-          "screen/post-1.png"
-        ],
-        "film": [
-          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
-        ]
-      },
-      "colours/crack": {
-        "pictures": [
-          "stage/bags.jpg"
-        ],
-        "film": [
-          "film/film.mp4 0:10 Đếm mảnh đỏ ra phần trăm ớt / Túi 120 g có 24%, gói 8 g có 36%."
-        ]
-      },
-      "type/display": {
-        "pictures": [
-          "screen/post-1.png"
-        ],
-        "film": [
-          "film/film.mp4 0:03 Nắp là đĩa chấm / Nhấc ra, đặt xuống, đổ muối vào."
-        ]
-      },
-      "mark/two-lines": {
-        "pictures": [
-          "screen/avatar.png"
-        ]
-      },
       "goods/stain-shirt": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "goods/shirt.jpg"
         ],
@@ -250,12 +417,10 @@
           "film/film.mp4 0:26 Áo có sẵn vết ớt / Vết thật rơi vào thì lẫn luôn."
         ]
       },
-      "pictures/shirt": {
-        "pictures": [
-          "goods/shirt.jpg"
-        ]
-      },
       "goods/list-bag": {
+        "page": [
+          "figure"
+        ],
         "pictures": [
           "goods/bag.jpg"
         ],
@@ -263,18 +428,12 @@
           "film/film.mp4 0:22 Túi là danh sách đi chợ / Mua đủ năm thứ là chấm hết."
         ]
       },
-      "pictures/bag": {
-        "pictures": [
-          "goods/bag.jpg"
-        ]
-      },
-      "motion": {
-        "pictures": [
-          "motion/mark.mp4"
+      "mark/two-lines": {
+        "page": [
+          "figure"
         ],
-        "film": [
-          "film/film.mp4 0:00 the mark",
-          "film/film.mp4 0:35 Muối ớt giã, còn thấy hạt."
+        "pictures": [
+          "screen/avatar.png"
         ]
       },
       "pictures/film-coi": {

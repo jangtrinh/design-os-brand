@@ -1,7 +1,7 @@
 {
   "check": "mark",
   "ok": true,
-  "tool": "0.1.0",
+  "tool": "0.2.0",
   "sections_sha256": "dba7fa823231eb53f871782895ab9034382746d6402dfbb72b6adcf773339c3a",
   "files": [
     {
@@ -194,6 +194,7 @@
       "thinnest_part_px": 1.54,
       "narrowest_gap_px": 1.11,
       "note": "measured only; no standard sets a limit, so an owner judges it by eye"
-    }
+    },
+    "told": []
   }
 }

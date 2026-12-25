@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 0.2.0, 2026-12-26
 
 - The way goes past the pack: nine more steps, 16 to 24, for how the brand writes, patterns with a job, letters of its own, pictures of people,
   clothes and goods, launch pictures, the calendar of posts, motion, and a page and a film. Five more things to say when something looks wrong.

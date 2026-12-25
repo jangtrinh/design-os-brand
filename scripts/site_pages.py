@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import workflow  # noqa: E402
 
 DOCS, HOME, REPO = ROOT / "docs", "https://jangtrinh.github.io/design-os-brand/", "https://github.com/jangtrinh/design-os-brand"
-DATE = "2026-12-24"
+DATE, FILMED = "2026-12-26", "2026-12-24"
+VERSION = re.search(r'^version = "(.+)"$', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)[1]
 SIZES = {"levels": (800, 1000)}
 PAST = (("wide", "shirt", ("lung-deo", "goods"), (1600, 1000)), ("tall", "story", ("lung-deo", "launch"), (900, 1600)), ("third", "mug", ("lung-deo", "goods"), (1600, 1000)),
         ("third", "shirt", ("cham-pha", "goods"), (1600, 1200)), ("third", "bag", ("cham-pha", "goods"), (1600, 1200)),
@@ -135,7 +136,7 @@ def brand(kind, folder, words, root):
         shelf.append(piece(shape, files, f"{folder}-{name}", (w, h), said["pictures"][name], root))
     ends = f'<a class="plain" href="{files}">{words["see_files"]}</a>'
     if kind == "salt":
-        ends += f'<a class="plain" href="{REPO}/releases/tag/v0.1.0">{words["download"]}</a>'
+        ends += f'<a class="plain" href="{REPO}/releases/tag/v{VERSION}">{words["download"]}</a>'
     clip, tall = f"{root}assets/film/{kind}-open", kind == "salt"
     small = f'<source media="(max-width: 760px)" srcset="{root}assets/img/{kind}-open-tall.webp" width="880" height="1100">' if tall else ""
     upright = f' data-tall="{clip}-tall.mp4"' if tall else ""
@@ -195,12 +196,12 @@ def plain(text):
 
 def described(words, lang, url, with_film):
     graph = [{"@type": "SoftwareSourceCode", "name": "design-os-brand", "description": words["description"], "codeRepository": REPO, "url": url,
-              "programmingLanguage": "Python", "runtimePlatform": "Python 3.10", "version": "0.1.0", "inLanguage": lang,
+              "programmingLanguage": "Python", "runtimePlatform": "Python 3.10", "version": VERSION, "inLanguage": lang,
               "license": f"{REPO}/blob/main/LICENSE", "author": {"@type": "Person", "name": "Jang Trinh", "url": "https://www.jang.work/"}},
              {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in words["faq"]]}]
     if with_film:
         graph.append({"@type": "VideoObject", "name": f'design-os-brand: {words["film_title"]}', "description": words["description"], "inLanguage": lang,
-                      "duration": f'PT{words["film_length"] // 60}M{words["film_length"] % 60}S', "uploadDate": DATE,
+                      "duration": f'PT{words["film_length"] // 60}M{words["film_length"] % 60}S', "uploadDate": FILMED,
                       "thumbnailUrl": f"{HOME}assets/img/film-{lang}.webp", "contentUrl": f"{HOME}assets/film/film-{lang}.mp4"})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -233,7 +234,7 @@ def page(lang, everything, data, mark, stamp):
 
 
 def made():
-    everything, data = json.loads((ROOT / "site/words.json").read_text(encoding="utf-8")), workflow.load()
+    everything, data = json.loads((ROOT / "site/words.json").read_text(encoding="utf-8").replace("{version}", VERSION)), workflow.load()
     mark = json.loads((DOCS / "assets/mark.json").read_text(encoding="utf-8"))
     parts = sorted(p for p in (DOCS / "assets").rglob("*") if p.is_file() and p.suffix in {".css", ".js", ".json"})
     stamp = hashlib.sha256(b"".join(p.read_bytes() for p in parts)).hexdigest()[:8]

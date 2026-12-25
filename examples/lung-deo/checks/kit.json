@@ -1,8 +1,8 @@
 {
   "check": "kit",
   "ok": true,
-  "tool": "0.1.0",
-  "sections_sha256": "73d58ccfebdf7705d46e93822e255ac6625237fa3ee9d5931030e9de1e93b2ba",
+  "tool": "0.2.0",
+  "sections_sha256": "a66aa1ee3b78547fa1664e89cc02d6aca96b8477cb9218a3fc14e99715d418d8",
   "files": [
     {
       "path": "halfway/landscape.svg",
@@ -65,6 +65,10 @@
       "sha256": "5adf5a5767b24682c5c819fc22b5f19201cbada816e5ffef02e12fad484bd132"
     },
     {
+      "path": "page/index.html",
+      "sha256": "00413cd066b8b60a3b360eb1b66e8a70ebdd1190caa54cff3962ec05c98fd1ec"
+    },
+    {
       "path": "launch/seen.json",
       "sha256": "059f56e00d3a7728624c8a870b33578dad1e5eef12bd4f6bce912978828843b2"
     },
@@ -90,7 +94,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "833e99fb2b52183f6ad50a9e9e187991f5bcd0188da0148b0d8a4b854bd332da"
+      "sha256": "bbf87625d816917b2a3a4aab87b136c0f47bfb31ae4417ba32259fb36f4c2227"
     },
     {
       "path": "launch/bai-mo-ban.jpg",
@@ -145,6 +149,86 @@
       "sha256": "ba961e0a3488590c12b6a18667361b2574166e4d9890c62d94f7ba47564a0626"
     },
     {
+      "path": "fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
+    },
+    {
+      "path": "fonts/NationalPark-Bold.ttf",
+      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53"
+    },
+    {
+      "path": "fonts/NationalPark-Regular.ttf",
+      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58"
+    },
+    {
+      "path": "mark/master.svg",
+      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
+    },
+    {
+      "path": "page/hills-bends.svg",
+      "sha256": "1ac70ee99e04726adec0a27fc8336435f1253521cb8dc7777dc55292877e19cc"
+    },
+    {
+      "path": "page/hills-climb.svg",
+      "sha256": "c953ffc81e984a5d2e771c98286b2849dbc8c432991430d964e97ecefd4861c8"
+    },
+    {
+      "path": "page/hills-summit.svg",
+      "sha256": "53438b0c6d2cc3f6a58c755dcd224731cdbc7ff637840ec862043521b8f92fce"
+    },
+    {
+      "path": "page/road-bends.svg",
+      "sha256": "53688b38ca7c20ffabfab712139064785c4b8f3e870d344da6afcdd2e308a722"
+    },
+    {
+      "path": "page/road-climb.svg",
+      "sha256": "ae542c8f3102b13b982de6b1a56d8046e8b8a6b95d54ef95514d38a92eed495a"
+    },
+    {
+      "path": "page/road-summit.svg",
+      "sha256": "2d540df83530f2d2e0e78de856326d94c6f8e65c995d8883a1fc934d71547366"
+    },
+    {
+      "path": "page/style.css",
+      "sha256": "50d19e5923ff868a538c1e1f5f8bc69d2b2a98c0e715da753b1985c831bdfb49"
+    },
+    {
+      "path": "stage/coasters.jpg",
+      "sha256": "cd272e09ae0c580b5a7cd7ef58102a6d1786a99aa6509ff240ede6ef2e3aeb7b"
+    },
+    {
+      "path": "stage/halfway.jpg",
+      "sha256": "0fa791b606e8f68f719c5f9686e538c648231604cbb4cec722413575ca1100c5"
+    },
+    {
+      "path": "stage/levels.jpg",
+      "sha256": "2a969f0d3a881b761cd80479e441657d6b3dd7760666a7d373acf4e478d3e22f"
+    },
+    {
+      "path": "stage/sachet.jpg",
+      "sha256": "dba036c38afddeb7053a390c5465485749e9d07f8b3c53afec81d8644c368781"
+    },
+    {
+      "path": "stage/tea.jpg",
+      "sha256": "46fe7679099d38b392aa02085df0c43b497d802de91fb33a6caa37a028c49871"
+    },
+    {
+      "path": "stage/tra.jpg",
+      "sha256": "aff6b4436f8785407b4f5681108e72422d94c1dfb4368a992c6719ac853eb6ba"
+    },
+    {
+      "path": "screen/post-1.svg",
+      "sha256": "2b219e30ef333a6a9eac51e00f96448dda08144ac802fa10087e696d34327e23"
+    },
+    {
+      "path": "screen/post-2.svg",
+      "sha256": "db80b64dfdb0cfc2871d1f0cf7eaea7f667a48d93cb0c6ca99555e455735e121"
+    },
+    {
+      "path": "screen/post-3.svg",
+      "sha256": "5872eaf9b1fd37a521b2dd6d5c7c94253492ee10d6fe74477336f2fb3c2be601"
+    },
+    {
       "path": "box/layout.json",
       "sha256": "b020df2b76568c6bb862e3da7441927a6a18ee7021b1f175207450e54201e4f3"
     },
@@ -189,6 +273,7 @@
     "ok": true,
     "parts": 40,
     "seen": {
+      "page": 29,
       "calendar": 7,
       "film": 28,
       "launch": 23
@@ -199,62 +284,36 @@
       "colours/black": "Chỉ dùng cho chữ nhỏ bắt buộc ở mặt sau hộp"
     },
     "where": {
-      "voice": {
-        "calendar": [
-          "mọi bài đăng"
-        ]
-      },
-      "goods/road-shirt": {
-        "calendar": [
-          "goods/shirt.jpg"
+      "pictures/mugs": {
+        "page": [
+          "figure"
         ],
-        "film": [
-          "film/film.mp4 0:30 và lên lưng áo"
+        "calendar": [
+          "goods/mug.jpg"
         ]
       },
       "pictures/shirts": {
+        "page": [
+          "figure"
+        ],
         "calendar": [
           "goods/shirt.jpg"
         ]
       },
-      "goods/bend-mug": {
-        "calendar": [
-          "goods/mug.jpg"
-        ],
-        "film": [
-          "film/film.mp4 0:27 quanh thân ly"
-        ]
-      },
-      "pictures/mugs": {
-        "calendar": [
-          "goods/mug.jpg"
-        ]
-      },
-      "motion": {
-        "calendar": [
-          "motion/mark.mp4"
-        ],
-        "film": [
-          "film/film.mp4 0:00 the mark",
-          "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt."
-        ]
-      },
-      "mark/master": {
-        "calendar": [
-          "motion/mark.mp4"
-        ],
-        "film": [
-          "film/film.mp4 0:00 the mark",
-          "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt."
+      "pictures/half-way-up": {
+        "page": [
+          "figure"
         ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
-          "launch/link.jpg",
           "launch/quang-cao-vuong.jpg"
         ]
       },
       "pictures/two-positions": {
+        "page": [
+          "figure"
+        ],
         "film": [
           "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
         ],
@@ -262,40 +321,49 @@
           "launch/link.jpg"
         ]
       },
-      "surfaces/climb-box": {
-        "film": [
-          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+      "pictures/family": {
+        "page": [
+          "figure"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "pictures/refill": {
+        "page": [
+          "figure"
+        ],
+        "launch": [
+          "launch/di-tiep.jpg"
+        ]
+      },
+      "voice": {
+        "page": [
+          "main"
+        ],
+        "calendar": [
+          "mọi bài đăng"
+        ]
+      },
+      "colours/paper": {
+        "page": [
+          "main"
         ],
         "launch": [
           "launch/bai-mo-ban.jpg",
           "launch/story.jpg",
           "launch/link.jpg",
-          "launch/quang-cao-vuong.jpg"
+          "launch/quang-cao-vuong.jpg",
+          "launch/di-tiep.jpg"
         ]
       },
       "colours/pine": {
-        "film": [
-          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        "page": [
+          "main",
+          "div",
+          "div",
+          "div"
         ],
-        "launch": [
-          "launch/bai-mo-ban.jpg",
-          "launch/story.jpg",
-          "launch/link.jpg",
-          "launch/quang-cao-vuong.jpg"
-        ]
-      },
-      "colours/leaf": {
-        "film": [
-          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
-        ],
-        "launch": [
-          "launch/bai-mo-ban.jpg",
-          "launch/story.jpg",
-          "launch/link.jpg",
-          "launch/quang-cao-vuong.jpg"
-        ]
-      },
-      "colours/bud": {
         "film": [
           "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
         ],
@@ -307,6 +375,70 @@
         ]
       },
       "type/display": {
+        "page": [
+          "h1",
+          "h2",
+          "h2",
+          "h2",
+          "h2",
+          "h2",
+          "h2",
+          "h2",
+          "p"
+        ],
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "motion": {
+        "page": [
+          "div",
+          "figure",
+          "div",
+          "figure",
+          "figure",
+          "figure",
+          "figure",
+          "figure",
+          "figure",
+          "div"
+        ],
+        "calendar": [
+          "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt."
+        ]
+      },
+      "colours/leaf": {
+        "page": [
+          "div",
+          "div",
+          "div"
+        ],
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "colours/bud": {
+        "page": [
+          "div",
+          "div",
+          "div"
+        ],
         "film": [
           "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
         ],
@@ -318,8 +450,192 @@
         ]
       },
       "type/text": {
+        "page": [
+          "p",
+          "p",
+          "p",
+          "p"
+        ],
         "film": [
           "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "surfaces/refill-bag": {
+        "page": [
+          "figure",
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg",
+          "launch/di-tiep.jpg"
+        ]
+      },
+      "type/label": {
+        "page": [
+          "figcaption",
+          "figcaption",
+          "figcaption",
+          "figcaption",
+          "figcaption",
+          "figcaption",
+          "figcaption",
+          "figcaption"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/tea-box": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/sachet-bag": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/sachet-tag": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:33 Chung một con đường"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "colours/pine-ink": {
+        "page": [
+          "figure"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "drawings/pass": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/climb-box": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp."
+        ],
+        "launch": [
+          "launch/bai-mo-ban.jpg",
+          "launch/story.jpg",
+          "launch/link.jpg",
+          "launch/quang-cao-vuong.jpg"
+        ]
+      },
+      "surfaces/halfway-box": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/levels-box": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "surfaces/levels-strip": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "goods/road-shirt": {
+        "page": [
+          "figure"
+        ],
+        "calendar": [
+          "goods/shirt.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:30 và lên lưng áo"
+        ]
+      },
+      "goods/bend-mug": {
+        "page": [
+          "figure"
+        ],
+        "calendar": [
+          "goods/mug.jpg"
+        ],
+        "film": [
+          "film/film.mp4 0:27 quanh thân ly"
+        ]
+      },
+      "surfaces/coasters": {
+        "page": [
+          "figure"
+        ],
+        "film": [
+          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
+        ],
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "mark/master": {
+        "page": [
+          "figure"
+        ],
+        "calendar": [
+          "motion/mark.mp4"
+        ],
+        "film": [
+          "film/film.mp4 0:00 the mark",
+          "film/film.mp4 0:37 Trà xanh búp. / Vị đậm, không gắt."
         ],
         "launch": [
           "launch/bai-mo-ban.jpg",
@@ -333,33 +649,9 @@
           "film/film.mp4 0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói."
         ]
       },
-      "surfaces/halfway-box": {
-        "film": [
-          "film/film.mp4 0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói."
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
       "pictures/film-levels": {
         "film": [
           "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
-        ]
-      },
-      "surfaces/levels-box": {
-        "film": [
-          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/levels-strip": {
-        "film": [
-          "film/film.mp4 0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo."
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
         ]
       },
       "pictures/film-tra": {
@@ -372,34 +664,9 @@
           "film/film.mp4 0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm."
         ]
       },
-      "surfaces/refill-bag": {
-        "film": [
-          "film/film.mp4 0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm."
-        ],
-        "launch": [
-          "launch/ca-nha.jpg",
-          "launch/di-tiep.jpg"
-        ]
-      },
       "pictures/film-coasters": {
         "film": [
           "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
-        ]
-      },
-      "surfaces/coasters": {
-        "film": [
-          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "drawings/pass": {
-        "film": [
-          "film/film.mp4 0:25 Đường chạy tiếp ra bàn"
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
         ]
       },
       "pictures/film-mug": {
@@ -416,69 +683,11 @@
         "film": [
           "film/film.mp4 0:33 Chung một con đường"
         ]
-      },
-      "surfaces/tea-box": {
-        "film": [
-          "film/film.mp4 0:33 Chung một con đường"
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/sachet-bag": {
-        "film": [
-          "film/film.mp4 0:33 Chung một con đường"
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "surfaces/sachet-tag": {
-        "film": [
-          "film/film.mp4 0:33 Chung một con đường"
-        ],
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "colours/paper": {
-        "launch": [
-          "launch/bai-mo-ban.jpg",
-          "launch/story.jpg",
-          "launch/link.jpg",
-          "launch/quang-cao-vuong.jpg",
-          "launch/di-tiep.jpg"
-        ]
-      },
-      "pictures/half-way-up": {
-        "launch": [
-          "launch/bai-mo-ban.jpg",
-          "launch/story.jpg",
-          "launch/quang-cao-vuong.jpg"
-        ]
-      },
-      "colours/pine-ink": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "type/label": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "pictures/family": {
-        "launch": [
-          "launch/ca-nha.jpg"
-        ]
-      },
-      "pictures/refill": {
-        "launch": [
-          "launch/di-tiep.jpg"
-        ]
       }
     },
-    "told": [],
+    "told": [
+      "not verified: whether drawings/pass can be seen where `used_on` says; look at each thing"
+    ],
     "findings": []
   }
 }

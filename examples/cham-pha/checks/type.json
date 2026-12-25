@@ -1,7 +1,7 @@
 {
   "check": "type",
   "ok": true,
-  "tool": "0.1.0",
+  "tool": "0.2.0",
   "sections_sha256": "03764ae3b92d340ee0188acadf0c0aeb3569ef255eb22b46843839156fd79bbd",
   "files": [
     {

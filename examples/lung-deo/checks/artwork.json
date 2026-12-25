@@ -1,7 +1,7 @@
 {
   "check": "artwork",
   "ok": true,
-  "tool": "0.1.0",
+  "tool": "0.2.0",
   "sections_sha256": "5f0568bb5043799f45343ce19a113b891dd7672b37c37802c888d36b5a9a1e9e",
   "files": [
     {
@@ -319,6 +319,7 @@
         "mark_width_mm": 37.99993463999999
       }
     ],
-    "findings": []
+    "findings": [],
+    "told": []
   }
 }

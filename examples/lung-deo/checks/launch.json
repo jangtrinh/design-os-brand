@@ -1,8 +1,8 @@
 {
   "check": "launch",
   "ok": true,
-  "tool": "0.1.0",
-  "sections_sha256": "73d58ccfebdf7705d46e93822e255ac6625237fa3ee9d5931030e9de1e93b2ba",
+  "tool": "0.2.0",
+  "sections_sha256": "a66aa1ee3b78547fa1664e89cc02d6aca96b8477cb9218a3fc14e99715d418d8",
   "files": [
     {
       "path": "launch/launch.json",
@@ -10,7 +10,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "833e99fb2b52183f6ad50a9e9e187991f5bcd0188da0148b0d8a4b854bd332da"
+      "sha256": "bbf87625d816917b2a3a4aab87b136c0f47bfb31ae4417ba32259fb36f4c2227"
     },
     {
       "path": "launch/bai-mo-ban.jpg",

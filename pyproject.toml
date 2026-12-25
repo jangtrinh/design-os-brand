@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "design-os-brand"
-version = "0.1.0"
+version = "0.2.0"
 description = "One brand record from brief to printed box: hash-bound approvals, measured colour, Vietnamese type and real dielines."
 readme = "README.md"
 requires-python = ">=3.10"

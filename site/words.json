@@ -73,7 +73,7 @@
       ["Use it from", "A terminal, an agent skill or a local MCP server"],
       ["Your files", "Stay in your folder. The tool opens no network connection. Your agent may"],
       ["Folding boxes", "Ready-made box shapes need <a href=\"https://github.com/jangtrinh/design-os-origami\">design-os-origami</a>. Labels work without it"],
-      ["Version", "<a href=\"https://github.com/jangtrinh/design-os-brand/releases/tag/v0.1.0\">0.1.0</a>, December 2026"],
+      ["Version", "<a href=\"https://github.com/jangtrinh/design-os-brand/releases/tag/v{version}\">{version}</a>, December 2026"],
       ["Licence", "<a href=\"https://github.com/jangtrinh/design-os-brand/blob/main/LICENSE\">PolyForm Shield 1.0.0</a>, source-available"]
     ],
     "limits_title": "What it does not do",
@@ -174,7 +174,7 @@
       ["Dùng qua", "Terminal, skill cho AI, hoặc MCP server chạy tại máy"],
       ["File của bạn", "Nằm yên trong thư mục của bạn. Công cụ không mở kết nối mạng, còn AI của bạn thì có thể"],
       ["Hộp gấp", "Khuôn hộp có sẵn cần <a href=\"https://github.com/jangtrinh/design-os-origami\">design-os-origami</a>. Nhãn thì không cần"],
-      ["Phiên bản", "<a href=\"https://github.com/jangtrinh/design-os-brand/releases/tag/v0.1.0\">0.1.0</a>, tháng 12 năm 2026"],
+      ["Phiên bản", "<a href=\"https://github.com/jangtrinh/design-os-brand/releases/tag/v{version}\">{version}</a>, tháng 12 năm 2026"],
       ["Giấy phép", "<a href=\"https://github.com/jangtrinh/design-os-brand/blob/main/LICENSE\">PolyForm Shield 1.0.0</a>, mã nguồn công khai, có điều kiện"]
     ],
     "limits_title": "Những việc nó không làm",
