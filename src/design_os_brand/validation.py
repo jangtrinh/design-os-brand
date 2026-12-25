@@ -1,6 +1,6 @@
 """The last look before a hand-over: every file made by the tool is what the sources make now, and every check passes.
 
-Checks, in stages: record; files; approvals, mark, colour, type; artwork-current, tokens; artwork; kit, launch; proof-current, print-current.
+Checks, in stages: record; files; approvals, mark, colour, type; artwork-current, tokens; artwork; kit, goods, launch; proof-current, print-current.
 Each stage is made from the one before it. When a stage fails, the later ones are not judged, and `judge` names them.
 Offline. It changes nothing in the brand folder.
 """
@@ -39,6 +39,7 @@ def _files_of(data):
     yield from ((f"/places/seen_in/{one['id']}", one["file"]) for one in data.get("places", {}).get("seen_in", []))
     if "launch" in data:
         yield "/launch", data["launch"]
+    yield from ((f"/goods/{thing['id']}/{one['id']}/file", one["file"]) for thing in data.get("goods", []) for one in thing["prints"])
     for surface in data["surfaces"]:
         yield from ((f"/surfaces/{surface['id']}/{key}", surface[key]) for key in ("layout", "artwork", "poses") if key in surface)
         if "dieline" in surface:
@@ -84,6 +85,11 @@ def _kit(folder):
     """Only a brand that goes past the pack has a kit to judge."""
     if gates.LAUNCH in gates.used(rec.load(folder)):
         yield from _check("kit")(folder)
+
+
+def _goods(folder):
+    if rec.load(folder).get("goods"):
+        yield from _check("goods")(folder)
 
 
 def _launch(folder):
@@ -150,7 +156,7 @@ def _print(folder):
 STAGES = ({"record": _record}, {"files": _files},
           {"approvals": _approvals, "mark": _mark, "colour": _check("colour"), "type": _check("type")},
           {"artwork-current": _artwork, "tokens": _check("tokens")}, {"artwork": _check("artwork")},
-          {"kit": _kit, "launch": _launch},
+          {"kit": _kit, "goods": _goods, "launch": _launch},
           {"proof-current": _proof, "print-current": _print})
 NAMES = tuple(name for stage in STAGES for name in stage)
 
@@ -163,6 +169,10 @@ def open_lines(folder):
     found += [f"{rec.FILE}: {', '.join(left)}"] if left else []
     found += [f"taste: hero {hero['id']} is {hero['file']}, not a picture" for hero in data.get("taste", {}).get("heroes", [])
               if not hero["file"].lower().endswith(gates.PICTURES)]
+    if "launch" in data:
+        found += [f"post {post['id']} waits for: {'; '.join(launch.waiting(post))}" for post in launch.table(folder, data).get("posts", []) if launch.waiting(post)]
+    if gates.LAUNCH in gates.used(data) and "launch" not in data and "places" not in data:
+        found.append("places: nobody has written yet where people see each part of the kit; the `launch` gate waits for it")
     for surface in data.get("surfaces", []):
         if not artwork.lacks(folder, surface):
             left = blanks.of(artwork.load(folder, surface))

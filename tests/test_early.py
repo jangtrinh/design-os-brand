@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 from design_os_brand import cli, dieline, early, record as rec, svg, validation
-from shipped import BOX, LABEL, change, copy, needs_press, surface_of
+from shipped import BOX, LABEL, change, copy, first_surface, needs_press, surface_of
 
 
 def run(folder, *words):
@@ -68,7 +68,7 @@ def test_an_empty_record_says_what_to_write(tmp_path, capsys):
 @needs_press
 def test_one_command_carries_a_change_through(tmp_path, capsys):
     folder = copy(LABEL, tmp_path)
-    change(folder, rec.FILE, lambda d: d.update(surfaces=d["surfaces"][:1]))
+    change(folder, rec.FILE, first_surface)
     assert run(folder, "rebuild") == 0, capsys.readouterr().out
     before = (folder / "proof" / f"{surface_of(folder)['id']}.svg").read_bytes()
     change(folder, surface_of(folder)["layout"], lambda plan: plan["items"][1].update(size_mm=plan["items"][1]["size_mm"] * 0.97) if "size_mm" in plan["items"][1] else plan["items"][0].update(x=plan["items"][0]["x"] + 0.2))
@@ -80,7 +80,7 @@ def test_one_command_carries_a_change_through(tmp_path, capsys):
 @needs_press
 def test_a_change_that_breaks_a_check_stops_before_the_proof(tmp_path, capsys):
     folder = copy(LABEL, tmp_path)
-    change(folder, rec.FILE, lambda d: d.update(surfaces=d["surfaces"][:1]))
+    change(folder, rec.FILE, first_surface)
     shutil.rmtree(folder / "proof"), shutil.rmtree(folder / "print")
     change(folder, surface_of(folder)["layout"], lambda plan: plan["items"][3].update(x=0.5))
     assert run(folder, "rebuild") == 1
@@ -115,6 +115,7 @@ def test_a_planned_surface_does_not_stop_the_others_and_is_never_a_pass(tmp_path
     folder = copy(LABEL, tmp_path)
 
     def plan(data):
+        first_surface(data)
         data["surfaces"] = [data["surfaces"][0], {k: data["surfaces"][0][k] for k in ("object", "material", "process", "mark_width_mm", "press")} | {"id": "seal"}]
     change(folder, rec.FILE, plan)
     assert run(folder, "check") == 0
@@ -126,8 +127,8 @@ def test_a_planned_surface_does_not_stop_the_others_and_is_never_a_pass(tmp_path
 @needs_press
 def test_artwork_that_is_named_and_not_made_yet_is_told(tmp_path, capsys):
     folder = copy(LABEL, tmp_path)
-    change(folder, rec.FILE, lambda d: d.update(surfaces=d["surfaces"][:2]))
     second = rec.load(folder)["surfaces"][1]
+    change(folder, rec.FILE, lambda d: (first_surface(d), d["surfaces"].append(second)))
     (folder / second["artwork"]).unlink()
     assert run(folder, "check") == 0
     assert f"not verified: {second['id']}, no file {second['artwork']} yet" in capsys.readouterr().out
@@ -160,3 +161,18 @@ def test_packs_stand_side_by_side_at_one_scale(tmp_path, has_rsvg):
     assert left and right
     change(folder, rec.FILE, lambda d: d["surfaces"].pop())
     assert early.packs(folder, tmp_path / "one") is None and early.packs(folder, tmp_path / "one", least=1).is_file()
+
+
+@needs_press
+def test_a_word_the_brand_refuses_does_not_hold_back_the_proof_and_the_print_file(tmp_path, capsys):
+    folder = copy(LABEL, tmp_path)
+    ident, pair = surface_of(folder)["id"], {"instead_of": "Buy", "say": "Open", "why": "calm"}
+    layout = json.loads((folder / surface_of(folder)["layout"]).read_text(encoding="utf-8"))
+    word = next(line for item in layout["items"] for line in item.get("lines", []) if isinstance(line, str))
+    change(folder, rec.FILE, lambda d: (first_surface(d), d.update(voice={"manner": ["Short"], "never": [word], "pairs": [pair] * 3})))
+    shutil.rmtree(folder / "print")
+    assert run(folder, "rebuild") == 1
+    assert "refused-words" in capsys.readouterr().out and (folder / "proof" / f"{ident}.svg").is_file() and list((folder / "print").glob(f"{ident}*.pdf"))
+    change(folder, rec.FILE, lambda d: d["voice"].update(never=["cheap"]))
+    assert run(folder, "rebuild") == 0 and "not verified: nobody has written yet in `places`" not in capsys.readouterr().err
+    assert validation.judge(folder)["problems"] == []

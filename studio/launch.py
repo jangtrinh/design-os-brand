@@ -12,7 +12,10 @@ The table is the file that `launch` names in the brand record. `design-os-brand 
     picture    a photo or a drawing in the brand folder; `crop` is left, top and width as shares of its width; `share` is how much of the page it takes
     words      the first line is large, the others are small. `big` is the height of the large letters as a share of the shorter side
     stand      where the words stand on a picture that fills the page: top, bottom, top-right or bottom-right
-    ink, ground, mark, mark_share     colour roles, the corner of the mark, and its width as a share of the page
+    ink, ground, mark, mark_share     colour roles, the corner of the mark, and its width as a share of the page. `mark_form` takes a form of the mark instead
+               of the master, for a ground where the master cannot be seen
+
+It never writes over a file that it did not make itself.
 """
 import argparse
 import html
@@ -26,7 +29,7 @@ from PIL import Image
 
 from page import Page, hex_of, rec
 
-from design_os_brand import colour, launch, typeface
+from design_os_brand import colour, launch, mark, svg, typeface
 
 SMALL, LEAD, READ = 0.42, 1.14, 1.42             # small words over large ones, and the steps between lines
 MARGIN = 0.065                                   # of the shorter side, where the size gives no free edge
@@ -46,7 +49,7 @@ class Sheet(Page):
         edge = MARGIN * min(wide, high)
         top, right, bottom, left = self.size["safe"]
         self.room = [max(edge, left * wide), max(edge, top * high), wide - max(edge, right * wide), high - max(edge, bottom * high)]
-        self.boxes, self.live, self.stretched, self.bare = [], [], 0, None
+        self.boxes, self.live, self.stretched, self.bare, self.under = [], [], 0, None, None
 
     def picture(self, x, y, wide, tall):
         file, crop = rec.inside(self.brand, self.row["picture"]), self.row.get("crop")
@@ -56,21 +59,23 @@ class Sheet(Page):
             left, top = (crop[0] * w, crop[1] * w) if crop else ((w - across) / 2, h - across * tall / wide)
             self.part(self.row["picture"], (left, top, across), x, y, wide, tall)
             return
+        self.photo(file, x, y, wide, tall, crop)
         with Image.open(file) as shot:
             used = crop[2] * shot.width if crop else min(shot.width, shot.height * wide / tall)
         self.stretched = round(wide / used, 2)
-        self.photo(file, x, y, wide, tall, crop)
 
     def set_mark(self, taken):
         """The mark in one corner of the free room. `taken` is how much of the page the picture leaves to it."""
         where, share = self.row.get("mark", "top-left"), self.row.get("mark_share", MARK)
         if where == "none":
             return None
-        _, _, w, h = self.box(rec.inside(self.brand, self.data["mark"]["master"]))
+        name = launch.mark_file(self.data, self.row)
+        _, _, w, h = self.box(rec.inside(self.brand, name))
         wide = share * self.wide
         tall, (x0, y0, x1, y1) = wide * h / w, taken
         x, y = x0 if "left" in where else x1 - wide, y0 if "top" in where else y1 - tall
-        self.drawing(self.data["mark"]["master"], x, y, wide, tall)
+        self.under = len(self.out)
+        self.drawing(name, x, y, wide, tall)
         self.boxes.append({"what": "mark", "box": [x, y, x + wide, y + tall]})
         return y, tall
 
@@ -126,6 +131,13 @@ def drawn(text, wide):
     return Image.open(io.BytesIO(done.stdout)).convert("RGB")
 
 
+def inks(file):
+    """Each colour of a mark and how much of the mark it covers. A picture file has no such list, so an eye must judge it."""
+    seen = mark.visible_by_colour(svg.read(file).shapes) if file.suffix.lower() == ".svg" else {}
+    whole = sum(area.area for area in seen.values())
+    return {fill: area.area / whole for fill, area in seen.items()}
+
+
 def behind(shot, box, size, ink):
     """The lowest contrast between the words and any patch of the ground they stand on."""
     x0, y0, x1, y1 = (round(v) for v in box)
@@ -136,18 +148,24 @@ def behind(shot, box, size, ink):
     return round(min(colour.contrast(pen, [v / 255 for v in tone]) for tone in tones), 2)
 
 
-def make(brand, row):
+def make(brand, row, made=()):
+    target = rec.inside(brand, row["file"])
+    if target.is_file() and row["file"] not in made:
+        raise launch.LaunchError(f"{row['file']} is already there and this tool did not make it; move it away, or give the picture another name")
     sheet = Sheet(brand, row).build()
     whole, sheet.out = sheet.out, sheet.out[:sheet.bare]
     ground = drawn(sheet.svg(), sheet.wide)
-    sheet.out = whole
-    target = rec.inside(brand, row["file"])
+    sheet.out = whole[:sheet.under]
+    bare = drawn(sheet.svg(), sheet.wide) if sheet.under else None
+    sheet.out, held = whole, inks(rec.inside(brand, launch.mark_file(sheet.data, row)))
     target.parent.mkdir(parents=True, exist_ok=True)
     shot = drawn(sheet.svg(), sheet.wide)
     shot.save(target, **({"format": "PNG"} if target.suffix.lower() == ".png" else {"format": "JPEG", "quality": 88, "subsampling": 0}))
     for one in sheet.boxes:
         if "size" in one:
             one["contrast"], one["size"] = behind(ground, one["box"], one["size"], sheet.pen), round(one["size"], 1)
+        elif held:                                              # one pale part may be weak when the rest of the mark is clear
+            one["contrast"] = round(sum(share * behind(bare, one["box"], one["box"][3] - one["box"][1], ink) for ink, share in held.items()), 2)
         one["box"] = [round(v, 1) for v in one["box"]]
     return {"from": launch.digest(brand, sheet.data, row), "sha256": rec.digest(target), "boxes": sheet.boxes,
             **({"stretched": sheet.stretched} if sheet.stretched else {})}
@@ -198,10 +216,12 @@ def main():
             print("wrote", path)
         print("install these fonts before you open a template:", ", ".join(dict.fromkeys(one["file"] for one in (data["type"][0], data["type"][-1]))))
         return
-    kept = rec.inside(args.brand, launch.made_file(data))
-    made = json.loads(kept.read_text(encoding="utf-8")) if kept.is_file() else {}
+    kept, made = rec.inside(args.brand, launch.made_file(data)), launch.made(args.brand, data)
     for row in rows:
-        made[row["file"]] = make(args.brand, row)
+        try:
+            made[row["file"]] = make(args.brand, row, made)
+        except (typeface.FontError, svg.SvgError, rec.RecordError, OSError) as error:
+            raise launch.LaunchError(f"{row['file']}: {error}") from None
         print("wrote", row["file"], *launch.size_of(row)["px"])
     names = [row["file"] for row in launch.table(args.brand, data)["pictures"]]
     kept.write_text(json.dumps({name: made[name] for name in names if name in made}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

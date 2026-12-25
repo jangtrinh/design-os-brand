@@ -1,21 +1,22 @@
 """The checks by name, what each one needs and reads, and how a run is recorded."""
-from design_os_brand import artwork, colour, gates, kit, launch, mark, record as rec, tokens, typeface
+from design_os_brand import artwork, colour, gates, goods, kit, launch, launch_check, mark, record as rec, tokens, typeface
 
 NEEDS = {"mark": ("mark", "surfaces"), "colour": ("colours", "pairs", "surfaces"), "type": ("type",),
          "artwork": ("mark", "colours", "type", "surfaces"), "tokens": ("mark", "colours", "pairs", "type"),
-         "kit": ("mark",), "launch": ("mark", "colours", "type", "launch")}
-RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check, "kit": kit.check, "launch": launch.check}
+         "kit": ("mark",), "goods": ("colours", "goods"), "launch": ("mark", "colours", "type", "launch")}
+RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check, "kit": kit.check, "goods": goods.check, "launch": launch_check.check}
 
 
 def _files(data, name, folder=None):
     """Every file a check reads, so its receipt goes stale when one of them changes."""
     fonts, marks = [f["file"] for f in data.get("type", [])], gates.files_of(data, "mark") if "mark" in data else []
     boxes = [p for s in data.get("surfaces", []) if "artwork" in s for p in gates.pack_files(s)]
+    if name == "goods":
+        return list(dict.fromkeys(one["file"] for thing in data["goods"] for one in thing["prints"]))
     if name == "launch":
-        rows = [row for row in launch.table(folder, data)["pictures"]]
-        return list(dict.fromkeys([data["launch"], launch.made_file(data), *marks, *fonts, *(row[key] for row in rows for key in ("file", "picture") if key in row)]))
+        return list(dict.fromkeys([*launch.files(folder, data), *marks, *fonts]))
     found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts,
-             "kit": gates.files_of(data, gates.LAUNCH) + [s["layout"] for s in data.get("surfaces", []) if "layout" in s] if name == "kit" else []}[name]
+             "kit": gates.files_of(data, gates.LAUNCH, folder) + [s["layout"] for s in data.get("surfaces", []) if "layout" in s] if name == "kit" else []}[name]
     return list(dict.fromkeys(found))
 
 

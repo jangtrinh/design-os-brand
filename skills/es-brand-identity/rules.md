@@ -125,8 +125,8 @@ Rejected when: `kit` finds `person-not-asked`, `ai-not-said` or `label-not-shown
 
 ## 25. Clothes start from the life of the wearer
 Statement: somebody would wear it or use it without knowing the brand.
-Keep it (API): follow [concepts.md](concepts.md), part 7; ask the maker for the process and its smallest line before drawing.
-Rejected when: K5 fails.
+Keep it (API): follow [concepts.md](concepts.md), part 7; ask the maker for the process and its smallest line before drawing. Write each thing into `goods` with what somebody uses it for.
+Rejected when: `goods` finds `line`, `gap`, `letter`, `other-ink` or `larger-than-the-print-area`, or K5 fails.
 
 ## 26. A page pulls the reader on
 Statement: one sentence and one button open it, and each part answers a doubt that the last one left.

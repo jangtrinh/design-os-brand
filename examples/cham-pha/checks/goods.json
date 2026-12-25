@@ -1,0 +1,39 @@
+{
+  "check": "goods",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "5837b767dd986034a3fca32618c4bfc54a62575e44af61dc16ce3f3004e35b8f",
+  "files": [
+    {
+      "path": "goods/shirt.svg",
+      "sha256": "e3b57c7d0884ef92eb46269d6f0846993beaa2012153edf09f6920809888fb19"
+    },
+    {
+      "path": "goods/bag.svg",
+      "sha256": "a661257e3b1a9102affab3421503a17d80f76176d5a8f700fae106d8cad64d50"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "prints": {
+      "stain-shirt/front": {
+        "process": "screen-print",
+        "size_mm": [
+          250,
+          330.0
+        ],
+        "inks": 2
+      },
+      "list-bag/front": {
+        "process": "screen-print",
+        "size_mm": [
+          138,
+          327.8
+        ],
+        "inks": 2
+      }
+    },
+    "told": [],
+    "findings": []
+  }
+}

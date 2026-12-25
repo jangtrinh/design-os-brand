@@ -14,11 +14,11 @@ class SpecError(Exception):
     """The spec cannot be built. The message says what to change."""
 
 
-def _needed(record, layouts):
-    """Files that must exist before anything can be made."""
+def _needed(record, layouts, drawings):
+    """Files that must exist before anything can be made. The launch table names files of its own."""
     names = [*gates.files_of(record, "mark"), *(f["file"] for f in record["type"]), *(h["file"] for h in record["taste"]["heroes"]),
              *(s["dieline"]["svg"] for s in record["surfaces"] if s["dieline"]["style"] == dieline.DRAWN),
-             *(s["poses"] for s in record["surfaces"] if "poses" in s), *gates.files_of(record, gates.LAUNCH)]
+             *(s["poses"] for s in record["surfaces"] if "poses" in s), *gates.files_of(record, gates.LAUNCH, drawings if rec.inside(drawings, record.get("launch", ".")).is_file() else None)]
     for plan in layouts.values():
         names += [part["file"] for part in plan.get("scenes", []) + plan.get("items", []) if "file" in part]
     return list(dict.fromkeys(names))
@@ -49,7 +49,7 @@ def _checked(spec, drawings):
     for surface in record["surfaces"]:
         if not {"dieline", "layout", "artwork"} <= set(surface) or surface["layout"] not in layouts:
             raise SpecError(f"surface {surface['id']} needs a dieline, an artwork path and a layout in `layouts`")
-    names = _needed(record, layouts)
+    names = _needed(record, layouts, drawings)
     lost = [name for name in names if not rec.inside(drawings, name).is_file()]
     if lost:
         raise SpecError(f"not in {drawings}: {', '.join(lost)}")

@@ -277,6 +277,80 @@
         }
       }
     },
+    "goods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "object", "kind", "use", "colour", "prints"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "object": { "$ref": "#/$defs/text" },
+          "kind": { "$ref": "#/$defs/id" },
+          "use": { "$ref": "#/$defs/text" },
+          "colour": { "$ref": "#/$defs/id" },
+          "size": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "chest": { "type": "number", "exclusiveMinimum": 0 },
+              "long": { "type": "number", "exclusiveMinimum": 0 },
+              "wide": { "type": "number", "exclusiveMinimum": 0 },
+              "high": { "type": "number", "exclusiveMinimum": 0 },
+              "handle": { "type": "number", "exclusiveMinimum": 0 },
+              "strap": { "type": "number", "exclusiveMinimum": 0 },
+              "round": { "type": "number", "exclusiveMinimum": 0 },
+              "front": { "type": "number", "exclusiveMinimum": 0 },
+              "sleeve": { "type": "string", "enum": ["short", "long"] }
+            }
+          },
+          "ask_the_maker": { "$ref": "#/$defs/texts" },
+          "prints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "file", "face", "process", "width_mm", "at", "colours", "where"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "file": { "$ref": "#/$defs/path" },
+                "face": { "$ref": "#/$defs/id" },
+                "process": { "$ref": "#/$defs/id" },
+                "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+                "at": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+                "colours": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+                "where": { "$ref": "#/$defs/text" },
+                "smallest_letter_mm": { "type": "number", "exclusiveMinimum": 0 },
+                "area_mm": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["size", "from"],
+                  "properties": {
+                    "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+                    "from": { "$ref": "#/$defs/text" }
+                  }
+                },
+                "printer_limits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["limit", "value", "evidence"],
+                    "properties": {
+                      "limit": { "type": "string", "enum": ["goods-smallest-line", "goods-smallest-gap", "goods-smallest-letter"] },
+                      "value": { "type": "number", "exclusiveMinimum": 0 },
+                      "evidence": { "$ref": "#/$defs/text" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "launch": { "$ref": "#/$defs/path" },
     "places": {
       "type": "object",

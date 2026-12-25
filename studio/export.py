@@ -1,7 +1,8 @@
-"""Hand folded packs and their real print artwork to the picture studio.
+"""Hand folded packs, clothes and things, with their real print artwork, to the picture studio.
 
 Run: python studio/export.py BRAND SCENE.json OUT
 Each pack of the scene is folded from its own dieline, and its surface is the artwork file that goes to the printer.
+A shirt or a mug carries the print files that `goods` names: {"goods": "road-shirt", "face": "back", "at": [0, 0, 0], "turn": 8}.
 A pack or a label that was never composed cannot be shown. Nothing here draws.
 """
 import json
@@ -14,6 +15,8 @@ from shapely.geometry import Point
 from design_os_brand import compose, poses, record as rec
 
 DOTS_PER_MM = 16
+WIDEST = 4096                                                  # dots across one print on cloth or on a mug
+MAKERS = {"shirt": "shirt", "bag": "bag", "cap": "cap", "mug": "cup", "cup": "cup", "bottle": "cup"}
 NEAR = 0.02
 
 
@@ -57,12 +60,31 @@ def picture(folder, data, ident, out):
     if not surface.get("artwork"):
         raise SystemExit(f"{ident}: it has no artwork file yet, so there is nothing to photograph; compose it first")
     source = rec.inside(folder, surface["artwork"])
-    text = source.read_text(encoding="utf-8")
-    page = [float(v) for v in text.split('viewBox="')[1].split('"')[0].split()]
+    page = page_of(source)
     file = out / f"{ident}.png"
     paper = next((compose.hex_of(c["srgb"]) for c in data["colours"] if c["role"] == "paper"), "#ffffff")
     subprocess.run(["rsvg-convert", "-w", str(round(page[2] * DOTS_PER_MM)), "-b", paper, str(source), "-o", str(file)], check=True)
     return {"file": str(file.resolve()), "page": page}
+
+
+def page_of(source):
+    return [float(v) for v in source.read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0].split()]
+
+
+def thing(folder, data, ident, out):
+    """One row of `goods`, ready for its maker: the cloth as a colour, and each print as pixels on a clear ground."""
+    row = next((one for one in data.get("goods", []) if one["id"] == ident), None)
+    if row is None:
+        raise SystemExit(f"{ident}: `goods` has no such thing; it has {', '.join(one['id'] for one in data.get('goods', [])) or 'nothing yet'}")
+    if row["kind"] not in MAKERS:
+        raise SystemExit(f"{ident}: the studio has no maker for a {row['kind']}; it has {', '.join(MAKERS)}")
+    prints = []
+    for one in row["prints"]:
+        source, file = rec.inside(folder, one["file"]), out / f"{ident}-{one['id']}.png"
+        subprocess.run(["rsvg-convert", "-w", str(min(WIDEST, round(one["width_mm"] * DOTS_PER_MM))), str(source), "-o", str(file)], check=True)
+        prints.append({key: one[key] for key in ("id", "face", "process", "width_mm", "at")} | {"png": str(file.resolve()), "svg": str(source.resolve()), "page": page_of(source)})
+    cloth = next(compose.hex_of(c["srgb"]) for c in data["colours"] if c["role"] == row["colour"])
+    return {"id": ident, "kind": row["kind"], "cloth": cloth, "size": row.get("size", {}), "prints": prints}
 
 
 def main(brand, scene, out):
@@ -89,6 +111,9 @@ def main(brand, scene, out):
         elif "label" in item:
             used.add(item["label"])
             item = {**item, "dieline": compose.find_surface(data, item["label"])["dieline"]}
+        elif "goods" in item:
+            ready = thing(brand, data, item["goods"], out)
+            item = {**item, "goods": ready, "maker": str(Path(__file__).resolve().parent / "goods" / f"{MAKERS[ready['kind']]}.py")}
         items.append(item)
     colours = {c["role"]: compose.hex_of(c["srgb"]) for c in data["colours"]}
     ready = {**plan, "brand": str(brand), "colours": colours, "items": items, "art": {i: picture(brand, data, i, out) for i in sorted(used)}}

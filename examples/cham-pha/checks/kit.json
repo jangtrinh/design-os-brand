@@ -1,0 +1,142 @@
+{
+  "check": "kit",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "91093e8d03d3b741540ae4871727ae87a153d9a7e60abd8c2243bed92c4bbaea",
+  "files": [
+    {
+      "path": "stage/seen.json",
+      "sha256": "563d2bbe23bf8aefdcc2b58bb04c0f4295315d595739b004e60b840a4c8b8975"
+    },
+    {
+      "path": "goods/shirt.svg",
+      "sha256": "e3b57c7d0884ef92eb46269d6f0846993beaa2012153edf09f6920809888fb19"
+    },
+    {
+      "path": "goods/bag.svg",
+      "sha256": "a661257e3b1a9102affab3421503a17d80f76176d5a8f700fae106d8cad64d50"
+    },
+    {
+      "path": "label/layout.json",
+      "sha256": "fa3d67d8aceb94fc741c72d44aa644a8788af60374bd321bf251bdea786ec0d3"
+    },
+    {
+      "path": "coi/bowl-enamel-layout.json",
+      "sha256": "f8ee371af7dd02107913a4a1cf0b68614193054afa71bf8a0819e71f8d16a498"
+    },
+    {
+      "path": "tui/pouch-layout.json",
+      "sha256": "cb97a224bbe92c54f29e762e26dd6f7e9dd5f8adee1ec7d96ab19ad47bf68c7d"
+    },
+    {
+      "path": "tui/sachet-layout.json",
+      "sha256": "8d25bdcc3b5243bf79f9a6ccc8838d15156ed3bce0d93c916fcdc3c82c51363d"
+    },
+    {
+      "path": "que/picks-layout.json",
+      "sha256": "79fbd5698554ea0738de7a89801cc1be9379a3eae43ee4c5d28f34ff94f40323"
+    },
+    {
+      "path": "mam/tray-transfer-layout.json",
+      "sha256": "42455c9a89eb2fcbe3b7c69d51b34e6d9836dffd5f39a16419a58593123afa78"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "parts": 18,
+    "seen": {
+      "pictures": 16
+    },
+    "left_out": {
+      "mark/one-ink": "Chỉ dùng khi tên nằm trên nền đỏ; hiện chưa món nào in tên trên nền đỏ",
+      "surfaces/jar-label": "Nhãn phẳng của hũ 120 g; các ảnh bày cối thay cho hũ này"
+    },
+    "where": {
+      "mark/master": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "surfaces/bowl-enamel": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "surfaces/pouch": {
+        "pictures": [
+          "stage/family.jpg",
+          "stage/bags.jpg"
+        ]
+      },
+      "surfaces/sachet": {
+        "pictures": [
+          "stage/family.jpg",
+          "stage/bags.jpg"
+        ]
+      },
+      "surfaces/picks": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "surfaces/tray-transfer": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "colours/chilli": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "colours/stone": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "colours/paper": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "colours/cream": {
+        "pictures": [
+          "stage/family.jpg"
+        ]
+      },
+      "type/label": {
+        "pictures": [
+          "stage/family.jpg",
+          "screen/post-1.png"
+        ]
+      },
+      "colours/crack": {
+        "pictures": [
+          "stage/bags.jpg"
+        ]
+      },
+      "type/display": {
+        "pictures": [
+          "screen/post-1.png"
+        ]
+      },
+      "mark/two-lines": {
+        "pictures": [
+          "screen/avatar.png"
+        ]
+      },
+      "goods/stain-shirt": {
+        "pictures": [
+          "goods/shirt.jpg"
+        ]
+      },
+      "goods/list-bag": {
+        "pictures": [
+          "goods/bag.jpg"
+        ]
+      }
+    },
+    "told": [],
+    "findings": []
+  }
+}

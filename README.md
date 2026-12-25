@@ -20,7 +20,7 @@ the label shows what the law asks. An owner approves the rest, in their own word
 | The tool | `design-os-brand`: one record, checks in millimetres, dielines, proof sheets and print files |
 | The way from A to Z | [Twenty-four steps](skills/es-brand-identity/workflow.md), each with the words you say to your agent. [Bản tiếng Việt](docs/quy-trinh-a-z.md) |
 | The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
-| The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, with the source beside each claim |
+| The knowledge | [Fourteen guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels, names, clothes, picture sizes, shops, motion and pictures of people, with the source beside each claim |
 | The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
 | A typeface | [Ngay Ngan](fonts/ngay-ngan), our own sans for Vietnamese in nine weights, open under the SIL Open Font License |
 | Two finished brands | Every file in [examples](examples), and the hand-over folders on the [release page](https://github.com/jangtrinh/design-os-brand/releases) |
@@ -113,6 +113,7 @@ Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesi
 | Send to print | `print` | A PDF in exact inks, with cut and fold lines on their own spot inks |
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |
 | Go past the pack | `kit` | Each thing you made and where people see it, patterns that do not join, AI pictures without a label, words the brand refuses |
+| Make clothes and things to use | `goods` | Lines, gaps and letters too small for the way each shirt, bag or mug is printed, inks the file should not have, a print larger than its area |
 | Launch | `launch` | Launch pictures with a wrong size, words that cannot be read, numbers without a source, posts that still wait for something |
 | Before you hand over | `validate`, `look` | One line for each problem, and one picture of everything an eye must judge |
 

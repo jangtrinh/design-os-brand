@@ -303,7 +303,7 @@ Change [what] to [what] because [reason]. First tell me which approvals this ope
 
 ## Beyond the box
 
-Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Step 24 comes last.
+Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Steps 18 and 23 write into `rules`, so an approved release is shown to the owner again. Step 24 comes last.
 
 ### 16. How the brand writes
 
@@ -389,7 +389,7 @@ Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắ
 Make things people would use even without our name on them. Start from how they live: [what they do all day]. Show me three shirts and five objects. Each has one idea that comes from using it. No event shirts.
 ```
 
-- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
+- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Write each thing into `goods` with its size, its process and what people use it for, then run `goods`. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
 - **You get**: Pictures of each object, and its artwork at real size
 - **Done when**: A fresh viewer can say who would wear it and when, without reading the name.
 - **You decide**: Which ones to make, and how many
@@ -409,7 +409,7 @@ Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [c�
 We launch [product] on [date]. Put every picture we need for [channels] in one table: channel, size, words, what it shows. Make them all from that table. When I change a word, change the table and make them again.
 ```
 
-- **The agent**: Write the table as `launch/launch.json` and name it in `launch`. Take a size by its name from `design-os-brand limits picture`; for a channel that is not there, write the pixels and the help page you read. Then run `python studio/launch.py BRAND` and `design-os-brand -C BRAND launch`. Render a new photo for a tall or a wide shape. Nobody edits a finished picture by hand.
+- **The agent**: Write the table as `launch/launch.json` and name it in `launch`. Take a size by its name from `design-os-brand limits picture`; for a channel that is not there, write the pixels and the help page you read. Write each photo into `pictures` first. Then run `python studio/launch.py BRAND` and `design-os-brand -C BRAND launch`, and `python studio/launch.py BRAND --templates OUT` for files whose words can still be changed. On a dark photo use `mark_form`. Render a new photo for a tall or a wide shape. Nobody edits a finished picture by hand.
 - **You get**: `launch/launch.json`, one picture for each row, and templates with live text
 - **Done when**: Every picture has the exact size of its channel, no word stands under a button of the app, and the words can be read on a phone.
 - **You decide**: The words, and what is shown first
@@ -427,7 +427,7 @@ Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, 
 Plan the posts for four weeks around the launch. For each one give the day, the channel, the words, the picture, and what must be true before it goes out. Nothing goes out without me.
 ```
 
-- **The agent**: Add `posts` to the same table. Count days from the launch day, so that a delay moves the whole plan. Write each condition in `needs` as a fact somebody can check, such as a printed sample in hand. Write each number into `facts` with its source, and leave a named blank for a price or a result that nobody has. `python studio/calendar_page.py BRAND OUT.html` makes the page to post from. Never fill `met` yourself.
+- **The agent**: Add `posts` to the same table. Count days from the launch day, so that a delay moves the whole plan. Write each condition in `needs` as a fact somebody can check, such as a printed sample in hand. Write each number into `facts` with its source, and leave a named blank for a price or a result that nobody has. `python studio/calendar_page.py BRAND OUT.html` makes the page to post from. Never fill `met` yourself: a person says which needs are met, on which day, in their own words. That does not reopen the approval of the launch.
 - **You get**: One calendar, with the text of every post
 - **Done when**: Each post has a condition, and none claims something that has not happened.
 - **You decide**: The launch day, and who posts

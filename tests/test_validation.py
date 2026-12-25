@@ -118,6 +118,16 @@ def launch_picture_not_made(brand):
         {"part": part, "why": "shown later"} for part in kit.parts(d) if part != "mark/master"]}))
 
 
+def goods_line_too_thin(brand):
+    (brand / "back.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="M1 1H8V1.1H1Z" fill="{}"/></svg>'.format(
+        compose.hex_of(rec.load(brand)["colours"][0]["srgb"])), encoding="utf-8")
+    (brand / "film.json").write_text('{"0:04": ["mark/master"]}', encoding="utf-8")
+    change(brand, rec.FILE, lambda d: d.update(goods=[{"id": "shirt", "object": "A shirt", "kind": "shirt", "use": "Worn at work", "colour": d["colours"][1]["role"], "prints": [
+        {"id": "back", "file": "back.svg", "face": "back", "process": "screen-print", "width_mm": 9, "at": [0, 60], "colours": [d["colours"][0]["role"]], "where": "Back"}]}]))
+    change(brand, rec.FILE, lambda d: d.update(places={"seen_in": [{"id": "film", "kind": "list", "file": "film.json"}], "left_out": [
+        {"part": part, "why": "shown later"} for part in kit.parts(d) if part != "mark/master"]}))
+
+
 def tokens(brand):
     (brand / "tokens/brand.tokens.json").write_text("{}", encoding="utf-8")
 
@@ -141,7 +151,7 @@ FAULTS = [("record", record), ("files", files), ("files", missing_form), ("appro
           ("mark", mark_with_a_picture), ("mark", broken_form_that_no_surface_uses), ("mark", empty_form_that_no_surface_uses), ("colour", colour),
           ("colour", colour_without_the_profile), ("type", letters), ("type", broken_font), ("artwork-current", artwork_current),
           ("artwork-current", unknown_field), ("artwork-current", missing_flood_colour), ("artwork-current", broken_layout),
-          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("launch", launch_picture_not_made), ("proof-current", proof_current), ("print-current", print_current)]
+          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("goods", goods_line_too_thin), ("launch", launch_picture_not_made), ("proof-current", proof_current), ("print-current", print_current)]
 
 
 @pytest.mark.parametrize("name, fault", FAULTS, ids=[fault.__name__ for _, fault in FAULTS])

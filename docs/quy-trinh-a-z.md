@@ -240,7 +240,7 @@ Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói m�
 
 ## Ra khỏi chiếc hộp
 
-Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 24 làm sau cùng.
+Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 18 và 23 ghi thêm vào `rules`, nên lượt duyệt phát hành phải xem lại. Bước 24 làm sau cùng.
 
 ### 16. Cách viết
 
@@ -306,7 +306,7 @@ Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy ch�
 Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắt đầu từ cách họ sống: [họ làm gì cả ngày]. Cho tôi xem ba cái áo và năm món đồ. Món nào cũng có một ý sinh ra từ lúc dùng nó. Đừng làm áo sự kiện.
 ```
 
-- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
+- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Ghi từng món vào `goods` với cỡ, cách in và công dụng, rồi chạy `goods`. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
 - **Bạn nhận**: Ảnh từng món, và bản vẽ in đúng cỡ thật
 - **Xong khi**: Người lạ nói được ai sẽ mặc và mặc lúc nào mà không cần đọc tên.
 - **Bạn quyết**: Làm món nào, làm bao nhiêu
@@ -322,7 +322,7 @@ Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắ
 Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại.
 ```
 
-- **AI làm**: Ghi bảng vào `launch/launch.json` và khai nó ở `launch`. Lấy cỡ ảnh theo tên trong `design-os-brand limits picture`. Kênh nào chưa có thì ghi số điểm ảnh kèm trang trợ giúp đã đọc. Rồi chạy `python studio/launch.py BRAND` và `design-os-brand -C BRAND launch`. Khung đứng và khung ngang thì chụp ảnh mới cho đúng khung. Không ai sửa tay một tấm đã xong.
+- **AI làm**: Ghi bảng vào `launch/launch.json` và khai nó ở `launch`. Lấy cỡ ảnh theo tên trong `design-os-brand limits picture`. Kênh nào chưa có thì ghi số điểm ảnh kèm trang trợ giúp đã đọc. Ảnh chụp nào cũng khai ở `pictures` trước. Rồi chạy `python studio/launch.py BRAND` và `design-os-brand -C BRAND launch`, thêm `python studio/launch.py BRAND --templates OUT` để có khuôn mẫu còn sửa được chữ. Ảnh tối thì dùng `mark_form`. Khung đứng và khung ngang thì chụp ảnh mới cho đúng khung. Không ai sửa tay một tấm đã xong.
 - **Bạn nhận**: `launch/launch.json`, mỗi dòng một tấm ảnh, và khuôn mẫu còn sửa được chữ
 - **Xong khi**: Ảnh nào cũng đúng cỡ của kênh, không chữ nào nằm dưới nút của ứng dụng, và đọc được chữ trên điện thoại.
 - **Bạn quyết**: Câu chữ, và cho xem gì trước
@@ -336,7 +336,7 @@ Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [c�
 Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, kênh, câu chữ, tấm ảnh, và điều gì phải đúng rồi mới được đăng. Không bài nào tự đăng khi chưa có tôi.
 ```
 
-- **AI làm**: Thêm `posts` vào cùng bảng đó. Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện ghi ở `needs` phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng ghi vào `facts` kèm nguồn. Giá hay kết quả chưa ai biết thì để ô trống có tên. `python studio/calendar_page.py BRAND OUT.html` làm ra trang để chép và đăng. Đừng tự điền `met`.
+- **AI làm**: Thêm `posts` vào cùng bảng đó. Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện ghi ở `needs` phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng ghi vào `facts` kèm nguồn. Giá hay kết quả chưa ai biết thì để ô trống có tên. `python studio/calendar_page.py BRAND OUT.html` làm ra trang để chép và đăng. Đừng tự điền `met`: người thật nói điều kiện nào đã xong, ngày nào, bằng lời của họ. Việc đó không làm lượt duyệt ra mắt phải làm lại.
 - **Bạn nhận**: Một lịch, có sẵn chữ của từng bài
 - **Xong khi**: Bài nào cũng có điều kiện, và không bài nào kể chuyện chưa xảy ra.
 - **Bạn quyết**: Ngày ra mắt, và ai là người đăng

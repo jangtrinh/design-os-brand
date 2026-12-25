@@ -2,22 +2,23 @@
 import json
 from datetime import datetime, timezone
 
-from design_os_brand import __version__, blanks, record as rec
+from design_os_brand import __version__, blanks, launch, record as rec
 
 GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
 LAUNCH = "launch"                                               # only for a record that holds one of its parts
 AFTER = {LAUNCH: GATES[:4]}                                     # what it waits for: a shirt needs the mark and the colours, not the box
 CHECKS = {"foundation": [], "taste": [], "mark": ["mark"], "system": ["colour", "type"],
-          "packaging": ["artwork"], "release": ["tokens"], LAUNCH: ["kit", "launch"]}
+          "packaging": ["artwork"], "release": ["tokens"], LAUNCH: ["kit", "goods", "launch"]}
 SECTIONS = {"foundation": ["identity", "foundation"], "taste": ["taste"], "mark": ["mark", "surfaces"],
             "system": ["colours", "pairs", "type", "surfaces"], "packaging": ["surfaces"], "release": ["rules"],
-            LAUNCH: ["voice", "drawings", "pictures", "launch", "places"]}
-MAY_BE_EMPTY = ("voice", "drawings", "pictures", "launch")
+            LAUNCH: ["voice", "drawings", "pictures", "goods", "launch", "places"]}
+MAY_BE_EMPTY = ("voice", "drawings", "pictures", "goods", "launch")
 CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "surfaces"],
                   "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours", "type"],
                   "tokens": ["identity", "mark", "colours", "pairs", "type"],
                   "kit": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]],
-                  "launch": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]]}
+                  "launch": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]],
+                  "goods": ["colours", "goods"]}
 # A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
 AT_MARK = ("id", "object", "material", "process", "mark_width_mm", "mark_form", "printer_limits")
 AT_SYSTEM = ("id", "material", "process", "press", "printer_limits", "colours")
@@ -35,8 +36,8 @@ def used(data):
 
 
 def checks_of(data, gate):
-    """The checks a gate waits for. The launch table has one of its own, for a brand that has a table."""
-    return [name for name in CHECKS[gate] if name != "launch" or "launch" in data]
+    """The checks a gate waits for. Goods and a launch table have their own, for a brand that has them."""
+    return [name for name in CHECKS[gate] if name not in ("goods", "launch") or data.get(name)]
 
 
 def view(data, sections, name):
@@ -60,8 +61,8 @@ def pack_files(surface):
     return [surface["dieline"]["svg"], surface["artwork"], *([surface["poses"]] if "poses" in surface else [])]
 
 
-def files_of(data, gate):
-    """Files a gate always binds, read from the record so nobody has to remember them."""
+def files_of(data, gate, folder=None):
+    """Files a gate always binds, read from the record so nobody has to remember them. With the folder, the launch table adds every picture it names."""
     if gate == "taste":
         return [hero["file"] for hero in data["taste"]["heroes"]]
     if gate == "mark":
@@ -71,8 +72,15 @@ def files_of(data, gate):
     if gate == "packaging":
         return [p for s in data["surfaces"] if "artwork" in s for p in pack_files(s)]
     if gate == LAUNCH:
-        return [one["file"] for one in [*data.get("drawings", []), *data.get("pictures", []), *data.get("places", {}).get("seen_in", [])]] + ([data["launch"]] if "launch" in data else [])
+        named = [*data.get("drawings", []), *data.get("pictures", []), *data.get("places", {}).get("seen_in", []), *(one for thing in data.get("goods", []) for one in thing["prints"])]
+        table = [] if "launch" not in data else launch.files(folder, data) if folder else [data["launch"]]
+        return list(dict.fromkeys([*(one["file"] for one in named), *table]))
     return []
+
+
+def _digest(folder, data, path):
+    """What a file is worth to an approval. A `met` that a person writes later, post by post, changes nothing that the owner approved."""
+    return launch.approved(folder, data) if path == data.get("launch") else rec.digest(rec.inside(folder, path))
 
 
 def _seal(entry):
@@ -102,7 +110,7 @@ def _changes(folder, data, entry):
         path = rec.inside(folder, item["path"])
         if not path.is_file():
             changed.append(f"{item['path']} is missing")
-        elif rec.digest(path) != item["sha256"]:
+        elif _digest(folder, data, item["path"]) != item["sha256"]:
             changed.append(f"{item['path']} changed after approval")
     if rec.canonical_digest(_gate_view(data, entry["gate"])) != entry["sections_sha256"]:
         changed.append("values in the record changed after approval")
@@ -210,13 +218,14 @@ def approve(folder, gate, who, words, extra_files=()):
     _require_content(data, gate)
     for name in checks_of(data, gate):
         _require_receipt(folder, data, name)
-    paths = files_of(data, gate) + [f"checks/{name}.json" for name in checks_of(data, gate)] + list(extra_files)
+    receipts = [f"checks/{name}.json" for name in checks_of(data, gate) if name != "launch"]    # that one changes with each `met`
+    paths = files_of(data, gate, folder) + receipts + list(extra_files)
     files = []
     for path in dict.fromkeys(paths):
         target = rec.inside(folder, path)
         if not target.is_file():
             raise GateError(f"{path} does not exist")
-        files.append({"path": path, "sha256": rec.digest(target)})
+        files.append({"path": path, "sha256": _digest(folder, data, path)})
     entry = {"gate": gate, "who": who, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "words": words.strip(), "sections_sha256": rec.canonical_digest(_gate_view(data, gate)), "files": files,
              "previous": data["approvals"][-1]["seal"] if data["approvals"] else ""}

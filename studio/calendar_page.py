@@ -5,6 +5,7 @@
 
 It reads the same table as studio/launch.py. Pictures and fonts are links into the brand folder, so keep the page on the same computer.
 It never posts, and it never says that a condition is met: a person writes `met` into the table, with their own words.
+A post is marked as ready only when nothing waits, the `launch` check finds no fault in it or its pictures, and the owner has approved `launch`.
 """
 import argparse
 import html
@@ -13,14 +14,14 @@ from pathlib import Path
 
 from page import hex_of, rec
 
-from design_os_brand import blanks, launch
+from design_os_brand import blanks, launch, launch_check
 
 WORDS = {
     "vi": {"title": "Lịch ra mắt", "wait": "Còn chờ", "ready": "Đăng được", "copy": "Chép chữ", "copied": "Đã chép", "by": "Người đăng", "watch": "Nhìn một số", "met": "xác nhận ngày",
-           "day": "Ngày mở bán", "before": "{} ngày trước mở bán", "after": "{} ngày sau mở bán", "sum": "{0} bài, {1} bài còn chờ.", "fill": "Điền {}",
+           "day": "Ngày mở bán", "before": "{} ngày trước mở bán", "after": "{} ngày sau mở bán", "sum": "{0} bài, {1} bài còn chờ.", "fill": "Điền {}", "fault": "Sửa lỗi ở {0}: {1}", "gate": "Chủ thương hiệu duyệt ra mắt",
            "note": "Chỗ tô màu là thông tin chưa ai cho. Điền xong mới đăng."},
     "en": {"title": "Launch calendar", "wait": "Waiting for", "ready": "May go out", "copy": "Copy words", "copied": "Copied", "by": "Posted by", "watch": "Look at one number", "met": "confirmed on",
-           "day": "Launch day", "before": "{} days before launch", "after": "{} days after launch", "sum": "{0} posts, {1} still waiting.", "fill": "Fill in {}",
+           "day": "Launch day", "before": "{} days before launch", "after": "{} days after launch", "sum": "{0} posts, {1} still waiting.", "fill": "Fill in {}", "fault": "Fix {0}: {1}", "gate": "The owner approves the launch",
            "note": "A coloured place is a fact nobody has given yet. Fill it in before you post."}}
 STYLE = """
 @font-face{font-family:Large;src:url("%(bold)s")}@font-face{font-family:Read;src:url("%(text)s")}
@@ -49,12 +50,18 @@ def when(post, day, said):
     return f"{told}, {day}" if day[:1].isdigit() else told
 
 
-def article(post, day, said, link):
+def reasons(why, said):
+    """Everything that still stands before a post, in the words of the page."""
+    lines = [said["fill"].format(one.removeprefix("blank ")) if one.startswith("blank ") else one for one in why["waits"]]
+    lines += [said["fault"].format(one["place"], f"{one['kind']} {one.get('text', '')}".strip()) for one in why["faults"]]
+    return lines + ([said["gate"]] if why["gate"] else [])
+
+
+def article(post, day, said, link, wait):
     text = blanks.BLANK.sub(lambda found: f"<mark>{found[0]}</mark>", html.escape(post["words"], quote=False))
-    wait, seen = launch.waiting(post), "".join(f'<img src="{link(name)}" alt="">' for name in post["pictures"])
-    wait = [said["fill"].format(one.removeprefix("blank ")) if one.startswith("blank ") else one for one in wait]
+    seen = "".join(f'<img src="{link(name)}" alt="">' for name in post["pictures"])
     state = f"<b>{said['wait']}</b><ul>" + "".join(f"<li>{html.escape(one)}</li>" for one in wait) + "</ul>" if wait else f"<b>{said['ready']}</b>"
-    met = f"<p>{html.escape(post['met']['who'])}, {said['met']} {post['met']['on']}: {html.escape(post['met']['words'])}</p>" if "met" in post else ""
+    met = f"<p>{html.escape(post['met']['who'])}, {said['met']} {html.escape(post['met']['on'])}: {html.escape(post['met']['words'])}</p>" if "met" in post else ""
     watch = f"<p><b>{said['watch']}</b><br>{html.escape(post['watch'])}</p>" if "watch" in post else ""
     return (f'<article id="{post["id"]}"><div class="when"><h2>{when(post, day, said)}</h2><p>{html.escape(post["channel"])}</p></div>'
             f'<section><p class="words" lang="{said["lang"]}">{text}</p><button type="button" data-done="{said["copied"]}">{said["copy"]}</button></section>'
@@ -72,10 +79,11 @@ def page(brand, out):
     ink, paper, accent = tones(data)
     style = STYLE % {"bold": link(known.get("display", faces[0])), "text": link(known.get("text", faces[-1])), "ink": ink, "paper": paper, "accent": accent, "line": ink + "33"}
     posts = sorted(rows.get("posts", []), key=lambda post: post["day"])
-    late = sum(bool(launch.waiting(post)) for post in posts)
+    open_ = {name: reasons(why, said) for name, why in launch_check.held(brand)}
+    late = sum(map(bool, open_.values()))
     name = html.escape(data["identity"]["name"])
     return (f'<!doctype html><html lang="{language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{name}: {said["title"]}</title><style>{style}</style>'
-            f'<main><h1>{said["title"]} {name}</h1><p>{said["sum"].format(len(posts), late)} {said["note"]}</p>' + "".join(article(post, days[post["id"]], said, link) for post in posts)
+            f'<main><h1>{said["title"]} {name}</h1><p>{said["sum"].format(len(posts), late)} {said["note"]}</p>' + "".join(article(post, days[post["id"]], said, link, open_[post["id"]]) for post in posts)
             + f"</main><script>{SCRIPT}</script></html>\n")
 
 

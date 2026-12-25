@@ -165,12 +165,14 @@ class Page:
         """`crop` is left, top and width as shares of the picture's width. Without it the whole picture is shown."""
         with Image.open(file) as shot:
             whole = shot.convert("RGB")
+        if crop and not (crop[2] > 0 and crop[0] + crop[2] <= 1.001 and (crop[1] + crop[2] * tall / wide) * whole.width <= whole.height + 1):
+            raise rec.RecordError(f"{file.name}: the crop {list(crop)} leaves the picture; a part of this shape is {tall / wide:.2f} times as high as it is wide, and the picture is {whole.height / whole.width:.2f} times")
         if not crop:
             whole = widened(whole, wide / tall)
         full = min(whole.width, whole.height * wide / tall)
         left, top, w = (share * whole.width for share in crop) if crop else ((whole.width - full) / 2, (whole.height - full * tall / wide) / 2, full)
         size = [round(v * min(1, 1.25 * w / wide)) for v in (wide, tall)] if w < wide else [round(wide), round(tall)]
-        cut = whole.resize(size, Image.LANCZOS, box=(left, top, left + w, min(whole.height, top + w * tall / wide)))
+        cut = whole.resize(size, Image.LANCZOS, box=(max(0, left), max(0, top), min(whole.width, left + w), min(whole.height, top + w * tall / wide)))
         room = io.BytesIO()
         cut.save(room, "JPEG", quality=90)
         self.out.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{wide:.1f}" height="{tall:.1f}" preserveAspectRatio="none" '

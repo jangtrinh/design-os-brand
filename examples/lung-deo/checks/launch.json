@@ -2,7 +2,7 @@
   "check": "launch",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "04d866adaeb304b142ec9311c4e8a37da33e8e374b6af1aacc7b2d33d0648b7b",
+  "sections_sha256": "58d3afda1ab52339d885f5257f8e3ee2c824975ae468252625b46c1c25480fa2",
   "files": [
     {
       "path": "launch/launch.json",
@@ -10,27 +10,7 @@
     },
     {
       "path": "launch/made.json",
-      "sha256": "dfea742eca65a17c83fa42bdbcb8656a255421555ba6e53b67faead60f1079ea"
-    },
-    {
-      "path": "mark/master.svg",
-      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
-    },
-    {
-      "path": "mark/one-ink.svg",
-      "sha256": "bf7728690c17ede69d87ecca12a1efc2060b774346010ff3ca5cad419e1eef30"
-    },
-    {
-      "path": "fonts/NationalPark-Bold.ttf",
-      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53"
-    },
-    {
-      "path": "fonts/NationalPark-Regular.ttf",
-      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58"
-    },
-    {
-      "path": "fonts/BeVietnamPro-Medium.ttf",
-      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
+      "sha256": "9917324f0f5406968c00bd5a6b97910e097269b02e659a7a0db1d895e6925d94"
     },
     {
       "path": "launch/bai-mo-ban.jpg",
@@ -71,6 +51,38 @@
     {
       "path": "stage/refill.jpg",
       "sha256": "032d0fc92ad37f4c95aa03b44f027e0c2b672042b847a5d063a2dfd7e93738f5"
+    },
+    {
+      "path": "screen/post-1.png",
+      "sha256": "553287162d43bb6a89adfacbcecd673fee6d01962f2a442bdab32f5b9a22d906"
+    },
+    {
+      "path": "screen/post-2.png",
+      "sha256": "64b63ae0bcc5a4648ee118239fad39cfadd6ba2db6fde638406e40a7ca2a276c"
+    },
+    {
+      "path": "screen/post-3.png",
+      "sha256": "8c3a5c20ea28de007de8b264d2000b15bed70465851b6b5c430603f6d1fcfd49"
+    },
+    {
+      "path": "mark/master.svg",
+      "sha256": "690399e1f6d44c9bff8baef166f7cc79a0dda11cac3d57aa4208ac7864e5be01"
+    },
+    {
+      "path": "mark/one-ink.svg",
+      "sha256": "bf7728690c17ede69d87ecca12a1efc2060b774346010ff3ca5cad419e1eef30"
+    },
+    {
+      "path": "fonts/NationalPark-Bold.ttf",
+      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53"
+    },
+    {
+      "path": "fonts/NationalPark-Regular.ttf",
+      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58"
+    },
+    {
+      "path": "fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
     }
   ],
   "result": {
@@ -112,7 +124,8 @@
         "Túi đã có hàng"
       ]
     },
-    "may_go_out": [],
+    "faulty": [],
+    "nothing_open": [],
     "measured": {
       "launch/bai-mo-ban.jpg": {
         "smallest_words_px_on_a_phone": 17.2
@@ -121,7 +134,8 @@
         "smallest_words_px_on_a_phone": 17.2
       },
       "launch/link.jpg": {
-        "smallest_words_px_on_a_phone": 9.9
+        "smallest_words_px_on_a_phone": 9.9,
+        "mark_px_on_a_phone": 93.6
       },
       "launch/quang-cao-vuong.jpg": {
         "smallest_words_px_on_a_phone": 41.0
@@ -133,6 +147,25 @@
         "smallest_words_px_on_a_phone": 22.1
       }
     },
+    "told": [
+      "launch/bai-mo-ban.jpg: on a phone the smallest words are 17.2 px high",
+      "launch/story.jpg: on a phone the smallest words are 17.2 px high",
+      "launch/link.jpg: on a phone the smallest words are 9.9 px high and the mark 93.6 px wide",
+      "launch/quang-cao-vuong.jpg: on a phone the smallest words are 41.0 px high",
+      "launch/ca-nha.jpg: on a phone the smallest words are 17.2 px high",
+      "launch/di-tiep.jpg: on a phone the smallest words are 22.1 px high",
+      "not verified: launch/bai-mo-ban.jpg, no source says what an app covers on picture-instagram-feed-ad; look at it in the app",
+      "not verified: launch/link.jpg, no source says what an app covers on picture-facebook-link; look at it in the app",
+      "not verified: launch/quang-cao-vuong.jpg, no source says what an app covers on picture-google-ads-display-square; look at it in the app",
+      "not verified: launch/ca-nha.jpg, no source says what an app covers on picture-instagram-feed-ad; look at it in the app",
+      "not verified: launch/di-tiep.jpg, no source says what an app covers on picture-instagram-feed-ad; look at it in the app",
+      "hen-gio waits for: Đã ráp một hộp bằng bìa thật và núm trượt được qua cả ba khúc cua",
+      "mo-ban waits for: blank [GIÁ]; blank [NƠI BÁN]; Hàng đã về kho và đếm xong; Nhãn đã có số công bố thật và địa chỉ thật; Chụp thêm ảnh thật của hộp",
+      "mo-ban-story waits for: blank [NƠI BÁN]; Bài mở bán đã đăng",
+      "cach-pha waits for: Người pha trà đã pha thử đúng ba con số này và uống thấy ngon",
+      "ca-nha waits for: Mỗi món đã có một mẫu thật",
+      "di-tiep waits for: blank [GIÁ TÚI]; Đã đổ thử một túi vào khay và khay vẫn trượt êm; Túi đã có hàng"
+    ],
     "findings": []
   }
 }

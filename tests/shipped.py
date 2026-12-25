@@ -38,6 +38,13 @@ def change(folder, name, function):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def first_surface(data):
+    """The record of a brand that has one printed thing and nothing past the pack."""
+    data["surfaces"] = data["surfaces"][:1]
+    for part in ("voice", "drawings", "pictures", "goods", "launch", "places"):
+        data.pop(part, None)
+
+
 def copy(source, room):
     folder = Path(shutil.copytree(source, Path(room) / Path(source).name))
     here = coated()

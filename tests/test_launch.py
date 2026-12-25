@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from design_os_brand import checks, gates, kit, launch, limits, record as rec
+from design_os_brand import checks, cli, gates, kit, launch, launch_check, limits, record as rec, validation, words
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,7 +34,7 @@ def rows(brand, change=None):
 
 def make(studio, brand):
     data = rec.load(brand)
-    made = {row["file"]: studio[0].make(brand, row) for row in launch.table(brand, data)["pictures"]}
+    made = {row["file"]: studio[0].make(brand, row, launch.made(brand, data)) for row in launch.table(brand, data)["pictures"]}
     (brand / "launch/made.json").write_text(json.dumps(made), encoding="utf-8")
 
 
@@ -45,7 +45,8 @@ def ready(brand, edit, studio):
     (brand / "mark/master.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 10"><path d="M0 0H30V10H0Z" fill="#1a3326"/></svg>', encoding="utf-8")
     for face in rec.load(brand)["type"]:
         shutil.copy(ROOT / "examples/lung-deo/fonts/NationalPark-Bold.ttf", brand / face["file"])
-    Image.new("RGB", (1440, 2560), "#e8e4d8").save(brand / "launch/photo.jpg")
+    for name, colour, size in (("photo", "#e8e4d8", (1440, 2560)), ("small", "#e8e4d8", (720, 1280)), ("dark", "#202020", (1440, 2560))):
+        Image.new("RGB", size, colour).save(brand / f"launch/{name}.jpg")
     ink = next(one["role"] for one in rec.load(brand)["colours"] if sum(one["srgb"]) < 1)
     (brand / "launch/launch.json").write_text(json.dumps({
         "facts": [{"says": "50 g", "from": "the label"}],
@@ -53,29 +54,30 @@ def ready(brand, edit, studio):
                       "words": ["Tea is up", "One box holds 50 g."], "ink": ink, "shows": ["mark/master"]}],
         "posts": [{"id": "soon", "day": -7, "channel": "Instagram", "words": "In a week.", "pictures": ["launch/story.png"], "needs": ["A sample in hand"], "posted_by": "An"},
                   {"id": "open", "day": 0, "channel": "Instagram", "words": "Open now at [PLACE].", "pictures": ["launch/story.png"], "needs": ["Stock is counted"], "posted_by": "An",
-                   "met": {"who": "An", "on": "2026-12-20", "words": "Counted, 40 boxes"}}]}), encoding="utf-8")
-    edit(brand, lambda data: data.update(launch="launch/launch.json"))
+                   "met": {"who": "An", "on": "2026-12-20", "words": "Counted, 40 boxes", "needs": ["Stock is counted"]}}]}), encoding="utf-8")
+    edit(brand, lambda data: data.update(launch="launch/launch.json", pictures=[
+        {"id": name, "file": f"launch/{name}.jpg", "shows": "goods", "made": "camera"} for name in ("photo", "small", "dark")]))
     make(studio, brand)
     return brand
 
 
 def kinds(brand):
-    return [one["kind"] for one in launch.check(brand)["findings"]]
+    return [one["kind"] for one in launch_check.check(brand)["findings"]]
 
 
 def test_a_table_in_order_makes_its_picture_at_the_sourced_size(ready):
-    result = launch.check(ready)
+    result = launch_check.check(ready)
     assert result["ok"], result["findings"]
     assert Image.open(ready / "launch/story.png").size == (1440, 2560)
     assert result["measured"]["launch/story.png"]["smallest_words_px_on_a_phone"] > 10
 
 
 def test_a_post_waits_for_its_condition_and_for_each_blank(ready):
-    result = launch.check(ready)
-    assert result["waiting"] == {"soon": ["A sample in hand"], "open": ["blank [PLACE]"]} and result["may_go_out"] == []
+    result = launch_check.check(ready)
+    assert result["waiting"] == {"soon": ["A sample in hand"], "open": ["blank [PLACE]"]} and result["nothing_open"] == []
     rows(ready, lambda t: (t["posts"][1].update(words="Open now."), t.update(day="2027-01-08")))
-    result = launch.check(ready)
-    assert result["may_go_out"] == ["open"] and result["days"] == {"soon": "2027-01-01", "open": "2027-01-08"}
+    result = launch_check.check(ready)
+    assert result["nothing_open"] == ["open"] and result["days"] == {"soon": "2027-01-01", "open": "2027-01-08"}
 
 
 @pytest.mark.parametrize("change, kind", [
@@ -83,7 +85,6 @@ def test_a_post_waits_for_its_condition_and_for_each_blank(ready):
     (lambda t: t["pictures"].append({**t["pictures"][0], "file": "launch/other.png"}), "not-made"),
     (lambda t: t["posts"][0].update(words="In a week, 60 g."), "number-without-source"),
     (lambda t: t["posts"][0].update(pictures=["launch/none.png"]), "no-picture"),
-    (lambda t: t["pictures"][0].update(picture="launch/none.jpg"), "cannot-be-made"),
     (lambda t: t["pictures"][0].update(ink="gold"), "cannot-be-made"),
 ])
 def test_each_fault_in_the_table_is_named(ready, change, kind):
@@ -99,8 +100,6 @@ def test_each_fault_in_the_table_is_named(ready, change, kind):
     (lambda t: t["pictures"][0].update(size={"px": [1440, 2560], "from": "a page, 2026-12-25", "safe": [0.45, 0, 0.45, 0]}), "outside-the-safe-area"),
 ])
 def test_each_fault_in_a_made_picture_is_named(ready, studio, change, kind):
-    Image.new("RGB", (720, 1280), "#e8e4d8").save(ready / "launch/small.jpg")
-    Image.new("RGB", (1440, 2560), "#202020").save(ready / "launch/dark.jpg")
     rows(ready, change)
     make(studio, ready)
     assert set(kinds(ready)) == {kind}
@@ -146,7 +145,7 @@ def test_the_launch_gate_waits_for_the_check_and_opens_again_when_a_word_changes
 
 def test_what_a_launch_picture_shows_counts_as_seen(ready):
     result = kit.check(ready)
-    assert result["seen"] == {"launch": 1} and "mark/master" not in [one.get("part") for one in result["findings"]]
+    assert result["seen"] == {"launch": 2} and "mark/master" not in [one.get("part") for one in result["findings"]]
 
 
 def test_a_template_keeps_live_words_and_a_hidden_safe_area(ready, studio):
@@ -158,3 +157,197 @@ def test_the_calendar_shows_what_is_open_and_never_says_a_condition_is_met(ready
     drawn = studio[1].page(ready, tmp_path / "calendar.html")
     assert "<mark>[PLACE]</mark>" in drawn and "A sample in hand" in drawn and "Counted, 40 boxes" in drawn
     assert drawn.index('id="soon"') < drawn.index('id="open"')
+
+
+def banner(table, **more):
+    row = table["pictures"][0]
+    row.pop("picture")
+    row.update(size={"limit": "youtube-banner"}, ground="paper", **more)
+
+
+def put(brand, name, colour, size=(1440, 2560)):
+    Image.new("RGB", size, colour).save(brand / name)
+
+
+@pytest.mark.parametrize("change, kind", [
+    (lambda t: t["posts"][0].update(words="In a week, 50 % off."), "number-without-source"),
+    (lambda t: t["posts"][0].update(words="In a week, for the first 50 people."), "number-without-source"),
+    (lambda t: t["facts"].append({"says": "60 g", "from": "[SOURCE]"}), "blank-in-a-fact"),
+    (lambda t: t["posts"][0].update(pictures=["brand.json"]), "not-a-picture"),
+    (lambda t: t["posts"][1]["met"].update(who="The agent"), "nobody-we-know"),
+    (lambda t: t["posts"][1].update(needs=["Stock is counted twice"]), "met-something-else"),
+    (lambda t: t["pictures"][0].update(picture="launch/none.jpg"), "cannot-be-made"),
+    (lambda t: t["pictures"][0].update(picture="launch/launch.json"), "cannot-be-made"),
+    (lambda t: t["pictures"][0].update(mark_form="white"), "cannot-be-made"),
+])
+def test_a_fault_that_looks_fine_is_named(ready, change, kind):
+    rows(ready, change)
+    assert kind in kinds(ready)
+
+
+@pytest.mark.parametrize("change, words", [
+    (lambda t: t["pictures"][0].update(file="launch/photo.jpg"), "is also a source"),
+    (lambda t: t["pictures"][0].update(file="mark/../launch/photo.jpg"), "."),
+    (lambda t: t["pictures"][0].update(file="brand.json"), "."),
+    (lambda t: t["pictures"][0].update(file="mark/master.svg"), "."),
+    (lambda t: t.update(day="2026-02-30"), "not a day of the calendar"),
+    (lambda t: t["posts"][0].update(day=10 ** 12), "."),
+    (lambda t: t["posts"][1]["met"].update(on="yesterday"), "."),
+    (lambda t: t["posts"][1]["met"].update(words="\u200b"), "nobody can read this"),
+    (lambda t: t["posts"][1]["met"].pop("needs"), "needs"),
+])
+def test_a_table_that_would_do_harm_is_refused(ready, change, words):
+    rows(ready, change)
+    with pytest.raises(launch.LaunchError, match=words):
+        launch.table(ready)
+
+
+def test_a_table_that_cannot_be_read_says_so(ready):
+    path = ready / "launch/launch.json"
+    whole = path.read_text(encoding="utf-8")
+    path.write_text(whole.replace('"posts"', '"posts": [], "posts"'), encoding="utf-8")
+    with pytest.raises(launch.LaunchError, match="written twice"):
+        launch.table(ready)
+    path.write_bytes(b"\xff\xfe{}")
+    with pytest.raises(launch.LaunchError, match="cannot be read"):
+        launch.table(ready)
+    path.write_text(whole, encoding="utf-8")
+    (ready / "launch/made.json").write_text("{", encoding="utf-8")
+    assert kinds(ready) == ["not-made"]
+
+
+@pytest.mark.parametrize("change, kind", [
+    (lambda t: t["pictures"][0].update(mark_share=0.05), "small-mark"),
+    (lambda t: t["pictures"][0].update(picture="launch/dark.jpg", ink="paper"), "contrast"),
+    (lambda t: banner(t), "outside-the-safe-area"),
+    (lambda t: banner(t, mark="none", big=0.08, words=["Tea is up"]), None),
+])
+def test_the_mark_is_large_enough_and_can_be_seen(ready, edit, studio, change, kind):
+    edit(ready, lambda data: data["mark"].update(min_width_px=100))
+    rows(ready, change)
+    make(studio, ready)
+    assert set(kinds(ready)) == ({kind} if kind else set())
+
+
+def test_a_form_of_the_mark_can_stand_where_the_master_cannot_be_seen(ready, edit, studio):
+    (ready / "mark/white.svg").write_text((ready / "mark/master.svg").read_text(encoding="utf-8").replace("#1a3326", "#ffffff"), encoding="utf-8")
+    edit(ready, lambda data: data["mark"].update(forms=[{"id": "white", "file": "mark/white.svg", "use": "on dark photos"}]))
+    rows(ready, lambda t: t["pictures"][0].update(picture="launch/dark.jpg", ink="paper", mark_form="white"))
+    make(studio, ready)
+    assert kinds(ready) == []
+
+
+def test_a_list_without_the_words_or_the_mark_does_not_pass(ready):
+    note = ready / "launch/made.json"
+    for drop in (lambda one: "size" in one, lambda one: "size" not in one):
+        made = json.loads(note.read_text(encoding="utf-8"))
+        whole = made["launch/story.png"]["boxes"]
+        made["launch/story.png"]["boxes"] = [one for one in whole if not drop(one)]
+        note.write_text(json.dumps(made), encoding="utf-8")
+        assert kinds(ready) == ["changed-by-hand"]
+        made["launch/story.png"]["boxes"] = whole
+        note.write_text(json.dumps(made), encoding="utf-8")
+
+
+def test_a_photo_must_be_described_and_a_size_without_a_free_area_is_told(ready, edit, studio):
+    edit(ready, lambda data: data.pop("pictures"))
+    assert kinds(ready) == ["picture-nobody-described"]
+    rows(ready, lambda t: t["pictures"][0].update(size={"px": [1440, 2560], "from": "a page, 2026-12-25"}))
+    make(studio, ready)
+    assert any(line.startswith("not verified: launch/story.png, no source") for line in launch_check.check(ready)["told"])
+
+
+def test_the_maker_never_writes_over_a_file_of_somebody_else(ready, studio):
+    put(ready, "launch/mine.png", "#ffffff")
+    rows(ready, lambda t: t["pictures"][0].update(file="launch/mine.png"))
+    before = (ready / "launch/mine.png").read_bytes()
+    with pytest.raises(launch.LaunchError, match="did not make it"):
+        make(studio, ready)
+    assert (ready / "launch/mine.png").read_bytes() == before
+
+
+@pytest.mark.parametrize("crop", [[0, 0, 0], [0.5, 0, 1], [0, 1, 1]])
+def test_a_crop_that_leaves_the_photo_is_refused_and_never_stretched(ready, studio, crop):
+    rows(ready, lambda t: t["pictures"][0].update(crop=crop))
+    with pytest.raises(rec.RecordError, match="leaves the picture"):
+        make(studio, ready)
+
+
+def test_numbers_as_words_and_open_posts_are_told_on_the_command_line(ready, edit, capsys):
+    edit(ready, lambda data: data["surfaces"][0].pop("artwork"))
+    rows(ready, lambda t: t["posts"][0].update(words="Half the price, in a week."))
+    assert cli.main(["-C", str(ready), "launch"]) == 0
+    said = capsys.readouterr().out
+    assert "soon waits for: A sample in hand" in said and "written as `half`" in said and "on a phone the smallest words are" in said
+    assert "post soon waits for: A sample in hand" in validation.open_lines(ready)
+
+
+def approved(brand, monkeypatch):
+    monkeypatch.setattr(gates, "CHECKS", {**{gate: [] for gate in gates.GATES}, "launch": ["kit", "launch"]})
+    owner = rec.load(brand)["identity"]["owners"][0]
+    for gate in gates.GATES[:4]:
+        gates.approve(brand, gate, owner, "Yes")
+    for name in ("kit", "launch"):
+        checks.run_check(brand, name)
+    gates.approve(brand, "launch", owner, "Show it")
+
+
+@pytest.fixture
+def shown(ready, edit, monkeypatch):
+    """The brand after the owner has seen and approved the launch."""
+    known = kit.parts(rec.load(ready))
+    edit(ready, lambda data: data.update(places={"seen_in": [{"id": "film", "kind": "list", "file": "launch/film.json"}]}))
+    (ready / "launch/film.json").write_text(json.dumps({"0:01": known}), encoding="utf-8")
+    approved(ready, monkeypatch)
+    return ready
+
+
+def state(brand):
+    return gates.status(brand)[-1]["state"]
+
+
+@pytest.mark.parametrize("name", ["launch/photo.jpg", "launch/story.png", "launch/made.json"])
+def test_an_approved_launch_opens_again_when_a_picture_is_swapped(shown, name):
+    assert state(shown) == "approved"
+    (shown / name).write_bytes((shown / name).read_bytes() + b" ")
+    assert state(shown) == "changed"
+
+
+def test_an_approved_launch_stays_approved_while_people_confirm_one_post_after_the_other(shown):
+    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-26", "words": "I hold it", "needs": ["A sample in hand"]}))
+    checks.run_check(shown, "launch")
+    assert state(shown) == "approved"
+    rows(shown, lambda t: t["posts"][0].update(words="In a few days."))
+    assert state(shown) == "changed"
+
+
+def test_a_post_is_ready_only_without_faults_and_with_the_owners_yes(shown, studio, tmp_path):
+    ready = lambda: [name for name, why in launch_check.held(shown) if not any(why.values())]           # noqa: E731
+    assert ready() == []
+    rows(shown, lambda t: t["posts"][0].update(met={"who": "An", "on": "2026-12-26", "words": "I hold it", "needs": ["A sample in hand"]}))
+    assert ready() == ["soon"]
+    drawn = studio[1].page(shown, tmp_path / "calendar.html")
+    assert drawn.count("<b>Đăng được</b>") == 1
+    put(shown, "launch/story.png", "#ffffff")
+    assert ready() == [] and [bool(why["faults"]) and why["gate"] for _, why in launch_check.held(shown)] == ["changed"] * 2
+    assert "Đăng được" not in studio[1].page(shown, tmp_path / "calendar.html")
+
+
+def test_a_brand_with_only_a_voice_still_gets_its_print_files(brand, edit):
+    pair = {"instead_of": "Buy", "say": "Open", "why": "calm"}
+    edit(brand, lambda data: data.update(voice={"manner": ["Short"], "never": ["cheap"], "pairs": [pair] * 3}))
+    result = kit.check(brand)
+    assert result["ok"] and result["told"] == ["not verified: nobody has written yet in `places` where people see each part of the kit; the `launch` gate waits for it"]
+    assert "places" in " ".join(gates.empty(rec.load(brand), "launch"))
+
+
+@pytest.mark.parametrize("text, phrase, found", [
+    ("Hai người", "AI", False), ("Ảnh làm bằng AI.", "ảnh làm bằng ai", True), ("sản phẩm đẳng-cấp", "đẳng cấp", True),
+    ("sống khoẻ", "sống khỏe", True), ("che\u00adap", "cheap", True), ("cạ", "ca", False), ("bàn", "ban", False)])
+def test_words_are_compared_as_people_read_them(text, phrase, found):
+    assert words.holds(text, phrase) is found
+
+
+def test_a_number_keeps_what_it_counts():
+    assert words.numbers("50 g, 50%, 80 °C, 12/1, 50 người") == [("50", "g"), ("50", "%"), ("80", "°c"), ("12/1", ""), ("50", "người")]
+    assert words.number_words("Mười nghìn khách, Nửa giá") == ["nghìn", "nửa"]

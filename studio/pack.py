@@ -26,7 +26,7 @@ NAMES = {
     "vi": {"start": "DOC-TRUOC.md", "book": "so-thuong-hieu.pdf", "page": "to-tong-quan.jpg", "mark": "logo", "printer": "GUI-XUONG.md", "print": "file-in", "drawings": "ban-ve", "pictures": "anh",
            "screens": "man-hinh", "look": "mau-va-chu", "what": "Trong thư mục này", "gates": "Chờ chủ thương hiệu duyệt", "open": "Còn phải thử",
            "draft": "bản nháp, không đem in", "final": "đã duyệt", "small": "bản nhỏ, chưa có ảnh lớn", "none": "Không còn gì.", "bare": "Chưa có ảnh sản phẩm.",
-           "steps": {"foundation": "nền tảng", "taste": "gu", "mark": "logo", "system": "màu và chữ", "packaging": "bao bì", "release": "phát hành"},
+           "steps": {"foundation": "nền tảng", "taste": "gu", "mark": "logo", "system": "màu và chữ", "packaging": "bao bì", "release": "phát hành", "launch": "ra mắt"},
            "rows": {"book": "Sổ thương hiệu", "page": "Cả bộ trên một tờ", "mark": "Logo, nét và ảnh nền trong", "print": "File in, đường cắt, và trang ghi mực, giấy, cỡ, chỗ dán cho xưởng",
                     "drawings": "Bản vẽ có kích thước cho xưởng", "pictures": "Ảnh sản phẩm, dựng từ file in", "screens": "Ảnh đại diện, bìa, bài đăng", "look": "Màu, phông chữ và giấy phép phông"}},
     "en": {"start": "READ-FIRST.md", "book": "brand-book.pdf", "page": "overview.jpg", "mark": "mark", "printer": "FOR-THE-PRINTER.md", "print": "print-files", "drawings": "drawings", "pictures": "pictures",

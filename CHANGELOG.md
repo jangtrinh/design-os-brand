@@ -10,9 +10,14 @@
   person must have agreed; words the brand refuses are found on pages, in lists and on packs.
 - A surface can name the `colours` it prints. A shirt in one ink is no longer checked for inks it does not have.
 - The check `launch` and the tools `studio/launch.py` and `studio/calendar_page.py`: one table makes every launch picture in the size its channel asks for,
-  editable templates, and a calendar page to post from. The check measures the words on the picture, finds numbers without a source and lists what each post waits for.
+  editable templates, and a calendar page to post from. The check measures the words and the mark on the picture, finds numbers without a source and lists what each post waits for. A post counts as ready only without
+  a fault, with each need confirmed by a person, and after the owner has approved the launch. That approval covers every picture, and a swapped picture reopens it.
+- The part `goods` and the check `goods`: a shirt, a bag or a mug with what somebody uses it for, and each print measured at its real width against the
+  limits of its process. The number of the maker replaces them. What no source could say is told as not verified.
+- The picture studio makes clothes and things from the same record: a shirt that is cut, sewn and dropped on the table, a cloth bag, a mug, a cup, a
+  bottle and a cap. Both examples have a shirt and one more thing.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
-  channels, rules of shops, motion, and people and AI pictures. 171 claims with their quotes.
+  channels, rules of shops, motion, and people and AI pictures. 173 claims with their quotes.
 - Ngay Ngan, a typeface for Vietnamese in nine weights and one variable file, in `fonts/ngay-ngan/`. It is open under the SIL Open Font License 1.1.
 - A website in English and Vietnamese at <https://jangtrinh.github.io/design-os-brand/>: a tea box that folds from its own print sheet, how its mark was made,
   every step with words to copy, both brands, and a film of about one minute in each language.

@@ -135,10 +135,13 @@ def _repeats(items, key, path):
 
 def _disagreements(data):
     found = []
-    for path, key in (("colours", "role"), ("surfaces", "id"), ("rules", "id"), ("drawings", "id"), ("pictures", "id")):
+    for path, key in (("colours", "role"), ("surfaces", "id"), ("rules", "id"), ("drawings", "id"), ("pictures", "id"), ("goods", "id")):
         found += _repeats(data.get(path, []), key, f"/{path}")
     found += _repeats(data.get("taste", {}).get("heroes", []), "id", "/taste/heroes")
     found += _repeats(data.get("mark", {}).get("forms", []), "id", "/mark/forms")
+    found += _repeats(data.get("places", {}).get("seen_in", []), "id", "/places/seen_in")
+    for index, thing in enumerate(data.get("goods", [])):
+        found += _repeats(thing["prints"], "id", f"/goods/{index}/prints")
     forms = {form["id"] for form in data.get("mark", {}).get("forms", [])}
     roles = {colour["role"] for colour in data.get("colours", [])}
     for index, colour in enumerate(data.get("colours", [])):

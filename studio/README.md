@@ -54,6 +54,18 @@ in pink and their fold and tear lines in dashed blue. `--help` lists the extra k
 mark is shown all in white. `drawings` adds pages for the maker with measured drawings of the pieces that are not flat print: a tray, a bowl, a card of bamboo, or a sheet that
 shows how a box is glued. A drawing with its own title gets the whole page when its row says `"titled": true`.
 
+## Clothes and things to use
+
+A scene item can name a row of `goods` in place of a pack:
+
+```json
+{"goods": "road-shirt", "face": "back", "at": [0, 0, 0], "turn": 8}
+```
+
+The thing takes its colour, its size and its prints from the record, so the picture shows the file that goes to the maker. There is a maker for a shirt, a bag,
+a mug, a cup, a bottle and a cap in `studio/goods`. A shirt is cut, sewn and dropped on the table by the cloth solver of Blender, which takes a few minutes
+the first time; the settled cloth is kept in the system's folder for temporary files. `design-os-brand -C BRAND goods` measures the prints without Blender.
+
 ## The launch
 
 ```bash

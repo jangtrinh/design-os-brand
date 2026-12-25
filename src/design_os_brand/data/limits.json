@@ -2406,6 +2406,63 @@
    ]
   },
   {
+   "id": "picture-youtube-banner-safe-bottom",
+   "title": "YouTube channel banner, free of words at the bottom",
+   "value": "35.4",
+   "unit": "percent",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-banner-safe-area",
+    "youtube-banner-minimum"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/10456525"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-banner-safe-side",
+   "title": "YouTube channel banner, free of words at each side",
+   "value": "19.9",
+   "unit": "percent",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-banner-safe-area",
+    "youtube-banner-minimum"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/10456525"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-banner-safe-top",
+   "title": "YouTube channel banner, free of words at the top",
+   "value": "35.4",
+   "unit": "percent",
+   "compare": "at-least",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-banner-safe-area",
+    "youtube-banner-minimum"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/10456525"
+    }
+   ]
+  },
+  {
    "id": "picture-youtube-banner-width",
    "title": "YouTube channel banner, width",
    "value": "2560",

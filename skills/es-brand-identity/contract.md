@@ -1,11 +1,11 @@
-<!-- sha256: c58ee05dd9e3f1fa9e1e69ff6f902b9be32693e8a92c7e36261d0ae4bd2c4974 -->
+<!-- sha256: 478f5b37cd230060354a3f7fb7f6b3eb20260da7edf0f45f801d3a8ec46600c2 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "d0453354254b22060b2c93c463c8bbe1e5fd07ec535633e687fa43df7f26a9e7",
+ "source_sha256": "976edcb8625c86636defae3761b644e0249f79fbeeb9e08201151e71ee724efa",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
   "status": "show the gates and the next step",
@@ -16,6 +16,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "artwork": "bleed, folds, glue, text, label and mark",
   "tokens": "write the design tokens and check them",
   "kit": "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses",
+  "goods": "each print on clothes and things at its real size, against the limits of its process",
   "launch": "every launch picture at its size, words that can be read, numbers with a source, and what each post waits for",
   "box [--surface SURFACE]": "draw the dieline",
   "compose [--surface SURFACE]": "build artwork from the layout",
@@ -41,15 +42,15 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "system": {"waits for": ["colour", "type"], "opens again when these parts change, or a file they name": ["colours", "pairs", "type", "surfaces"]},
   "packaging": {"waits for": ["artwork"], "opens again when these parts change, or a file they name": ["surfaces"]},
   "release": {"waits for": ["tokens"], "opens again when these parts change, or a file they name": ["rules"]},
-  "launch": {"waits for": ["kit", "launch"], "opens again when these parts change, or a file they name": ["voice", "drawings", "pictures", "launch", "places"]}
+  "launch": {"waits for": ["kit", "goods", "launch"], "opens again when these parts change, or a file they name": ["voice", "drawings", "pictures", "goods", "launch", "places"]}
  },
- "the seventh gate": "launch is asked for only when the record holds voice, drawings, pictures, launch or places. It waits for foundation, taste, mark and system, not for the packaging",
- "places": "The kit around the pack: every part has a place where people see it, every pattern has a job and joins, and no page says what the brand refuses.  A page is read, not believed. It names the parts it shows with data-part=\"drawings/road mark/master\" on the element that shows them. A film, a book or a shop has a list: a JSON file with {\"where, such as 0:12 or page 8\": [\"mark/master\", ...]}. Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed.",
+ "the seventh gate": "launch is asked for only when the record holds voice, drawings, pictures, goods, launch or places. It waits for foundation, taste, mark and system, not for the packaging",
+ "places, and goods": "The kit around the pack: every part has a place where people see it, every pattern has a job and joins, and no page says what the brand refuses. A page is read, not believed. It names the parts it shows with data-part=\"drawings/road mark/master\" on the element that shows them. A film, a book or a shop has a list: a JSON file with {\"where, such as 0:12 or page 8\": [\"mark/master\", ...]}. Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed. A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click. Clothes and things to use: each print is measured at the size it is made, against the limits of its own process. A thing in `goods` says what somebody uses it for, so that it is not only a place for the mark. Each of its `prints` names its file, its process and its width. The limits come from the pack `brand-launch-and-goods`; the number of the maker who does the work replaces them, through `printer_limits`. `at` holds two numbers in mm: from the middle of the face to the middle of the print, and from the top edge of the face down to the top of the print. The studio has a maker for a shirt, a bag, a mug, a cup, a bottle and a cap. Any other `kind` is measured in the same way and has no picture yet.",
  "launch table": {
-  "about": "The launch table: one file with every picture and every post, and what must be true before each post goes out.  studio/launch.py makes the pictures from the table and writes what it measured into made.json beside them. This check reads both. It never posts.",
-  "fields": {"day": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, "facts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["says", "from"], "properties": {"says": {"$ref": "#/$defs/text"}, "from": {"$ref": "#/$defs/text"}}}}, "pictures": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["file", "for", "size", "words", "shows"], "properties": {"file": {"$ref": "#/$defs/path"}, "for": {"$ref": "#/$defs/text"}, "size": {"type": "object", "additionalProperties": false, "properties": {"limit": {"$ref": "#/$defs/id"}, "px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}, "from": {"$ref": "#/$defs/text"}, "safe": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0, "maximum": 0.45}}, "seen_wide": {"type": "number", "exclusiveMinimum": 0}}}, "words": {"type": "array", "items": {"$ref": "#/$defs/text"}}, "shows": {"type": "array", "items": {"$ref": "#/$defs/text"}}, "layout": {"enum": ["over", "above", "beside"]}, "picture": {"$ref": "#/$defs/path"}, "crop": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}}, "stand": {"enum": ["top", "bottom", "top-right", "bottom-right"]}, "share": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "big": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "ink": {"$ref": "#/$defs/id"}, "ground": {"$ref": "#/$defs/id"}, "mark": {"enum": ["top-left", "top-right", "bottom-left", "bottom-right", "none"]}, "mark_share": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}}}, "posts": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["id", "day", "channel", "words", "pictures", "needs", "posted_by"], "properties": {"id": {"$ref": "#/$defs/id"}, "day": {"type": "integer"}, "channel": {"$ref": "#/$defs/text"}, "words": {"$ref": "#/$defs/text"}, "pictures": {"type": "array", "items": {"$ref": "#/$defs/path"}}, "needs": {"$ref": "#/$defs/texts"}, "posted_by": {"$ref": "#/$defs/text"}, "watch": {"$ref": "#/$defs/text"}, "met": {"type": "object", "additionalProperties": false, "required": ["who", "on", "words"], "properties": {"who": {"$ref": "#/$defs/text"}, "on": {"$ref": "#/$defs/text"}, "words": {"$ref": "#/$defs/text"}}}}}}}
+  "about": "The launch table: one file with every picture and every post, and what must be true before each post goes out.  studio/launch.py makes the pictures from the table and writes what it measured into made.json beside them. The check `launch` reads both. It never posts.",
+  "fields": {"day?": "day such as 2027-01-31", "facts": [{"says": "text", "from": "text"}], "pictures": [{"file": "a .jpg or .png in the brand folder that the tool writes", "for": "text", "size": {"limit?": "id: a-z, 0-9 and -", "px?": "2 numbers", "from?": "text", "safe?": "4 numbers, 0 to 0.45", "seen_wide?": "number"}, "words": ["text"], "shows": ["text"], "layout?": "over|above|beside", "picture?": "file in the brand folder", "crop?": "3 numbers, 0 to 1", "stand?": "top|bottom|top-right|bottom-right", "share?": "number", "big?": "number", "ink?": "id: a-z, 0-9 and -", "ground?": "id: a-z, 0-9 and -", "mark?": "top-left|top-right|bottom-left|bottom-right|none", "mark_form?": "id: a-z, 0-9 and -", "mark_share?": "number"}], "posts?": [{"id": "id: a-z, 0-9 and -", "day": "integer", "channel": "text", "words": "text", "pictures": ["file in the brand folder"], "needs": ["text"], "posted_by": "text", "watch?": "text", "met?": {"who": "text", "on": "day such as 2027-01-31", "words": "text", "needs": ["text"]}}]}
  },
- "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["kit", "launch"], ["proof-current", "print-current"]],
+ "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["kit", "goods", "launch"], ["proof-current", "print-current"]],
  "brand.json, part by part": {
   "identity": {"name": "text", "languages": ["language code such as vi"], "category": "text", "offer": "text", "owners": ["text"]},
   "today": {"mark?": "file in the brand folder", "used_on": ["text"], "keep": ["text"], "leave": ["text"]},
@@ -63,6 +64,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "voice": {"manner": ["text"], "pairs": [{"instead_of": "text", "say": "text", "why": "text"}], "never": ["text"]},
   "drawings": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "kind": "pattern|drawing", "job": "text", "used_on": ["text"]}],
   "pictures": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "shows": "person|goods|place", "made": "camera|render|ai", "label?": "text", "allowed_by?": "text", "changed?": "text"}],
+  "goods": [{"id": "id: a-z, 0-9 and -", "object": "text", "kind": "id: a-z, 0-9 and -", "use": "text", "colour": "id: a-z, 0-9 and -", "size?": {"chest?": "number", "long?": "number", "wide?": "number", "high?": "number", "handle?": "number", "strap?": "number", "round?": "number", "front?": "number", "sleeve?": "short|long"}, "ask_the_maker?": ["text"], "prints": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "face": "id: a-z, 0-9 and -", "process": "id: a-z, 0-9 and -", "width_mm": "number", "at": "2 numbers", "colours": ["id: a-z, 0-9 and -"], "where": "text", "smallest_letter_mm?": "number", "area_mm?": {"size": "2 numbers, above 0", "from": "text"}, "printer_limits?": [{"limit": "goods-smallest-line|goods-smallest-gap|goods-smallest-letter", "value": "number", "evidence": "text"}]}]}],
   "launch": "file in the brand folder",
   "places": {"seen_in": [{"id": "id: a-z, 0-9 and -", "kind": "page|list", "file": "file in the brand folder"}], "left_out?": [{"part": "text", "why": "text"}]},
   "unknown": ["text"],
@@ -190,7 +192,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "instagram-story-ad": "1440 x 2560; free of words, bottom 35 %; free of words, side 6 %; free of words, top 14 %",
   "linkedin-page-cover": "1512 x 256",
   "linkedin-page-logo": "400 x 400",
-  "youtube-banner": "2560 x 1440",
+  "youtube-banner": "2560 x 1440; free of words, bottom 35.4 %; free of words, side 19.9 %; free of words, top 35.4 %",
   "youtube-shorts-thumbnail": "2160 x 3840",
   "youtube-thumbnail": "3840 x 2160"
  }

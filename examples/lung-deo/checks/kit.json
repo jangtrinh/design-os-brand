@@ -2,7 +2,7 @@
   "check": "kit",
   "ok": true,
   "tool": "0.1.0",
-  "sections_sha256": "04d866adaeb304b142ec9311c4e8a37da33e8e374b6af1aacc7b2d33d0648b7b",
+  "sections_sha256": "58d3afda1ab52339d885f5257f8e3ee2c824975ae468252625b46c1c25480fa2",
   "files": [
     {
       "path": "halfway/landscape.svg",
@@ -17,12 +17,72 @@
       "sha256": "0f9923f106d81b5c7d658701ad725448e3de897298488e3910027e16b3056ae5"
     },
     {
+      "path": "stage/family.jpg",
+      "sha256": "bea17ff4e4197991114522ff5ab31b17e166d30c16dd5703d01d68685f0be0fa"
+    },
+    {
+      "path": "stage/refill.jpg",
+      "sha256": "032d0fc92ad37f4c95aa03b44f027e0c2b672042b847a5d063a2dfd7e93738f5"
+    },
+    {
       "path": "launch/seen.json",
-      "sha256": "e9451cfea5b8f019b71346ba4c5d97c621d323d1ddadf148d3b9398592e5d58d"
+      "sha256": "1348111282d3ddf2e72f0abe8477223bbf3047da77d125fcec1513a160ad4109"
+    },
+    {
+      "path": "goods/shirt-back.svg",
+      "sha256": "812c6725ad92f4c77aca6fc8a9446000e93ea7b8ce8319fa11c4b1c4161147ad"
+    },
+    {
+      "path": "goods/shirt-chest.svg",
+      "sha256": "ddbfdf1ec6cde970ca7a0be13def576892158cec7b29690a882b984ecc3f784f"
+    },
+    {
+      "path": "goods/mug.svg",
+      "sha256": "4f8b709c46ba7cf6419a40eccef9671667459c886912f95895ad558d123981ab"
     },
     {
       "path": "launch/launch.json",
       "sha256": "6df9c069fe37ba297015b76ce70cbb0607234b2762b97f257a8d63c7512c02b7"
+    },
+    {
+      "path": "launch/made.json",
+      "sha256": "9917324f0f5406968c00bd5a6b97910e097269b02e659a7a0db1d895e6925d94"
+    },
+    {
+      "path": "launch/bai-mo-ban.jpg",
+      "sha256": "85b6d402c8702909b12c4f4b470cc012b2c89139ac5dffb042895faf04268b40"
+    },
+    {
+      "path": "launch/story.jpg",
+      "sha256": "388404d4b60ca35515d459e6fd7a21467e450ed41ee68237c22f68435870fd7d"
+    },
+    {
+      "path": "launch/link.jpg",
+      "sha256": "5ae25bcf8cfd3b266f4ffd1dab8219650fbc666879aec65f336f54f1a87aa562"
+    },
+    {
+      "path": "launch/quang-cao-vuong.jpg",
+      "sha256": "0a8a8928aa5afdc477463fe17e65343af63768ad8ca98cd1872341aaad3958c4"
+    },
+    {
+      "path": "launch/ca-nha.jpg",
+      "sha256": "c25057ee48ec855672f72837a5883fee0ce423260d5caddab41160a11f89c6b8"
+    },
+    {
+      "path": "launch/di-tiep.jpg",
+      "sha256": "de5cd53b845dd26a34dd36f5fa2bc9defc7d8bbdd57c58c414e6077b5905363b"
+    },
+    {
+      "path": "screen/post-1.png",
+      "sha256": "553287162d43bb6a89adfacbcecd673fee6d01962f2a442bdab32f5b9a22d906"
+    },
+    {
+      "path": "screen/post-2.png",
+      "sha256": "64b63ae0bcc5a4648ee118239fad39cfadd6ba2db6fde638406e40a7ca2a276c"
+    },
+    {
+      "path": "screen/post-3.png",
+      "sha256": "8c3a5c20ea28de007de8b264d2000b15bed70465851b6b5c430603f6d1fcfd49"
     },
     {
       "path": "box/layout.json",
@@ -67,11 +127,10 @@
   ],
   "result": {
     "ok": true,
-    "surfaces": [],
-    "parts": 25,
+    "parts": 29,
     "seen": {
-      "calendar": 1,
-      "launch": 21
+      "calendar": 3,
+      "launch": 23
     },
     "left_out": {
       "mark/one-ink": "Chỉ dùng khi in hẹp hơn 57 mm, người xem thấy nó trên gói nhỏ chứ không thấy riêng",
@@ -82,6 +141,16 @@
       "voice": {
         "calendar": [
           "mọi bài đăng"
+        ]
+      },
+      "goods/road-shirt": {
+        "calendar": [
+          "goods/shirt.jpg"
+        ]
+      },
+      "goods/bend-mug": {
+        "calendar": [
+          "goods/mug.jpg"
         ]
       },
       "surfaces/climb-box": {
@@ -152,7 +221,8 @@
       "pictures/half-way-up": {
         "launch": [
           "launch/bai-mo-ban.jpg",
-          "launch/story.jpg"
+          "launch/story.jpg",
+          "launch/quang-cao-vuong.jpg"
         ]
       },
       "pictures/two-positions": {
@@ -215,8 +285,19 @@
         "launch": [
           "launch/ca-nha.jpg"
         ]
+      },
+      "pictures/family": {
+        "launch": [
+          "launch/ca-nha.jpg"
+        ]
+      },
+      "pictures/refill": {
+        "launch": [
+          "launch/di-tiep.jpg"
+        ]
       }
     },
+    "told": [],
     "findings": []
   }
 }

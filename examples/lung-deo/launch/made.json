@@ -1,6 +1,6 @@
 {
  "launch/bai-mo-ban.jpg": {
-  "from": "32f71f459088faabc565f1fcdcc4eb136bcef15c5ec1a6cfa108094120b6e143",
+  "from": "610c1ac844b330db8366ed5eb1b11245770fef72eb568f8d34c7717c2fe18731",
   "sha256": "85b6d402c8702909b12c4f4b470cc012b2c89139ac5dffb042895faf04268b40",
   "boxes": [
    {
@@ -40,7 +40,7 @@
   "stretched": 1.0
  },
  "launch/story.jpg": {
-  "from": "8ebc91817f4a56769590d497d170bd50bd21e466d86cd367ce1cd2703aa00c2a",
+  "from": "4c5e9b21122a55beaa9fdf0daaf75c9886e2a28d2e7fcb874ddf10996959fd24",
   "sha256": "388404d4b60ca35515d459e6fd7a21467e450ed41ee68237c22f68435870fd7d",
   "boxes": [
    {
@@ -80,7 +80,7 @@
   "stretched": 1.0
  },
  "launch/link.jpg": {
-  "from": "ccb2f597c13af13214a5a0017433490f6d0de5642bd6765526b24dc6272365b8",
+  "from": "0af215e538a8bc43add9218ebf7540973aaf677cf3d605e03e5a0a4c686e899f",
   "sha256": "5ae25bcf8cfd3b266f4ffd1dab8219650fbc666879aec65f336f54f1a87aa562",
   "boxes": [
    {
@@ -90,7 +90,8 @@
      41.0,
      328.9,
      146.6
-    ]
+    ],
+    "contrast": 4.56
    },
    {
     "what": "Lái lên đèo",
@@ -129,7 +130,7 @@
   "stretched": 0.47
  },
  "launch/quang-cao-vuong.jpg": {
-  "from": "24aa04676d3e62990d116fb272e7c62cf6ce27e7f8945d92b82e5f15a620199b",
+  "from": "8c060ed32846aca66a099cac4eac38c9e8777c0601d697f48d8f5b8d06c8c4cf",
   "sha256": "0a8a8928aa5afdc477463fe17e65343af63768ad8ca98cd1872341aaad3958c4",
   "boxes": [
    {
@@ -147,7 +148,7 @@
   "stretched": 0.83
  },
  "launch/ca-nha.jpg": {
-  "from": "13459ec62746be104ea87492b17f7f81380a32d1f6b030127f9ea1e63d87d79d",
+  "from": "25b13820771ffe1003a60e764507be0241f940952395adb38cf80c7367f224ff",
   "sha256": "c25057ee48ec855672f72837a5883fee0ce423260d5caddab41160a11f89c6b8",
   "boxes": [
    {
@@ -198,7 +199,7 @@
   "stretched": 0.9
  },
  "launch/di-tiep.jpg": {
-  "from": "caf7f04609d79f2e7b2c879e52934c917eac0f366125d4c0b19cec87fed8e75d",
+  "from": "af3197063cd3911f7bf7ac75ade9e548ee7a36288432520fa59023754562b222",
   "sha256": "de5cd53b845dd26a34dd36f5fa2bc9defc7d8bbdd57c58c414e6077b5905363b",
   "boxes": [
    {

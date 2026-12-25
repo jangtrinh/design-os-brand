@@ -26,6 +26,16 @@ def boxes(folder, surfaces):
     return done
 
 
+def _checked(folder, names, made):
+    """Run these checks in order. Returns the first one that must be fixed, or nothing."""
+    for name in names:
+        result = checks.run_check(folder, name)
+        made.append(f"check {name}: {'pass' if result['ok'] else 'fix'}")
+        if not result["ok"]:
+            return {"made": made, "stopped": name, "result": result, "waiting": []}
+    return None
+
+
 def run(folder):
     """The steps that were done, the check that stopped the work or None, and the gates that wait for an owner now."""
     data = checks.load(folder)
@@ -35,16 +45,19 @@ def run(folder):
     for surface in laid:
         compose.write(folder, surface["id"])
     made.append(f"artwork: {len(laid)}")
-    for name in checks.ready(checks.load(folder)):
-        result = checks.run_check(folder, name)
-        made.append(f"check {name}: {'pass' if result['ok'] else 'fix'}")
-        if not result["ok"]:
-            return {"made": made, "stopped": name, "result": result, "waiting": []}
+    ready = checks.ready(checks.load(folder))
+    beyond = [name for name in ready if name in gates.CHECKS[gates.LAUNCH]]
+    wrong = _checked(folder, [name for name in ready if name not in beyond], made)
+    if wrong:
+        return wrong
     approved = next(row for row in gates.status(folder) if row["gate"] == "packaging")["state"] == "approved"
     for surface in drawn:
         proof.make(folder, surface["id"])
         printfile.write(folder, surface["id"], draft=not approved)
     made.append(f"proof sheets: {len(drawn)}")
     made.append(f"print files: {len(drawn)}, {'final' if approved else 'drafts'}")
+    wrong = _checked(folder, beyond, made)                      # a page or a post that is not ready holds back no box
+    if wrong:
+        return wrong
     waiting = [f"{row['gate']}: {row['why']}" for row in gates.status(folder) if row["state"] != "approved"]
     return {"made": made, "stopped": None, "result": None, "waiting": waiting}

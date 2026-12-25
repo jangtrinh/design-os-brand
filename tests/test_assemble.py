@@ -70,7 +70,7 @@ def test_a_folder_that_exists_is_never_touched(source, spec):
 
 def test_a_drawn_dieline_travels_with_the_drawings(source, spec, tmp_path):
     spec["record"]["surfaces"][0]["dieline"]["style"] = dieline.DRAWN
-    assert spec["record"]["surfaces"][0]["dieline"]["svg"] in assemble._needed(spec["record"], spec["layouts"])
+    assert spec["record"]["surfaces"][0]["dieline"]["svg"] in assemble._needed(spec["record"], spec["layouts"], source)
 
 
 def skill(command, *words):

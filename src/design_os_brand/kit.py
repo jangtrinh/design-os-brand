@@ -3,21 +3,22 @@
 A page is read, not believed. It names the parts it shows with data-part="drawings/road mark/master" on the element that shows them.
 A film, a book or a shop has a list: a JSON file with {"where, such as 0:12 or page 8": ["mark/master", ...]}.
 Each picture of the launch table names what it shows in `shows`, so the table counts as a place without being listed.
+A part inside a `template` or a `hidden` element is not counted: people must come upon it without a click.
 """
 import json
-import re
-import unicodedata
 from html.parser import HTMLParser
 
 from shapely.affinity import translate
 from shapely.geometry import LineString
 from shapely.ops import unary_union
 
-from design_os_brand import record as rec, svg
+from design_os_brand import launch, record as rec, svg, words as say
 
-BY_ID = {"surfaces": "id", "drawings": "id", "pictures": "id", "colours": "role", "type": "role"}
+BY_ID = {"surfaces": "id", "drawings": "id", "pictures": "id", "goods": "id", "colours": "role", "type": "role"}
 SILENT = ("script", "style", "template")
-JOIN_MM = 0.05
+INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
+EMPTY = ("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr")
+SAME_MM = 0.05                                                  # how near two edges are one edge; a tolerance of the sum, no limit of a printer
 
 
 class KitError(Exception):
@@ -27,20 +28,31 @@ class KitError(Exception):
 class _Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.parts, self.words, self.quiet = {}, [], 0
+        self.parts, self.words, self.open = {}, [], []
 
     def handle_starttag(self, tag, attrs):
-        self.quiet += tag in SILENT
         have = dict(attrs)
-        for part in (have.get("data-part") or "").split():
+        unseen = tag in SILENT or "hidden" in have or any(quiet for _, quiet in self.open)
+        for part in (have.get("data-part") or "").split() * (not unseen):
             self.parts.setdefault(part, []).append(have.get("id") or tag)
-        self.words += [have[name] for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
+        self.words += [f" {have[name]} " for name in ("alt", "title", "aria-label", "content", "placeholder") if have.get(name)]
+        self.words += [" "] * (tag not in INSIDE)
+        if tag not in EMPTY:
+            self.open.append((tag, unseen))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in EMPTY:
+            self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
-        self.quiet -= tag in SILENT and self.quiet > 0
+        self.words += [" "] * (tag not in INSIDE)
+        last = next((n for n in range(len(self.open) - 1, -1, -1) if self.open[n][0] == tag), None)
+        if last is not None:
+            del self.open[last:]
 
     def handle_data(self, data):
-        if not self.quiet:
+        if not any(quiet for _, quiet in self.open):
             self.words.append(data)
 
 
@@ -53,11 +65,14 @@ def parts(data):
 
 def _read(folder, place):
     """The parts one place shows, each with where, and all the words in it."""
-    text = rec.inside(folder, place["file"]).read_text(encoding="utf-8")
+    try:
+        text = rec.inside(folder, place["file"]).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        raise KitError(f"place {place['id']}: {place['file']} cannot be read: {error}") from None
     if place["kind"] == "page":
         page = _Page()
         page.feed(text)
-        return page.parts, " ".join(page.words)
+        return page.parts, "".join(page.words)
     try:
         rows = json.loads(text)
         shown = {}
@@ -70,58 +85,67 @@ def _read(folder, place):
 
 
 def _launch(folder, data):
-    """What the launch pictures show, as the parts of one more place."""
-    if "launch" not in data:
-        return {}
-    from design_os_brand import launch
-    shown = {}
-    for row in launch.table(folder, data)["pictures"]:
-        for name in row["shows"]:
-            shown.setdefault(name, []).append(row["file"])
-    return shown
-
-
-def _plain(text):
-    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
-
-
-def refused(voice, text):
-    """The phrases the brand never writes that stand in this text as whole words."""
-    text = _plain(text)
-    return [phrase for phrase in [*voice["never"], *(pair["instead_of"] for pair in voice["pairs"])]
-            if re.search(rf"(?<!\w){re.escape(_plain(phrase))}(?!\w)", text)]
+    """What the launch pictures show, as the parts of one more place, and the words that go out with each part."""
+    shown, texts = {}, {}
+    rows = launch.table(folder, data) if "launch" in data else {"pictures": []}
+    named = {one["file"]: f"pictures/{one['id']}" for one in data.get("pictures", [])}
+    for row in rows["pictures"]:
+        for part in dict.fromkeys([*row["shows"], *([named[row["picture"]]] if row.get("picture") in named else [])]):
+            shown.setdefault(part, []).append(row["file"])
+            texts.setdefault(part, []).extend((row["file"], text) for text in launch.carried(rows, row["file"]))
+    for post in rows.get("posts", []):
+        for name in post["pictures"]:
+            if name in named:
+                shown.setdefault(named[name], []).append(post["id"])
+                texts.setdefault(named[name], []).append((post["id"], post["words"]))
+    return shown, texts
 
 
 def _on_packs(folder, data):
     """The words that this tool sets on each surface."""
     for surface in data.get("surfaces", []):
         if "layout" in surface:
-            plan = json.loads(rec.inside(folder, surface["layout"]).read_text(encoding="utf-8"))
-            lines = [line for item in plan.get("items", []) for line in item.get("lines", [])]
+            try:
+                plan = json.loads(rec.inside(folder, surface["layout"]).read_text(encoding="utf-8"))
+                lines = [line for item in plan.get("items", []) for line in item.get("lines", [])]
+            except (OSError, ValueError, AttributeError, TypeError) as error:
+                raise KitError(f"surface {surface['id']}: {surface['layout']} cannot be read: {error}") from None
             yield surface["id"], " ".join(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False) for line in lines)
 
 
-def seams(path):
-    """How many mm of a pattern miss each other where two copies meet, for each pair of edges. Only a shape that runs over an edge can miss."""
+def _edges(path):
+    """The two pairs of edges of a tile, and what each colour covers."""
     drawing = svg.read(path)
     left, top, wide, high = drawing.view_box
-    edges = {"left and right": (LineString([(left, top), (left, top + high)]), wide, 0),
-             "top and bottom": (LineString([(left, top), (left + wide, top)]), 0, high)}
     by_fill = {}
     for shape in drawing.shapes:
         by_fill.setdefault(shape.fill, []).append(shape.area)
-    missed = {name: round(sum(_missed(areas, *edge) for areas in by_fill.values()), 2) for name, edge in edges.items()}
-    return {name: gap for name, gap in missed.items() if gap > JOIN_MM}
+    return {"left and right": (LineString([(left, top), (left, top + high)]), wide, 0),
+            "top and bottom": (LineString([(left, top), (left + wide, top)]), 0, high)}, list(by_fill.values())
 
 
-def _missed(areas, near, dx, dy):
-    """What runs over one edge and meets nothing at the other, one tile away."""
+def seams(path):
+    """How many mm of a pattern miss each other where two copies meet, for each pair of edges: a shape runs over one edge and is not drawn again at the other."""
+    edges, colours = _edges(path)
+    missed = {name: round(sum(_missed(areas, *edge, -SAME_MM) for areas in colours), 2) for name, edge in edges.items()}
+    return {name: gap for name, gap in missed.items() if gap > SAME_MM}
+
+
+def stops(path):
+    """How many mm of a pattern end exactly on an edge and meet nothing. A stripe may do so, and so does a drawing that was cut off: only an eye can tell."""
+    edges, colours = _edges(path)
+    ends = {name: round(sum(_missed(areas, *edge, SAME_MM) for areas in colours), 2) for name, edge in edges.items()}
+    return {name: gap for name, gap in ends.items() if gap > 4 * SAME_MM}
+
+
+def _missed(areas, near, dx, dy, reach):
+    """What comes to one edge and meets nothing at the other, one tile away. `reach` below zero counts only what runs over the edge."""
     far = translate(near, dx, dy)
 
     def on(edge, grow, home=(0, 0)):
         cut = unary_union([area.buffer(grow).intersection(edge) for area in areas])
         return translate(cut, *home)
-    over = ((on(near, -JOIN_MM), on(far, JOIN_MM, (-dx, -dy))), (on(far, -JOIN_MM, (-dx, -dy)), on(near, JOIN_MM)))
+    over = ((on(near, reach), on(far, SAME_MM, (-dx, -dy))), (on(far, reach, (-dx, -dy)), on(near, SAME_MM)))
     return sum(runs.difference(meets).length for runs, meets in over)
 
 
@@ -137,7 +161,8 @@ def check(folder):
                 seen.setdefault(part, {})[place["id"]] = where
             else:
                 found.append({"kind": "unknown-part", "place": place["id"], "part": part, "advice": f"the record has no such part; {rec.FILE} decides the names"})
-    for part, where in _launch(folder, data).items():
+    shown, texts = _launch(folder, data)
+    for part, where in shown.items():
         if part in known:                                       # the launch check names the others
             seen.setdefault(part, {})["launch"] = where
     listed = [place["id"] for place in places["seen_in"]] + ["launch"] * ("launch" in data)
@@ -146,29 +171,33 @@ def check(folder):
               for part in known if listed and part not in seen and part not in left_out]
     found += [{"kind": "left-out-but-shown", "part": part, "advice": "`places.left_out` says nobody sees it, and a place shows it; correct one of the two"}
               for part in left_out if part in seen]
-    found += [*_pictures(data, seen, words), *_patterns(folder, data)]
+    found += [*_named(data, known, left_out), *_pictures(data, seen, words, texts), *_patterns(folder, data)]
     if data.get("voice"):
         found += [{"kind": "refused-words", "place": where, "text": phrase, "advice": "the brand never writes this; see `voice`"}
-                  for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in refused(data["voice"], text)]
+                  for where, text in [*words.items(), *_on_packs(folder, data)] for phrase in say.refused(data["voice"], text)]
     count = {place: sum(place in at for at in seen.values()) for place in listed}
-    unseen = [] if listed else [{"surface": "places", "why": "nobody has written yet where people see each part of the kit"}]
-    return {"ok": not found and not unseen, "surfaces": unseen, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "findings": found}
+    return {"ok": not found, "parts": len(known), "seen": count, "left_out": left_out, "where": seen, "told": [*_told(folder, data, seen, listed)], "findings": found}
 
 
-def _pictures(data, seen, words):
+def _named(data, known, left_out):
+    """Names that point at nothing."""
+    things = {*known, *(name.split("/", 1)[1] for name in known if "/" in name), *(place["id"] for place in data.get("places", {}).get("seen_in", []))}
+    yield from ({"kind": "unknown-part", "place": "places.left_out", "part": part, "advice": f"the record has no such part; {rec.FILE} decides the names"} for part in left_out if part not in known)
+    yield from ({"kind": "unknown-part", "place": f"drawings/{one['id']}", "part": name, "advice": "`used_on` names a surface, a thing in `goods` or a place"}
+                for one in data.get("drawings", []) for name in one["used_on"] if name not in things)
+
+
+def _pictures(data, seen, words, texts):
+    pages = [place["id"] for place in data.get("places", {}).get("seen_in", []) if place["kind"] == "page"]
     for one in data.get("pictures", []):
         name = f"pictures/{one['id']}"
         if one["shows"] == "person" and "allowed_by" not in one:
             yield {"kind": "person-not-asked", "part": name, "advice": "write in `allowed_by` who in the picture said yes, and to what"}
         if one["made"] == "ai" and "label" not in one:
             yield {"kind": "ai-not-said", "part": name, "advice": "write in `label` the words that stand beside it, such as `Picture made with AI`"}
-        for place in seen.get(name, {}):
-            if "label" in one and _plain(one["label"]) not in _plain(words[place]) and _is_page(data, place):
-                yield {"kind": "label-not-shown", "part": name, "place": place, "advice": f"the page shows the picture without its words: {one['label']}"}
-
-
-def _is_page(data, ident):
-    return any(place["id"] == ident and place["kind"] == "page" for place in data.get("places", {}).get("seen_in", []))
+        beside = [(place, words[place]) for place in seen.get(name, {}) if place in pages] + texts.get(name, [])
+        yield from ({"kind": "label-not-shown", "part": name, "place": place, "advice": f"people see the picture there without its words: {one['label']}"}
+                    for place in dict.fromkeys(place for place, text in beside if "label" in one and not say.holds(text, one["label"])))
 
 
 def _patterns(folder, data):
@@ -177,3 +206,18 @@ def _patterns(folder, data):
             for edge, gap in seams(rec.inside(folder, one["file"])).items():
                 yield {"kind": "does-not-join", "part": f"drawings/{one['id']}", "edges": edge, "measured": gap,
                        "advice": "draw what runs over one edge again at the other edge, one tile away"}
+
+
+def _told(folder, data, seen, listed):
+    """What this check cannot judge. Each line says what a person must look at."""
+    if not listed:
+        yield "not verified: nobody has written yet in `places` where people see each part of the kit; the `launch` gate waits for it"
+    for one in data.get("drawings", []):
+        if one["kind"] == "pattern" and not one["file"].lower().endswith(".svg"):
+            yield f"not verified: drawings/{one['id']} is no SVG file, so nobody measured whether it joins; lay four copies side by side and look"
+        elif one["kind"] == "pattern":
+            yield from (f"not verified: drawings/{one['id']} stops exactly on an edge for {gap} mm, {edge}, and meets nothing there; a stripe may, a drawing that was cut off may not; lay four copies side by side and look"
+                        for edge, gap in stops(rec.inside(folder, one["file"])).items())
+    lists = {place["id"] for place in data.get("places", {}).get("seen_in", []) if place["kind"] == "list"}
+    yield from (f"not verified: {place} shows pictures/{one['id']}; look there for its words: {one['label']}"
+                for one in data.get("pictures", []) if "label" in one for place in seen.get(f"pictures/{one['id']}", {}) if place in lists)

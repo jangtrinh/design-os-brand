@@ -4883,11 +4883,23 @@
       {
         "link_type": "cites",
         "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-safe-bottom"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-safe-side"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-safe-top"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 4
   },
   {
     "id": "youtube-banner-recommended",
@@ -4947,11 +4959,23 @@
       {
         "link_type": "cites",
         "source_id": "picture-sizes-for-channels"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-safe-bottom"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-safe-side"
+      },
+      {
+        "link_type": "limit-from",
+        "source_id": "picture-youtube-banner-safe-top"
       }
     ],
     "source_count": 1,
     "evidence_age_days": 0,
-    "links_in_count": 1
+    "links_in_count": 4
   },
   {
     "id": "youtube-end-screen-length",
@@ -6438,6 +6462,87 @@
       {
         "link_type": "limit-from",
         "target_id": "youtube-banner-recommended"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-banner-safe-bottom",
+    "path": "limits/picture-youtube-banner-safe-bottom.md",
+    "sha256": "946aea8ec39a0611c02a857ef5d1cfa6c2a9f83ead613da38ce1eb3158940aa4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-safe-area"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-minimum"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-banner-safe-side",
+    "path": "limits/picture-youtube-banner-safe-side.md",
+    "sha256": "80fef74687c95ec9f3f6dc6fe1a56abb1cc87ec926861c99df8132ac8c85849f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-safe-area"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-minimum"
+      }
+    ],
+    "links_in": [],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 0
+  },
+  {
+    "id": "picture-youtube-banner-safe-top",
+    "path": "limits/picture-youtube-banner-safe-top.md",
+    "sha256": "e6f09be3eed18173448f9ab7c7eb8a2766d28611b9cece3385e767598e8b2625",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "limit",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-safe-area"
+      },
+      {
+        "link_type": "limit-from",
+        "target_id": "youtube-banner-minimum"
       }
     ],
     "links_in": [],

@@ -1,0 +1,33 @@
+{
+ "stage/family.jpg": [
+  "mark/master",
+  "surfaces/bowl-enamel",
+  "surfaces/pouch",
+  "surfaces/sachet",
+  "surfaces/picks",
+  "surfaces/tray-transfer",
+  "colours/chilli",
+  "colours/stone",
+  "colours/paper",
+  "colours/cream",
+  "type/label"
+ ],
+ "stage/bags.jpg": [
+  "surfaces/pouch",
+  "surfaces/sachet",
+  "colours/crack"
+ ],
+ "screen/post-1.png": [
+  "type/display",
+  "type/label"
+ ],
+ "screen/avatar.png": [
+  "mark/two-lines"
+ ],
+ "goods/shirt.jpg": [
+  "goods/stain-shirt"
+ ],
+ "goods/bag.jpg": [
+  "goods/list-bag"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "check": "goods",
+  "ok": true,
+  "tool": "0.1.0",
+  "sections_sha256": "508c20ab84aec002cfd254343604a0eb6e26a1dffebf1dbf04b2d4ba9f450fc7",
+  "files": [
+    {
+      "path": "goods/shirt-back.svg",
+      "sha256": "812c6725ad92f4c77aca6fc8a9446000e93ea7b8ce8319fa11c4b1c4161147ad"
+    },
+    {
+      "path": "goods/shirt-chest.svg",
+      "sha256": "ddbfdf1ec6cde970ca7a0be13def576892158cec7b29690a882b984ecc3f784f"
+    },
+    {
+      "path": "goods/mug.svg",
+      "sha256": "4f8b709c46ba7cf6419a40eccef9671667459c886912f95895ad558d123981ab"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "prints": {
+      "road-shirt/back": {
+        "process": "screen-print",
+        "size_mm": [
+          260,
+          380.0
+        ],
+        "inks": 1
+      },
+      "road-shirt/chest": {
+        "process": "screen-print",
+        "size_mm": [
+          86,
+          40.0
+        ],
+        "inks": 1
+      },
+      "bend-mug/round": {
+        "process": "sublimation",
+        "size_mm": [
+          208,
+          84.0
+        ],
+        "inks": 3,
+        "not verified": [
+          "no sourced smallest gap for sublimation; ask the maker and write it into printer_limits"
+        ]
+      }
+    },
+    "told": [
+      "not verified: bend-mug/round, no sourced smallest gap for sublimation; ask the maker and write it into printer_limits"
+    ],
+    "findings": []
+  }
+}

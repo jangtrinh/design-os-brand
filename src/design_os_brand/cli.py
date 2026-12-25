@@ -20,7 +20,7 @@ def _line(finding):
 def _told(name, result):
     """One check in words: pass or fix, what it could not judge, and every finding."""
     why = "; ".join(f"{r['surface']}, {r['why']}" for r in result.get("surfaces", []) if r.get("why"))
-    return [f"{name}: {'pass' if result['ok'] else 'fix'}", *([f"  not verified: {why}"] if why else []), *map(_line, checks.findings(result))]
+    return [f"{name}: {'pass' if result['ok'] else 'fix'}", *([f"  not verified: {why}"] if why else []), *map(_line, checks.findings(result)), *(f"  {line}" for line in result.get("told", []))]
 
 
 def _check(args):
@@ -169,6 +169,7 @@ def parser():
                         ("type", "every letter of each language, in the font file"), ("artwork", "bleed, folds, glue, text, label and mark"),
                         ("tokens", "write the design tokens and check them"),
                         ("kit", "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses"),
+                        ("goods", "each print on clothes and things at its real size, against the limits of its process"),
                         ("launch", "every launch picture at its size, words that can be read, numbers with a source, and what each post waits for")):
         add(name, _check, about)
     for name, function, about in (("box", _box, "draw the dieline"), ("compose", _each(compose.write, "layout"), "build artwork from the layout"),

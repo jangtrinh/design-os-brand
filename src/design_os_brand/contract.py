@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from design_os_brand import cli, compose, dieline, gates, kit, label, launch, limits, record as rec, validation
+from design_os_brand import cli, compose, dieline, gates, goods, kit, label, launch, limits, record as rec, validation
 
 HERE = Path(__file__).parent
 FLOOD = ({"panels", "colour"}, set())
@@ -23,7 +23,7 @@ PLACE = ("mm from the top left corner of the panel named, x to the right and y d
          "A drawing or a mark is placed by its own top left corner, text by its baseline; size_mm of text is its font size. A drawing may hold filled "
          "shapes only, no strokes. `box` prints the size of every panel, and a flat label has one panel, front. examples/lung-deo/box/layout.json is a whole layout")
 BLANK = "write its name in square brackets, such as [SỐ CÔNG BỐ]. The proof sheet counts the blanks and the packaging gate waits for them"
-SEVENTH = ("launch is asked for only when the record holds voice, drawings, pictures, launch or places. It waits for "
+SEVENTH = ("launch is asked for only when the record holds voice, drawings, pictures, goods, launch or places. It waits for "
            f"{', '.join(gates.AFTER[gates.LAUNCH][:-1])} and {gates.AFTER[gates.LAUNCH][-1]}, not for the packaging")
 WAYS = {"at-least": "at least", "at-most": "at most", "equal": "exactly"}
 SPEC = "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)"
@@ -64,15 +64,19 @@ def _told(rules):
     """What one part of the record holds, in the shape in which it is written. A name that ends in ? may be left out."""
     if "$ref" in rules:
         name = rules["$ref"].rsplit("/", 1)[1]
-        return {"text": "text", "texts": ["text"], "id": "id: a-z, 0-9 and -", "path": "file in the brand folder", "sha256": "sha256"}[name]
+        return {"text": "text", "texts": ["text"], "id": "id: a-z, 0-9 and -", "path": "file in the brand folder", "made": "a .jpg or .png in the brand folder that the tool writes", "sha256": "sha256"}[name]
     if "enum" in rules or "const" in rules:
         return "|".join(one if isinstance(one, str) else json.dumps(one) for one in rules.get("enum", [rules.get("const")]))
     if rules["type"] == "object":
         return {name if name in rules["required"] else f"{name}?": _told(part) for name, part in rules["properties"].items()}
     if rules["type"] == "array":
-        one = _told(rules["items"])
-        return f"{rules['minItems']} numbers, {rules['items']['minimum']} to {rules['items']['maximum']}" if rules["items"].get("type") == "number" else [one]
-    return "language code such as vi" if "pattern" in rules else rules["type"]
+        one = rules["items"]
+        if one.get("type") in ("number", "integer"):
+            return f"{rules['minItems']} numbers" + (f", {one['minimum']} to {one['maximum']}" if "maximum" in one else ", above 0" if "exclusiveMinimum" in one else "")
+        return [_told(one)]
+    if "pattern" in rules:
+        return "day such as 2027-01-31" if "\\d{4}" in rules["pattern"] else "language code such as vi"
+    return rules["type"]
 
 
 def _record():
@@ -110,8 +114,8 @@ def data():
             "exit codes": {"0": "fine", "1": "something must be fixed", "2": "the command cannot run"},
             "an owner's gate": {gate: {"waits for": list(gates.CHECKS[gate]), "opens again when these parts change, or a file they name": gates.SECTIONS[gate]}
                                 for gate in [*gates.GATES, gates.LAUNCH]},
-            "the seventh gate": SEVENTH, "places": kit.__doc__.strip().replace("\n", " "),
-            "launch table": {"about": launch.__doc__.strip().replace("\n", " "), "fields": launch.schema()["properties"]},
+            "the seventh gate": SEVENTH, "places, and goods": " ".join(f"{kit.__doc__} {goods.__doc__}".split()),
+            "launch table": {"about": launch.__doc__.strip().replace("\n", " "), "fields": _told(launch.schema())},
             "validate, in this order": [list(stage) for stage in validation.STAGES],
             "brand.json, part by part": _record(),
             "a name with ? may be left out": "format and approvals are written by the tool only",

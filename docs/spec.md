@@ -34,6 +34,8 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | voice | how the brand writes: manner, pairs of a refused and a better line, exact words it never uses |
 | drawings | each pattern or drawing with its job and where it is used |
 | pictures | each picture of a person, the goods or a place: how it was made, who allowed it, the words beside an AI picture |
+| goods | each shirt, bag, cup or other thing: what somebody uses it for, its colour and size, and each print with its process, width and place |
+| launch | the file with the launch table: facts with their source, every picture, every post with its needs and who posts it |
 | places | the pages and lists where people see the parts, and the parts left out with a reason |
 | unknown | facts nobody has given yet, so nobody mistakes them for forgotten ones |
 | rules | statement, basis (`decided`, `measured`, `source`, `proposed`), owner, evidence |
@@ -44,7 +46,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 A gate opens only from a recorded human approval. The approval stores the hash of each approved file and of the values it covers.
 If one changes, that gate and every later gate reopen. A `proposed` rule is never printed as a rule.
 
-A brand that goes past the pack has a seventh gate, `launch`. It covers voice, drawings, pictures and places. It waits for foundation, taste, mark
+A brand that goes past the pack has a seventh gate, `launch`. It covers voice, drawings, pictures, goods, the launch table and places. It waits for foundation, taste, mark
 and system, not for packaging or release, because a brand can launch a page before its pack is printed. A brand without those parts never sees it.
 
 Mark, system, packaging, release and launch also wait for their checks to pass on the current files.
@@ -87,8 +89,9 @@ and the packaging gate, and so the final print file, waits until they are filled
 A surface that is planned and not drawn yet is named by `check` as not verified. It stops nothing and passes nothing.
 No check knows which way is up on a panel. An eye looks for that on the folded picture.
 
-`rebuild` makes everything that follows from a change, in this order: dielines, artwork, checks, proof sheets, print files. It stops at the first
-fault, before any proof is made from a wrong file. It never writes an approval.
+`rebuild` makes everything that follows from a change, in this order: dielines, artwork, checks, proof sheets, print files, and then the
+checks `kit`, `goods` and `launch`. It stops at the first fault, before any proof is made from a wrong file. A page or a post that is not ready holds back
+no print file. It never writes an approval.
 
 ## Label
 
@@ -134,6 +137,9 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | KT-03 | A brand with only a pack has no seventh gate and no `kit` check |
 | KT-04 | `launch` finds an old, missing, hand-edited or wrongly sized picture, words on a busy ground or under an app's buttons, and a number without a source |
 | KT-05 | A post with an open condition or a blank is told as waiting; no command posts, and no command writes that a condition is met |
+| KT-06 | `goods` measures each print at its real width against the limits of its process, and tells what no source could say |
+| KT-07 | The approval of the launch covers the table, each finished picture and each photo behind it; a later `met` does not reopen it |
+| KT-08 | `studio/launch.py` never writes over a file that it did not make, and never stretches a photo |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |
