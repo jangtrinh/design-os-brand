@@ -74,7 +74,25 @@ Choose inks at the same time. Two spot inks on a label can say more than four pr
 Look at `ẫ`, `ữ`, `ợ` and `Ằ` before you look at the alphabet. A font that has the letters may still draw their marks badly.
 Two families are enough: one with a voice for a few words, one that stays clear at the smallest text on the pack.
 
-## 7. What the material allows
+## 7. Beyond the box
+
+Each of these starts with a question, not with a drawing. Send workers out for the answers, as in section 1.
+
+- **Voice.** What would this brand never post? Write the refused line and the better one beside it. A true number says more than a praise word.
+- **Pattern.** What work does it do? A ruler measures, a map leads, a dense print hides fingerprints. A pattern with no work is left out.
+- **Own letters.** Where does a ready font fail? Without a place to point at, use the ready font. With one, write the goal before the first letter.
+- **People.** What is already good in the photo? Keep its ground and its light. Put the letters behind the person, or give the photo a frame of its own.
+- **Clothes.** Who wears it, and what are they doing? Three workers: the life, the cut, the maker's limits. The name of the brand can be small,
+  hidden or absent. A large mark on the chest is an event shirt.
+- **Goods.** What happens while it is used? An idea that needs the use, such as a line that shows as the cup empties, beats a mark on the side.
+- **Launch.** What must a stranger understand in one second on a phone? That is the picture. Everything else is another picture.
+- **Motion.** What does the mark already seem to do? Give the brand that one move and use it everywhere. Two moves are none.
+- **Page and film.** What does the reader not believe yet? The next part answers it. Show a wrong turn that you dropped: it proves that somebody chose.
+
+Two things sort the list of ideas. Taste belongs to the owner and goes into the record. Craft holds for any brand. Ask of each rule: could another
+good brand do the opposite? If so, it is taste, so do not carry it to the next brand.
+
+## 8. What the material allows
 
 Ask the printer for the process and the board before you draw thin things. The strictest limit of the two applies.
 `design-os-brand limits WORD` shows each number and the claims behind it. The printer's own number replaces it, in `printer_limits`.

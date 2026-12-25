@@ -135,7 +135,7 @@ def _repeats(items, key, path):
 
 def _disagreements(data):
     found = []
-    for path, key in (("colours", "role"), ("surfaces", "id"), ("rules", "id")):
+    for path, key in (("colours", "role"), ("surfaces", "id"), ("rules", "id"), ("drawings", "id"), ("pictures", "id")):
         found += _repeats(data.get(path, []), key, f"/{path}")
     found += _repeats(data.get("taste", {}).get("heroes", []), "id", "/taste/heroes")
     found += _repeats(data.get("mark", {}).get("forms", []), "id", "/mark/forms")
@@ -151,6 +151,8 @@ def _disagreements(data):
     for index, surface in enumerate(data.get("surfaces", [])):
         if surface.get("mark_form", None) not in {None, *forms}:
             found.append(f"/surfaces/{index}/mark_form: the mark has no form '{surface['mark_form']}'")
+        inks = {colour["role"] for colour in data.get("colours", []) if "screen_only" not in colour}
+        found += [f"/surfaces/{index}/colours: no printed colour has the role '{role}'" for role in surface.get("colours", []) if role not in inks]
         if surface["material"] != "screen" and "process" not in surface:
             found.append(f"/surfaces/{index}/process: say how it is printed; the limits of offset and flexo differ")
     if data.get("type"):

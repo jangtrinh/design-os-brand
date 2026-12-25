@@ -19,11 +19,23 @@
   "change": {
    "en": "Change",
    "vi": "Sửa"
+  },
+  "world": {
+   "en": "Beyond the box",
+   "vi": "Ra khỏi chiếc hộp",
+   "note": {
+    "en": "Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Step 24 comes last.",
+    "vi": "Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 24 làm sau cùng."
+   }
+  },
+  "launch": {
+   "en": "Launch",
+   "vi": "Ra mắt"
   }
  },
  "start": {
-  "en": "Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at the six approvals.",
-  "vi": "Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở sáu chỗ cần tôi duyệt."
+  "en": "Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at each approval.",
+  "vi": "Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở mỗi chỗ cần tôi duyệt."
  },
  "steps": [
   {
@@ -491,6 +503,280 @@
    "with": [
     "brand"
    ]
+  },
+  {
+   "phase": "world",
+   "title": {
+    "en": "How the brand writes",
+    "vi": "Cách viết"
+   },
+   "say": {
+    "en": "Read five things I wrote: [links or text]. Tell me how I talk, in four short lines. Then write eight pairs: a line we would never post, and the line we would. Use only facts from the record. Where a fact is missing, leave a named blank.",
+    "vi": "Đọc năm thứ tôi từng viết: [đường dẫn hoặc đoạn chữ]. Nói lại cách tôi nói chuyện bằng bốn câu ngắn. Rồi viết tám cặp: một câu mình sẽ không bao giờ đăng, và câu mình sẽ đăng. Chỉ dùng điều có trong hồ sơ. Thiếu số nào thì để ô trống có tên."
+   },
+   "do": {
+    "en": "Write `voice` into the record: `manner`, at least three `pairs`, and the exact words in `never`. Put the boldest true claim first, with its number. The `kit` check looks for the refused words on every page, in every list and on every pack.",
+    "vi": "Ghi phần `voice` vào hồ sơ: `manner`, ít nhất ba `pairs`, và đúng từng chữ không dùng trong `never`. Điều đáng khoe nhất mà có thật thì nói trước, kèm con số. Phép kiểm `kit` tìm các chữ không dùng đó trên mọi trang, mọi danh sách và mọi bao bì."
+   },
+   "makes": {
+    "en": "`voice` in `brand.json`",
+    "vi": "`voice` trong `brand.json`"
+   },
+   "done": {
+    "en": "The owner reads the lines aloud and would say each one to a friend. No line needs a fact that nobody has.",
+    "vi": "Chủ thương hiệu đọc to từng câu và thấy mình sẽ nói với bạn bè y như vậy. Không câu nào dựa vào điều chưa ai biết."
+   },
+   "you": {
+    "en": "Which lines sound like us",
+    "vi": "Câu nào đúng giọng của mình"
+   },
+   "with": [
+    "brand",
+    "vietnamese"
+   ]
+  },
+  {
+   "phase": "world",
+   "title": {
+    "en": "Patterns and drawings with a job",
+    "vi": "Họa tiết và hình vẽ có việc"
+   },
+   "say": {
+    "en": "Show me seven patterns and drawings for this brand. Say what work each one does. Leave out what only decorates. Put each on the real object, not on a flat square. I will keep three at most.",
+    "vi": "Cho tôi xem bảy họa tiết và hình vẽ cho thương hiệu này. Mỗi cái làm được việc gì, nói rõ. Chỉ để trang trí thì bỏ. Đặt lên món thật, đừng đặt trên ô vuông phẳng. Tôi giữ nhiều nhất ba cái."
+   },
+   "do": {
+    "en": "Send workers out for pattern and surface first, as `concepts.md` says. Draw each pattern as one tile in SVG, and draw again at one edge what runs over the other. Write what the owner keeps into `drawings`, with its `job`. Then run `design-os-brand -C BRAND kit`: it measures where two tiles do not meet.",
+    "vi": "Cho người đi tìm họa tiết và bề mặt trước, như `concepts.md` chỉ. Vẽ mỗi họa tiết thành một ô lặp bằng SVG, phần nào tràn mép này thì vẽ lại ở mép kia. Cái nào được giữ thì ghi vào `drawings` kèm `job` của nó. Rồi chạy `design-os-brand -C BRAND kit`, lệnh này đo chỗ hai ô không khớp nhau."
+   },
+   "makes": {
+    "en": "`drawings` in `brand.json`, one SVG tile for each pattern",
+    "vi": "`drawings` trong `brand.json`, mỗi họa tiết một ô SVG"
+   },
+   "done": {
+    "en": "Each one is named by its work, such as a ruler you can measure with. No two do the same work.",
+    "vi": "Cái nào cũng gọi được tên bằng việc nó làm, ví dụ một cây thước đo được thật. Không có hai cái làm cùng một việc."
+   },
+   "you": {
+    "en": "Which ones to keep",
+    "vi": "Giữ cái nào"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "world",
+   "title": {
+    "en": "Letters of its own, if it needs them",
+    "vi": "Chữ riêng, khi thật cần"
+   },
+   "say": {
+    "en": "Do we need our own letters at all? Show me the place where a ready font fails us. If there is one, write the goal in one sentence first. Then show three directions beside our real pack. Draw the Vietnamese letters first.",
+    "vi": "Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy chỗ font có sẵn không làm được. Nếu có, viết mục tiêu bằng một câu trước. Rồi cho ba hướng đặt cạnh bao bì thật. Vẽ chữ tiếng Việt trước."
+   },
+   "do": {
+    "en": "Most brands stop here, and that is a good answer: write the reason into `rules`. Otherwise write the goal into `rules` before the first letter. Draw Ẫ, Ữ, Ợ and Ằ before the alphabet. Plant one fault for each test, so that you know the test can fail. Then run `design-os-brand -C BRAND type`.",
+    "vi": "Phần lớn thương hiệu dừng ở đây, và như vậy là tốt: ghi lý do vào `rules`. Nếu làm thì ghi mục tiêu vào `rules` trước khi vẽ chữ đầu tiên. Vẽ Ẫ, Ữ, Ợ và Ằ trước bảng chữ cái. Mỗi phép thử phải có một lỗi gài sẵn, để biết nó có báo lỗi thật. Rồi chạy `design-os-brand -C BRAND type`."
+   },
+   "makes": {
+    "en": "A reason not to, or a font file and its goal",
+    "vi": "Một lý do để không làm, hoặc một file font kèm mục tiêu"
+   },
+   "done": {
+    "en": "The goal is a rule that the owner decided, and each test has failed once on purpose.",
+    "vi": "Mục tiêu là một luật do chủ thương hiệu quyết, và phép thử nào cũng đã cố ý cho hỏng một lần."
+   },
+   "you": {
+    "en": "Whether to draw letters, and the goal",
+    "vi": "Có vẽ chữ không, và để làm gì"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "world",
+   "title": {
+    "en": "Pictures of people",
+    "vi": "Ảnh người"
+   },
+   "say": {
+    "en": "Here are photos of [person], who agreed to [use]. Show me nine ways to use them, on one sheet. Keep the real background. Let the letters stand behind the person. Do not touch the face. If AI made or changed a picture, say so beside it.",
+    "vi": "Đây là ảnh của [người], đã đồng ý cho dùng vào [việc]. Cho tôi xem chín cách dùng trên cùng một tờ. Giữ nền thật của ảnh. Cho chữ đứng sau lưng người. Đừng đụng vào mặt. Ảnh nào do AI làm hoặc sửa thì ghi rõ bên cạnh."
+   },
+   "do": {
+    "en": "Write what the owner keeps into `pictures`: how it was `made`, and in `allowed_by` who said yes to what. A picture made with AI needs a `label`, and the `kit` check looks for those words on each page that shows it. Photos stay on this machine until the owner allows one outside service by name.",
+    "vi": "Ghi ảnh được giữ vào `pictures`: ảnh làm bằng cách nào ở `made`, ai đồng ý và cho dùng vào việc gì ở `allowed_by`. Ảnh do AI làm phải có `label`, và phép kiểm `kit` tìm đúng dòng chữ đó trên mỗi trang có ảnh. Ảnh ở lại trên máy này cho tới khi chủ ảnh cho phép gửi tới một dịch vụ, gọi đúng tên."
+   },
+   "makes": {
+    "en": "One sheet of styles, `pictures` in `brand.json`",
+    "vi": "Một tờ các kiểu ảnh, `pictures` trong `brand.json`"
+   },
+   "done": {
+    "en": "The person has seen the pictures, and somebody who knows them finds no change in the face.",
+    "vi": "Người trong ảnh đã xem, và người quen của họ không thấy mặt bị đổi."
+   },
+   "you": {
+    "en": "Which styles to keep, and where a photo may be sent",
+    "vi": "Giữ kiểu nào, và ảnh được gửi đi đâu"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "world",
+   "title": {
+    "en": "Clothes and things to use",
+    "vi": "Quần áo và đồ dùng"
+   },
+   "say": {
+    "en": "Make things people would use even without our name on them. Start from how they live: [what they do all day]. Show me three shirts and five objects. Each has one idea that comes from using it. No event shirts.",
+    "vi": "Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắt đầu từ cách họ sống: [họ làm gì cả ngày]. Cho tôi xem ba cái áo và năm món đồ. Món nào cũng có một ý sinh ra từ lúc dùng nó. Đừng làm áo sự kiện."
+   },
+   "do": {
+    "en": "Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.",
+    "vi": "Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật."
+   },
+   "makes": {
+    "en": "Pictures of each object, and its artwork at real size",
+    "vi": "Ảnh từng món, và bản vẽ in đúng cỡ thật"
+   },
+   "done": {
+    "en": "A fresh viewer can say who would wear it and when, without reading the name.",
+    "vi": "Người lạ nói được ai sẽ mặc và mặc lúc nào mà không cần đọc tên."
+   },
+   "you": {
+    "en": "Which ones to make, and how many",
+    "vi": "Làm món nào, làm bao nhiêu"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "launch",
+   "title": {
+    "en": "Launch pictures from one table",
+    "vi": "Bộ ảnh ra mắt từ một bảng"
+   },
+   "say": {
+    "en": "We launch [product] on [date]. Put every picture we need for [channels] in one table: channel, size, words, what it shows. Make them all from that table. When I change a word, change the table and make them again.",
+    "vi": "Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại."
+   },
+   "do": {
+    "en": "Open the size and the safe area on the channel's own help page, and write the address and the date into the table. Draw each picture for its own shape; a cropped one loses the point. Nobody edits a finished picture by hand.",
+    "vi": "Mở trang trợ giúp của chính kênh đó để lấy cỡ ảnh và vùng an toàn, ghi đường dẫn và ngày xem vào bảng. Mỗi tấm vẽ cho đúng khung của nó, vì cắt lại thì mất ý. Không ai sửa tay một tấm đã xong."
+   },
+   "makes": {
+    "en": "One table, and one picture for each row",
+    "vi": "Một bảng, và mỗi dòng một tấm ảnh"
+   },
+   "done": {
+    "en": "Every picture has the exact size of its channel, no word stands under a button of the app, and the words can be read on a phone.",
+    "vi": "Ảnh nào cũng đúng cỡ của kênh, không chữ nào nằm dưới nút của ứng dụng, và đọc được chữ trên điện thoại."
+   },
+   "you": {
+    "en": "The words, and what is shown first",
+    "vi": "Câu chữ, và cho xem gì trước"
+   },
+   "with": [
+    "brand",
+    "vietnamese"
+   ]
+  },
+  {
+   "phase": "launch",
+   "title": {
+    "en": "The calendar of posts",
+    "vi": "Lịch đăng bài"
+   },
+   "say": {
+    "en": "Plan the posts for four weeks around the launch. For each one give the day, the channel, the words, the picture, and what must be true before it goes out. Nothing goes out without me.",
+    "vi": "Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, kênh, câu chữ, tấm ảnh, và điều gì phải đúng rồi mới được đăng. Không bài nào tự đăng khi chưa có tôi."
+   },
+   "do": {
+    "en": "Count days from the launch day, so that a delay moves the whole plan. Write the condition as a fact somebody can check, such as a printed sample in hand. Copy numbers from their source, and leave a named blank for a price, a date or a result that nobody has.",
+    "vi": "Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng chép từ nguồn. Giá, ngày hay kết quả chưa ai biết thì để ô trống có tên."
+   },
+   "makes": {
+    "en": "One calendar, with the text of every post",
+    "vi": "Một lịch, có sẵn chữ của từng bài"
+   },
+   "done": {
+    "en": "Each post has a condition, and none claims something that has not happened.",
+    "vi": "Bài nào cũng có điều kiện, và không bài nào kể chuyện chưa xảy ra."
+   },
+   "you": {
+    "en": "The launch day, and who posts",
+    "vi": "Ngày ra mắt, và ai là người đăng"
+   },
+   "with": [
+    "brand",
+    "vietnamese"
+   ]
+  },
+  {
+   "phase": "launch",
+   "title": {
+    "en": "One way to move",
+    "vi": "Một cách chuyển động"
+   },
+   "say": {
+    "en": "Give the brand one way to move, and take it from the mark. Say what moves, for how long, and what never moves. Make a version for people who have switched motion off.",
+    "vi": "Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói rõ cái gì động, trong bao lâu, và cái gì không bao giờ động. Làm thêm bản cho người đã tắt chuyển động."
+   },
+   "do": {
+    "en": "Write the move, its times and its limits into `rules`. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.",
+    "vi": "Ghi cách chuyển động, thời lượng và giới hạn vào `rules`. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc."
+   },
+   "makes": {
+    "en": "One rule for motion, and a short film of the mark",
+    "vi": "Một luật chuyển động, và một phim ngắn của logo"
+   },
+   "done": {
+    "en": "A viewer who sees the move twice recognises it on another object, and the page still says everything with motion off.",
+    "vi": "Người xem thấy hai lần là nhận ra cách động đó trên món khác, và tắt chuyển động đi trang vẫn nói đủ."
+   },
+   "you": {
+    "en": "The move",
+    "vi": "Cách chuyển động"
+   },
+   "with": [
+    "brand"
+   ]
+  },
+  {
+   "phase": "launch",
+   "title": {
+    "en": "A page and a film where everything has a place",
+    "vi": "Trang và phim, món nào cũng có chỗ"
+   },
+   "say": {
+    "en": "Make one page, and a film of about a minute, that show everything we made. Each part follows the last one by but or therefore. The top has one sentence and one button. Then prove that every part of the kit has a place.",
+    "vi": "Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mình đã làm. Phần sau nối phần trước bằng nhưng hoặc vì vậy. Đầu trang có một câu và một nút. Rồi chứng minh món nào trong bộ cũng có chỗ."
+   },
+   "do": {
+    "en": "Put `data-part` on the element that shows a part, and write the shots of the film as a list. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.",
+    "vi": "Gắn `data-part` vào chỗ cho thấy từng món, và ghi các cảnh phim thành một danh sách. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu."
+   },
+   "makes": {
+    "en": "One page, one film, `places` in `brand.json`",
+    "vi": "Một trang, một phim, `places` trong `brand.json`"
+   },
+   "done": {
+    "en": "The `kit` check passes, and each part that is left out has a reason.",
+    "vi": "Phép kiểm `kit` đạt, và món nào bỏ ra ngoài cũng có lý do."
+   },
+   "you": {
+    "en": "Show it to the world",
+    "vi": "Cho ra mắt"
+   },
+   "with": [
+    "brand"
+   ],
+   "gate": "launch"
   }
  ],
  "corrections": [
@@ -542,6 +828,56 @@
    "when": {
     "en": "You want speed, not questions",
     "vi": "Muốn nhanh, không muốn bị hỏi"
+   }
+  },
+  {
+   "say": {
+    "en": "The cut-out looks cheap. Put the real background back and let the letters stand behind the person. Show me several styles on one sheet.",
+    "vi": "Ảnh cắt nền nhìn rẻ tiền. Trả lại nền thật, cho chữ đứng sau lưng người. Cho tôi xem nhiều kiểu trên cùng một tờ."
+   },
+   "when": {
+    "en": "A person cut out badly",
+    "vi": "Ảnh người bị cắt nền xấu"
+   }
+  },
+  {
+   "say": {
+    "en": "Nobody would wear this twice. Forget the logo. Tell me first how the person who wears it lives, then draw something for that life.",
+    "vi": "Không ai mặc cái này lần thứ hai. Quên logo đi. Kể tôi nghe người mặc nó sống thế nào trước, rồi mới vẽ thứ hợp với cuộc sống đó."
+   },
+   "when": {
+    "en": "Clothes that look like event shirts",
+    "vi": "Áo nhìn như áo sự kiện"
+   }
+  },
+  {
+   "say": {
+    "en": "This looks like something is missing. Every sign must say its own value. Cover the caption and check that I can still read it.",
+    "vi": "Nhìn như thiếu mất cái gì. Mỗi ký hiệu phải tự nói được giá trị của nó. Che dòng chú thích đi rồi xem tôi còn đọc được không."
+   },
+   "when": {
+    "en": "A chart that looks broken",
+    "vi": "Biểu đồ nhìn như bị lỗi"
+   }
+  },
+  {
+   "say": {
+    "en": "Too much at the top. Keep one sentence and one button. Move the rest down, or drop it.",
+    "vi": "Đầu trang nhiều chữ quá. Giữ một câu và một nút. Phần còn lại đưa xuống dưới, hoặc bỏ."
+   },
+   "when": {
+    "en": "A busy opening",
+    "vi": "Phần mở đầu rối"
+   }
+  },
+  {
+   "say": {
+    "en": "Where does [this part] appear? List every part of the kit and its place. Give the missing ones a place, or tell me why we made them.",
+    "vi": "[Món này] nằm ở đâu? Liệt kê từng món trong bộ và chỗ của nó. Món nào chưa có chỗ thì cho nó một chỗ, hoặc nói tôi nghe mình làm ra để làm gì."
+   },
+   "when": {
+    "en": "A part that nobody sees",
+    "vi": "Có món làm ra mà không ai thấy"
    }
   }
  ],

@@ -2,7 +2,7 @@
 
   site/page.html        the page, with a slot for each piece
   site/words.json       every word on it, in both languages
-  docs/workflow.json    the fifteen steps and the repositories that help
+  docs/workflow.json    the steps and the repositories that help
   README.md             the install commands, so both say the same
 
 Run: python3 scripts/site_pages.py. With --check it writes nothing and exits with 1 when a page is old.

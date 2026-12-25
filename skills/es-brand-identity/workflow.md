@@ -1,5 +1,5 @@
 <!-- Made by scripts/skill_files.py from docs/workflow.json. Do not edit. -->
-# From a brief to a hand-over, step by step
+# From a brief to a launch, step by step
 
 A person says the words in the grey boxes, in either language. Fill in the square brackets. Do one step, show the result, say what comes next.
 Skip a step only when its result is already there. Stop at each approval: only the owner opens it, in their own words.
@@ -8,11 +8,11 @@ BRAND is the folder of the brand. The `studio/` commands and `examples/` need a 
 To run all of it:
 
 ```text
-Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at the six approvals.
+Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at each approval.
 ```
 
 ```text
-Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở sáu chỗ cần tôi duyệt.
+Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở mỗi chỗ cần tôi duyệt.
 ```
 
 ## Understand
@@ -301,6 +301,175 @@ Change [what] to [what] because [reason]. First tell me which approvals this ope
 - **You decide**: Approve again what has changed
 - **Helped by**: design-os-brand
 
+## Beyond the box
+
+Steps 1 to 15 end with a brand that can be printed. A brand that only needs a pack stops there. Steps 16 to 23 can come in any order once the mark and the colours are approved. Step 24 comes last.
+
+### 16. How the brand writes
+
+**Say this**
+
+```text
+Đọc năm thứ tôi từng viết: [đường dẫn hoặc đoạn chữ]. Nói lại cách tôi nói chuyện bằng bốn câu ngắn. Rồi viết tám cặp: một câu mình sẽ không bao giờ đăng, và câu mình sẽ đăng. Chỉ dùng điều có trong hồ sơ. Thiếu số nào thì để ô trống có tên.
+```
+
+```text
+Read five things I wrote: [links or text]. Tell me how I talk, in four short lines. Then write eight pairs: a line we would never post, and the line we would. Use only facts from the record. Where a fact is missing, leave a named blank.
+```
+
+- **The agent**: Write `voice` into the record: `manner`, at least three `pairs`, and the exact words in `never`. Put the boldest true claim first, with its number. The `kit` check looks for the refused words on every page, in every list and on every pack.
+- **You get**: `voice` in `brand.json`
+- **Done when**: The owner reads the lines aloud and would say each one to a friend. No line needs a fact that nobody has.
+- **You decide**: Which lines sound like us
+- **Helped by**: design-os-brand, design-os-vietnamese
+
+### 17. Patterns and drawings with a job
+
+**Say this**
+
+```text
+Cho tôi xem bảy họa tiết và hình vẽ cho thương hiệu này. Mỗi cái làm được việc gì, nói rõ. Chỉ để trang trí thì bỏ. Đặt lên món thật, đừng đặt trên ô vuông phẳng. Tôi giữ nhiều nhất ba cái.
+```
+
+```text
+Show me seven patterns and drawings for this brand. Say what work each one does. Leave out what only decorates. Put each on the real object, not on a flat square. I will keep three at most.
+```
+
+- **The agent**: Send workers out for pattern and surface first, as `concepts.md` says. Draw each pattern as one tile in SVG, and draw again at one edge what runs over the other. Write what the owner keeps into `drawings`, with its `job`. Then run `design-os-brand -C BRAND kit`: it measures where two tiles do not meet.
+- **You get**: `drawings` in `brand.json`, one SVG tile for each pattern
+- **Done when**: Each one is named by its work, such as a ruler you can measure with. No two do the same work.
+- **You decide**: Which ones to keep
+- **Helped by**: design-os-brand
+
+### 18. Letters of its own, if it needs them
+
+**Say this**
+
+```text
+Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy chỗ font có sẵn không làm được. Nếu có, viết mục tiêu bằng một câu trước. Rồi cho ba hướng đặt cạnh bao bì thật. Vẽ chữ tiếng Việt trước.
+```
+
+```text
+Do we need our own letters at all? Show me the place where a ready font fails us. If there is one, write the goal in one sentence first. Then show three directions beside our real pack. Draw the Vietnamese letters first.
+```
+
+- **The agent**: Most brands stop here, and that is a good answer: write the reason into `rules`. Otherwise write the goal into `rules` before the first letter. Draw Ẫ, Ữ, Ợ and Ằ before the alphabet. Plant one fault for each test, so that you know the test can fail. Then run `design-os-brand -C BRAND type`.
+- **You get**: A reason not to, or a font file and its goal
+- **Done when**: The goal is a rule that the owner decided, and each test has failed once on purpose.
+- **You decide**: Whether to draw letters, and the goal
+- **Helped by**: design-os-brand
+
+### 19. Pictures of people
+
+**Say this**
+
+```text
+Đây là ảnh của [người], đã đồng ý cho dùng vào [việc]. Cho tôi xem chín cách dùng trên cùng một tờ. Giữ nền thật của ảnh. Cho chữ đứng sau lưng người. Đừng đụng vào mặt. Ảnh nào do AI làm hoặc sửa thì ghi rõ bên cạnh.
+```
+
+```text
+Here are photos of [person], who agreed to [use]. Show me nine ways to use them, on one sheet. Keep the real background. Let the letters stand behind the person. Do not touch the face. If AI made or changed a picture, say so beside it.
+```
+
+- **The agent**: Write what the owner keeps into `pictures`: how it was `made`, and in `allowed_by` who said yes to what. A picture made with AI needs a `label`, and the `kit` check looks for those words on each page that shows it. Photos stay on this machine until the owner allows one outside service by name.
+- **You get**: One sheet of styles, `pictures` in `brand.json`
+- **Done when**: The person has seen the pictures, and somebody who knows them finds no change in the face.
+- **You decide**: Which styles to keep, and where a photo may be sent
+- **Helped by**: design-os-brand
+
+### 20. Clothes and things to use
+
+**Say this**
+
+```text
+Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắt đầu từ cách họ sống: [họ làm gì cả ngày]. Cho tôi xem ba cái áo và năm món đồ. Món nào cũng có một ý sinh ra từ lúc dùng nó. Đừng làm áo sự kiện.
+```
+
+```text
+Make things people would use even without our name on them. Start from how they live: [what they do all day]. Show me three shirts and five objects. Each has one idea that comes from using it. No event shirts.
+```
+
+- **The agent**: Send workers out for the life, the cut and the object, as `concepts.md` says. Ask each maker for the process, the smallest line and the print area before you draw. Show the front and the back on the real cut, never on a flat rectangle. Nothing is ordered without the owner.
+- **You get**: Pictures of each object, and its artwork at real size
+- **Done when**: A fresh viewer can say who would wear it and when, without reading the name.
+- **You decide**: Which ones to make, and how many
+- **Helped by**: design-os-brand
+
+## Launch
+
+### 21. Launch pictures from one table
+
+**Say this**
+
+```text
+Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại.
+```
+
+```text
+We launch [product] on [date]. Put every picture we need for [channels] in one table: channel, size, words, what it shows. Make them all from that table. When I change a word, change the table and make them again.
+```
+
+- **The agent**: Open the size and the safe area on the channel's own help page, and write the address and the date into the table. Draw each picture for its own shape; a cropped one loses the point. Nobody edits a finished picture by hand.
+- **You get**: One table, and one picture for each row
+- **Done when**: Every picture has the exact size of its channel, no word stands under a button of the app, and the words can be read on a phone.
+- **You decide**: The words, and what is shown first
+- **Helped by**: design-os-brand, design-os-vietnamese
+
+### 22. The calendar of posts
+
+**Say this**
+
+```text
+Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, kênh, câu chữ, tấm ảnh, và điều gì phải đúng rồi mới được đăng. Không bài nào tự đăng khi chưa có tôi.
+```
+
+```text
+Plan the posts for four weeks around the launch. For each one give the day, the channel, the words, the picture, and what must be true before it goes out. Nothing goes out without me.
+```
+
+- **The agent**: Count days from the launch day, so that a delay moves the whole plan. Write the condition as a fact somebody can check, such as a printed sample in hand. Copy numbers from their source, and leave a named blank for a price, a date or a result that nobody has.
+- **You get**: One calendar, with the text of every post
+- **Done when**: Each post has a condition, and none claims something that has not happened.
+- **You decide**: The launch day, and who posts
+- **Helped by**: design-os-brand, design-os-vietnamese
+
+### 23. One way to move
+
+**Say this**
+
+```text
+Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói rõ cái gì động, trong bao lâu, và cái gì không bao giờ động. Làm thêm bản cho người đã tắt chuyển động.
+```
+
+```text
+Give the brand one way to move, and take it from the mark. Say what moves, for how long, and what never moves. Make a version for people who have switched motion off.
+```
+
+- **The agent**: Write the move, its times and its limits into `rules`. A small change is quick and a large one is slower. Movement shows where a thing comes from or what changed; without such a reason the thing stands still. Nothing flashes, and nothing hides words while they are being read.
+- **You get**: One rule for motion, and a short film of the mark
+- **Done when**: A viewer who sees the move twice recognises it on another object, and the page still says everything with motion off.
+- **You decide**: The move
+- **Helped by**: design-os-brand
+
+### 24. A page and a film where everything has a place
+
+**Say this**
+
+```text
+Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mình đã làm. Phần sau nối phần trước bằng nhưng hoặc vì vậy. Đầu trang có một câu và một nút. Rồi chứng minh món nào trong bộ cũng có chỗ.
+```
+
+```text
+Make one page, and a film of about a minute, that show everything we made. Each part follows the last one by but or therefore. The top has one sentence and one button. Then prove that every part of the kit has a place.
+```
+
+- **The agent**: Put `data-part` on the element that shows a part, and write the shots of the film as a list. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.
+- **You get**: One page, one film, `places` in `brand.json`
+- **Done when**: The `kit` check passes, and each part that is left out has a reason.
+- **You decide**: Show it to the world
+- **Approval**: `launch`
+- **Helped by**: design-os-brand
+
 ## When the result is not right
 
 **A shape that reads badly**
@@ -353,16 +522,66 @@ Làm tiếp, đừng hỏi. Chỉ dừng khi cần tôi duyệt, khi tốn tiề
 Go on without asking. Stop only when I must approve something, when it costs money, or when it leaves this machine. Write down each choice you made for me.
 ```
 
+**A person cut out badly**
+
+```text
+Ảnh cắt nền nhìn rẻ tiền. Trả lại nền thật, cho chữ đứng sau lưng người. Cho tôi xem nhiều kiểu trên cùng một tờ.
+```
+
+```text
+The cut-out looks cheap. Put the real background back and let the letters stand behind the person. Show me several styles on one sheet.
+```
+
+**Clothes that look like event shirts**
+
+```text
+Không ai mặc cái này lần thứ hai. Quên logo đi. Kể tôi nghe người mặc nó sống thế nào trước, rồi mới vẽ thứ hợp với cuộc sống đó.
+```
+
+```text
+Nobody would wear this twice. Forget the logo. Tell me first how the person who wears it lives, then draw something for that life.
+```
+
+**A chart that looks broken**
+
+```text
+Nhìn như thiếu mất cái gì. Mỗi ký hiệu phải tự nói được giá trị của nó. Che dòng chú thích đi rồi xem tôi còn đọc được không.
+```
+
+```text
+This looks like something is missing. Every sign must say its own value. Cover the caption and check that I can still read it.
+```
+
+**A busy opening**
+
+```text
+Đầu trang nhiều chữ quá. Giữ một câu và một nút. Phần còn lại đưa xuống dưới, hoặc bỏ.
+```
+
+```text
+Too much at the top. Keep one sentence and one button. Move the rest down, or drop it.
+```
+
+**A part that nobody sees**
+
+```text
+[Món này] nằm ở đâu? Liệt kê từng món trong bộ và chỗ của nó. Món nào chưa có chỗ thì cho nó một chỗ, hoặc nói tôi nghe mình làm ra để làm gì.
+```
+
+```text
+Where does [this part] appear? List every part of the kit and its place. Give the missing ones a place, or tell me why we made them.
+```
+
 ## Which DESIGN:OS repository does what
 
 **In this kit**
 
 | Repository | What it does here | Steps |
 | --- | --- | --- |
-| [design-os-brand](https://github.com/jangtrinh/design-os-brand) | The record, the checks, proof sheets, print files, pictures and the book | 1-15 |
+| [design-os-brand](https://github.com/jangtrinh/design-os-brand) | The record, the checks, proof sheets, print files, pictures and the book | 1-24 |
 | [design-os-origami](https://github.com/jangtrinh/design-os-origami) | Draws the dieline of a folding box in millimetres | 1, 7, 8 |
 | [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Made the eight guides, with the source beside each claim. You need it only for a new market or a new material | 3, 5, 6, 8, 9 |
-| [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Checks the Vietnamese on the pack | 9 |
+| [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Checks the Vietnamese on the pack | 9, 16, 21, 22 |
 | [design-os](https://github.com/jangtrinh/design-os) | Turns the brand's colours into CSS for a website | 13 |
 
 **Can go on from here, not tried with this kit yet**

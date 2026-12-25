@@ -24,8 +24,8 @@
       ["3.2 mm", "of colour past the cut, on this board", "The knife can drift and no white shows."],
       ["217", "letters and signs checked in every font", "A missing Vietnamese accent is found before you print."]
     ],
-    "steps_title": "Fifteen steps. Each comes with the words to say.",
-    "steps_text": "Copy a step, fill in the brackets, send it to your agent. You approve six times. Change a file, and it asks again.",
+    "steps_title": "Twenty-four steps. Each comes with the words to say.",
+    "steps_text": "Copy a step, fill in the brackets, send it to your agent. It stops where you must approve. Change a file, and it asks again.",
     "you_get": "You get",
     "you_decide": "You decide",
     "approve": "You approve",
@@ -79,7 +79,7 @@
     "more_next": "Could follow, not tried with this kit yet:",
     "read_title": "Read next",
     "read": [
-      ["Fifteen steps, in full", "https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/workflow.md"],
+      ["Twenty-four steps, in full", "https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/workflow.md"],
       ["Where the limits come from", "https://github.com/jangtrinh/design-os-brand/tree/main/skills/es-brand-identity/references"],
       ["Sources and licences", "https://github.com/jangtrinh/design-os-brand/blob/main/ATTRIBUTION.md"]
     ],
@@ -111,8 +111,8 @@
       ["3,2 mm", "màu tràn qua đường cắt, với giấy bìa này", "Dao có lệch cũng không lòi giấy trắng."],
       ["217", "chữ và ký hiệu được soát trong mỗi phông", "Thiếu một dấu tiếng Việt là biết trước khi in."]
     ],
-    "steps_title": "Mười lăm bước. Bước nào cũng có sẵn câu để nói.",
-    "steps_text": "Chép một bước, điền chỗ trong ngoặc, gửi cho AI. Bạn duyệt sáu lần. Đổi file thì phải duyệt lại.",
+    "steps_title": "Hai mươi bốn bước. Bước nào cũng có sẵn câu để nói.",
+    "steps_text": "Chép một bước, điền chỗ trong ngoặc, gửi cho AI. Tới chỗ cần duyệt, AI dừng chờ bạn. Đổi file thì phải duyệt lại.",
     "you_get": "Bạn nhận",
     "you_decide": "Bạn quyết",
     "approve": "Bạn duyệt",
@@ -166,7 +166,7 @@
     "more_next": "Có thể dùng thêm, chưa thử với bộ này:",
     "read_title": "Đọc tiếp",
     "read": [
-      ["Đủ mười lăm bước", "https://github.com/jangtrinh/design-os-brand/blob/main/docs/quy-trinh-a-z.md"],
+      ["Đủ hai mươi bốn bước", "https://github.com/jangtrinh/design-os-brand/blob/main/docs/quy-trinh-a-z.md"],
       ["Các giới hạn lấy từ đâu", "https://github.com/jangtrinh/design-os-brand/tree/main/skills/es-brand-identity/references"],
       ["Nguồn và giấy phép", "https://github.com/jangtrinh/design-os-brand/blob/main/ATTRIBUTION.md"]
     ],

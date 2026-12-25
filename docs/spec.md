@@ -9,8 +9,12 @@ A designer or founder working with a coding agent who needs a brand that survive
 
 ## First slice: logo to printable packaging
 
-Foundation, Taste, Mark, System, Packaging, Release. Naming, voice, motion, brand book and compliance follow as later
-slices on the same record. They are ordered later, not removed.
+Foundation, Taste, Mark, System, Packaging, Release.
+
+## Second slice: past the pack
+
+Voice, patterns and drawings, pictures of people, clothes and goods, launch pictures, motion, a page and a film. All of it stays in the same
+record. A brand that only needs a pack leaves these parts out, and nothing asks for them. Naming and trade mark search are not covered.
 
 ## Brand record
 
@@ -18,6 +22,7 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 
 | Part | Holds |
 | --- | --- |
+| today | the mark in use now, where it is seen, what the owner keeps and leaves; for a brand that already exists |
 | identity | exact name spelling, languages, category, offer, owners |
 | foundation | audience, promise, proof, character, what the brand refuses |
 | taste | hero references, one chosen lane, vetoes |
@@ -25,7 +30,11 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 | colours | role, name, sRGB components, optional ink mix or spot ink, or `screen_only` for a colour that is never printed |
 | pairs | which colour stands on which, and for what use |
 | type | family, font file, licence, languages proved |
-| surfaces | each real object: material, process, board weight, mark width, mark form, press profile, dieline, layout, artwork, positions, label facts, the printer's own limits |
+| surfaces | each real object: material, process, board weight, mark width, mark form, press profile, dieline, layout, artwork, positions, label facts, the printer's own limits, and the `colours` it prints when it does not print all |
+| voice | how the brand writes: manner, pairs of a refused and a better line, exact words it never uses |
+| drawings | each pattern or drawing with its job and where it is used |
+| pictures | each picture of a person, the goods or a place: how it was made, who allowed it, the words beside an AI picture |
+| places | the pages and lists where people see the parts, and the parts left out with a reason |
 | unknown | facts nobody has given yet, so nobody mistakes them for forgotten ones |
 | rules | statement, basis (`decided`, `measured`, `source`, `proposed`), owner, evidence |
 | approvals | gate, who, when, their words, SHA-256 of each approved file |
@@ -35,7 +44,10 @@ The file is `brand.json`. Its schema is `src/design_os_brand/data/brand-record.s
 A gate opens only from a recorded human approval. The approval stores the hash of each approved file and of the values it covers.
 If one changes, that gate and every later gate reopen. A `proposed` rule is never printed as a rule.
 
-Mark, system, packaging and release also wait for their checks to pass on the current files.
+A brand that goes past the pack has a seventh gate, `launch`. It covers voice, drawings, pictures and places. It waits for foundation, taste, mark
+and system, not for packaging or release, because a brand can launch a page before its pack is printed. A brand without those parts never sees it.
+
+Mark, system, packaging, release and launch also wait for their checks to pass on the current files.
 
 ## Limits
 
@@ -117,6 +129,9 @@ It works inside that folder only. It has no tool for an approval or a final prin
 | BR-02 | Changing one byte of an approved file reopens its gate and all later gates |
 | BR-03 | `approve` refuses without the approver's own words, and refuses files that do not exist |
 | BR-04 | An empty part is named with its fields by `status`, and a blank in the artwork keeps the packaging gate shut |
+| KT-01 | `kit` names each part that nobody sees, and accepts it only with a written reason |
+| KT-02 | `kit` finds a pattern whose copies do not meet, a person who was not asked, an AI picture without its words, and a refused word |
+| KT-03 | A brand with only a pack has no seventh gate and no `kit` check |
 | MK-01 | Mark audit reports every gap and part below the surface's smallest printable size, with coordinates |
 | MK-02 | Mark audit rejects text, raster, filters, scripts and external references in the SVG |
 | MK-03 | The look sheet shows the mark in one ink, mirrored and turned, and a picture without words exists for strangers |

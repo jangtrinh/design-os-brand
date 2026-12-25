@@ -104,6 +104,11 @@ def broken_layout(brand):
     (brand / surface_of(brand)["layout"]).write_text("{", encoding="utf-8")
 
 
+def kit_without_a_place(brand):
+    change(brand, rec.FILE, lambda d: d.update(places={"seen_in": [{"id": "film", "kind": "list", "file": "film.json"}]}))
+    (brand / "film.json").write_text('{"0:04": ["mark/master"]}', encoding="utf-8")
+
+
 def tokens(brand):
     (brand / "tokens/brand.tokens.json").write_text("{}", encoding="utf-8")
 
@@ -127,7 +132,7 @@ FAULTS = [("record", record), ("files", files), ("files", missing_form), ("appro
           ("mark", mark_with_a_picture), ("mark", broken_form_that_no_surface_uses), ("mark", empty_form_that_no_surface_uses), ("colour", colour),
           ("colour", colour_without_the_profile), ("type", letters), ("type", broken_font), ("artwork-current", artwork_current),
           ("artwork-current", unknown_field), ("artwork-current", missing_flood_colour), ("artwork-current", broken_layout),
-          ("tokens", tokens), ("artwork", artwork), ("proof-current", proof_current), ("print-current", print_current)]
+          ("tokens", tokens), ("artwork", artwork), ("kit", kit_without_a_place), ("proof-current", proof_current), ("print-current", print_current)]
 
 
 @pytest.mark.parametrize("name, fault", FAULTS, ids=[fault.__name__ for _, fault in FAULTS])

@@ -66,12 +66,12 @@ def build(folder, surface_id):
     left, top, right, bottom = art.box.blank.bounds
     split = 222 if right - left < 2 * (bottom - top) else 276
     foot = max(_flat(sheet, art, found, words, split - 26), _folded(sheet, folder, surface, art, split))
-    shown = len(colour.printed(data)) * SWATCH
+    shown = len(colour.printed(data, surface)) * SWATCH
     beside = shown + 16 + surface["mark_width_mm"] < 222 - EDGE
     at = (EDGE + shown + 16, foot + 12) if beside else (split, foot + 12)
     drop = _mark(sheet, folder, data, surface, words, at)
     row = foot + 12 if beside else drop + 12
-    _colours(sheet, data, rows["colour"], words, row)
+    _colours(sheet, colour.printed(data, surface), rows["colour"], words, row)
     high = max(row + 40, drop, _numbers(sheet, data, rows, words, row)) + EDGE
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {high:.1f}" width="{WIDE}mm" height="{high:.1f}mm">'
             f'<defs><g id="art">{_inner(source)}</g></defs><rect width="{WIDE}" height="{high:.1f}" fill="#ffffff"/>{"".join(sheet.parts)}</svg>\n')
@@ -182,8 +182,7 @@ def _bounds(drawing):
     return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
-def _colours(sheet, data, row, words, top):
-    inked = colour.printed(data)
+def _colours(sheet, inked, row, words, top):
     wide = min(SWATCH, 200 / len(inked))
     sheet.say(EDGE, top, 3, words["colours"], QUIET)
     printed, top = {c["role"]: c for c in row["colours"]}, top + 3

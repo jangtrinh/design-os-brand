@@ -2,9 +2,18 @@
 
 ## Not released yet
 
+- The way goes past the pack: nine more steps, 16 to 24, for how the brand writes, patterns with a job, letters of its own, pictures of people,
+  clothes and goods, launch pictures, the calendar of posts, motion, and a page and a film. Five more things to say when something looks wrong.
+- New parts of the record: `voice`, `drawings`, `pictures`, `places`, and `today` for a brand that already has a mark. A seventh gate, `launch`,
+  exists only for a brand that uses them.
+- The check `kit`: each part that was made must be seen somewhere or have a reason; patterns must join; an AI picture needs its words beside it; a
+  person must have agreed; words the brand refuses are found on pages, in lists and on packs.
+- A surface can name the `colours` it prints. A shirt in one ink is no longer checked for inks it does not have.
+- A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
+  channels, rules of shops, motion, and people and AI pictures. 171 claims with their quotes.
 - Ngay Ngan, a typeface for Vietnamese in nine weights and one variable file, in `fonts/ngay-ngan/`. It is open under the SIL Open Font License 1.1.
 - A website in English and Vietnamese at <https://jangtrinh.github.io/design-os-brand/>: a tea box that folds from its own print sheet, how its mark was made,
-  the fifteen steps with words to copy, both brands, and a film of about one minute in each language.
+  every step with words to copy, both brands, and a film of about one minute in each language.
 - The overview page and the brand book take a colour that is never printed, such as the orange of a thread or a plastic. Mark it `screen_only` in the brand
   record; its swatch then says "Never printed" where the ink mix would stand.
 - A brand with one typeface shows it once in the book, for everything.

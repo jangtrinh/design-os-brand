@@ -1,20 +1,21 @@
-<!-- sha256: f258d29ca14459f0c7b1a0f8fee87f3354afdca72b652c2dea2ebbbb2b9b9ae8 -->
+<!-- sha256: fc9816fc52c8f388b969d28774466699a5d8157a0c96115fdbb1aae7bc0e5515 -->
 # Generated contract
 
 Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from the knowledge pack.
 
 ```json
 {
- "source_sha256": "3922ecf5442672b92acefea977bc883326b933c080e8866f5bfe179f5de983d2",
+ "source_sha256": "988bdc4064339506e02e3c0e5c1f66a849a65da026d09ade33526b252ae34bc8",
  "commands: design-os-brand [-C FOLDER] [--json] ...": {
   "init --name NAME --language LANGUAGE ... --category CATEGORY --offer OFFER --owner OWNER ...": "start a brand record",
-  "status": "show the six gates and the next step",
+  "status": "show the gates and the next step",
   "check": "run every check the record is ready for",
   "mark": "thin parts and narrow gaps at the printed size",
   "colour": "ink, colour shift and contrast",
   "type": "every letter of each language, in the font file",
   "artwork": "bleed, folds, glue, text, label and mark",
   "tokens": "write the design tokens and check them",
+  "kit": "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses",
   "box [--surface SURFACE]": "draw the dieline",
   "compose [--surface SURFACE]": "build artwork from the layout",
   "proof [--surface SURFACE]": "make the sheet an owner approves from",
@@ -23,7 +24,7 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "rebuild": "after a change: dielines, artwork, checks, proof sheets, print files, in that order; stops at the first fault",
   "outline TEXT --font FONT --out OUT [--weight WEIGHT] [--spacing SPACING]": "turn words into an SVG drawing without a font, to start a mark from",
   "validate": "last check before a hand-over; changes nothing",
-  "approve foundation|taste|mark|system|packaging|release --who WHO --words WORDS [--file FILE ...]": "record an owner's approval in their own words",
+  "approve foundation|taste|mark|system|packaging|release|launch --who WHO --words WORDS [--file FILE ...]": "record an owner's approval in their own words",
   "profiles": "list the press profiles on this machine",
   "limits [WORD]": "show the limits and the claims behind them"
  },
@@ -38,18 +39,26 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "mark": {"waits for": ["mark"], "opens again when these parts change, or a file they name": ["mark", "surfaces"]},
   "system": {"waits for": ["colour", "type"], "opens again when these parts change, or a file they name": ["colours", "pairs", "type", "surfaces"]},
   "packaging": {"waits for": ["artwork"], "opens again when these parts change, or a file they name": ["surfaces"]},
-  "release": {"waits for": ["tokens"], "opens again when these parts change, or a file they name": ["rules"]}
+  "release": {"waits for": ["tokens"], "opens again when these parts change, or a file they name": ["rules"]},
+  "launch": {"waits for": ["kit"], "opens again when these parts change, or a file they name": ["voice", "drawings", "pictures", "places"]}
  },
- "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["proof-current", "print-current"]],
+ "the seventh gate": "launch is asked for only when the record holds voice, drawings, pictures or places. It waits for foundation, taste, mark and system, not for the packaging",
+ "places": "The kit around the pack: every part has a place where people see it, every pattern has a job and joins, and no page says what the brand refuses.  A page is read, not believed. It names the parts it shows with data-part=\"drawings/road mark/master\" on the element that shows them. A film, a book or a shop has a list: a JSON file with {\"where, such as 0:12 or page 8\": [\"mark/master\", ...]}.",
+ "validate, in this order": [["record"], ["files"], ["approvals", "mark", "colour", "type"], ["artwork-current", "tokens"], ["artwork"], ["kit"], ["proof-current", "print-current"]],
  "brand.json, part by part": {
   "identity": {"name": "text", "languages": ["language code such as vi"], "category": "text", "offer": "text", "owners": ["text"]},
+  "today": {"mark?": "file in the brand folder", "used_on": ["text"], "keep": ["text"], "leave": ["text"]},
   "foundation": {"audience": "text", "promise": "text", "proof": ["text"], "character": ["text"], "refuses": ["text"]},
   "taste": {"heroes": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "why": "text", "source?": "text"}], "lane": {"name": "text", "why": "text"}, "vetoes": ["text"]},
   "mark": {"kind": "wordmark|combination|integrated|symbol", "master": "file in the brand folder", "clear_space": {"share_of_height": "number"}, "min_width_px": "number", "forms?": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "use": "text"}]},
   "colours": [{"role": "id: a-z, 0-9 and -", "name": "text", "srgb": "3 numbers, 0 to 1", "cmyk?": "4 numbers, 0 to 100", "spot?": "text", "screen_only?": "true"}],
   "pairs": [{"front": "id: a-z, 0-9 and -", "back": "id: a-z, 0-9 and -", "use": "text|large-text|graphic"}],
   "type": [{"role": "id: a-z, 0-9 and -", "family": "text", "file": "file in the brand folder", "licence": "text", "languages": ["language code such as vi"], "outlined_only?": "boolean"}],
-  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "id: a-z, 0-9 and -", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "other_amounts?": ["text"], "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
+  "surfaces": [{"id": "id: a-z, 0-9 and -", "object": "text", "material": "coated-board|uncoated-board|corrugated-board|adhesive-label|screen", "process?": "offset|flexo|digital|gravure", "stock?": "text", "mark_width_mm": "number", "mark_form?": "id: a-z, 0-9 and -", "colours?": ["id: a-z, 0-9 and -"], "press?": {"condition": "text", "profile_name": "text", "profile_sha256": "sha256"}, "printer_limits?": [{"limit": "id: a-z, 0-9 and -", "value": "number", "evidence": "text"}], "dieline?": {"generator": "design-os-origami|design-os-brand", "style": "id: a-z, 0-9 and -", "size_mm": {"width": "number", "depth?": "number", "height": "number"}, "svg": "file in the brand folder", "around_mm?": "number"}, "label?": {"market": "VN", "goods": "food|drink", "net_amount": "number", "net_unit": "g|ml", "other_amounts?": ["text"], "units?": {"count": "integer", "each": "number"}, "nutrition": "shown|exempt", "nutrition_reason?": "text"}, "layout?": "file in the brand folder", "artwork?": "file in the brand folder", "poses?": "file in the brand folder"}],
+  "voice": {"manner": ["text"], "pairs": [{"instead_of": "text", "say": "text", "why": "text"}], "never": ["text"]},
+  "drawings": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "kind": "pattern|drawing", "job": "text", "used_on": ["text"]}],
+  "pictures": [{"id": "id: a-z, 0-9 and -", "file": "file in the brand folder", "shows": "person|goods|place", "made": "camera|render|ai", "label?": "text", "allowed_by?": "text", "changed?": "text"}],
+  "places": {"seen_in": [{"id": "id: a-z, 0-9 and -", "kind": "page|list", "file": "file in the brand folder"}], "left_out?": [{"part": "text", "why": "text"}]},
   "unknown": ["text"],
   "rules": [{"id": "id: a-z, 0-9 and -", "statement": "text", "basis": "decided|measured|source|proposed", "owner": "text", "evidence?": "text"}]
  },
@@ -150,6 +159,33 @@ Do not edit. Made by `scripts/skill_files.py` from the source. Limits come from 
   "total-ink-gravure": "at most 310 percent",
   "total-ink-offset": "at most 320 percent",
   "total-ink-uncoated-board-offset": "at most 260 percent"
+ },
+ "clothes and goods, at least": {
+  "dtf": {"gap": "1 mm", "letter": "4 mm", "line": "1.5 mm"},
+  "dtg": {"gap": "1 mm", "letter": "4 mm", "line": "1.5 mm"},
+  "embroidery": {"gap": "1.27 mm", "letter": "7.62 mm", "line": "1.3 mm"},
+  "enamel": {"gap": "0.5 mm", "line": "0.2 mm"},
+  "engraving": {"gap": "0.5291 mm", "letter": "3.175 mm", "line": "0.5291 mm"},
+  "screen-print": {"gap": "0.4 mm", "letter": "10 mm", "line": "0.6 mm"},
+  "sticker": {"gap": "1.5875 mm", "line": "0.3527 mm"},
+  "woven": {"letter": "2 mm", "line": "0.2116 mm"},
+  "sublimation": {"line": "0.5 mm"},
+  "uv-print": {"line": "0.5 mm"}
+ },
+ "pictures for channels, width x height in px": {
+  "apple-music-album-cover": "3000 x 3000",
+  "apple-music-motion-1x1": "3840 x 3840",
+  "apple-music-motion-3x4": "2048 x 2732",
+  "google-ads-display-horizontal": "1200 x 628",
+  "google-ads-display-square": "1200 x 1200",
+  "google-ads-display-vertical": "900 x 1600",
+  "instagram-feed-ad": "1440 x 1800",
+  "instagram-story-ad": "1440 x 2560",
+  "linkedin-page-cover": "1512 x 256",
+  "linkedin-page-logo": "400 x 400",
+  "youtube-banner": "2560 x 1440",
+  "youtube-shorts-thumbnail": "2160 x 3840",
+  "youtube-thumbnail": "3840 x 2160"
  }
 }
 ```

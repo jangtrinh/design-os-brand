@@ -4,11 +4,11 @@ import json
 import sys
 from pathlib import Path
 
-from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
+from design_os_brand import (blanks, checks, compose, dieline, early, fold, gates, kit, limits, mark, pictures, poses, printfile, profiles, proof, rebuild,
                              record as rec, svg, tokens, typeface, validation)
 
 ERRORS = (rec.RecordError, gates.GateError, compose.LayoutError, dieline.DielineError, limits.LimitError, mark.MarkError,
-          fold.FoldError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
+          fold.FoldError, kit.KitError, pictures.LookError, poses.PoseError, printfile.PrintError, svg.SvgError, tokens.TokenError, typeface.FontError)
 
 
 def _line(finding):
@@ -163,11 +163,12 @@ def parser():
     start = add("init", _init, "start a brand record")
     for option, many in (("name", 0), ("language", 1), ("category", 0), ("offer", 0), ("owner", 1)):
         start.add_argument(f"--{option}", required=True, **({"action": "append"} if many else {}))
-    add("status", _status, "show the six gates and the next step")
+    add("status", _status, "show the gates and the next step")
     add("check", _check, "run every check the record is ready for")
     for name, about in (("mark", "thin parts and narrow gaps at the printed size"), ("colour", "ink, colour shift and contrast"),
                         ("type", "every letter of each language, in the font file"), ("artwork", "bleed, folds, glue, text, label and mark"),
-                        ("tokens", "write the design tokens and check them")):
+                        ("tokens", "write the design tokens and check them"),
+                        ("kit", "a place for each part of the kit, patterns that join, labels on AI pictures, and words the brand refuses")):
         add(name, _check, about)
     for name, function, about in (("box", _box, "draw the dieline"), ("compose", _each(compose.write, "layout"), "build artwork from the layout"),
                                   ("proof", _each(proof.make, "artwork"), "make the sheet an owner approves from"),
@@ -187,7 +188,7 @@ def parser():
     letters.add_argument("--spacing", type=float, default=0, help="extra space between letters; 100 is the letter size")
     add("validate", _validate, "last check before a hand-over; changes nothing")
     yes = add("approve", _approve, "record an owner's approval in their own words")
-    yes.add_argument("gate", choices=gates.GATES)
+    yes.add_argument("gate", choices=[*gates.GATES, gates.LAUNCH])
     yes.add_argument("--who", required=True)
     yes.add_argument("--words", required=True, help="what the owner really said")
     yes.add_argument("--file", action="append", default=[], help="another file this approval covers")

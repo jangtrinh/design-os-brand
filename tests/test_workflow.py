@@ -15,7 +15,7 @@ def commands(text):
 
 
 def test_the_owner_opens_every_gate_once_and_in_order():
-    assert [step["gate"] for step in STEPS if "gate" in step] == [row["gate"] for row in gates.status(ROOT / "examples/lung-deo")]
+    assert [step["gate"] for step in STEPS if "gate" in step] == [*gates.GATES, gates.LAUNCH]
 
 
 def test_every_command_in_a_step_exists():
@@ -31,7 +31,7 @@ def test_every_command_in_a_step_exists():
             for word in words:
                 if word.startswith("studio/"):
                     assert (ROOT / word).is_file(), command
-    assert {"init", "status", "look", "mark", "colour", "type", "box", "compose", "check", "proof", "approve", "print", "tokens", "validate"} <= seen
+    assert {"init", "status", "look", "mark", "colour", "type", "box", "compose", "check", "proof", "approve", "print", "tokens", "validate", "kit"} <= seen
 
 
 def test_both_languages_name_the_same_commands_and_files():

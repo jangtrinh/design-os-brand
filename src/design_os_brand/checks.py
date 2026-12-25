@@ -1,16 +1,18 @@
-"""The five checks by name, what each one needs and reads, and how a run is recorded."""
-from design_os_brand import artwork, colour, gates, mark, record as rec, tokens, typeface
+"""The checks by name, what each one needs and reads, and how a run is recorded."""
+from design_os_brand import artwork, colour, gates, kit, mark, record as rec, tokens, typeface
 
 NEEDS = {"mark": ("mark", "surfaces"), "colour": ("colours", "pairs", "surfaces"), "type": ("type",),
-         "artwork": ("mark", "colours", "type", "surfaces"), "tokens": ("mark", "colours", "pairs", "type")}
-RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check}
+         "artwork": ("mark", "colours", "type", "surfaces"), "tokens": ("mark", "colours", "pairs", "type"),
+         "kit": ("mark",)}
+RUN = {"mark": mark.audit, "colour": colour.proof, "type": typeface.check, "artwork": artwork.check, "tokens": tokens.check, "kit": kit.check}
 
 
 def _files(data, name):
     """Every file a check reads, so its receipt goes stale when one of them changes."""
     fonts, marks = [f["file"] for f in data.get("type", [])], gates.files_of(data, "mark") if "mark" in data else []
     boxes = [p for s in data.get("surfaces", []) if "artwork" in s for p in gates.pack_files(s)]
-    found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts}[name]
+    found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts,
+             "kit": gates.files_of(data, gates.LAUNCH) + [s["layout"] for s in data.get("surfaces", []) if "layout" in s] if name == "kit" else []}[name]
     return list(dict.fromkeys(found))
 
 
@@ -36,6 +38,8 @@ def run_check(folder, name):
         raise rec.RecordError(f"the {name} check needs {', '.join(missing)} in {rec.FILE}{plan}")
     if name == "artwork" and not any("artwork" in s for s in data["surfaces"]):
         raise rec.RecordError("no surface has artwork yet; run `design-os-brand compose`")
+    if name == "kit" and gates.LAUNCH not in gates.used(data):
+        raise rec.RecordError(f"nothing beyond the pack yet; write {', '.join(gates.SECTIONS[gates.LAUNCH])} into {rec.FILE} when there is something")
     if name == "tokens":
         tokens.write(folder)
     result = RUN[name](folder)
@@ -48,4 +52,4 @@ def run_check(folder, name):
 def ready(data):
     """The checks this record has enough for."""
     return [name for name in RUN if all(data.get(part) for part in NEEDS[name])
-            and (name != "artwork" or any("artwork" in s for s in data["surfaces"]))]
+            and (name != "artwork" or any("artwork" in s for s in data["surfaces"])) and (name != "kit" or gates.LAUNCH in gates.used(data))]

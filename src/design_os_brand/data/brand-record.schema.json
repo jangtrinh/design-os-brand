@@ -19,6 +19,17 @@
         "owners": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
       }
     },
+    "today": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["used_on", "keep", "leave"],
+      "properties": {
+        "mark": { "$ref": "#/$defs/path" },
+        "used_on": { "$ref": "#/$defs/texts" },
+        "keep": { "$ref": "#/$defs/texts" },
+        "leave": { "$ref": "#/$defs/texts" }
+      }
+    },
     "foundation": {
       "type": "object",
       "additionalProperties": false,
@@ -148,6 +159,7 @@
           "stock": { "$ref": "#/$defs/text" },
           "mark_width_mm": { "type": "number", "exclusiveMinimum": 0 },
           "mark_form": { "$ref": "#/$defs/id" },
+          "colours": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
           "press": {
             "type": "object",
             "additionalProperties": false,
@@ -221,6 +233,59 @@
         }
       }
     },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manner", "pairs", "never"],
+      "properties": {
+        "manner": { "$ref": "#/$defs/texts" },
+        "pairs": { "type": "array", "minItems": 3, "items": { "type": "object", "additionalProperties": false, "required": ["instead_of", "say", "why"], "properties": { "instead_of": { "$ref": "#/$defs/text" }, "say": { "$ref": "#/$defs/text" }, "why": { "$ref": "#/$defs/text" } } } },
+        "never": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "drawings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "file", "kind", "job", "used_on"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "file": { "$ref": "#/$defs/path" },
+          "kind": { "enum": ["pattern", "drawing"] },
+          "job": { "$ref": "#/$defs/text" },
+          "used_on": { "$ref": "#/$defs/texts" }
+        }
+      }
+    },
+    "pictures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "file", "shows", "made"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "file": { "$ref": "#/$defs/path" },
+          "shows": { "enum": ["person", "goods", "place"] },
+          "made": { "enum": ["camera", "render", "ai"] },
+          "label": { "$ref": "#/$defs/text" },
+          "allowed_by": { "$ref": "#/$defs/text" },
+          "changed": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "places": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seen_in"],
+      "properties": {
+        "seen_in": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "kind", "file"], "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "enum": ["page", "list"] }, "file": { "$ref": "#/$defs/path" } } } },
+        "left_out": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["part", "why"], "properties": { "part": { "$ref": "#/$defs/text" }, "why": { "$ref": "#/$defs/text" } } } }
+      }
+    },
     "unknown": { "$ref": "#/$defs/texts" },
     "rules": {
       "type": "array",
@@ -244,7 +309,7 @@
         "additionalProperties": false,
         "required": ["gate", "who", "at", "words", "sections_sha256", "files", "previous", "seal"],
         "properties": {
-          "gate": { "enum": ["foundation", "taste", "mark", "system", "packaging", "release"] },
+          "gate": { "enum": ["foundation", "taste", "mark", "system", "packaging", "release", "launch"] },
           "who": { "$ref": "#/$defs/text" },
           "at": { "$ref": "#/$defs/text" },
           "words": { "$ref": "#/$defs/text" },

@@ -1,26 +1,36 @@
-"""Six gates. Each opens only from an owner's own words and closes when an approved file or value changes."""
+"""Six gates, and a seventh for a brand that goes past the pack. Each opens only from an owner's own words and closes when an approved file or value changes."""
 import json
 from datetime import datetime, timezone
 
 from design_os_brand import __version__, blanks, record as rec
 
 GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
+LAUNCH = "launch"                                               # only for a record that holds one of its parts
+AFTER = {LAUNCH: GATES[:4]}                                     # what it waits for: a shirt needs the mark and the colours, not the box
 CHECKS = {"foundation": [], "taste": [], "mark": ["mark"], "system": ["colour", "type"],
-          "packaging": ["artwork"], "release": ["tokens"]}
+          "packaging": ["artwork"], "release": ["tokens"], LAUNCH: ["kit"]}
 SECTIONS = {"foundation": ["identity", "foundation"], "taste": ["taste"], "mark": ["mark", "surfaces"],
-            "system": ["colours", "pairs", "type", "surfaces"], "packaging": ["surfaces"], "release": ["rules"]}
+            "system": ["colours", "pairs", "type", "surfaces"], "packaging": ["surfaces"], "release": ["rules"],
+            LAUNCH: ["voice", "drawings", "pictures", "places"]}
+MAY_BE_EMPTY = ("voice", "drawings", "pictures")
 CHECK_SECTIONS = {"mark": ["mark", "surfaces"], "colour": ["colours", "pairs", "surfaces"],
                   "type": ["identity", "type"], "artwork": ["surfaces", "mark", "colours", "type"],
-                  "tokens": ["identity", "mark", "colours", "pairs", "type"]}
+                  "tokens": ["identity", "mark", "colours", "pairs", "type"],
+                  "kit": ["mark", "colours", "type", "surfaces", *SECTIONS[LAUNCH]]}
 # A surface fills up stage by stage. Each stage depends only on the fields that are settled by then.
 AT_MARK = ("id", "object", "material", "process", "mark_width_mm", "mark_form", "printer_limits")
-AT_SYSTEM = ("id", "material", "process", "press", "printer_limits")
+AT_SYSTEM = ("id", "material", "process", "press", "printer_limits", "colours")
 PICTURES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".pdf")
 SURFACE_FIELDS = {"mark": AT_MARK, "system": AT_SYSTEM, "colour": AT_SYSTEM}
 
 
 class GateError(Exception):
     """An approval cannot be given or trusted. The message says what to do."""
+
+
+def used(data):
+    """The gates this record needs: the six, and the seventh when it holds a part that only the seventh covers."""
+    return GATES + ([LAUNCH] if any(data.get(part) for part in SECTIONS[LAUNCH]) else [])
 
 
 def view(data, sections, name):
@@ -54,6 +64,8 @@ def files_of(data, gate):
         return list(dict.fromkeys(face["file"] for face in data["type"]))
     if gate == "packaging":
         return [p for s in data["surfaces"] if "artwork" in s for p in pack_files(s)]
+    if gate == LAUNCH:
+        return [one["file"] for one in [*data.get("drawings", []), *data.get("pictures", []), *data.get("places", {}).get("seen_in", [])]]
     return []
 
 
@@ -94,10 +106,13 @@ def _changes(folder, data, entry):
 def status(folder):
     """One row per gate: approved, changed, waiting or blocked."""
     data = _load(folder)
-    rows, stopped, newest = [], None, -1
-    for gate in GATES:
+    rows, stopped, newest, last_of = [], None, -1, {}
+    for gate in used(data):
+        if gate in AFTER:
+            stopped = next((row["gate"] for row in rows if row["gate"] in AFTER[gate] and row["state"] != "approved"), None)
+            newest = max(last_of[before] for before in AFTER[gate]) if not stopped else -1
         found = [i for i, entry in enumerate(data["approvals"]) if entry["gate"] == gate]
-        last = found[-1] if found else None
+        last = last_of[gate] = found[-1] if found else None
         if stopped:
             state, why = "blocked", f"{stopped} comes first"
         elif last is None:
@@ -150,7 +165,7 @@ def empty(data, gate):
     """What the record still lacks before this gate can be shown to an owner, one line for each part with its fields."""
     shape = rec.schema()["properties"]
     lines = [f"`{name}`{' for each one' if 'items' in shape[name] else ''}: {', '.join(shape[name].get('items', shape[name])['required'])}"
-             for name in SECTIONS[gate] if not data.get(name)]
+             for name in SECTIONS[gate] if not data.get(name) and name not in MAY_BE_EMPTY]
     if gate == "packaging" and not lines:
         for surface in data["surfaces"]:
             lack = [part for part in ("dieline", "artwork") if surface["material"] != "screen" and part not in surface]
@@ -182,8 +197,9 @@ def approve(folder, gate, who, words, extra_files=()):
         raise GateError("an approval needs the owner's own words")
     if who not in data["identity"]["owners"]:
         raise GateError(f"{who} is not an owner of this brand; owners are {', '.join(data['identity']['owners'])}")
-    for row in status(folder)[:GATES.index(gate)]:
-        if row["state"] != "approved":
+    before = AFTER.get(gate) or GATES[:GATES.index(gate)]
+    for row in status(folder):
+        if row["gate"] in before and row["state"] != "approved":
             raise GateError(f"{row['gate']} is {row['state']} and comes before {gate}")
     _require_content(data, gate)
     for name in CHECKS[gate]:

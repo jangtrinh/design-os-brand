@@ -1498,6 +1498,912 @@
      "url": "https://registry.color.org/profile-registry/PSOuncoated_v3_FOGRA52"
     }
    ]
+  },
+  {
+   "id": "goods-smallest-gap-dtf",
+   "title": "Narrowest gap, DTF",
+   "value": "1",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "dtf-dtg-gap-promio",
+    "dtf-dtg-scope-promio"
+   ],
+   "sources": [
+    {
+     "publisher": "Promio",
+     "url": "https://help.promio.nl/en/article/optimal-line-thickness-for-dtf-and-dtg-printing-1q9qbex"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-gap-dtg",
+   "title": "Narrowest gap, DTG",
+   "value": "1",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "dtf-dtg-gap-promio",
+    "dtf-dtg-scope-promio"
+   ],
+   "sources": [
+    {
+     "publisher": "Promio",
+     "url": "https://help.promio.nl/en/article/optimal-line-thickness-for-dtf-and-dtg-printing-1q9qbex"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-gap-embroidery",
+   "title": "Narrowest gap, flat embroidery",
+   "value": "1.27",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "embroidery-gap-fourthwall"
+   ],
+   "sources": [
+    {
+     "publisher": "Fourthwall",
+     "url": "https://help.fourthwall.com/create-and-sell-products/best-practices/embroidery-best-practices.md"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-gap-enamel",
+   "title": "Narrowest gap, enamel pin colour area",
+   "value": "0.5",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "enamel-gap-hard-cooper"
+   ],
+   "sources": [
+    {
+     "publisher": "Made by Cooper",
+     "url": "https://www.madebycooper.co.uk/enamel-design-guide.pdf"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-gap-engraving",
+   "title": "Narrowest gap, laser engraving on drinkware",
+   "value": "0.5291",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "engraving-line-gap-dsd",
+    "engraving-gap-clive"
+   ],
+   "sources": [
+    {
+     "publisher": "DSD",
+     "url": "https://trydsd.com/printing-guidelines/"
+    },
+    {
+     "publisher": "Clive Coffee",
+     "url": "https://clivecoffee.com/pages/laser-engraving-guidelines"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-gap-screen-print",
+   "title": "Narrowest gap, screen print on cloth",
+   "value": "0.4",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "screen-line-gap-lynka"
+   ],
+   "sources": [
+    {
+     "publisher": "Lynka",
+     "url": "https://lynka.eu/fr/how-to-submit-artworks"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-gap-sticker",
+   "title": "Narrowest gap, printed sticker",
+   "value": "1.5875",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "sticker-gap-ecoenclose"
+   ],
+   "sources": [
+    {
+     "publisher": "EcoEnclose",
+     "url": "https://www.ecoenclose.com/artwork/stickers"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-letter-dtf",
+   "title": "Smallest letter height, DTF",
+   "value": "4",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "dtf-dtg-letter-lynka"
+   ],
+   "sources": [
+    {
+     "publisher": "Lynka",
+     "url": "https://lynka.eu/fr/how-to-submit-artworks"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-letter-dtg",
+   "title": "Smallest letter height, DTG",
+   "value": "4",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "dtf-dtg-letter-lynka"
+   ],
+   "sources": [
+    {
+     "publisher": "Lynka",
+     "url": "https://lynka.eu/fr/how-to-submit-artworks"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-letter-embroidery",
+   "title": "Smallest letter height, flat embroidery",
+   "value": "7.62",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "embroidery-letter-fourthwall"
+   ],
+   "sources": [
+    {
+     "publisher": "Fourthwall",
+     "url": "https://help.fourthwall.com/create-and-sell-products/best-practices/embroidery-best-practices.md"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-letter-engraving",
+   "title": "Smallest letter height, laser engraving on drinkware",
+   "value": "3.175",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "engraving-letter-yeti"
+   ],
+   "sources": [
+    {
+     "publisher": "YETI",
+     "url": "https://www.yeti.com/rambler-custom-faq.html"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-letter-screen-print",
+   "title": "Smallest letter height, screen print on cloth",
+   "value": "10",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "screen-letter-freeset"
+   ],
+   "sources": [
+    {
+     "publisher": "Freeset",
+     "url": "https://uwaterloo.ca/political-science/sites/default/files/uploads/documents/freeset-graphics-guide_cotton_0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-letter-woven",
+   "title": "Smallest letter height, woven label",
+   "value": "2",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "woven-letter-wunderlabel",
+    "woven-letter-italic-labelpartners"
+   ],
+   "sources": [
+    {
+     "publisher": "Wunderlabel",
+     "url": "https://wunderlabel.com/frequently-asked-questions/"
+    },
+    {
+     "publisher": "Label Partners",
+     "url": "https://en.labelpartners.com/design_rules_woven_label.html"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-dtf",
+   "title": "Thinnest line, DTF",
+   "value": "1.5",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "dtf-dtg-line-promio",
+    "dtf-dtg-scope-promio"
+   ],
+   "sources": [
+    {
+     "publisher": "Promio",
+     "url": "https://help.promio.nl/en/article/optimal-line-thickness-for-dtf-and-dtg-printing-1q9qbex"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-dtg",
+   "title": "Thinnest line, DTG",
+   "value": "1.5",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "dtf-dtg-line-promio",
+    "dtf-dtg-scope-promio"
+   ],
+   "sources": [
+    {
+     "publisher": "Promio",
+     "url": "https://help.promio.nl/en/article/optimal-line-thickness-for-dtf-and-dtg-printing-1q9qbex"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-embroidery",
+   "title": "Thinnest line, flat embroidery",
+   "value": "1.3",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "embroidery-line-fourthwall"
+   ],
+   "sources": [
+    {
+     "publisher": "Fourthwall",
+     "url": "https://help.fourthwall.com/create-and-sell-products/best-practices/embroidery-best-practices.md"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-enamel",
+   "title": "Thinnest line, enamel pin metal line",
+   "value": "0.2",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "enamel-line-gap-wizardpins",
+    "enamel-gap-hard-cooper"
+   ],
+   "sources": [
+    {
+     "publisher": "WizardPins",
+     "url": "https://wizardpins.helpscoutdocs.com/article/61-are-there-general-guidelines-for-creating-artwork-for-enamel-pins"
+    },
+    {
+     "publisher": "Made by Cooper",
+     "url": "https://www.madebycooper.co.uk/enamel-design-guide.pdf"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-engraving",
+   "title": "Thinnest line, laser engraving on drinkware",
+   "value": "0.5291",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "engraving-line-gap-dsd"
+   ],
+   "sources": [
+    {
+     "publisher": "DSD",
+     "url": "https://trydsd.com/printing-guidelines/"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-screen-print",
+   "title": "Thinnest line, screen print on cloth",
+   "value": "0.6",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "screen-line-freeset"
+   ],
+   "sources": [
+    {
+     "publisher": "Freeset",
+     "url": "https://uwaterloo.ca/political-science/sites/default/files/uploads/documents/freeset-graphics-guide_cotton_0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-sticker",
+   "title": "Thinnest line, printed sticker",
+   "value": "0.3527",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "adhesive-label",
+   "claims": [
+    "sticker-line-tradeprint",
+    "sticker-line-ecoenclose"
+   ],
+   "sources": [
+    {
+     "publisher": "Tradeprint",
+     "url": "https://help.tradeprint.co.uk/labels-on-a-roll-artwork-tips"
+    },
+    {
+     "publisher": "EcoEnclose",
+     "url": "https://www.ecoenclose.com/artwork/stickers"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-sublimation",
+   "title": "Thinnest line, sublimation on a mug",
+   "value": "0.5",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "sublimation-line-spreadshop"
+   ],
+   "sources": [
+    {
+     "publisher": "Spreadshop",
+     "url": "https://www.spreadshop.com/blog/2021/01/27/new-mug-printing-technique/"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-uv-print",
+   "title": "Thinnest line, flatbed UV print",
+   "value": "0.5",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "uv-line-brandhk"
+   ],
+   "sources": [
+    {
+     "publisher": "BrandHK",
+     "url": "https://www.brandhk.com/blogs/artwork-guides/flatbed-uv-printing-for-corporate-gifts"
+    }
+   ]
+  },
+  {
+   "id": "goods-smallest-line-woven",
+   "title": "Thinnest line, woven label",
+   "value": "0.2116",
+   "unit": "mm",
+   "compare": "at-least",
+   "basis": "printer-practice",
+   "applies_to": "any",
+   "claims": [
+    "woven-line-ikast"
+   ],
+   "sources": [
+    {
+     "publisher": "Ikast Etiket",
+     "url": "https://www.ikastetiket.dk/images/Designtips_woven_labels.pdf"
+    }
+   ]
+  },
+  {
+   "id": "picture-apple-music-album-cover-height",
+   "title": "Apple album cover, height",
+   "value": "3000",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "apple-album-cover-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Apple",
+     "url": "https://help.apple.com/itc/videoaudioassetguide/en.lproj/static.html"
+    }
+   ]
+  },
+  {
+   "id": "picture-apple-music-album-cover-width",
+   "title": "Apple album cover, width",
+   "value": "3000",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "apple-album-cover-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Apple",
+     "url": "https://help.apple.com/itc/videoaudioassetguide/en.lproj/static.html"
+    }
+   ]
+  },
+  {
+   "id": "picture-apple-music-motion-1x1-height",
+   "title": "Apple album motion art 1:1, height",
+   "value": "3840",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "apple-motion-1x1"
+   ],
+   "sources": [
+    {
+     "publisher": "Apple",
+     "url": "https://help.apple.com/itc/albummotionguide/en.lproj/static.html"
+    }
+   ]
+  },
+  {
+   "id": "picture-apple-music-motion-1x1-width",
+   "title": "Apple album motion art 1:1, width",
+   "value": "3840",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "apple-motion-1x1"
+   ],
+   "sources": [
+    {
+     "publisher": "Apple",
+     "url": "https://help.apple.com/itc/albummotionguide/en.lproj/static.html"
+    }
+   ]
+  },
+  {
+   "id": "picture-apple-music-motion-3x4-height",
+   "title": "Apple album motion art 3:4, height",
+   "value": "2732",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "apple-motion-3x4"
+   ],
+   "sources": [
+    {
+     "publisher": "Apple",
+     "url": "https://help.apple.com/itc/albummotionguide/en.lproj/static.html"
+    }
+   ]
+  },
+  {
+   "id": "picture-apple-music-motion-3x4-width",
+   "title": "Apple album motion art 3:4, width",
+   "value": "2048",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "apple-motion-3x4"
+   ],
+   "sources": [
+    {
+     "publisher": "Apple",
+     "url": "https://help.apple.com/itc/albummotionguide/en.lproj/static.html"
+    }
+   ]
+  },
+  {
+   "id": "picture-google-ads-display-horizontal-height",
+   "title": "Google display ad, horizontal picture, height",
+   "value": "628",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "google-display-horizontal"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/google-ads/answer/9823397"
+    }
+   ]
+  },
+  {
+   "id": "picture-google-ads-display-horizontal-width",
+   "title": "Google display ad, horizontal picture, width",
+   "value": "1200",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "google-display-horizontal"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/google-ads/answer/9823397"
+    }
+   ]
+  },
+  {
+   "id": "picture-google-ads-display-square-height",
+   "title": "Google display ad, square picture, height",
+   "value": "1200",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "google-display-square"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/google-ads/answer/9823397"
+    }
+   ]
+  },
+  {
+   "id": "picture-google-ads-display-square-width",
+   "title": "Google display ad, square picture, width",
+   "value": "1200",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "google-display-square"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/google-ads/answer/9823397"
+    }
+   ]
+  },
+  {
+   "id": "picture-google-ads-display-vertical-height",
+   "title": "Google display ad, vertical picture, height",
+   "value": "1600",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "google-display-vertical"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/google-ads/answer/9823397"
+    }
+   ]
+  },
+  {
+   "id": "picture-google-ads-display-vertical-width",
+   "title": "Google display ad, vertical picture, width",
+   "value": "900",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "google-display-vertical"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/google-ads/answer/9823397"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-feed-ad-height",
+   "title": "Instagram feed image ad, height",
+   "value": "1800",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-feed-ad-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-feed"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-feed-ad-width",
+   "title": "Instagram feed image ad, width",
+   "value": "1440",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-feed-ad-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-feed"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-story-ad-height",
+   "title": "Instagram Story image ad, height",
+   "value": "2560",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-story-ad-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story"
+    }
+   ]
+  },
+  {
+   "id": "picture-instagram-story-ad-width",
+   "title": "Instagram Story image ad, width",
+   "value": "1440",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "instagram-story-ad-size"
+   ],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "url": "https://www.facebook.com/business/ads-guide/update/image/instagram-story"
+    }
+   ]
+  },
+  {
+   "id": "picture-linkedin-page-cover-height",
+   "title": "LinkedIn Page cover, height",
+   "value": "256",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "linkedin-page-cover-size"
+   ],
+   "sources": [
+    {
+     "publisher": "LinkedIn",
+     "url": "https://www.linkedin.com/help/linkedin/answer/a563309"
+    }
+   ]
+  },
+  {
+   "id": "picture-linkedin-page-cover-width",
+   "title": "LinkedIn Page cover, width",
+   "value": "1512",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "linkedin-page-cover-size"
+   ],
+   "sources": [
+    {
+     "publisher": "LinkedIn",
+     "url": "https://www.linkedin.com/help/linkedin/answer/a563309"
+    }
+   ]
+  },
+  {
+   "id": "picture-linkedin-page-logo-height",
+   "title": "LinkedIn Page logo, height",
+   "value": "400",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "linkedin-page-logo-size"
+   ],
+   "sources": [
+    {
+     "publisher": "LinkedIn",
+     "url": "https://www.linkedin.com/help/linkedin/answer/a563309"
+    }
+   ]
+  },
+  {
+   "id": "picture-linkedin-page-logo-width",
+   "title": "LinkedIn Page logo, width",
+   "value": "400",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "linkedin-page-logo-size"
+   ],
+   "sources": [
+    {
+     "publisher": "LinkedIn",
+     "url": "https://www.linkedin.com/help/linkedin/answer/a563309"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-banner-height",
+   "title": "YouTube channel banner, height",
+   "value": "1440",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-banner-recommended"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/10456525"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-banner-width",
+   "title": "YouTube channel banner, width",
+   "value": "2560",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-banner-recommended"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/10456525"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-shorts-thumbnail-height",
+   "title": "YouTube Shorts thumbnail, height",
+   "value": "3840",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-thumbnail-resolution"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/72431"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-shorts-thumbnail-width",
+   "title": "YouTube Shorts thumbnail, width",
+   "value": "2160",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-thumbnail-resolution"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/72431"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-thumbnail-height",
+   "title": "YouTube video thumbnail, height",
+   "value": "2160",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-thumbnail-resolution"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/72431"
+    }
+   ]
+  },
+  {
+   "id": "picture-youtube-thumbnail-width",
+   "title": "YouTube video thumbnail, width",
+   "value": "3840",
+   "unit": "px",
+   "compare": "equal",
+   "basis": "standard",
+   "applies_to": "screen",
+   "claims": [
+    "youtube-thumbnail-resolution"
+   ],
+   "sources": [
+    {
+     "publisher": "Google",
+     "url": "https://support.google.com/youtube/answer/72431"
+    }
+   ]
   }
  ]
 }

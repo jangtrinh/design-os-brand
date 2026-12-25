@@ -89,9 +89,10 @@ class Press:
         return level / 255 * 100, a - 128, b - 128
 
 
-def printed(data):
-    """The colours that may reach a press."""
-    return [colour for colour in data["colours"] if "screen_only" not in colour]
+def printed(data, surface=None):
+    """The colours that may reach a press: all of them, or the ones that this surface names."""
+    only = (surface or {}).get("colours")
+    return [colour for colour in data["colours"] if "screen_only" not in colour and (not only or colour["role"] in only)]
 
 
 def inks(data, surface):
@@ -104,7 +105,7 @@ def inks(data, surface):
             return 1
         mix = colour.get("cmyk") or (press.ink(colour["srgb"]) if press else None)
         return None if mix is None else sum(1 for v in mix if v > 0)
-    return {colour["role"]: count(colour) for colour in printed(data)}
+    return {colour["role"]: count(colour) for colour in printed(data, surface)}
 
 
 def _measure(colour, press):
@@ -128,7 +129,7 @@ def _surface(data, surface):
     most_ink = limits.pick("total-ink", surface["material"], surface)
     apart = limits.pick("colour-difference", surface["material"], surface)
     press, findings = Press(profile["path"]), []
-    for colour in printed(data):
+    for colour in printed(data, surface):
         found = _measure(colour, press)
         row["colours"].append(found)
         base = {"surface": surface["id"], "role": colour["role"]}

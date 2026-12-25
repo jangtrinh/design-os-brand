@@ -8,7 +8,7 @@ Python 3.10 or newer. PolyForm Shield 1.0.0, source-available. Command line, an 
 
 - [README](https://github.com/jangtrinh/design-os-brand/blob/main/README.md): what it does, how to install it, and what it does not do
 - [Skill](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/SKILL.md): how an agent works with it, from concept to hand-over
-- [From A to Z](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/workflow.md): fifteen steps with the words an owner says, the commands, and which DESIGN:OS repository helps ([Vietnamese](https://github.com/jangtrinh/design-os-brand/blob/main/docs/quy-trinh-a-z.md))
+- [From A to Z](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/workflow.md): twenty-four steps with the words an owner says, the commands, and which DESIGN:OS repository helps ([Vietnamese](https://github.com/jangtrinh/design-os-brand/blob/main/docs/quy-trinh-a-z.md))
 - [Contract](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/contract.md): every command, field, choice and limit, generated from the source
 - [Rules](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/rules.md): each rule, how to keep it, and the check that rejects it
 - [Look](https://github.com/jangtrinh/design-os-brand/blob/main/skills/es-brand-identity/look.md): what is measured on the look sheet and what an eye must judge

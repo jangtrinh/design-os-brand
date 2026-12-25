@@ -12,15 +12,15 @@ HOME = "https://github.com/jangtrinh/"
 INK, QUIET, LINE, GREEN, PALE, GATE = "#1f2a24", "#5d6a63", "#dfe4df", "#2f6b4c", "#f3f6f2", "#c4472b"
 
 WORDS = {
-    "en": {"title": "From a brief to a hand-over, step by step", "say": "Say this", "do": "The agent", "makes": "You get", "done": "Done when",
+    "en": {"title": "From a brief to a launch, step by step", "say": "Say this", "do": "The agent", "makes": "You get", "done": "Done when",
            "you": "You decide", "with": "Helped by", "gate": "Approval", "used": "In this kit", "next": "Can go on from here, not tried with this kit yet",
            "fix": "When the result is not right", "repos": "Which DESIGN:OS repository does what", "steps": "Steps", "repo": "Repository",
            "does": "What it does here", "waits": "you approve"},
-    "vi": {"title": "Từ ý tưởng tới bàn giao, từng bước", "say": "Bạn nói", "do": "AI làm", "makes": "Bạn nhận", "done": "Xong khi",
+    "vi": {"title": "Từ ý tưởng tới ra mắt, từng bước", "say": "Bạn nói", "do": "AI làm", "makes": "Bạn nhận", "done": "Xong khi",
            "you": "Bạn quyết", "with": "Repo lo việc này", "gate": "Cửa duyệt", "used": "Đang dùng trong bộ này", "next": "Có thể đi tiếp, chưa thử với bộ này",
            "fix": "Khi kết quả chưa đúng ý", "repos": "Repo DESIGN:OS nào lo khâu nào", "steps": "Bước", "repo": "Repo",
            "does": "Việc nó làm ở đây", "waits": "bạn duyệt"}}
-GATES_VI = {"foundation": "nền tảng", "taste": "gu", "mark": "logo", "system": "màu và chữ", "packaging": "bao bì", "release": "phát hành"}
+GATES_VI = {"foundation": "nền tảng", "taste": "gu", "mark": "logo", "system": "màu và chữ", "packaging": "bao bì", "release": "phát hành", "launch": "ra mắt"}
 
 
 def load():
@@ -34,7 +34,7 @@ def _repos(data, words, lang):
         rows += [f"**{words[state]}**", "", f"| {words['repo']} | {words['does']} | {words['steps']} |", "| --- | --- | --- |"]
         for repo in (r for r in data["repos"] if r["state"] == state):
             numbers = at[repo["id"]] or [repo["step"]]
-            shown = "1-15" if len(numbers) == len(data["steps"]) else ", ".join(map(str, numbers))
+            shown = f"1-{len(numbers)}" if len(numbers) == len(data["steps"]) else ", ".join(map(str, numbers))
             rows.append(f"| [{repo['name']}]({HOME}{repo['name']}) | {repo['does'][lang]} | {shown} |")
         rows.append("")
     return rows
@@ -46,6 +46,7 @@ def _steps(data, words, lang, prompts):
         if step["phase"] != phase:
             phase = step["phase"]
             rows += [f"## {data['phases'][phase][lang]}", ""]
+            rows += [data["phases"][phase]["note"][lang], ""] if "note" in data["phases"][phase] else []
         rows += [f"### {n}. {step['title'][lang]}", "", f"**{words['say']}**", ""]
         for each in prompts:
             rows += ["```text", step["say"][each], "```", ""]
@@ -76,7 +77,7 @@ def agent_page(data):
 def person_page(data):
     words = WORDS["vi"]
     head = ["<!-- Made by scripts/skill_files.py from docs/workflow.json. Do not edit. -->", f"# {words['title']}", "",
-            "Chép câu trong khung xám, điền chỗ trong ngoặc vuông, gửi cho AI. Làm từng bước một. Có sáu chỗ AI phải dừng cho bạn duyệt.",
+            "Chép câu trong khung xám, điền chỗ trong ngoặc vuông, gửi cho AI. Làm từng bước một. Ở mỗi cửa duyệt, AI phải dừng chờ bạn.",
             "BRAND là thư mục của thương hiệu. Bản tiếng Anh cho AI đọc: [workflow.md](../skills/es-brand-identity/workflow.md).", "",
             "Muốn chạy cả quy trình bằng một câu:", "", "```text", data["start"]["vi"], "```", "",
             f"![{words['repos']}](so-do-quy-trinh.svg)", ""]

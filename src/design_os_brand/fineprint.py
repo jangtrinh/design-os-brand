@@ -14,7 +14,7 @@ class Inks:
     def __init__(self, data, surface, hex_of):
         self.values = {hex_of(c["srgb"]): c["srgb"] for c in data["colours"]}
         roles = colour.inks(data, surface)
-        self.count = {hex_of(c["srgb"]): roles[c["role"]] for c in colour.printed(data)}
+        self.count = {hex_of(c["srgb"]): roles[c["role"]] for c in colour.printed(data, surface)}
 
     def one(self, fill):
         return self.count.get(fill) == 1

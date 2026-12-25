@@ -102,3 +102,43 @@ Rejected when: L10, L11, L12 or L13 fails.
 Statement: without a single word, a stranger can say what kind of thing is inside and would use it for that.
 Keep it (API): make the goods from the real thing, its colour, grain and moisture; blur the words in the picture and show it to fresh viewers.
 Rejected when: L15 fails.
+
+## 21. Every part has a place
+Statement: whatever was made for the brand is seen somewhere, or the record says why not.
+Keep it (API): put `data-part` on the element that shows a part, list the shots of a film, name both in `places`; run `design-os-brand kit`.
+Rejected when: `kit` finds `no-place`, `unknown-part` or `left-out-but-shown`.
+
+## 22. The brand sounds like one person
+Statement: each line could be said aloud by the owner, and no line needs a fact that nobody has.
+Keep it (API): write `voice` with refused and better lines side by side; put exact words into `never`.
+Rejected when: `kit` finds `refused-words`, or a claim has no number or source behind it (`contract`: a named blank stands where a fact is missing).
+
+## 23. A pattern works and joins
+Statement: each pattern does a job somebody can name, and two copies of it meet without a break.
+Keep it (API): write the `job` into `drawings`; draw one SVG tile, and draw again at one edge what runs over the other.
+Rejected when: `kit` finds `does-not-join`, or K6 fails.
+
+## 24. People are asked and stay themselves
+Statement: the person agreed to this use, the face is theirs, and a picture made with AI says so where it is seen.
+Keep it (API): keep the ground of the photo and put letters behind the person; write `allowed_by` and `label` into `pictures`.
+Rejected when: `kit` finds `person-not-asked`, `ai-not-said` or `label-not-shown`, or K4 fails.
+
+## 25. Clothes start from the life of the wearer
+Statement: somebody would wear it or use it without knowing the brand.
+Keep it (API): follow [concepts.md](concepts.md), part 7; ask the maker for the process and its smallest line before drawing.
+Rejected when: K5 fails.
+
+## 26. A page pulls the reader on
+Statement: one sentence and one button open it, and each part answers a doubt that the last one left.
+Keep it (API): write "but" or "therefore" between each two parts before you build them; read the page aloud in order.
+Rejected when: K2 or K3 fails.
+
+## 27. A picture speaks for itself on a phone
+Statement: the words can be read, nothing of the app covers them, and every sign says its own value.
+Keep it (API): draw each picture for its own size from one table; look at it 390 pixels wide with the caption covered.
+Rejected when: K1 or K7 fails.
+
+## 28. One way to move
+Statement: the brand has a single move, taken from the mark, and the page says as much without it.
+Keep it (API): write the move, its times and what never moves into `rules`; switch motion off and read the page again.
+Rejected when: K8 fails.

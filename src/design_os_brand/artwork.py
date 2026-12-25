@@ -74,10 +74,11 @@ def _surface(folder, data, surface):
     def limit(name):
         return limits.pick(name, surface["material"], surface)["value"]
     found = [{"kind": "loose", "advice": "a shape is in no panel and not in the background"} for _ in art.loose]
-    known = {hex_of(c["srgb"]) for c in colour.printed(data)}
-    screen = {hex_of(c["srgb"]) for c in data["colours"]}
+    known = {hex_of(c["srgb"]) for c in colour.printed(data, surface)}
+    screen, other = {hex_of(c["srgb"]) for c in data["colours"] if "screen_only" in c}, {hex_of(c["srgb"]) for c in colour.printed(data)}
     for fill in sorted({s.fill for s in art.drawing.shapes} - known):
-        why = "is for screens only; draw it in a printed colour" if fill in screen else "is not in the brand record"
+        why = ("is for screens only; draw it in a printed colour" if fill in screen
+               else "is not one of the `colours` this surface prints" if fill in other else "is not in the brand record")
         found.append({"kind": "colour", "colour": fill, "advice": f"this colour {why}"})
     found += _safe(art, limit)
     printed = _printed(art, fineprint.Inks(data, surface, hex_of))

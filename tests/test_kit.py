@@ -1,0 +1,151 @@
+"""The kit around the pack: each fault is planted once, and the check must name it."""
+import json
+
+import pytest
+
+from design_os_brand import checks, early, gates, kit, record as rec, validation
+
+TILE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{}</svg>'
+WHOLE = '<circle cx="0" cy="10" r="4" fill="#1a3326"/><circle cx="20" cy="10" r="4" fill="#1a3326"/>'
+PAGE = """<!doctype html><title>Trà Mây</title><style>.x{{}} /* cheap */</style>
+<section id="start" data-part="mark/master colours/ink colours/paper type/body voice"><h1>{words}</h1></section>
+<figure data-part="surfaces/tea-box drawings/clouds pictures/maker"><img alt="The maker at work"><figcaption>{label}</figcaption></figure>"""
+
+
+def put(folder, name, text):
+    target = folder / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
+@pytest.fixture
+def kitted(brand, edit):
+    """A brand whose kit is in order: one page that shows every part."""
+    def add(data):
+        data["voice"] = {"manner": ["Short sentences"], "never": ["cheap", "số một"], "pairs": [
+            {"instead_of": "Best tea in town", "say": "Picked on 3 April at 900 m", "why": "a fact can be checked"},
+            {"instead_of": "Buy now", "say": "Opens on Friday", "why": "no pushing"},
+            {"instead_of": "Premium", "say": "One leaf grade", "why": "says what it is"}]}
+        data["drawings"] = [{"id": "clouds", "file": "drawings/clouds.svg", "kind": "pattern", "job": "Hides fingerprints on the lid", "used_on": ["tea-box"]}]
+        data["pictures"] = [{"id": "maker", "file": "pictures/maker.jpg", "shows": "person", "made": "ai", "label": "Picture made with AI", "allowed_by": "The maker, on paper"}]
+        data["places"] = {"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}
+    edit(brand, add)
+    put(brand, "drawings/clouds.svg", TILE.format(WHOLE))
+    put(brand, "pictures/maker.jpg", "a picture")
+    put(brand, "page/index.html", PAGE.format(words="Picked on 3 April at 900 m", label="Picture made with AI"))
+    return brand
+
+
+def kinds(folder):
+    return [(one["kind"], one.get("part") or one.get("text")) for one in kit.check(folder)["findings"]]
+
+
+def test_a_kit_in_order_passes_and_says_how_much_was_seen(kitted):
+    result = kit.check(kitted)
+    assert result["ok"] and result["parts"] == 8 == result["seen"]["page"] and result["where"]["drawings/clouds"] == {"page": ["figure"]}
+
+
+@pytest.mark.parametrize("change, expected", [
+    (lambda d: d["mark"].update(forms=[{"id": "one-ink", "file": "mark/master.svg", "use": "small"}]), ("no-place", "mark/one-ink")),
+    (lambda d: d["pictures"][0].pop("label"), ("ai-not-said", "pictures/maker")),
+    (lambda d: d["pictures"][0].pop("allowed_by"), ("person-not-asked", "pictures/maker")),
+    (lambda d: d["pictures"][0].update(label="Drawn by a machine"), ("label-not-shown", "pictures/maker")),
+    (lambda d: d["voice"]["never"].append("april"), ("refused-words", "april")),
+    (lambda d: d.pop("drawings"), ("unknown-part", "drawings/clouds")),
+    (lambda d: d["places"].update(left_out=[{"part": "voice", "why": "later"}]), ("left-out-but-shown", "voice")),
+])
+def test_each_fault_in_the_record_is_named(kitted, edit, change, expected):
+    edit(kitted, change)
+    assert kinds(kitted) == [expected]
+
+
+def test_a_part_may_be_left_out_with_a_reason(kitted, edit):
+    edit(kitted, lambda d: (d["mark"].update(forms=[{"id": "one-ink", "file": "mark/master.svg", "use": "small"}]),
+                            d["places"].update(left_out=[{"part": "mark/one-ink", "why": "only for the stamp"}])))
+    assert kit.check(kitted)["ok"]
+
+
+def test_words_the_brand_refuses_are_found_as_whole_words_in_any_case(kitted):
+    voice = rec.load(kitted)["voice"]
+    assert kit.refused(voice, "Trà SỐ  MỘT, never Cheap.") == ["cheap", "số một"]
+    assert kit.refused(voice, "Số mộtt cheaper") == [] and kit.refused(voice, "The best tea in town!") == ["Best tea in town"]
+
+
+def test_a_list_counts_like_a_page_and_a_broken_one_says_how_to_write_it(kitted, edit):
+    edit(kitted, lambda d: d["places"]["seen_in"].append({"id": "film", "kind": "list", "file": "film/shots.json"}))
+    put(kitted, "film/shots.json", json.dumps({"0:04": ["mark/master"], "0:12": ["surfaces/tea-box", "mark/master"]}))
+    result = kit.check(kitted)
+    assert result["seen"] == {"page": 8, "film": 2} and result["where"]["mark/master"]["film"] == ["0:04", "0:12"]
+    put(kitted, "film/shots.json", '["mark/master"]')
+    with pytest.raises(kit.KitError, match="not a list of places"):
+        kit.check(kitted)
+
+
+@pytest.mark.parametrize("shapes, expected", [
+    (WHOLE, {}),
+    ('<circle cx="20" cy="10" r="4" fill="#1a3326"/>', {"left and right": 8.0}),
+    ('<circle cx="0" cy="8" r="4" fill="#1a3326"/><circle cx="20" cy="10" r="4" fill="#1a3326"/>', {"left and right": 4.0}),
+    ('<rect x="8" y="-3" width="5" height="6" fill="#1a3326"/>', {"top and bottom": 5.0}),
+    ('<rect x="0" y="0" width="5" height="20" fill="#1a3326"/>', {}),
+    ('<rect x="0" y="4" width="22" height="3" fill="#1a3326"/>', {}),
+])
+def test_a_pattern_must_join_where_two_copies_meet(tmp_path, shapes, expected):
+    put(tmp_path, "tile.svg", TILE.format(shapes))
+    found = kit.seams(tmp_path / "tile.svg")
+    assert found.keys() == expected.keys() and all(abs(found[name] - gap) < 0.3 for name, gap in expected.items())
+
+
+def test_the_seventh_gate_is_asked_for_only_when_there_is_something_to_launch(brand, kitted, edit):
+    assert [row["gate"] for row in gates.status(kitted)] == [*gates.GATES, "launch"]
+    edit(kitted, lambda d: [d.pop(part) for part in gates.SECTIONS["launch"]])
+    assert [row["gate"] for row in gates.status(kitted)] == gates.GATES
+
+
+def test_the_launch_waits_for_the_mark_and_the_colours_but_not_for_the_box(kitted, monkeypatch):
+    monkeypatch.setattr(gates, "CHECKS", {**{gate: [] for gate in gates.GATES}, "launch": ["kit"]})
+    with pytest.raises(gates.GateError, match="foundation is waiting and comes before launch"):
+        gates.approve(kitted, "launch", "Jang", "Đăng đi")
+    for gate in gates.GATES[:4]:
+        gates.approve(kitted, gate, "Jang", "Duyệt")
+    with pytest.raises(gates.GateError, match="kit check has not run"):
+        gates.approve(kitted, "launch", "Jang", "Đăng đi")
+    checks.run_check(kitted, "kit")
+    entry = gates.approve(kitted, "launch", "Jang", "Đăng đi")
+    assert {"drawings/clouds.svg", "pictures/maker.jpg", "page/index.html", "checks/kit.json"} == {file["path"] for file in entry["files"]}
+    assert [row["state"] for row in gates.status(kitted)] == ["approved"] * 4 + ["waiting", "blocked", "approved"]
+    gates.approve(kitted, "packaging", "Jang", "Duyệt hộp")
+    assert gates.status(kitted)[-1]["state"] == "approved"
+    put(kitted, "page/index.html", "changed")
+    assert gates.status(kitted)[-1]["state"] == "changed"
+
+
+def test_validate_asks_for_the_places_and_then_reads_them(kitted, edit):
+    edit(kitted, lambda d: d.pop("places"))
+    assert list(validation._kit(kitted)) == ["kit: places: nobody has written yet where people see each part of the kit"]
+    edit(kitted, lambda d: (d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}), d["pictures"][0].pop("label")))
+    assert [line.split(",")[0] for line in validation._kit(kitted)] == ["kit: pictures/maker: ai-not-said"]
+
+
+def test_a_brand_with_only_a_pack_has_no_kit_to_check(brand, kitted, edit):
+    edit(kitted, lambda d: d.pop("places"))
+    assert not kit.check(kitted)["ok"] and not kit.check(kitted)["findings"]
+    edit(kitted, lambda d: [d.pop(part) for part in ("voice", "drawings", "pictures")])
+    assert "kit" not in checks.ready(rec.load(kitted)) and list(validation._kit(kitted)) == []
+    with pytest.raises(rec.RecordError, match="nothing beyond the pack yet"):
+        checks.run_check(kitted, "kit")
+
+
+def test_a_surface_may_print_only_some_of_the_colours(brand, edit):
+    edit(brand, lambda d: d["surfaces"][0].update(colours=["ink"]))
+    assert not rec.problems(rec.load(brand))
+    edit(brand, lambda d: d["surfaces"][0].update(colours=["gold"]))
+    assert rec.problems(rec.load(brand)) == ["/surfaces/0/colours: no printed colour has the role 'gold'"]
+
+
+def test_the_mark_in_use_today_stands_first_among_the_ideas(brand, edit, has_rsvg, tmp_path):
+    for name in ("old", "new"):
+        put(brand, f"ideas/{name}.svg", TILE.format('<rect x="4" y="4" width="12" height="9" fill="#1a3326"/>'))
+    edit(brand, lambda d: d.pop("type"))
+    edit(brand, lambda d: d.update(today={"mark": "ideas/old.svg", "used_on": ["the shop sign"], "keep": ["the shape"], "leave": ["the thin line"]}))
+    made = early.ideas(brand, ["ideas/new.svg"], tmp_path / "out")
+    assert [path.name for path in made] == ["ideas-look.png", "old-strangers.png", "new-strangers.png"]

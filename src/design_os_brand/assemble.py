@@ -18,7 +18,7 @@ def _needed(record, layouts):
     """Files that must exist before anything can be made."""
     names = [*gates.files_of(record, "mark"), *(f["file"] for f in record["type"]), *(h["file"] for h in record["taste"]["heroes"]),
              *(s["dieline"]["svg"] for s in record["surfaces"] if s["dieline"]["style"] == dieline.DRAWN),
-             *(s["poses"] for s in record["surfaces"] if "poses" in s)]
+             *(s["poses"] for s in record["surfaces"] if "poses" in s), *gates.files_of(record, gates.LAUNCH)]
     for plan in layouts.values():
         names += [part["file"] for part in plan.get("scenes", []) + plan.get("items", []) if "file" in part]
     return list(dict.fromkeys(names))
@@ -76,7 +76,7 @@ def _fill(room, drawings, record, layouts, names):
             _put(room, cut["svg"], dieline.generate(cut["style"], cut["size_mm"]))
         compose.write(room, surface["id"])
     good = True
-    for name in checks.RUN:
+    for name in checks.ready(rec.load(room)):
         ok = checks.run_check(room, name)["ok"]
         good &= ok
         lines.append(f"{name}: {'pass' if ok else 'fix'}")

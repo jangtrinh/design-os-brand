@@ -46,17 +46,17 @@ def test_the_guide_names_every_file_and_every_link_works():
 
 
 def test_every_rule_has_three_parts_and_a_home():
-    looks = set(re.findall(r"^\| (L\d+)\b", read("look.md"), re.M))
+    looks = set(re.findall(r"^\| ([LK]\d+)\b", read("look.md"), re.M))
     rules = re.split(r"^## \d+\. ", read("rules.md"), flags=re.M)[1:]
     named = set()
     for rule in rules:
         assert all(rule.count(f"\n{part}") == 1 for part in ("Statement: ", "Keep it (API): ", "Rejected when: ")), rule
         why = rule.split("Rejected when: ")[1]
-        home = {n for n in re.findall(r"`([\w-]+)`", why) if n in {"contract", *validation.NAMES}} | (set(re.findall(r"L\d+", why)) & looks)
+        home = {n for n in re.findall(r"`([\w-]+)`", why) if n in {"contract", *validation.NAMES}} | (set(re.findall(r"[LK]\d+", why)) & looks)
         assert home, rule
         named |= home
     assert {"contract", *validation.NAMES} <= named
-    assert {name for name in looks if int(name[1:]) > 5} <= named
+    assert {name for name in looks if name[0] == "K" or int(name[1:]) > 5} <= named
 
 
 def test_the_look_page_lists_what_the_command_measures():
@@ -191,7 +191,7 @@ def test_there_is_one_example_for_each_brand():
 def test_the_contract_is_short_and_reads_as_json():
     body = re.search(r"```json\n(.*)\n```", read("contract.md"), re.S)[1]
     data = json.loads(body)
-    assert data["source_sha256"] == contract.source_hash() and len(body.splitlines()) < 150
+    assert data["source_sha256"] == contract.source_hash() and len(body.splitlines()) < 200
 
 
 def test_pages_use_plain_words():

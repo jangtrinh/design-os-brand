@@ -109,7 +109,7 @@ def test_the_film_is_on_both_pages_or_on_none():
 def test_the_numbers_on_the_page_are_the_ones_the_tool_measured():
     said, mark = words()["en"]["checks"], json.loads((DOCS / "assets/mark.json").read_text(encoding="utf-8"))
     assert said[2][0] == str(len(mark["letters"])) == str(len(set(mark["letters"])))
-    assert len(json.loads((DOCS / "workflow.json").read_text(encoding="utf-8"))["steps"]) == 15
+    assert len(json.loads((DOCS / "workflow.json").read_text(encoding="utf-8"))["steps"]) == 24
 
 
 def test_the_box_folds_from_the_real_dieline():

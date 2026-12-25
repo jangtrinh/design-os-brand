@@ -18,7 +18,7 @@ the label shows what the law asks. An owner approves the rest, in their own word
 | Part | What you get |
 | --- | --- |
 | The tool | `design-os-brand`: one record, checks in millimetres, dielines, proof sheets and print files |
-| The way from A to Z | [Fifteen steps](skills/es-brand-identity/workflow.md), each with the words you say to your agent. [Bản tiếng Việt](docs/quy-trinh-a-z.md) |
+| The way from A to Z | [Twenty-four steps](skills/es-brand-identity/workflow.md), each with the words you say to your agent. [Bản tiếng Việt](docs/quy-trinh-a-z.md) |
 | The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
 | The knowledge | [Eight guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels and names, with the source beside each claim |
 | The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
@@ -30,10 +30,10 @@ the label shows what the law asks. An owner approves the rest, in their own word
 Copy the words of a step, fill in the square brackets, and send them to your agent. To run all of it with one message:
 
 ```text
-Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at the six approvals.
+Use es-brand-identity and follow workflow.md from step 1. After each step, show me the result and say what comes next. Stop at each approval.
 ```
 
-![Fifteen steps from a brief to a hand-over, and which DESIGN:OS repository helps at each step](docs/workflow-map.svg)
+![Twenty-four steps from a brief to a launch, and which DESIGN:OS repository helps at each step](docs/workflow-map.svg)
 
 ## Examples
 
@@ -112,6 +112,7 @@ Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesi
 | Show the owner | `proof`, `approve` | One sheet to judge, and an approval tied to the exact files |
 | Send to print | `print` | A PDF in exact inks, with cut and fold lines on their own spot inks |
 | Use on screens | `tokens` | Design tokens in the 2025.10 format |
+| Go past the pack | `kit` | Each thing you made and where people see it, patterns that do not join, AI pictures without a label, words the brand refuses |
 | Before you hand over | `validate`, `look` | One line for each problem, and one picture of everything an eye must judge |
 
 Each number in a check comes from a source. `design-os-brand limits bleed` shows the number and the claims behind it. The printer's own

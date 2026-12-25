@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from design_os_brand import cli, compose, dieline, gates, label, limits, record as rec, validation
+from design_os_brand import cli, compose, dieline, gates, kit, label, limits, record as rec, validation
 
 HERE = Path(__file__).parent
 FLOOD = ({"panels", "colour"}, set())
@@ -23,6 +23,8 @@ PLACE = ("mm from the top left corner of the panel named, x to the right and y d
          "A drawing or a mark is placed by its own top left corner, text by its baseline; size_mm of text is its font size. A drawing may hold filled "
          "shapes only, no strokes. `box` prints the size of every panel, and a flat label has one panel, front. examples/lung-deo/box/layout.json is a whole layout")
 BLANK = "write its name in square brackets, such as [SỐ CÔNG BỐ]. The proof sheet counts the blanks and the packaging gate waits for them"
+SEVENTH = ("launch is asked for only when the record holds voice, drawings, pictures or places. It waits for "
+           f"{', '.join(gates.AFTER[gates.LAUNCH][:-1])} and {gates.AFTER[gates.LAUNCH][-1]}, not for the packaging")
 WAYS = {"at-least": "at least", "at-most": "at most", "equal": "exactly"}
 SPEC = "record, layouts {file in the record: layout}, optional drawings (folder with the fonts and SVG files)"
 
@@ -81,6 +83,23 @@ def _surface():
     return {"dieline style": list(dieline.STYLES), "dieline style drawn": DRAWN, "mark_form": FORM, "poses": POSES}
 
 
+def _limits():
+    """Each limit in one line. Those of goods and of channels share a line for each process or picture, because there are many."""
+    rows, goods, sizes = {}, {}, {}
+    for key, row in limits.table().items():
+        said = f"{float(row['value']):g}"
+        if key.startswith("goods-smallest-"):
+            what, process = key.removeprefix("goods-smallest-").split("-", 1)
+            goods.setdefault(process, {})[what] = f"{said} {row['unit']}"
+        elif key.startswith("picture-"):
+            name, side = key.removeprefix("picture-").rsplit("-", 1)
+            sizes.setdefault(name, {})[side] = float(row["value"])
+        else:
+            rows[key] = f"{WAYS[row['compare']]} {said} {row['unit']}".strip()
+    return {"limits": rows, "clothes and goods, at least": goods,
+            "pictures for channels, width x height in px": {name: " x ".join(f"{size[side]:g}" for side in ("width", "height") if side in size) for name, size in sizes.items()}}
+
+
 def data():
     layout = {"floods": _fields(FLOOD), "scenes": _fields(compose.SCENE),
               **{f"items, kind {kind}": _fields(pair) for kind, pair in compose.FIELDS.items()}, "turn": TURN, "x and y": PLACE,
@@ -89,12 +108,13 @@ def data():
             "commands: design-os-brand [-C FOLDER] [--json] ...": _commands(),
             "exit codes": {"0": "fine", "1": "something must be fixed", "2": "the command cannot run"},
             "an owner's gate": {gate: {"waits for": list(gates.CHECKS[gate]), "opens again when these parts change, or a file they name": gates.SECTIONS[gate]}
-                                for gate in gates.GATES},
+                                for gate in [*gates.GATES, gates.LAUNCH]},
+            "the seventh gate": SEVENTH, "places": kit.__doc__.strip().replace("\n", " "),
             "validate, in this order": [list(stage) for stage in validation.STAGES],
             "brand.json, part by part": _record(),
             "a name with ? may be left out": "format and approvals are written by the tool only",
             "surface": _surface(), "layout file": layout, "build spec": SPEC,
-            "limits": {key: f"{WAYS[row['compare']]} {float(row['value']):g} {row['unit']}".strip() for key, row in limits.table().items()}}
+            **_limits()}
 
 
 def _body(value):

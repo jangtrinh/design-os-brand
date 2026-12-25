@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 872" font-family="Helvetica Neue, Arial, sans-serif" fill="#1f2a24">
-<title>Repo DESIGN:OS nào lo khâu nào</title><rect width="1264" height="872" fill="#ffffff"/>
-<text x="40" y="58" font-size="26" font-weight="700" fill="#1f2a24" text-anchor="start">Từ ý tưởng tới bàn giao, từng bước</text>
-<rect x="410" y="176" width="390" height="600" fill="#f3f6f2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 1232" font-family="Helvetica Neue, Arial, sans-serif" fill="#1f2a24">
+<title>Repo DESIGN:OS nào lo khâu nào</title><rect width="1264" height="1232" fill="#ffffff"/>
+<text x="40" y="58" font-size="26" font-weight="700" fill="#1f2a24" text-anchor="start">Từ ý tưởng tới ra mắt, từng bước</text>
+<rect x="410" y="176" width="390" height="960" fill="#f3f6f2"/>
 <text x="445.0" y="162" font-size="14" font-weight="600" fill="#1f2a24" text-anchor="start" transform="rotate(-32 445.0 162)">brand</text>
 <text x="523.0" y="162" font-size="14" font-weight="600" fill="#1f2a24" text-anchor="start" transform="rotate(-32 523.0 162)">origami</text>
 <text x="601.0" y="162" font-size="14" font-weight="600" fill="#1f2a24" text-anchor="start" transform="rotate(-32 601.0 162)">knowledge-builder</text>
@@ -98,8 +98,49 @@
 <text x="76" y="762" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Sửa về sau</text>
 <circle cx="449.0" cy="756.0" r="8" fill="#2f6b4c"/>
 <line x1="40" x2="1224" y1="776" y2="776" stroke="#1f2a24" stroke-width="1.2"/>
-<circle cx="54" cy="816" r="8" fill="#2f6b4c"/>
-<text x="72" y="821" font-size="14" font-weight="400" fill="#1f2a24" text-anchor="start">Đang dùng trong bộ này</text>
-<circle cx="418" cy="816" r="7" fill="none" stroke="#5d6a63" stroke-width="1.6"/>
-<text x="436" y="821" font-size="14" font-weight="400" fill="#1f2a24" text-anchor="start">Có thể đi tiếp, chưa thử với bộ này</text>
+<text x="62" y="802" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">16</text>
+<text x="76" y="802" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Cách viết</text>
+<circle cx="449.0" cy="796.0" r="8" fill="#2f6b4c"/>
+<circle cx="683.0" cy="796.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="816" y2="816" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="842" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">17</text>
+<text x="76" y="842" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Họa tiết và hình vẽ có việc</text>
+<circle cx="449.0" cy="836.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="856" y2="856" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="882" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">18</text>
+<text x="76" y="882" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Chữ riêng, khi thật cần</text>
+<circle cx="449.0" cy="876.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="896" y2="896" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="922" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">19</text>
+<text x="76" y="922" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Ảnh người</text>
+<circle cx="449.0" cy="916.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="936" y2="936" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="962" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">20</text>
+<text x="76" y="962" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Quần áo và đồ dùng</text>
+<circle cx="449.0" cy="956.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="976" y2="976" stroke="#1f2a24" stroke-width="1.2"/>
+<text x="62" y="1002" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">21</text>
+<text x="76" y="1002" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Bộ ảnh ra mắt từ một bảng</text>
+<circle cx="449.0" cy="996.0" r="8" fill="#2f6b4c"/>
+<circle cx="683.0" cy="996.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="1016" y2="1016" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="1042" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">22</text>
+<text x="76" y="1042" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Lịch đăng bài</text>
+<circle cx="449.0" cy="1036.0" r="8" fill="#2f6b4c"/>
+<circle cx="683.0" cy="1036.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="1056" y2="1056" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="1082" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">23</text>
+<text x="76" y="1082" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Một cách chuyển động</text>
+<circle cx="449.0" cy="1076.0" r="8" fill="#2f6b4c"/>
+<line x1="40" x2="1224" y1="1096" y2="1096" stroke="#dfe4df" stroke-width="1"/>
+<text x="62" y="1122" font-size="15" font-weight="400" fill="#5d6a63" text-anchor="end">24</text>
+<text x="76" y="1122" font-size="16" font-weight="600" fill="#1f2a24" text-anchor="start">Trang và phim, món nào cũng có chỗ</text>
+<circle cx="449.0" cy="1116.0" r="8" fill="#2f6b4c"/>
+<path d="M1130 1116.0l6 6 11 -13" fill="none" stroke="#c4472b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1154" y="1121" font-size="14" font-weight="400" fill="#c4472b" text-anchor="start">bạn duyệt</text>
+<line x1="40" x2="1224" y1="1136" y2="1136" stroke="#1f2a24" stroke-width="1.2"/>
+<circle cx="54" cy="1176" r="8" fill="#2f6b4c"/>
+<text x="72" y="1181" font-size="14" font-weight="400" fill="#1f2a24" text-anchor="start">Đang dùng trong bộ này</text>
+<circle cx="418" cy="1176" r="7" fill="none" stroke="#5d6a63" stroke-width="1.6"/>
+<text x="436" y="1181" font-size="14" font-weight="400" fill="#1f2a24" text-anchor="start">Có thể đi tiếp, chưa thử với bộ này</text>
 </svg>

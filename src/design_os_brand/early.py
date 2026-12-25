@@ -30,9 +30,13 @@ def _needs_librsvg():
 
 
 def ideas(folder, files, out):
-    """Drawings that may become the mark, one row each, and one picture without words for each. The record does not need to name them."""
+    """Drawings that may become the mark, one row each, and one picture without words for each. The record does not need to name them.
+    When the brand already has a mark, `today` names it, and it stands first: a new idea must beat the one in use."""
     _needs_librsvg()
-    data, out, names = rec.load(folder), Path(out), [Path(file).stem for file in files]
+    data, out = rec.load(folder), Path(out)
+    now = data.get("today", {}).get("mark")
+    files = [now, *files] if now and now not in files else list(files)
+    names = [Path(file).stem for file in files]
     if len(set(names)) < len(names):
         raise pictures.LookError("two of these drawings have the same file name; the pictures for strangers would overwrite each other")
     out.mkdir(parents=True, exist_ok=True)

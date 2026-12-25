@@ -1,6 +1,6 @@
 ---
 name: es-brand-identity
-description: "Use when making or checking a brand that must be printed: name, logo, colours, Vietnamese type, packaging, labels, proof sheets and print files."
+description: "Use when making or checking a brand that must be printed: name, logo, colours, Vietnamese type, packaging, labels, print files, voice, patterns, clothes, launch pictures and a brand page."
 metadata:
   author: DESIGN:OS
 ---
@@ -9,7 +9,8 @@ metadata:
 
 One record, `brand.json`, holds the brand. The tool measures what can be measured. An owner approves the rest, in their own words.
 The work goes round: Concept → Build → Check → Hand over → Adjust.
-For a whole brand, follow [workflow.md](workflow.md): fifteen steps, what the owner says at each one, and where you must stop.
+For a whole brand, follow [workflow.md](workflow.md): what the owner says at each step, and where you must stop. Steps 1 to 15 end at a
+printed pack. Steps 16 to 24 take the brand past it: how it writes, patterns, people, clothes, launch pictures, motion, a page and a film.
 
 The commands need the design-os-brand package: a checkout (`--repo-root PATH`) or an installed copy. This folder alone holds only guidance,
 the three commands and [tool.py](tool.py), which finds the package.
@@ -60,6 +61,7 @@ python3 look.py BRAND --out FOLDER
 
 [validate.py](validate.py) prints `<check>: <what to fix>` for each problem, or `ok`. [look.py](look.py) measures L1 to L5.
 Open the sheet and judge L6 to L15 yourself, with fresh viewers for L6, L7 and L15. An exit code of 0 is not a finished look.
+For a page, a film, clothes or launch pictures, judge K1 to K8 in the same file.
 
 ## 4. Hand over
 
@@ -90,6 +92,7 @@ follows, in order, and stops at the first fault.
 | `artwork` finds `text-inks` | Give that text a colour made of one ink |
 | `approvals` says changed | Show the owner what changed and ask again |
 | A viewer sees something crude in the mark | Drop the idea and start from another one |
+| `kit` finds `no-place` | Show the part where it belongs, or write in `places.left_out` why nobody sees it |
 
 ## References
 
@@ -104,6 +107,12 @@ Read one when its line applies. They are short copies of the knowledge pack, wit
 - [Screening a name and a mark before you love them](references/name-and-mark-screening.md): A shortlist of names exists, or a mark is about to be approved.
 - [What a food label in Vietnam must show](references/vietnam-food-label.md): A packed food or drink will be sold in Vietnam.
 - [Can this font write Vietnamese](references/vietnamese-letters-in-fonts.md): A typeface is being chosen, or a font file is handed over for a Vietnamese brand.
+- [Print limits for goods and clothes](references/goods-and-clothes-print-limits.md): A mark or text is about to be made on clothes or goods.
+- [Motion for a brand](references/motion-for-a-brand.md): A motion rule, transition or animated mark is about to be made.
+- [People and AI pictures](references/people-and-ai-pictures.md): A picture or film uses AI or shows a real person and is about to be published.
+- [Picture sizes for channels](references/picture-sizes-for-channels.md): A banner, thumbnail, cover or post file is about to be made.
+- [Pictures and rules for shops](references/pictures-and-rules-for-shops.md): Pictures for a shop listing are about to be shot, rendered or uploaded.
+- [What a full brand kit holds](references/what-a-full-brand-kit-holds.md): A brand book is being planned, or a kit is being checked for missing parts.
 <!-- references:end -->
 
 Sources and licences: [ATTRIBUTION.md](ATTRIBUTION.md).

@@ -1,13 +1,13 @@
 <!-- Made by scripts/skill_files.py from docs/workflow.json. Do not edit. -->
-# Từ ý tưởng tới bàn giao, từng bước
+# Từ ý tưởng tới ra mắt, từng bước
 
-Chép câu trong khung xám, điền chỗ trong ngoặc vuông, gửi cho AI. Làm từng bước một. Có sáu chỗ AI phải dừng cho bạn duyệt.
+Chép câu trong khung xám, điền chỗ trong ngoặc vuông, gửi cho AI. Làm từng bước một. Ở mỗi cửa duyệt, AI phải dừng chờ bạn.
 BRAND là thư mục của thương hiệu. Bản tiếng Anh cho AI đọc: [workflow.md](../skills/es-brand-identity/workflow.md).
 
 Muốn chạy cả quy trình bằng một câu:
 
 ```text
-Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở sáu chỗ cần tôi duyệt.
+Dùng es-brand-identity, đi theo workflow.md từ bước 1. Xong mỗi bước thì cho tôi xem kết quả và nói bước kế là gì. Dừng ở mỗi chỗ cần tôi duyệt.
 ```
 
 ![Repo DESIGN:OS nào lo khâu nào](so-do-quy-trinh.svg)
@@ -238,6 +238,139 @@ Gom cả thương hiệu lên một tờ, làm sổ thương hiệu, và gói m�
 - **Bạn quyết**: Duyệt lại phần đã đổi
 - **Repo lo việc này**: design-os-brand
 
+## Ra khỏi chiếc hộp
+
+Bước 1 tới 15 cho ra một thương hiệu đem in được. Chỉ cần bao bì thì dừng ở đó. Bước 16 tới 23 làm theo thứ tự nào cũng được, miễn là logo và màu đã duyệt. Bước 24 làm sau cùng.
+
+### 16. Cách viết
+
+**Bạn nói**
+
+```text
+Đọc năm thứ tôi từng viết: [đường dẫn hoặc đoạn chữ]. Nói lại cách tôi nói chuyện bằng bốn câu ngắn. Rồi viết tám cặp: một câu mình sẽ không bao giờ đăng, và câu mình sẽ đăng. Chỉ dùng điều có trong hồ sơ. Thiếu số nào thì để ô trống có tên.
+```
+
+- **AI làm**: Ghi phần `voice` vào hồ sơ: `manner`, ít nhất ba `pairs`, và đúng từng chữ không dùng trong `never`. Điều đáng khoe nhất mà có thật thì nói trước, kèm con số. Phép kiểm `kit` tìm các chữ không dùng đó trên mọi trang, mọi danh sách và mọi bao bì.
+- **Bạn nhận**: `voice` trong `brand.json`
+- **Xong khi**: Chủ thương hiệu đọc to từng câu và thấy mình sẽ nói với bạn bè y như vậy. Không câu nào dựa vào điều chưa ai biết.
+- **Bạn quyết**: Câu nào đúng giọng của mình
+- **Repo lo việc này**: design-os-brand, design-os-vietnamese
+
+### 17. Họa tiết và hình vẽ có việc
+
+**Bạn nói**
+
+```text
+Cho tôi xem bảy họa tiết và hình vẽ cho thương hiệu này. Mỗi cái làm được việc gì, nói rõ. Chỉ để trang trí thì bỏ. Đặt lên món thật, đừng đặt trên ô vuông phẳng. Tôi giữ nhiều nhất ba cái.
+```
+
+- **AI làm**: Cho người đi tìm họa tiết và bề mặt trước, như `concepts.md` chỉ. Vẽ mỗi họa tiết thành một ô lặp bằng SVG, phần nào tràn mép này thì vẽ lại ở mép kia. Cái nào được giữ thì ghi vào `drawings` kèm `job` của nó. Rồi chạy `design-os-brand -C BRAND kit`, lệnh này đo chỗ hai ô không khớp nhau.
+- **Bạn nhận**: `drawings` trong `brand.json`, mỗi họa tiết một ô SVG
+- **Xong khi**: Cái nào cũng gọi được tên bằng việc nó làm, ví dụ một cây thước đo được thật. Không có hai cái làm cùng một việc.
+- **Bạn quyết**: Giữ cái nào
+- **Repo lo việc này**: design-os-brand
+
+### 18. Chữ riêng, khi thật cần
+
+**Bạn nói**
+
+```text
+Mình có thật sự cần bộ chữ riêng không? Chỉ cho tôi thấy chỗ font có sẵn không làm được. Nếu có, viết mục tiêu bằng một câu trước. Rồi cho ba hướng đặt cạnh bao bì thật. Vẽ chữ tiếng Việt trước.
+```
+
+- **AI làm**: Phần lớn thương hiệu dừng ở đây, và như vậy là tốt: ghi lý do vào `rules`. Nếu làm thì ghi mục tiêu vào `rules` trước khi vẽ chữ đầu tiên. Vẽ Ẫ, Ữ, Ợ và Ằ trước bảng chữ cái. Mỗi phép thử phải có một lỗi gài sẵn, để biết nó có báo lỗi thật. Rồi chạy `design-os-brand -C BRAND type`.
+- **Bạn nhận**: Một lý do để không làm, hoặc một file font kèm mục tiêu
+- **Xong khi**: Mục tiêu là một luật do chủ thương hiệu quyết, và phép thử nào cũng đã cố ý cho hỏng một lần.
+- **Bạn quyết**: Có vẽ chữ không, và để làm gì
+- **Repo lo việc này**: design-os-brand
+
+### 19. Ảnh người
+
+**Bạn nói**
+
+```text
+Đây là ảnh của [người], đã đồng ý cho dùng vào [việc]. Cho tôi xem chín cách dùng trên cùng một tờ. Giữ nền thật của ảnh. Cho chữ đứng sau lưng người. Đừng đụng vào mặt. Ảnh nào do AI làm hoặc sửa thì ghi rõ bên cạnh.
+```
+
+- **AI làm**: Ghi ảnh được giữ vào `pictures`: ảnh làm bằng cách nào ở `made`, ai đồng ý và cho dùng vào việc gì ở `allowed_by`. Ảnh do AI làm phải có `label`, và phép kiểm `kit` tìm đúng dòng chữ đó trên mỗi trang có ảnh. Ảnh ở lại trên máy này cho tới khi chủ ảnh cho phép gửi tới một dịch vụ, gọi đúng tên.
+- **Bạn nhận**: Một tờ các kiểu ảnh, `pictures` trong `brand.json`
+- **Xong khi**: Người trong ảnh đã xem, và người quen của họ không thấy mặt bị đổi.
+- **Bạn quyết**: Giữ kiểu nào, và ảnh được gửi đi đâu
+- **Repo lo việc này**: design-os-brand
+
+### 20. Quần áo và đồ dùng
+
+**Bạn nói**
+
+```text
+Làm những món mà không có tên mình người ta vẫn muốn dùng. Bắt đầu từ cách họ sống: [họ làm gì cả ngày]. Cho tôi xem ba cái áo và năm món đồ. Món nào cũng có một ý sinh ra từ lúc dùng nó. Đừng làm áo sự kiện.
+```
+
+- **AI làm**: Cho người đi tìm về lối sống, kiểu dáng và món đồ, như `concepts.md` chỉ. Hỏi xưởng cách in, nét nhỏ nhất và vùng in trước khi vẽ. Cho xem mặt trước và mặt sau trên đúng dáng áo, đừng đặt trên ô phẳng. Không đặt làm món nào khi chủ thương hiệu chưa gật.
+- **Bạn nhận**: Ảnh từng món, và bản vẽ in đúng cỡ thật
+- **Xong khi**: Người lạ nói được ai sẽ mặc và mặc lúc nào mà không cần đọc tên.
+- **Bạn quyết**: Làm món nào, làm bao nhiêu
+- **Repo lo việc này**: design-os-brand
+
+## Ra mắt
+
+### 21. Bộ ảnh ra mắt từ một bảng
+
+**Bạn nói**
+
+```text
+Mình ra mắt [sản phẩm] ngày [ngày]. Gom mọi tấm ảnh cần cho [các kênh] vào một bảng: kênh, cỡ, chữ, trong ảnh có gì. Làm tất cả từ bảng đó. Khi tôi đổi một chữ thì sửa bảng rồi làm lại.
+```
+
+- **AI làm**: Mở trang trợ giúp của chính kênh đó để lấy cỡ ảnh và vùng an toàn, ghi đường dẫn và ngày xem vào bảng. Mỗi tấm vẽ cho đúng khung của nó, vì cắt lại thì mất ý. Không ai sửa tay một tấm đã xong.
+- **Bạn nhận**: Một bảng, và mỗi dòng một tấm ảnh
+- **Xong khi**: Ảnh nào cũng đúng cỡ của kênh, không chữ nào nằm dưới nút của ứng dụng, và đọc được chữ trên điện thoại.
+- **Bạn quyết**: Câu chữ, và cho xem gì trước
+- **Repo lo việc này**: design-os-brand, design-os-vietnamese
+
+### 22. Lịch đăng bài
+
+**Bạn nói**
+
+```text
+Lên lịch đăng cho bốn tuần quanh ngày ra mắt. Mỗi bài ghi ngày, kênh, câu chữ, tấm ảnh, và điều gì phải đúng rồi mới được đăng. Không bài nào tự đăng khi chưa có tôi.
+```
+
+- **AI làm**: Đếm ngày từ ngày ra mắt, để khi trễ thì cả lịch dời theo. Điều kiện phải là chuyện kiểm được, ví dụ đã cầm mẫu in trên tay. Con số nào cũng chép từ nguồn. Giá, ngày hay kết quả chưa ai biết thì để ô trống có tên.
+- **Bạn nhận**: Một lịch, có sẵn chữ của từng bài
+- **Xong khi**: Bài nào cũng có điều kiện, và không bài nào kể chuyện chưa xảy ra.
+- **Bạn quyết**: Ngày ra mắt, và ai là người đăng
+- **Repo lo việc này**: design-os-brand, design-os-vietnamese
+
+### 23. Một cách chuyển động
+
+**Bạn nói**
+
+```text
+Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói rõ cái gì động, trong bao lâu, và cái gì không bao giờ động. Làm thêm bản cho người đã tắt chuyển động.
+```
+
+- **AI làm**: Ghi cách chuyển động, thời lượng và giới hạn vào `rules`. Đổi nhỏ thì nhanh, đổi lớn thì chậm hơn. Chuyển động cho thấy vật từ đâu tới hoặc cái gì vừa đổi, không có lý do đó thì đứng yên. Không chớp nháy, không che chữ khi người ta đang đọc.
+- **Bạn nhận**: Một luật chuyển động, và một phim ngắn của logo
+- **Xong khi**: Người xem thấy hai lần là nhận ra cách động đó trên món khác, và tắt chuyển động đi trang vẫn nói đủ.
+- **Bạn quyết**: Cách chuyển động
+- **Repo lo việc này**: design-os-brand
+
+### 24. Trang và phim, món nào cũng có chỗ
+
+**Bạn nói**
+
+```text
+Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mình đã làm. Phần sau nối phần trước bằng nhưng hoặc vì vậy. Đầu trang có một câu và một nút. Rồi chứng minh món nào trong bộ cũng có chỗ.
+```
+
+- **AI làm**: Gắn `data-part` vào chỗ cho thấy từng món, và ghi các cảnh phim thành một danh sách. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu.
+- **Bạn nhận**: Một trang, một phim, `places` trong `brand.json`
+- **Xong khi**: Phép kiểm `kit` đạt, và món nào bỏ ra ngoài cũng có lý do.
+- **Bạn quyết**: Cho ra mắt
+- **Cửa duyệt**: ra mắt (`launch`)
+- **Repo lo việc này**: design-os-brand
+
 ## Khi kết quả chưa đúng ý
 
 **Hình bị đọc ra thứ xấu**
@@ -270,16 +403,46 @@ Giữ nguyên phần tôi đã duyệt. Chỉ sửa [chỗ này]. Cho tôi xem k
 Làm tiếp, đừng hỏi. Chỉ dừng khi cần tôi duyệt, khi tốn tiền, hoặc khi có gì gửi ra khỏi máy này. Ghi lại từng chỗ bạn chọn giúp tôi.
 ```
 
+**Ảnh người bị cắt nền xấu**
+
+```text
+Ảnh cắt nền nhìn rẻ tiền. Trả lại nền thật, cho chữ đứng sau lưng người. Cho tôi xem nhiều kiểu trên cùng một tờ.
+```
+
+**Áo nhìn như áo sự kiện**
+
+```text
+Không ai mặc cái này lần thứ hai. Quên logo đi. Kể tôi nghe người mặc nó sống thế nào trước, rồi mới vẽ thứ hợp với cuộc sống đó.
+```
+
+**Biểu đồ nhìn như bị lỗi**
+
+```text
+Nhìn như thiếu mất cái gì. Mỗi ký hiệu phải tự nói được giá trị của nó. Che dòng chú thích đi rồi xem tôi còn đọc được không.
+```
+
+**Phần mở đầu rối**
+
+```text
+Đầu trang nhiều chữ quá. Giữ một câu và một nút. Phần còn lại đưa xuống dưới, hoặc bỏ.
+```
+
+**Có món làm ra mà không ai thấy**
+
+```text
+[Món này] nằm ở đâu? Liệt kê từng món trong bộ và chỗ của nó. Món nào chưa có chỗ thì cho nó một chỗ, hoặc nói tôi nghe mình làm ra để làm gì.
+```
+
 ## Repo DESIGN:OS nào lo khâu nào
 
 **Đang dùng trong bộ này**
 
 | Repo | Việc nó làm ở đây | Bước |
 | --- | --- | --- |
-| [design-os-brand](https://github.com/jangtrinh/design-os-brand) | Hồ sơ, phép kiểm, phiếu thử, file in, ảnh và sổ | 1-15 |
+| [design-os-brand](https://github.com/jangtrinh/design-os-brand) | Hồ sơ, phép kiểm, phiếu thử, file in, ảnh và sổ | 1-24 |
 | [design-os-origami](https://github.com/jangtrinh/design-os-origami) | Vẽ khuôn bế hộp giấy theo milimét | 1, 7, 8 |
 | [design-os-knowledge-builder](https://github.com/jangtrinh/design-os-knowledge-builder) | Làm ra tám tài liệu hướng dẫn, ghi nguồn cạnh từng ý. Chỉ cần khi thêm thị trường hay chất liệu mới | 3, 5, 6, 8, 9 |
-| [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Soát tiếng Việt trên bao bì | 9 |
+| [design-os-vietnamese](https://github.com/jangtrinh/design-os-vietnamese) | Soát tiếng Việt trên bao bì | 9, 16, 21, 22 |
 | [design-os](https://github.com/jangtrinh/design-os) | Đổi màu thương hiệu thành CSS cho web | 13 |
 
 **Có thể đi tiếp, chưa thử với bộ này**

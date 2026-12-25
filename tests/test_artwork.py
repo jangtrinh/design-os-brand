@@ -111,6 +111,15 @@ def test_a_colour_for_screens_only_has_no_ink_and_stops_a_print_file(box):
     assert any(f["kind"] == "colour" and "screens only" in f["advice"] for f in result["findings"])
 
 
+def test_a_surface_that_prints_one_ink_refuses_the_others(box):
+    data = rec.load(box)
+    data["surfaces"][0]["colours"] = ["ink"]
+    rec.save(box, data)
+    assert list(colour.inks(data, data["surfaces"][0])) == ["ink"]
+    result = lay(box, floods=[{"panels": BODY, "colour": "paper"}])
+    assert any(f["kind"] == "colour" and "this surface prints" in f["advice"] for f in result["findings"])
+
+
 def test_reversed_mark_keeps_its_shape(box):
     result = lay(box, floods=[{"panels": BODY, "colour": "ink"}],
                  items=[{"panel": "front", "kind": "mark", "x": 25, "y": 20, "width": 30, "recolour": {"ink": "paper"}}])

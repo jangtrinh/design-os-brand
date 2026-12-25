@@ -48,6 +48,24 @@ Also ask what the picture reminds them of and whether they would buy it. Those a
 
 Two people looking at the same sheet can disagree. Write both views down and let the owner decide, except for L6, where one is enough.
 
+## Beyond the pack: judged by an eye
+
+The `kit` command measures what it can: a place for each part, patterns that join, words beside AI pictures, and words the brand refuses.
+Judge the rest on the real thing: the page in a browser, the film to its end, the picture at the size of a phone.
+
+| Item | Fails when |
+| --- | --- |
+| K1 Every sign speaks | With the caption covered, a viewer cannot say what a dot, a square or a bar stands for. An empty shape reads as a fault |
+| K2 One opening | The top of the page has more than one sentence and one button, or asks for two things |
+| K3 It pulls | A part of the page or film follows the last one only by "and then". Name the "but" or the "therefore" between each two |
+| K4 The person | The cut-out floats on white, letters cross the face, or somebody who knows the person finds the face changed |
+| K5 The clothes | A fresh viewer says it is from an event or a company, or cannot say who would wear it and when |
+| K6 The pattern | Nobody can say what work it does, or a seam shows when it covers the whole object |
+| K7 The launch picture | On a phone the words cannot be read, a button of the app covers them, or the goods are smaller than the words about them |
+| K8 The movement | Something moves without a reason, words move while they are read, or the page says less with motion off |
+
+K4 and K5 need a viewer who did not make the picture.
+
 ## Without the two programs
 
 Without librsvg or Poppler, look.py ends with exit code 2 and names what is missing. Write `LOOK: NOT RUN` with that reason in the hand-over.
