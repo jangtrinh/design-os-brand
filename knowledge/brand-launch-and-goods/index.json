@@ -400,6 +400,62 @@
     "links_in_count": 1
   },
   {
+    "id": "ebay-no-borders-text",
+    "path": "claims/ebay-no-borders-text.md",
+    "sha256": "bfa873bd538a66ffbae603fd3a494b53187a0778aba6a0695505c5ca5712d5b1",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ebay-com-help-policies-listing-policies-picture-policy"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "ebay-photo-size",
+    "path": "claims/ebay-photo-size.md",
+    "sha256": "60f4c26ab2c91143880733d8f659166c8b8fdc03b14aff9c7e6df05a36464364",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-ebay-com-help-policies-listing-policies-picture-policy"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "embroidery-colours-fourthwall",
     "path": "claims/embroidery-colours-fourthwall.md",
     "sha256": "e523425d6e0c929afe5b0567b487594a4b67aeae25b979377e3f0980fc735564",
@@ -911,6 +967,146 @@
     "links_in_count": 3
   },
   {
+    "id": "etsy-ai-edit-limit",
+    "path": "claims/etsy-ai-edit-limit.md",
+    "sha256": "b14096da02ffc03b952ee5994cb5a73156922a895232569edf6e5e39633701db",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-etsy-com-hc-en-us-articles-44297885802647"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "etsy-first-photo-size",
+    "path": "claims/etsy-first-photo-size.md",
+    "sha256": "4bce0ea5ad19dd8194e36a8effd09402857ad70c570d1f30d3671d2e8b30980c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-etsy-com-hc-en-us-articles-115015663347"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "etsy-photo-size",
+    "path": "claims/etsy-photo-size.md",
+    "sha256": "8d7f820f78f71cb7624959c0e487f389ff903358d5955b4774bac0e31104adee",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-etsy-com-hc-en-us-articles-115015663347"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "etsy-unedited-definition",
+    "path": "claims/etsy-unedited-definition.md",
+    "sha256": "30da6535b3eabd926292e7ebe22e6888fdd470027e8978a23d980bd7f60f4340",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-etsy-com-hc-en-us-articles-44297885802647"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "etsy-unedited-photo",
+    "path": "claims/etsy-unedited-photo.md",
+    "sha256": "c923317d10f0c42d1cc59c552ad838617c11982cf68c2acc95301c5cea5af8f9",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-etsy-com-hc-en-us-articles-44297885802647"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "facebook-link-image-size",
     "path": "claims/facebook-link-image-size.md",
     "sha256": "79eccfddd6eb21277f1e2c8748009ddcbfa568452db83685c95ecbefdd4749a5",
@@ -960,6 +1156,34 @@
       {
         "link_type": "cites",
         "source_id": "goods-and-clothes-print-limits"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-ads-ai-label-allowed",
+    "path": "claims/google-ads-ai-label-allowed.md",
+    "sha256": "17766baf3861b653ee5745fc90536aff728b84b59b7c295d89984f475bb645bb",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-13547298"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
       }
     ],
     "source_count": 1,
@@ -1073,6 +1297,202 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "google-shopping-ai-metadata",
+    "path": "claims/google-shopping-ai-metadata.md",
+    "sha256": "ab8260b14ea747086a5d31839799ccb46fcfdaa0a63d14a046038994e498f86d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-shopping-no-added-logo",
+    "path": "claims/google-shopping-no-added-logo.md",
+    "sha256": "55cc0829e23eaf8ce91dc8e30883a0e5f49dfbe1652162a1340631f84af2fd54",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-shopping-no-border",
+    "path": "claims/google-shopping-no-border.md",
+    "sha256": "7dc09a165abbf4802be77aecb09be510c98ce5345ab419416be9135d9bd6c75f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-shopping-no-overlay",
+    "path": "claims/google-shopping-no-overlay.md",
+    "sha256": "84be6dbcbe229e9c64742678c0a628d7801388f87a6ff6fc6a349dc3a1d53c79",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-shopping-recommended",
+    "path": "claims/google-shopping-recommended.md",
+    "sha256": "8453da3aabac172eb0df4607ff809e0efbfcf9d8be06bb8c434b0472fe02ab50",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-shopping-size-date",
+    "path": "claims/google-shopping-size-date.md",
+    "sha256": "64760e7b173f75cb977d3da1100c9a8319ca76c8aab0f5067600624d1a7e815e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-shopping-size",
+    "path": "claims/google-shopping-size.md",
+    "sha256": "7796cf85727f7d03b1b2c610f382d8d317dd9eca0c1ec8ccfc6296a84b457826",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-merchants-answer-6324350"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "instagram-feed-ad-size",
@@ -1863,6 +2283,90 @@
     "links_in_count": 3
   },
   {
+    "id": "makerworld-misleading-cover",
+    "path": "claims/makerworld-misleading-cover.md",
+    "sha256": "3b092a2062541937dfa8749663e4f85e10c2dd1e0c7a58e81dd8b48fc5ce7dbe",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wiki-bambulab-com-en-makerworld-tutorials-model-upload"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "makerworld-real-pictures",
+    "path": "claims/makerworld-real-pictures.md",
+    "sha256": "5a547c7a84825ebfd61572fe58db00533ce50a7b7fadbf2e56c2394ae8133905",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wiki-bambulab-com-en-makerworld-tutorials-model-upload"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "makerworld-render-cover",
+    "path": "claims/makerworld-render-cover.md",
+    "sha256": "04322646f642b8b2523d69cc32364adc22a8603dfa90e361822cfa24ed751dd8",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wiki-bambulab-com-en-makerworld-tutorials-model-upload"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "mug-transfer-line-expressprint",
     "path": "claims/mug-transfer-line-expressprint.md",
     "sha256": "28afebc49fc96b7f1a36ba67fc13809f96222eb82a4b7fec18e2695cc2780fcd",
@@ -2069,6 +2573,146 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 2
+  },
+  {
+    "id": "shopee-no-contact-in-picture",
+    "path": "claims/shopee-no-contact-in-picture.md",
+    "sha256": "6d3b396b7621bfc71226f1a552f5b28eb32c1360616cb0f8106d51d18f3c9c3e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-shopee-vn-portal-4-article-77246"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "shopee-picture-count",
+    "path": "claims/shopee-picture-count.md",
+    "sha256": "449cc4d5b9d143268cf3e6e526df4fb882de496ae701fb611326613cc4bca352",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-shopee-vn-portal-4-article-77245"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "shopee-picture-language",
+    "path": "claims/shopee-picture-language.md",
+    "sha256": "a3b29dc10e2ac4dd504b3c2df0c768fb0daf28034df1e9b80c6619f2b4b75069",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-shopee-vn-portal-4-article-77246"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "shopee-real-photo-share",
+    "path": "claims/shopee-real-photo-share.md",
+    "sha256": "e4780667fca46be0cfcd09514b285be02d4fed7334dfbfe5646fdefaa26019e7",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-shopee-vn-portal-4-article-77246"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "shopee-rule-date",
+    "path": "claims/shopee-rule-date.md",
+    "sha256": "692622eef3cb8a876ef48857027b64fc8f159656da1d2282d007d147ce5a0a05",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "help-shopee-vn-portal-4-article-77246"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pictures-and-rules-for-shops"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "spotify-avatar-minimum",
@@ -4349,6 +4993,119 @@
     "links_in_count": 0
   },
   {
+    "id": "pictures-and-rules-for-shops",
+    "path": "pictures-and-rules-for-shops.md",
+    "sha256": "a25a076d25f91453a64dfe62eab3b6dfeaede72029283cd1fce7cfd4a052d1a5",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "channels",
+    "trust_tier": "draft",
+    "when": [
+      "Pictures for a shop listing are about to be shot, rendered or uploaded."
+    ],
+    "description": "Main picture rules, share of the frame, real photo duties and forbidden overlays on marketplaces.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "shopee-real-photo-share"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "shopee-picture-language"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "shopee-picture-count"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "shopee-rule-date"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "etsy-photo-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "etsy-first-photo-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "etsy-unedited-photo"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "etsy-unedited-definition"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "makerworld-real-pictures"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "makerworld-render-cover"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-size-date"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-recommended"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-no-border"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-ai-metadata"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-ads-ai-label-allowed"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "ebay-photo-size"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "shopee-no-contact-in-picture"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-no-overlay"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-shopping-no-added-logo"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "ebay-no-borders-text"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "etsy-ai-edit-limit"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "makerworld-misleading-cover"
+      }
+    ],
+    "links_in": [],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
     "id": "ads-tiktok-com-resources-help-article-tiktok-auction-in-feed",
     "path": "sources/ads-tiktok-com-resources-help-article-tiktok-auction-in-feed.md",
     "sha256": "661f0971c4d88c9ef89ef0edfd961380043fb98771113e43ee7acfb0e36b0a1c",
@@ -4696,6 +5453,64 @@
     "links_in_count": 1
   },
   {
+    "id": "help-etsy-com-hc-en-us-articles-115015663347",
+    "path": "sources/help-etsy-com-hc-en-us-articles-115015663347.md",
+    "sha256": "e4eca36cbb3bca421e18a9b06e4cfda3167b7d283a27de5de961c4c3a0bb17d1",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "etsy-first-photo-size"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "etsy-photo-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "help-etsy-com-hc-en-us-articles-44297885802647",
+    "path": "sources/help-etsy-com-hc-en-us-articles-44297885802647.md",
+    "sha256": "9c88e11e8cf9b88903b0541ba8523ae3be0195665e1c463680d196c8fc8a3de4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "etsy-ai-edit-limit"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "etsy-unedited-definition"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "etsy-unedited-photo"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
     "id": "help-fourthwall-com-create-and-sell-products-best-practices",
     "path": "sources/help-fourthwall-com-create-and-sell-products-best-practices.md",
     "sha256": "9e3b0ab10f3c5f313386770a61a1d94c10457279b11aab01e7ac9880af063ed1",
@@ -4795,6 +5610,64 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "help-shopee-vn-portal-4-article-77245",
+    "path": "sources/help-shopee-vn-portal-4-article-77245.md",
+    "sha256": "5037217ecd7eb4d67114198803f1602dce40b54fa0d7174992d8c2edd7e057cb",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "shopee-picture-count"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "help-shopee-vn-portal-4-article-77246",
+    "path": "sources/help-shopee-vn-portal-4-article-77246.md",
+    "sha256": "75632f4d8d7690088eb4827b4136ac95eff10c0db689b8604e40e4abad51d861",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "shopee-no-contact-in-picture"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "shopee-picture-language"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "shopee-real-photo-share"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "shopee-rule-date"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
   },
   {
     "id": "help-tradeprint-co-uk-labels-on-a-roll-artwork-tips",
@@ -4986,6 +5859,29 @@
     "links_in_count": 2
   },
   {
+    "id": "support-google-com-google-ads-answer-13547298",
+    "path": "sources/support-google-com-google-ads-answer-13547298.md",
+    "sha256": "17ec0b3409467b55c19be1b0332531fad38a6951f51ca66d70462cfe3a6e347e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "google-ads-ai-label-allowed"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "support-google-com-google-ads-answer-9823397",
     "path": "sources/support-google-com-google-ads-answer-9823397.md",
     "sha256": "7411e49d6880f19f69684ed9cfc9950770a51651e10ad175ef2844e7219db320",
@@ -5015,6 +5911,53 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "support-google-com-merchants-answer-6324350",
+    "path": "sources/support-google-com-merchants-answer-6324350.md",
+    "sha256": "3e159b34198e3dc0151932cb0cc36779851d98936c6ed67b58c6e42fe4d755de",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-ai-metadata"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-no-added-logo"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-no-border"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-no-overlay"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-recommended"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-size"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-shopping-size-date"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 7
   },
   {
     "id": "support-google-com-youtube-answer-10456525",
@@ -5248,6 +6191,37 @@
     "links_in_count": 3
   },
   {
+    "id": "wiki-bambulab-com-en-makerworld-tutorials-model-upload",
+    "path": "sources/wiki-bambulab-com-en-makerworld-tutorials-model-upload.md",
+    "sha256": "e7e68d13570d3777e88b3ff549f51ecf9a3a889ab61b4332b86857d26128cb66",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "makerworld-misleading-cover"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "makerworld-real-pictures"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "makerworld-render-cover"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
     "id": "wizardpins-helpscoutdocs-com-article-61-are-there-general",
     "path": "sources/wizardpins-helpscoutdocs-com-article-61-are-there-general.md",
     "sha256": "bc03804ef622b2798125921f2140ed2a0d69c858cf3f33de53cef0f730ee2097",
@@ -5365,6 +6339,33 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 1
+  },
+  {
+    "id": "www-ebay-com-help-policies-listing-policies-picture-policy",
+    "path": "sources/www-ebay-com-help-policies-listing-policies-picture-policy.md",
+    "sha256": "9adf6d638194306ce06ec4ca1f8089bdeb18c2ca45b2b15e2c5b690bc2c21c99",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "ebay-no-borders-text"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "ebay-photo-size"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
   },
   {
     "id": "www-expressprint-com-sg-mug-artwork-specification",
