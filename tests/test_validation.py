@@ -4,7 +4,7 @@ import shutil
 
 import pytest
 
-from design_os_brand import assemble, compose, gates, kit, profiles, record as rec, validation
+from design_os_brand import assemble, checks, compose, gates, kit, profiles, record as rec, validation
 from fontmaker import make
 from shipped import FOLDERS, LABEL, change, copy, needs_press, surface_of
 
@@ -224,3 +224,10 @@ def test_the_files_shipped_with_an_example_are_current(folder):
     if not all(profiles.by_hash(s["press"]["profile_sha256"]) for s in rec.load(folder)["surfaces"] if "press" in s):
         pytest.skip("needs the exact press profile named in the record")
     assert validation.judge(folder)["problems"] == []
+
+
+def test_a_line_about_a_film_names_the_film(tmp_path, monkeypatch):
+    folder = copy(LABEL, tmp_path)
+    found = [{"kind": "old-film", "where": f"film/{name}.mp4", "advice": "make it again"} for name in ("a", "a-tall")]
+    monkeypatch.setitem(checks.RUN, "motion", lambda _: {"ok": False, "findings": found, "told": []})
+    assert list(validation._check("motion")(folder)) == ["motion: film/a.mp4: old-film, make it again", "motion: film/a-tall.mp4: old-film, make it again"]

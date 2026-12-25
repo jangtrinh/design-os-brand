@@ -76,7 +76,7 @@ def _check(name):
             return
         found = checks.findings(result)
         for one in found:
-            where = " ".join(str(one[k]) for k in ("surface", "place", "panel", "role", "pair", "part", "text") if k in one)
+            where = " ".join(str(one[k]) for k in ("surface", "place", "where", "panel", "role", "pair", "part", "text") if k in one)
             yield f"{name}: {where}{': ' if where else ''}{one['kind']}, {one.get('advice', 'see the full result')}"
         yield from (f"{name}: {line}" for line in result.get("told", []) if line.startswith(NOBODY))
         if not found:
