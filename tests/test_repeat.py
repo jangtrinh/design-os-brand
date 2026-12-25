@@ -33,6 +33,14 @@ def test_a_launch_picture_repeats_the_tile(ready, studio, edit, tile, across):  
         assert dots(shot.convert("RGB"), shot.height // side * side - side // 2) == across
 
 
+def test_a_template_shows_no_line_between_the_tiles_at_another_size(ready, studio, edit):  # noqa: F811
+    (ready / "sheet.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect width="20" height="20" fill="#e8e4d8"/></svg>', encoding="utf-8")
+    edit(ready, lambda d: d.update(drawings=[{"id": "sheet", "file": "sheet.svg", "kind": "pattern", "job": "Fills the ground", "used_on": ["tea-box"]}]))
+    row = {**rows(ready)["pictures"][0], "picture": "sheet.svg", "mark": "none", "ground": rec.load(ready)["colours"][0]["role"], "layout": "above"}
+    drawn = studio[0].drawn(studio[0].template(ready, row), 501).convert("RGB")
+    assert len(drawn.crop((0, 0, 499, 400)).getcolors()) == 1
+
+
 def test_a_drawing_that_is_no_pattern_is_shown_once_and_takes_no_tile(ready, studio, edit):  # noqa: F811
     pattern(ready, edit, "drawing")
     rows(ready, lambda t: t["pictures"][0].update(picture="dot.svg", mark="none", words=["Tea"]))

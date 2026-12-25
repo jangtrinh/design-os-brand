@@ -1,5 +1,7 @@
 """A pattern laid over a room: one tile of a drawing whose kind is `pattern`, again and again, as it would lie on cloth or paper."""
+import base64
 import math
+import subprocess
 
 from page import rec
 
@@ -17,11 +19,14 @@ def refuse(data, row, name):
 
 
 def lay(page, name, x, y, wide, tall, share=TILE):
-    """Tiles of whole pixels, so that no hairline shows between them. The file goes in once and is used again for each tile."""
+    """Tiles on whole pixels, painted into one picture. As separate tiles they show a hairline between them wherever the page is seen at another size."""
     _, _, w, h = page.box(rec.inside(page.brand, name))
     across = max(8, round(share * min(page.wide, page.high)))
-    down = max(8, round(across * h / w))
+    down, room = max(8, round(across * h / w)), (math.ceil(wide), math.ceil(tall))
     page.drawing(name, 0, 0, across, down)
-    one, mark = page.out.pop().replace("<svg ", '<svg preserveAspectRatio="none" ', 1), f"tile-{len(page.out)}"
-    places = "".join(f'<use href="#{mark}" x="{left}" y="{top}"/>' for top in range(0, math.ceil(tall), down) for left in range(0, math.ceil(wide), across))
-    page.out.append(f'<svg x="{x:.2f}" y="{y:.2f}" width="{wide:.2f}" height="{tall:.2f}" viewBox="0 0 {wide:.2f} {tall:.2f}"><defs><g id="{mark}">{one}</g></defs>{places}</svg>')
+    one = page.out.pop().replace("<svg ", '<svg preserveAspectRatio="none" ', 1)
+    places = "".join(f'<use href="#tile" x="{left}" y="{top}"/>' for top in range(0, room[1], down) for left in range(0, room[0], across))
+    body = f'<svg xmlns="http://www.w3.org/2000/svg" width="{room[0]}" height="{room[1]}" viewBox="0 0 {room[0]} {room[1]}"><defs><g id="tile">{one}</g></defs>{places}</svg>'
+    done = subprocess.run(["rsvg-convert", "--unlimited"], input=body.encode(), capture_output=True, check=True, timeout=60)
+    page.out.append(f'<svg x="{x:.2f}" y="{y:.2f}" width="{wide:.2f}" height="{tall:.2f}" viewBox="0 0 {wide:.2f} {tall:.2f}">'
+                    f'<image width="{room[0]}" height="{room[1]}" href="data:image/png;base64,{base64.b64encode(done.stdout).decode()}"/></svg>')
