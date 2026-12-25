@@ -8,6 +8,7 @@ from shutil import which
 from xml.etree import ElementTree
 
 import pytest
+from PIL import Image
 
 from design_os_brand import checks, flashes, gates, motion, motion_check, record as rec, svg
 from shipped import FOLDERS, ROOT
@@ -121,6 +122,7 @@ def test_a_page_that_moves_needs_a_still_version(moving, edit, page, beside, exp
     (moving / "page").mkdir()
     (moving / "page/index.html").write_text(f"<!doctype html><title>Trà Mây</title>{page}", encoding="utf-8")
     (moving / "page/look.css").write_text(beside, encoding="utf-8")
+    flash(moving / "page/a.mp4", 1)
     edit(moving, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}))
     assert kinds(moving) == expected
 
@@ -277,3 +279,84 @@ def test_a_film_that_stops_half_way_is_not_called_measured(moving, tmp_path, mon
     monkeypatch.setenv("PATH", f"{fake.parent}{os.pathsep}{os.environ['PATH']}")
     with pytest.raises(flashes.FilmError):
         flashes.measure(moving / "motion/mark.mp4")
+
+
+def test_a_screen_recording_with_a_changing_frame_rate_is_counted_by_the_clock(tmp_path):
+    steady = flash(tmp_path / "steady.mp4", 5, seconds=9)
+    uneven = tmp_path / "uneven.mp4"                             # four seconds of every frame, then one frame a second
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(steady), "-vf", r"select=lt(t\,4)+not(mod(n\,60))", "-fps_mode", "vfr", "-c:v", "libx264", "-crf", "8", str(uneven)], check=True, timeout=60)
+    one = flashes.measure(uneven)
+    assert one["light"]["share"] > 0.25 and one["seconds"] == pytest.approx(9, abs=1.1)
+
+
+def shown(folder, edit, body, **files):
+    """A page of the brand that shows `body`, and the files beside it."""
+    (folder / "page").mkdir(exist_ok=True)
+    (folder / "page/index.html").write_text(f"<!doctype html><title>Trà Mây</title>{body}", encoding="utf-8")
+    edit(folder, lambda d: d.update(places={"seen_in": [{"id": "page", "kind": "page", "file": "page/index.html"}]}))
+
+
+def blink(path, ms=100, **more):
+    """Two pictures that take turns for ever."""
+    first, second = (Image.new("RGB", (320, 180), colour) for colour in ("white", "black"))
+    first.save(path, save_all=True, append_images=[second], duration=ms, loop=0, **more)
+
+
+STILL_TOO = "<style>@media (prefers-reduced-motion: reduce){video{display:none}}</style>"
+
+
+@pytest.mark.parametrize("name, tag", [("loop.gif", "img"), ("loop.webp", "img"), ("loop.png", "img"), ("loop.mp4", "video"), ("short.mp4", "video loop")])
+def test_what_a_page_plays_is_measured_though_no_film_names_it(moving, edit, name, tag):
+    shown(moving, edit, f'{STILL_TOO}<{tag} src="{name}"></video>')
+    if name.endswith(".mp4"):
+        flash(moving / "page" / name, 5, seconds=0.4 if name == "short.mp4" else 2)
+    else:
+        blink(moving / "page" / name)
+    found = motion_check.check(moving)["findings"]
+    assert [(one["kind"], one["where"].split(" at ")[0]) for one in found] == [("flashes", f"page/{name}")]
+    assert f"page/{name}" in gates.moving_files(rec.load(moving), moving)
+
+
+def test_a_still_picture_on_a_page_is_no_film(moving, edit):
+    shown(moving, edit, '<img src="cup.png"><!-- <video src="gone.mp4"></video> -->')
+    Image.new("RGB", (32, 32), "white").save(moving / "page/cup.png")
+    assert motion_check.check(moving)["films"].keys() == {"mark"} and kinds(moving) == []
+
+
+@pytest.mark.parametrize("body", ['<video src="https://cdn.example.com/a.mp4"></video>', '<video><source src="gone.mp4"></video>', '<img src="http://example.com/a.gif?x=1">',
+                                  '<style>b{background:url("https://example.com/a.webp")}</style>'])
+def test_what_a_page_plays_from_elsewhere_is_not_verified(moving, edit, body):
+    shown(moving, edit, STILL_TOO + body)
+    result = motion_check.check(moving)
+    assert [one["kind"] for one in result["findings"]] == ["not-measured"] and any(line.startswith("not verified: page/index.html") for line in result["told"])
+
+
+def test_the_tall_film_beside_a_named_one_is_measured_and_covered(moving, edit):
+    flash(moving / "film.mp4", 1)
+    flash(moving / "film-tall.mp4", 5)
+    edit(moving, lambda d: d["motion"].update(films=[{"id": "launch", "file": "film.mp4"}]))
+    result = checks.run_check(moving, "motion")
+    assert [one["where"].split(" at ")[0] for one in result["findings"]] == ["film-tall.mp4"] and "film-tall.mp4" in gates.files_of(rec.load(moving), "launch", moving)
+    flash(moving / "film-tall.mp4", 1)
+    with pytest.raises(gates.GateError, match="older"):
+        gates._require_receipt(moving, rec.load(moving), "motion")
+
+
+@pytest.mark.parametrize("code", [
+    "<!-- todo: prefers-reduced-motion -->", "<style>/* prefers-reduced-motion */ a{}</style>", "<script>// prefers-reduced-motion\n</script>", "<script>/* prefers-reduced-motion */</script>",
+    "<p>We like prefers-reduced-motion.</p>", '<!-- <link rel="stylesheet" href="note.css"> -->', '<link rel="stylesheet" href="note.css">',
+])
+def test_a_remark_is_no_still_version(moving, edit, code):
+    shown(moving, edit, "<style>a{transition: color .2s}</style>" + code)
+    (moving / "page/note.css").write_text("/* @media (prefers-reduced-motion) */" if "<!--" not in code else "@media (prefers-reduced-motion: reduce){a{}}", encoding="utf-8")
+    assert kinds(moving) == ["no-still-version"]
+
+
+@pytest.mark.parametrize("code", [
+    '<script>var a = "https://example.com", still = matchMedia("(prefers-reduced-motion: reduce)");</script>',
+    '<style>a{background:url(//x/y)} @media (prefers-reduced-motion: reduce){a{}}</style>', '<link media="(prefers-reduced-motion: reduce)" rel="stylesheet" href="x.css">',
+])
+def test_a_still_version_is_found_beside_an_address(moving, edit, code):
+    shown(moving, edit, "<style>a{transition: color .2s}</style>" + code)
+    (moving / "page/x.css").write_text("a{}", encoding="utf-8")
+    assert kinds(moving) == []

@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone
 
-from design_os_brand import __version__, blanks, kit, launch, record as rec
+from design_os_brand import __version__, blanks, kit, launch, motion_check, record as rec
 
 GATES = ["foundation", "taste", "mark", "system", "packaging", "release"]
 LAUNCH = "launch"                                               # only for a record that holds one of its parts
@@ -63,10 +63,12 @@ def pack_files(surface):
 
 
 def moving_files(data, folder=None):
-    """The table of the moving mark and each film. With the folder, also the two files made from the table, once they are there."""
+    """The table of the moving mark and each film. With the folder, also what is there of the files made from the table, the tall films and what a page plays."""
     said = data.get("motion", {})
     made = [said["mark"].removesuffix(".json") + end for end in (".svg", ".mp4")] if folder and "mark" in said else []
-    return [*([said["mark"]] if "mark" in said else []), *(name for name in made if rec.inside(folder, name).is_file()), *(one["file"] for one in said.get("films", []))]
+    seen = [file for _, file in motion_check.films(folder, data) if rec.inside(folder, file).is_file()] if folder and said else []
+    return list(dict.fromkeys([*([said["mark"]] if "mark" in said else []), *(name for name in made if rec.inside(folder, name).is_file()),
+                               *(one["file"] for one in said.get("films", [])), *seen]))
 
 
 def files_of(data, gate, folder=None):

@@ -187,3 +187,12 @@ def test_the_check_names_a_film_table_that_cannot_be_read(filmed, monkeypatch, t
     run(monkeypatch, filmed)
     (filmed / "film/film.json").write_text(text, encoding="utf-8")
     assert [one["kind"] for one in motion_check.check(filmed)["findings"]] in (["table"], ["old-film"])
+
+
+def test_the_tall_film_is_called_old_like_the_wide_one(filmed, monkeypatch):
+    put(filmed, tall=[180, 320])
+    run(monkeypatch, filmed)
+    assert motion_check.check(filmed)["findings"] == []
+    put(filmed, [{**SHOTS[0], "words": ["Tea"]}, SHOTS[1]], tall=[180, 320])
+    found = motion_check.check(filmed)["findings"]
+    assert [(one["kind"], one["where"]) for one in found] == [("old-film", "film/film.mp4"), ("old-film", "film/film-tall.mp4")]
