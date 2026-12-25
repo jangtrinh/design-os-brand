@@ -5,7 +5,9 @@ Sizes in the scene are millimetres; 100 mm are one Blender unit.
 """
 import importlib.util
 import json
+import struct
 import sys
+import zlib
 from math import cos, radians, sin
 from pathlib import Path
 
@@ -218,6 +220,13 @@ def camera(plan):
     return look
 
 
+def sign(picture, made_from):
+    """Write into the PNG what it was made from, as a line of text after its header. `scripts/gallery.py` keeps no picture that is older than its files."""
+    whole, line = picture.read_bytes(), b"tEXtmade_from\0" + made_from.encode("ascii")
+    if whole.startswith(b"\x89PNG"):
+        picture.write_bytes(whole[:33] + struct.pack(">I", len(line) - 4) + line + struct.pack(">I", zlib.crc32(line)) + whole[33:])
+
+
 def main(ready, picture, samples=192):
     plan = json.loads(Path(ready).read_text(encoding="utf-8"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -255,6 +264,7 @@ def main(ready, picture, samples=192):
     scene.view_settings.view_transform = "Khronos PBR Neutral"
     scene.render.filepath = str(Path(picture).resolve())
     bpy.ops.render.render(write_still=True)
+    sign(Path(picture).resolve(), plan.get("made_from", ""))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import sys
 
 import pytest
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
 from design_os_brand import contract, pictures, shots, validation
 from shipped import FOLDERS, ROOT
@@ -115,12 +116,24 @@ def test_the_front_page_drops_a_picture_when_its_pack_changes(tmp_path):
     for old in folder.glob("stage/*.jpg"):
         old.unlink()
     assert list(tool.current(folder)) == []
-    Image.new("RGB", (60, 40), "#55a64a").save(tmp_path / "shot.png")
-    shot, other = (tool.keep(folder, folder / f"stage/{name}.json", tmp_path / "shot.png") for name in ("climb", "tea"))
+
+    def rendered(scene):
+        note = PngInfo()
+        note.add_text("made_from", shots.digest(folder, scene))
+        Image.new("RGB", (60, 40), "#55a64a").save(tmp_path / "shot.png", pnginfo=note)
+        return tmp_path / "shot.png"
+    climb, tea = (folder / f"stage/{name}.json" for name in ("climb", "tea"))
+    shot, other = (tool.keep(folder, scene, rendered(scene)) for scene in (climb, tea))
     assert list(tool.current(folder)) == [shot, other]
+    late = rendered(climb)
     artwork = folder / "climb/artwork.svg"
     artwork.write_text(artwork.read_text(encoding="utf-8").replace("</svg>", "<!-- moved --></svg>"), encoding="utf-8")
     assert list(tool.current(folder)) == [other]
+    with pytest.raises(SystemExit, match="changed after it was rendered"):       # it shows the drawing of before
+        tool.keep(folder, climb, late)
+    Image.new("RGB", (60, 40)).save(tmp_path / "edited.png")
+    with pytest.raises(SystemExit, match="does not say what it was made from"):
+        tool.keep(folder, climb, tmp_path / "edited.png")
     (folder / "stage/tea.json").write_text((folder / "stage/tea.json").read_text(encoding="utf-8") + "\n", encoding="utf-8")
     assert list(tool.current(folder)) == []
 

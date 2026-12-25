@@ -1,0 +1,49 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#f4ece2",
+ "reach": 620,
+ "camera": {
+  "look": [
+   -64.4,
+   11.2,
+   11
+  ],
+  "turn": 6,
+  "tilt": 26,
+  "away": 900,
+  "lens": 85,
+  "sharp": 14
+ },
+ "items": [
+  {
+   "label": "bowl-enamel",
+   "maker": "stage/coi.py",
+   "geometry": "coi/geometry.json",
+   "at": [
+    -84,
+    14,
+    0
+   ],
+   "turn": 14
+  },
+  {
+   "label": "bowl-enamel",
+   "maker": "stage/coi.py",
+   "geometry": "coi/geometry.json",
+   "at": [
+    52,
+    64,
+    0
+   ],
+   "turn": 8,
+   "dish": [
+    14,
+    -112,
+    20
+   ]
+  }
+ ]
+}

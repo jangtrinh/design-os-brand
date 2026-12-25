@@ -1,0 +1,32 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#f4ece2",
+ "reach": 700,
+ "camera": {
+  "look": [
+   -60.0,
+   -33.9,
+   0
+  ],
+  "turn": 6,
+  "tilt": 56,
+  "away": 870,
+  "lens": 85,
+  "sharp": 14
+ },
+ "items": [
+  {
+   "label": "picks",
+   "maker": "stage/picks.py",
+   "geometry": "que/geometry.json",
+   "served": [
+    22,
+    -108
+   ],
+   "served_turn": -8
+  }
+ ]
+}

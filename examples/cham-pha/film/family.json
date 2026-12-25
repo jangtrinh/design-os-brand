@@ -1,0 +1,109 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#f4ece2",
+ "reach": 1300,
+ "camera": {
+  "look": [
+   7.0,
+   14.0,
+   12
+  ],
+  "turn": 0,
+  "tilt": 33,
+  "away": 1650,
+  "lens": 85,
+  "sharp": 22
+ },
+ "items": [
+  {
+   "label": "bowl-enamel",
+   "maker": "stage/coi.py",
+   "geometry": "coi/geometry.json",
+   "at": [
+    -78,
+    -180,
+    0
+   ],
+   "turn": 8,
+   "dish": [
+    122,
+    -9,
+    20
+   ]
+  },
+  {
+   "label": "pouch",
+   "maker": "stage/bag.py",
+   "geometry": "tui/pouch-geometry.json",
+   "thick": 9,
+   "gape": 12,
+   "head": 0.08,
+   "at": [
+    -212,
+    62,
+    0
+   ],
+   "turn": 14,
+   "torn": {
+    "out": 18,
+    "along": -5,
+    "turn": -9
+   }
+  },
+  {
+   "label": "sachet",
+   "maker": "stage/bag.py",
+   "geometry": "tui/sachet-geometry.json",
+   "thick": 5,
+   "gape": 8,
+   "head": 0.2,
+   "at": [
+    -216,
+    -84,
+    0
+   ],
+   "turn": -16,
+   "seed": 9,
+   "torn": {
+    "out": 9,
+    "along": -5,
+    "turn": -10
+   }
+  },
+  {
+   "label": "tray-transfer",
+   "maker": "stage/mam.py",
+   "geometry": "mam/geometry.json",
+   "pull": [
+    36,
+    -78,
+    -8
+   ],
+   "at": [
+    22,
+    190,
+    0
+   ],
+   "turn": 0
+  },
+  {
+   "label": "picks",
+   "maker": "stage/picks.py",
+   "geometry": "que/geometry.json",
+   "served": [
+    4,
+    -103
+   ],
+   "served_turn": -8,
+   "at": [
+    206,
+    -54,
+    0
+   ],
+   "turn": -4
+  }
+ ]
+}

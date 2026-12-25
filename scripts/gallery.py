@@ -2,7 +2,7 @@
 """Keep the studio pictures the front page shows, and drop one as soon as its pack has changed.
 
 A picture stands beside its scene, with the same name: stage/climb.json and stage/climb.jpg. It carries the hash of everything it was made
-from, which `design_os_brand.shots` works out: the scene, the positions, the dielines, the artwork, the print files, the maker and its helpers. When one
+from, which `studio/stage.py` writes into the PNG and `design_os_brand.shots` works out: the scene, the positions, the dielines, the artwork, the print files, the maker and its helpers. When one
 of those changes the page no longer shows the picture, and the check `kit` calls it old.
 
 Usage: python scripts/gallery.py BRAND SCENE.json PICTURE.png [HEIGHT]
@@ -31,11 +31,14 @@ def current(folder):
 
 
 def keep(folder, scene, picture, tall=TALL):
-    shot = scene.with_suffix(".jpg")
+    shot, now = scene.with_suffix(".jpg"), shots.digest(folder, scene)
     with Image.open(picture) as image:
+        if image.info.get("made_from") != now:
+            raise SystemExit(f"cannot keep {picture}: " + ("a file of the scene changed after it was rendered; run studio/export.py and studio/stage.py again" if "made_from" in image.info
+                                                           else "it does not say what it was made from; render it with studio/export.py and studio/stage.py, and keep the PNG as it is"))
         small = image.convert("RGB")
         small.thumbnail((tall * 3, tall), Image.LANCZOS)
-        small.save(shot, quality=92 if tall > TALL else 84, optimize=True, progressive=True, comment=shots.digest(folder, scene).encode("ascii"))
+        small.save(shot, quality=92 if tall > TALL else 84, optimize=True, progressive=True, comment=now.encode("ascii"))
     return shot
 
 

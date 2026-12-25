@@ -1,0 +1,64 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#e6ebdf",
+ "reach": 620,
+ "camera": {
+  "look": [
+   -59.9,
+   -24.1,
+   28
+  ],
+  "turn": 26,
+  "tilt": 34,
+  "away": 1180,
+  "lens": 85,
+  "sharp": 16
+ },
+ "items": [
+  {
+   "label": "coasters",
+   "maker": "stage/coasters.py",
+   "show": "stop",
+   "glass": "empty",
+   "at": [
+    -45,
+    45,
+    0
+   ]
+  },
+  {
+   "label": "coasters",
+   "maker": "stage/coasters.py",
+   "show": "bend",
+   "at": [
+    -45.15,
+    -45.15,
+    0
+   ]
+  },
+  {
+   "label": "coasters",
+   "maker": "stage/coasters.py",
+   "show": "fork",
+   "at": [
+    45.15,
+    -45.15,
+    0
+   ]
+  },
+  {
+   "label": "coasters",
+   "maker": "stage/coasters.py",
+   "show": "hairpin",
+   "at": [
+    92,
+    62,
+    0
+   ],
+   "turn": 24
+  }
+ ]
+}

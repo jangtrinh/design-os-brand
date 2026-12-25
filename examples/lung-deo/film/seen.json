@@ -1,0 +1,45 @@
+{
+ "0:00 the mark": [
+  "mark/master",
+  "motion"
+ ],
+ "0:04 Lái lên đèo / Đẩy vô lăng qua ba khúc cua, khay trà trồi dần lên khỏi hộp.": [
+  "pictures/two-positions",
+  "surfaces/climb-box",
+  "colours/pine",
+  "colours/leaf",
+  "colours/bud",
+  "type/display",
+  "type/text"
+ ],
+ "0:08 Mở hộp, thành con đèo / Hộp Nửa đường chia trà làm hai gói.": [
+  "surfaces/halfway-box"
+ ],
+ "0:12 Mười lăm tầng / Nhấc nắp lên, 15 gói trà leo theo.": [
+  "surfaces/levels-box",
+  "surfaces/levels-strip"
+ ],
+ "0:16 Một tôm hai lá / 3 g trà, 150 ml nước 80 °C, 2 phút.": [],
+ "0:21 Hết trà, giữ hộp / Có túi 50 g để đổ thêm.": [
+  "surfaces/refill-bag"
+ ],
+ "0:25 Đường chạy tiếp ra bàn": [
+  "surfaces/coasters",
+  "drawings/pass"
+ ],
+ "0:27 quanh thân ly": [
+  "goods/bend-mug"
+ ],
+ "0:30 và lên lưng áo": [
+  "goods/road-shirt"
+ ],
+ "0:33 Chung một con đường": [
+  "surfaces/tea-box",
+  "surfaces/sachet-bag",
+  "surfaces/sachet-tag"
+ ],
+ "0:37 Trà xanh búp. / Vị đậm, không gắt.": [
+  "mark/master",
+  "motion"
+ ]
+}

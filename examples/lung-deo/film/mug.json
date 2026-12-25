@@ -1,0 +1,41 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#e6ebdf",
+ "reach": 700,
+ "camera": {
+  "look": [
+   -64.8,
+   -4.3,
+   44
+  ],
+  "turn": 4,
+  "tilt": 20,
+  "away": 960,
+  "lens": 85,
+  "sharp": 26
+ },
+ "items": [
+  {
+   "goods": "bend-mug",
+   "at": [
+    -74,
+    6,
+    0
+   ],
+   "turn": 172
+  },
+  {
+   "goods": "bend-mug",
+   "at": [
+    62,
+    -10,
+    0
+   ],
+   "turn": 40,
+   "filling": "#98a045"
+  }
+ ]
+}

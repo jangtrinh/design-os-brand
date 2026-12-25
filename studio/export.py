@@ -12,7 +12,7 @@ from pathlib import Path
 
 from shapely.geometry import Point
 
-from design_os_brand import compose, poses, record as rec, svg
+from design_os_brand import compose, poses, record as rec, shots, svg
 
 DOTS_PER_MM = 16
 WIDEST = 4096                                                  # dots across one print on cloth or on a mug
@@ -125,6 +125,7 @@ def main(brand, scene, out):
         items.append(item)
     colours = {c["role"]: compose.hex_of(c["srgb"]) for c in data["colours"]}
     ready = {**plan, "brand": str(brand), "colours": colours, "items": items, "art": {i: picture(brand, data, i, out) for i in sorted(used)}}
+    ready["made_from"] = shots.digest(brand, Path(scene).resolve())
     (out / "ready.json").write_text(json.dumps(ready), encoding="utf-8")
     print(f"{len(items)} item(s), {len(used)} artwork file(s) ready in {out}")
 

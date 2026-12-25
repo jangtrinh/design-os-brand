@@ -1,0 +1,32 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#e6ebdf",
+ "reach": 1300,
+ "camera": {
+  "look": [
+   -243.93599999999998,
+   0,
+   0
+  ],
+  "turn": 0,
+  "tilt": 78,
+  "away": 3200,
+  "lens": 85,
+  "sharp": 26
+ },
+ "items": [
+  {
+   "goods": "road-shirt",
+   "face": "back",
+   "at": [
+    0,
+    10,
+    0
+   ],
+   "turn": 5
+  }
+ ]
+}

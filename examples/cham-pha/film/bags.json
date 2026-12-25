@@ -1,0 +1,77 @@
+{
+ "size": [
+  2560,
+  1440
+ ],
+ "table": "#f4ece2",
+ "reach": 760,
+ "camera": {
+  "look": [
+   -59.1,
+   -8.4,
+   0
+  ],
+  "turn": 2,
+  "tilt": 55,
+  "away": 960,
+  "lens": 85,
+  "sharp": 14
+ },
+ "items": [
+  {
+   "label": "pouch",
+   "maker": "stage/bag.py",
+   "geometry": "tui/pouch-geometry.json",
+   "thick": 14,
+   "gape": 14,
+   "head": 0.08,
+   "at": [
+    -62,
+    8,
+    0
+   ],
+   "turn": -14,
+   "torn": {
+    "out": 13,
+    "along": -7,
+    "turn": -9
+   }
+  },
+  {
+   "label": "sachet",
+   "maker": "stage/bag.py",
+   "geometry": "tui/sachet-geometry.json",
+   "thick": 5,
+   "gape": 8,
+   "head": 0.2,
+   "at": [
+    52,
+    -66,
+    0
+   ],
+   "turn": -16,
+   "seed": 9,
+   "torn": {
+    "out": 9,
+    "along": -5,
+    "turn": -10
+   }
+  },
+  {
+   "label": "bowl-enamel",
+   "maker": "stage/dish.py",
+   "geometry": "coi/geometry.json",
+   "at": [
+    92,
+    42,
+    0
+   ],
+   "turn": 10,
+   "part": 0.55,
+   "heap_at": [
+    -4,
+    2
+   ]
+  }
+ ]
+}
