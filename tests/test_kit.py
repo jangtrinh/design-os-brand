@@ -392,6 +392,22 @@ def test_what_the_brand_made_itself_is_known(kitted, edit):
     assert "picture-nobody-described" not in dict(kinds(kitted))
 
 
+def test_a_copy_of_the_brand_still_knows_what_the_brand_made(kitted, edit):
+    """A copy carries what people see and no scene: a signed render says itself what it is, and a drawn picture brings its drawing along."""
+    Image.new("RGB", (8, 8)).save(kitted / "drawings/render.jpg", comment=b"0123456789abcdef" * 4)
+    Image.new("RGB", (8, 8)).save(kitted / "drawings/post.png")
+    put(kitted, "drawings/post.svg", TILE.format(""))
+    edit(kitted, lambda d: d.update(launch="launch/launch.json"))
+    table(kitted)
+    put(kitted, "launch/a.jpg", "a picture")
+    rows = json.loads((kitted / "launch/launch.json").read_text(encoding="utf-8"))
+    rows["posts"][0]["pictures"].append("drawings/post.png")
+    put(kitted, "launch/launch.json", json.dumps(rows))
+    second(kitted, edit, '<img src="../drawings/render.jpg">')
+    assert "picture-nobody-described" not in dict(kinds(kitted))
+    assert "drawings/post.svg" in kit.needed(kitted, rec.load(kitted))             # though only a post carries that picture
+
+
 def test_a_described_picture_without_a_file_is_named(kitted):
     (kitted / "pictures/maker.jpg").unlink()
     assert kinds(kitted) == [("no-such-file", "pictures/maker.jpg")]

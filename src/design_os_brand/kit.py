@@ -57,7 +57,7 @@ def needed(folder, data):
         except KitError:
             continue
         found += [*have, *(name for name in lost if not name.startswith("../"))]
-    return list(dict.fromkeys(found))
+    return list(dict.fromkeys([*found, *onpage.drawn_from(folder, data, found)]))
 
 
 def _text(folder, place):

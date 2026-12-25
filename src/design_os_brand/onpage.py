@@ -3,9 +3,12 @@
 A link that waits for a click shows nothing by itself, and neither does a `template` or a `hidden` element.
 """
 import posixpath
+import re
 import unicodedata
 from html.parser import HTMLParser
 from xml.etree import ElementTree
+
+from PIL import Image
 
 from design_os_brand import launch, named, record as rec, shots, words
 
@@ -71,6 +74,25 @@ def files(folder, name, values):
     return list(found)
 
 
+def drawn_from(folder, data, names):
+    """The drawing behind each drawn picture among these files and those of the posts. A copy of the brand needs it to know that the brand made the picture."""
+    try:
+        posts = [name for post in launch.table(folder, data).get("posts", []) for name in post["pictures"]] if "launch" in data else []
+    except launch.LaunchError:                                       # the launch check says why
+        posts = []
+    twins = (posixpath.splitext(name)[0] + ".svg" for name in [*names, *posts] if raster(name))
+    return [name for name in twins if rec.inside(folder, name).is_file()]
+
+
+def signed(folder, name):
+    """Whether the picture carries the hash that `scripts/gallery.py` writes into a render."""
+    try:
+        with Image.open(rec.inside(folder, name)) as image:
+            return bool(re.fullmatch(rb"[0-9a-f]{64}", image.info.get("comment", b"")))
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def plain(folder, name):
     """One spelling for a file, however the record writes it."""
     return unicodedata.normalize("NFC", rec.inside(folder, name).relative_to(rec.inside(folder, ".")).as_posix())
@@ -85,7 +107,7 @@ def unknown(folder, data, names):
     there = set(named.there(folder))
     posters = {posixpath.splitext(plain(folder, one["file"]))[0] for one in data.get("motion", {}).get("films", [])}
     return [name for name in names if raster(name) and name not in known and posixpath.splitext(name)[0] not in posters
-            and posixpath.splitext(name)[0] + ".svg" not in there and shots.scene_of(folder, name) is None]
+            and posixpath.splitext(name)[0] + ".svg" not in there and shots.scene_of(folder, name) is None and not signed(folder, name)]
 
 
 def as_parts(folder, data):
