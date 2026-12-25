@@ -2,14 +2,14 @@
   "run_id": "brand-launch-and-goods-261225",
   "round": 0,
   "status": "RUNNING",
-  "budget_used": 93,
+  "budget_used": 103,
   "budget_total": 150,
-  "remaining_budget_calls": 57,
+  "remaining_budget_calls": 47,
   "gaps": [],
   "resolved": [],
   "required_claim_ids": [],
   "minimum_independent_sources": 2,
-  "last_weighted_delta": 0.2966101694915254,
+  "last_weighted_delta": 0.11764705882352941,
   "researcher_runtime": "claude-code",
   "consecutive_low_delta_rounds": 0
 }

@@ -1,5 +1,201 @@
 [
   {
+    "id": "aiact-applies-from",
+    "path": "claims/aiact-applies-from.md",
+    "sha256": "9c266dbce6d409fa474ecfe4f3c30f963da7e33cb06c7d1237839870b288b9d4",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "aiact-artistic-works",
+    "path": "claims/aiact-artistic-works.md",
+    "sha256": "fba5d6809fd5c1a85d645a38ff48af58f561e89685ba0364313051770f8a0d5b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "aiact-deepfake-definition",
+    "path": "claims/aiact-deepfake-definition.md",
+    "sha256": "58fa0491f4475ba956449d2d4e659bb8fa196ae7e47e94e3c14d4720639d9830",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "aiact-deepfake-disclosure",
+    "path": "claims/aiact-deepfake-disclosure.md",
+    "sha256": "3c606d5f0856e4283dc082e5c998524350b18ae97b52328f3c26317198cb551d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "aiact-first-exposure",
+    "path": "claims/aiact-first-exposure.md",
+    "sha256": "df1d0161c29071c0c30824ae27644c9c34bd9291e99459fde3b709642e15a131",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "aiact-machine-marking",
+    "path": "claims/aiact-machine-marking.md",
+    "sha256": "da318354c37b8b4dcf64e58fcdfe3d3d8d2f6f18f501dfe7272aa6f7625c66b8",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "aiact-omnibus-marking-grace",
+    "path": "claims/aiact-omnibus-marking-grace.md",
+    "sha256": "a02f869c0f3ecc2ad5b28a207dfe027e5ebc7d9b648e901b8bbb03b66681b39e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "eur-lex-europa-eu-legal-content-en-txt-html-2"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "apple-album-cover-size",
     "path": "claims/apple-album-cover-size.md",
     "sha256": "fa04d2571b386e2f4b7d6c31e9d7bc66ee2dd1250aa48183eddefa101b27e6e0",
@@ -297,6 +493,90 @@
       {
         "link_type": "cites",
         "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "c2pa-manifest",
+    "path": "claims/c2pa-manifest.md",
+    "sha256": "dce331252cb6834ef15438d351133a5a3339080e55741f15c700a795c4b1d956",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "spec-c2pa-org-specifications-specifications-2-2-explainer"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "c2pa-no-truth",
+    "path": "claims/c2pa-no-truth.md",
+    "sha256": "5820bf3ab2274de32f86fe7b3184ff309971ba5e488162588d51a773d2d260d6",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "spec-c2pa-org-specifications-specifications-2-2-explainer"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "c2pa-removable",
+    "path": "claims/c2pa-removable.md",
+    "sha256": "d9e575c57c56ff08a91d3854098a2808fde76f0f51d37706bdbfe8d1ba548e69",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "spec-c2pa-org-specifications-specifications-2-2-explainer"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
       }
     ],
     "source_count": 1,
@@ -3179,6 +3459,34 @@
     "links_in_count": 1
   },
   {
+    "id": "meta-ai-label",
+    "path": "claims/meta-ai-label.md",
+    "sha256": "4228acc1f2be538e3a9a0854cf75fabc4a5706d4980110e22c2ff24b946b795b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "about-fb-com-news-2024-04-metas-approach-to-labeling-ai"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "mug-transfer-line-expressprint",
     "path": "claims/mug-transfer-line-expressprint.md",
     "sha256": "28afebc49fc96b7f1a36ba67fc13809f96222eb82a4b7fec18e2695cc2780fcd",
@@ -3875,6 +4183,34 @@
     "links_in_count": 1
   },
   {
+    "id": "tiktok-ai-label",
+    "path": "claims/tiktok-ai-label.md",
+    "sha256": "070e1e1cf72ec1d83c042e87c5069b4083359b2dcbbf779daa4979f61d39046a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-tiktok-com-community-guidelines-en-integrity"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "tote-print-colours-freeset",
     "path": "claims/tote-print-colours-freeset.md",
     "sha256": "c779eaadd5c035626407c3a08ac629fd183a97e565622b23aec3105dc44f6ffc",
@@ -3956,6 +4292,62 @@
       {
         "link_type": "cites",
         "source_id": "goods-and-clothes-print-limits"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "vn-image-consent",
+    "path": "claims/vn-image-consent.md",
+    "sha256": "6bbca30f1b0e0c6314c1bd0f4939ea8a7831f2ff1c1a295225231551c1628101",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "xaydungchinhsach-chinhphu-vn-muc-xu-phat-hanh-vi-chia-se"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "vn-image-court-remedy",
+    "path": "claims/vn-image-court-remedy.md",
+    "sha256": "57fbdb6f3444342d574e15dd6f3afd7cf96c710f7848215e1c6be22f3cd1e63e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "xaydungchinhsach-chinhphu-vn-muc-xu-phat-hanh-vi-chia-se"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
       }
     ],
     "source_count": 1,
@@ -4281,6 +4673,118 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 2
+  },
+  {
+    "id": "youtube-ai-c2pa-label",
+    "path": "claims/youtube-ai-c2pa-label.md",
+    "sha256": "bab901a557480341c8e2aa5052d82dac146d1a085f9cdb7622574d7bb087d79d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-14328491"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-ai-disclosure",
+    "path": "claims/youtube-ai-disclosure.md",
+    "sha256": "b8372cc2625bed36acb361affe5d9cb0184fa082b2c9efdc2c1c24e34f47899c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-14328491"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-ai-penalty",
+    "path": "claims/youtube-ai-penalty.md",
+    "sha256": "5e77f2b0edf59d8cac2c7fd9efa0f7a5da3e616f31118c720d54ab88faa6eaa6",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-14328491"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "youtube-ai-real-person",
+    "path": "claims/youtube-ai-real-person.md",
+    "sha256": "2cfd923040fd4ef215397ec451b58e99e7cdf782ff8fd3d06ea26c6abc2eb6ee",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-youtube-answer-14328491"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "people-and-ai-pictures"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "youtube-banner-minimum",
@@ -6001,6 +6505,99 @@
     "links_in_count": 0
   },
   {
+    "id": "people-and-ai-pictures",
+    "path": "people-and-ai-pictures.md",
+    "sha256": "122db507be7067867a6182e88b6e943d06541aa2b545cde4336fb6d065fe840c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "law",
+    "trust_tier": "draft",
+    "when": [
+      "A picture or film uses AI or shows a real person and is about to be published."
+    ],
+    "description": "Labels for pictures made or changed by AI, and consent for a person's likeness. Screening, not legal advice.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "aiact-deepfake-definition"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "aiact-deepfake-disclosure"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "aiact-artistic-works"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "aiact-first-exposure"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "aiact-machine-marking"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "aiact-applies-from"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "aiact-omnibus-marking-grace"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-ai-disclosure"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-ai-c2pa-label"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "tiktok-ai-label"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "meta-ai-label"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "c2pa-manifest"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-image-consent"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-ai-real-person"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "youtube-ai-penalty"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vn-image-court-remedy"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "c2pa-no-truth"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "c2pa-removable"
+      }
+    ],
+    "links_in": [],
+    "source_count": 6,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
     "id": "picture-sizes-for-channels",
     "path": "picture-sizes-for-channels.md",
     "sha256": "946c09ef43fb0fe36d8f22f0065a1f5a502bbfd01d32ae37ced4b071467b5302",
@@ -6245,6 +6842,29 @@
     "source_count": 5,
     "evidence_age_days": 0,
     "links_in_count": 0
+  },
+  {
+    "id": "about-fb-com-news-2024-04-metas-approach-to-labeling-ai",
+    "path": "sources/about-fb-com-news-2024-04-metas-approach-to-labeling-ai.md",
+    "sha256": "9e05af8d739503fc43663bc291718e502efac6a809d4373d150774a4352c7a88",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "meta-ai-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "ads-tiktok-com-resources-help-article-tiktok-auction-in-feed",
@@ -6573,6 +7193,72 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "eur-lex-europa-eu-legal-content-en-txt-html-2",
+    "path": "sources/eur-lex-europa-eu-legal-content-en-txt-html-2.md",
+    "sha256": "57f34d03b91007948f6ad3e8800ca6b94c3fdb47540d68bc7b55d043c0e9024e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-omnibus-marking-grace"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "eur-lex-europa-eu-legal-content-en-txt-html",
+    "path": "sources/eur-lex-europa-eu-legal-content-en-txt-html.md",
+    "sha256": "da78c79d64ac9013b564b1fc15318a07d10aac1ba120c00bb0a31f2adf3fddcf",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-applies-from"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-artistic-works"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-deepfake-definition"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-deepfake-disclosure"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-first-exposure"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "aiact-machine-marking"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 6
   },
   {
     "id": "fluent2-microsoft-design-motion",
@@ -7207,6 +7893,37 @@
     "links_in_count": 1
   },
   {
+    "id": "spec-c2pa-org-specifications-specifications-2-2-explainer",
+    "path": "sources/spec-c2pa-org-specifications-specifications-2-2-explainer.md",
+    "sha256": "81fba8c471d939d120564dd55924169b71896a1fb9f70d71c136e71fdc9f8627",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "c2pa-manifest"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "c2pa-no-truth"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "c2pa-removable"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
     "id": "steelysdrinkware-com-artwork-printing-guidelines",
     "path": "sources/steelysdrinkware-com-artwork-printing-guidelines.md",
     "sha256": "6e61dfc38871765fe657189519987ad5a3a32975e4e77a1fa0b850e535511a28",
@@ -7410,6 +8127,41 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "support-google-com-youtube-answer-14328491",
+    "path": "sources/support-google-com-youtube-answer-14328491.md",
+    "sha256": "490813052fbbacf964bab9fb6b56d791934ce8c66eae22528ef2f4126e59a943",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-ai-c2pa-label"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-ai-disclosure"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-ai-penalty"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "youtube-ai-real-person"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
   },
   {
     "id": "support-google-com-youtube-answer-6388789",
@@ -8105,6 +8857,29 @@
     "links_in_count": 1
   },
   {
+    "id": "www-tiktok-com-community-guidelines-en-integrity",
+    "path": "sources/www-tiktok-com-community-guidelines-en-integrity.md",
+    "sha256": "77c091dcfd52db6cfd00866b4eac669966bfdc3a384f668ea050c0bfc53525ff",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "tiktok-ai-label"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "www-yeti-com-rambler-custom-faq-html",
     "path": "sources/www-yeti-com-rambler-custom-faq-html.md",
     "sha256": "0ac62dafa215d00047c420aa1e7b00336e829b0b0aacffd182389c6780897e67",
@@ -8125,6 +8900,33 @@
       {
         "link_type": "supported-by",
         "source_id": "engraving-letter-yeti"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "xaydungchinhsach-chinhphu-vn-muc-xu-phat-hanh-vi-chia-se",
+    "path": "sources/xaydungchinhsach-chinhphu-vn-muc-xu-phat-hanh-vi-chia-se.md",
+    "sha256": "874f7f18007983b9148b8bbaf858f52b5de392eb034ffde953f73a53fd879237",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "vn-image-consent"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "vn-image-court-remedy"
       }
     ],
     "source_count": 1,
