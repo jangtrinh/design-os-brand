@@ -1,0 +1,115 @@
+"""A file that is missing or damaged ends a command with exit code 2 and one line that names it. Exit code 1 is for work that must be fixed."""
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+from design_os_brand import cli, record as rec, schema
+from shipped import LABEL, ROOT, change, copy, surface_of
+
+
+@pytest.fixture
+def jar(tmp_path):
+    return copy(LABEL, tmp_path)
+
+
+def gone(part):
+    return lambda jar: (jar / part(jar)).unlink()
+
+
+def written(part, text):
+    return lambda jar: (jar / part(jar)).write_bytes(text if isinstance(text, bytes) else text.encode())
+
+
+def edited(function):
+    return lambda jar: change(jar, layout(jar), function)
+
+
+def layout(jar):
+    return surface_of(jar)["layout"]
+
+
+def cut(jar):
+    return surface_of(jar)["dieline"]["svg"]
+
+
+def master(jar):
+    return rec.load(jar)["mark"]["master"]
+
+
+def record(jar):
+    return rec.FILE
+
+
+SVG = '<svg xmlns="http://www.w3.org/2000/svg"{}><g id="CUT">{}</g></svg>'
+FAULTS = {
+    "record in another encoding": (written(record, "é".encode("utf-16")), "status", "brand.json is not text in UTF-8"),
+    "no layout": (gone(layout), "compose", "layout.json"),
+    "layout cut short": (written(layout, '{"items": ['), "compose", "layout.json is not valid JSON at line 1"),
+    "layout that is a list": (written(layout, "[]"), "compose", "layout.json needs one object"),
+    "layout in another encoding": (written(layout, "é".encode("latin-1")), "compose", "layout.json is not text in UTF-8"),
+    "size in quotes": (edited(lambda d: d["items"][1].update(size_mm="7")), "compose", "text: size_mm must be a number"),
+    "place that is no number": (edited(lambda d: d["items"][0].update(x=float("nan"))), "compose", "mark: x must be a number"),
+    "lines that are one text": (edited(lambda d: d["items"][1].update(lines="Trà")), "compose", "text: lines must be a list of text"),
+    "item that is a text": (edited(lambda d: d["items"].append("mark")), "compose", "each item must be an object"),
+    "flood without a colour": (edited(lambda d: d["floods"][0].pop("colour")), "compose", "flood needs colour"),
+    "flood with a field nobody reads": (edited(lambda d: d["floods"][0].update(opacity=0.5)), "compose", "flood has an unknown field opacity"),
+    "no dieline yet": (gone(cut), "compose", "run `design-os-brand box` first"),
+    "dieline cut short": (written(cut, "<svg"), "compose", "dieline.svg is not valid SVG"),
+    "dieline without a viewBox": (written(cut, SVG.format("", "")), "artwork", "dieline.svg needs a viewBox"),
+    "dieline with a line that has no end": (written(cut, SVG.format(' viewBox="0 0 9 9"', '<line x1="1" y1="1"/>')), "artwork", "CUT layer"),
+    "no mark": (gone(master), "mark", "master.svg"),
+    "mark cut short": (written(master, "<svg"), "mark", "master.svg: the file is not valid SVG"),
+    "mark in another encoding": (written(master, "<svg>é</svg>".encode("latin-1")), "mark", "master.svg is not text in UTF-8"),
+}
+
+
+@pytest.mark.parametrize("fault, command, words", FAULTS.values(), ids=FAULTS)
+def test_the_command_cannot_run_and_names_the_file(jar, capsys, fault, command, words):
+    fault(jar)
+    assert cli.main(["-C", str(jar), command]) == 2
+    told = capsys.readouterr().err
+    assert told.startswith("cannot run: ") and words in told and len(told.strip().splitlines()) == 1
+
+
+def test_a_folder_in_the_place_of_a_file(jar, capsys):
+    (jar / layout(jar)).unlink()
+    (jar / layout(jar)).mkdir()
+    assert cli.main(["-C", str(jar), "compose"]) == 2
+    assert "layout.json" in capsys.readouterr().err
+
+
+def test_a_damaged_receipt_asks_for_the_check_again(jar):
+    from design_os_brand import gates
+    data = rec.load(jar)
+    (jar / "checks").mkdir(exist_ok=True)
+    for text in ("{", "[]", "{}"):
+        (jar / "checks/mark.json").write_text(text, encoding="utf-8")
+        with pytest.raises(gates.GateError, match="run it again with `design-os-brand mark`"):
+            gates._require_receipt(jar, data, "mark")
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_a_number_that_is_not_one_is_refused(value):
+    """Every comparison with NaN is false, so each limit would pass."""
+    assert schema.check({"type": "number", "exclusiveMinimum": 0}, value) == ["/: must be a number"]
+    assert schema.check({"type": "integer"}, value) == ["/: must be a whole number"]
+
+
+def test_a_reader_that_stops_early_is_no_error():
+    """`design-os-brand --json limits | head -1` used to end with a traceback."""
+    done = subprocess.Popen([sys.executable, "-c", "import sys; from design_os_brand import cli; sys.stdin.readline(); sys.exit(cli.main(['--json', 'limits']))"],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
+    done.stdout.close()
+    done.stdin.write(b"\n")
+    done.stdin.close()
+    assert done.stderr.read() == b"" and done.wait(30) == 0
+
+
+def test_an_id_that_no_output_can_hold_does_not_end_the_server(tmp_path):
+    asked = "".join(json.dumps({"jsonrpc": "2.0", "id": ident, "method": "ping"}) + "\n" for ident in ("\ud800", 2))
+    done = subprocess.run([sys.executable, "-m", "design_os_brand.mcp", "--workspace", str(tmp_path)], input=asked, capture_output=True, text=True,
+                          env={**os.environ, "PYTHONPATH": str(ROOT / "src")}, timeout=30)
+    assert [json.loads(line)["id"] for line in done.stdout.splitlines()] == ["\ud800", 2] and done.returncode == 0

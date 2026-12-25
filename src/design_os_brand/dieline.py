@@ -11,6 +11,8 @@ from shapely import set_precision
 from shapely.geometry import LineString, Point
 from shapely.ops import polygonize, unary_union
 
+from design_os_brand import record as rec
+
 BOXES = ("tuck-box", "tuck-123-bottom")
 FLAT = "flat-label"
 DRAWN = "drawn"
@@ -98,6 +100,13 @@ def _flat(width, height):
             f'<g id="CUT">{lines}</g></svg>\n')
 
 
+def _numbers(node, names, group):
+    try:
+        return [float(node.get(name)) for name in names]
+    except (TypeError, ValueError):
+        raise DielineError(f"something in the {group} layer has no clear {', '.join(names)}") from None
+
+
 def _lines(root, group):
     found = []
     for node in root.iter("{http://www.w3.org/2000/svg}g"):
@@ -105,14 +114,22 @@ def _lines(root, group):
             for line in node:
                 if line.tag.split("}")[-1] != "line":
                     raise DielineError(f"the {group} layer holds something that is not a line")
-                found.append(LineString([(float(line.get("x1")), float(line.get("y1"))),
-                                         (float(line.get("x2")), float(line.get("y2")))]))
+                x1, y1, x2, y2 = _numbers(line, ("x1", "y1", "x2", "y2"), group)
+                found.append(LineString([(x1, y1), (x2, y2)]))
     return set_precision(unary_union(found), GRID) if found else LineString()
 
 
 def read(path, style, size):
     _known(style, size)
-    root = ElementTree.fromstring(Path(path).read_text(encoding="utf-8"))
+    if not Path(path).is_file():
+        raise DielineError(f"{path} does not exist; {'draw this form first' if style == DRAWN else 'run `design-os-brand box` first'}")
+    try:
+        root = ElementTree.fromstring(rec.text_of(path, DielineError))
+        page = tuple(float(v) for v in root.get("viewBox", "").replace(",", " ").split())
+    except (ElementTree.ParseError, ValueError) as error:
+        raise DielineError(f"{path} is not valid SVG: {error}") from None
+    if len(page) != 4:
+        raise DielineError(f"{path} needs a viewBox with four numbers")
     cuts, folds, glue, tears = (_lines(root, name) for name in ("CUT", "CREASE", "GLUE", "PERF"))
     faces = list(polygonize(unary_union([cuts, folds, tears])))
     if style == DRAWN:
@@ -120,8 +137,7 @@ def read(path, style, size):
         folds = unary_union([folds, _lines(root, "PLEAT")])  # a pleat is folded like a crease, but a picture may run over it
     else:
         panels = _label(faces, size) if style == FLAT else _name(faces, glue, folds, size)
-    box = tuple(float(v) for v in root.get("viewBox").split())
-    return Dieline(box, panels, unary_union(list(panels.values())), cuts, folds, tears)
+    return Dieline(page, panels, unary_union(list(panels.values())), cuts, folds, tears)
 
 
 def _size(face):
@@ -148,7 +164,7 @@ def _by_points(faces, root, size):
 
     A closed cut inside a panel is a hole when its name starts with `hole-`. It is not board, so nothing is printed there.
     """
-    points = [(node.get("id"), Point(float(node.get("cx")), float(node.get("cy")))) for group in root.iter("{http://www.w3.org/2000/svg}g")
+    points = [(node.get("id"), Point(*_numbers(node, ("cx", "cy"), "NAMES"))) for group in root.iter("{http://www.w3.org/2000/svg}g")
               if group.get("id") == "NAMES" for node in group]
     panels, open_ = {}, []
     for face in faces:

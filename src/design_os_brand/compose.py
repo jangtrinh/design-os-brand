@@ -1,5 +1,6 @@
 """Turn a layout file into artwork: floods with bleed, the real mark, and text already turned into outlines."""
 import json
+import math
 from xml.sax.saxutils import quoteattr
 
 from shapely.affinity import affine_transform, rotate
@@ -18,7 +19,10 @@ FIELDS = {
 
 
 PARTS = {"floods", "scenes", "items"}
+FLOOD = ({"panels", "colour"}, set())
 SCENE = ({"panels", "file", "x", "y", "width"}, {"recolour", "wraps"})
+NUMBERS = {"x", "y", "width", "size_mm", "leading", "spacing", "weight"}
+LISTS = {"panels", "lines"}
 CRUMB_MM2 = 0.05
 
 
@@ -109,6 +113,7 @@ class _Page:
         return flood_area(self.box, names, bleed, onto)
 
     def flood(self, flood):
+        _fields("flood", flood, *FLOOD)
         return f'<path d="{path_of(self.reach(flood["panels"]))}" fill="{self.colour(flood["colour"])}"/>'
 
     def scene(self, scene):
@@ -135,6 +140,8 @@ class _Page:
         return f'<path d="{path}" fill="{swap.get(shape.fill, shape.fill)}"{rule}{note}/>' if path else ""
 
     def item(self, item):
+        if not isinstance(item, dict):
+            raise LayoutError(f"each item must be an object with a kind, and one is {item!r}")
         if item.get("kind") not in FIELDS:
             raise LayoutError(f"kind must be one of {', '.join(FIELDS)}")
         _fields(item["kind"], item, *FIELDS[item["kind"]])
@@ -180,11 +187,36 @@ class _Page:
         return f'<g id="{self.ident("text")}">' + "".join(parts) + "</g>"
 
 
+def _number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
 def _fields(kind, item, needed, optional):
+    if not isinstance(item, dict):
+        raise LayoutError(f"each {kind} must be an object, and one is {item!r}")
     for name in sorted(set(item) - needed - optional):
         raise LayoutError(f"{kind} has an unknown field {name}")
     for name in sorted(needed - set(item)):
         raise LayoutError(f"{kind} needs {name}")
+    for name in sorted(NUMBERS & set(item)):
+        if not _number(item[name]) and (name, item[name]) != ("weight", None):
+            raise LayoutError(f"{kind}: {name} must be a number, and it is {item[name]!r}")
+    for name in sorted(LISTS & set(item)):
+        if not isinstance(item[name], list) or not item[name] or not all(isinstance(one, str) for one in item[name]):
+            raise LayoutError(f"{kind}: {name} must be a list of text, with one or more in it")
+
+
+def _plan(path):
+    """The layout file as it stands, with the parts that this tool knows."""
+    try:
+        plan = json.loads(rec.text_of(path, LayoutError))
+    except json.JSONDecodeError as error:
+        raise LayoutError(f"{path} is not valid JSON at line {error.lineno}: {error.msg}") from None
+    if not isinstance(plan, dict) or not all(isinstance(rows, list) for name, rows in plan.items() if name in PARTS):
+        raise LayoutError(f"{path} needs one object with the lists {', '.join(sorted(PARTS))}")
+    if set(plan) - PARTS:
+        raise LayoutError(f"unknown part in the layout: {', '.join(sorted(set(plan) - PARTS))}")
+    return plan
 
 
 def _commands(contours, move=(1, 0, 0)):
@@ -204,14 +236,13 @@ def build(folder, surface_id):
     for part in ("dieline", "layout", "artwork"):
         if part not in surface:
             raise LayoutError(f"surface {surface_id} has no {part}")
-    plan = json.loads(rec.inside(folder, surface["layout"]).read_text(encoding="utf-8"))
-    if set(plan) - PARTS:
-        raise LayoutError(f"unknown part in the layout: {', '.join(sorted(set(plan) - PARTS))}")
+    plan = _plan(rec.inside(folder, surface["layout"]))
     page = _Page(folder, data, surface)
     behind = "".join([page.flood(flood) for flood in plan.get("floods", [])] + [page.scene(s) for s in plan.get("scenes", [])])
     panels = {}
     for item in plan.get("items", []):
-        panels.setdefault(item.get("panel"), []).append(page.item(item))
+        drawn = page.item(item)
+        panels.setdefault(item["panel"], []).append(drawn)
     width, height = page.box.view_box[2:]
     body = f'<g id="background">{behind}</g>' + "".join(
         f'<g id="panel-{name}">{"".join(parts)}</g>' for name, parts in panels.items())

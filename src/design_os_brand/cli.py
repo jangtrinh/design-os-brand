@@ -1,6 +1,7 @@
 """The command line. Exit code 0: fine. 1: something must be fixed. 2: the command cannot run."""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -196,14 +197,23 @@ def parser():
     return top
 
 
+def _say(words):
+    """Print, and stop quietly when the reader has what it wanted, as `head` does."""
+    try:
+        print(words, flush=True)
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
         result, text, code = args.run(args)
-    except ERRORS as error:
-        print(json.dumps({"error": str(error)}, ensure_ascii=False) if args.json else f"cannot run: {error}", file=sys.stderr)
+    except (*ERRORS, OSError) as error:
+        why = f"{error.filename}: {error.strerror}" if isinstance(error, OSError) and error.filename else str(error)
+        print(json.dumps({"error": why}, ensure_ascii=False) if args.json else f"cannot run: {why}", file=sys.stderr)
         return 2
-    print(json.dumps(result, ensure_ascii=False, indent=2, default=str) if args.json else text)
+    _say(json.dumps(result, ensure_ascii=False, indent=2, default=str) if args.json else text)
     return code
 
 

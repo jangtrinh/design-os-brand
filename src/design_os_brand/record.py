@@ -53,10 +53,18 @@ def _no_repeats(pairs):
     return seen
 
 
+def text_of(path, error=RecordError):
+    """The text of one file. `error` names the file when it is saved in another encoding."""
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise error(f"{path} is not text in UTF-8; save it again as UTF-8") from None
+
+
 def load(folder):
     path = Path(folder) / FILE
     try:
-        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_no_repeats)
+        return json.loads(text_of(path), object_pairs_hook=_no_repeats)
     except FileNotFoundError:
         raise RecordError(f"{path} does not exist; start with `design-os-brand init`") from None
     except json.JSONDecodeError as error:

@@ -81,7 +81,7 @@ def _mark(folder):
         try:
             wrong = "" if svg.read(rec.inside(folder, form["file"])).shapes else f"{form['file']} draws nothing"
         except svg.SvgError as error:
-            wrong = f"{form['file']}: {error}"
+            wrong = str(error)
         if wrong:
             bad = True
             yield f"mark: /mark/forms/{form['id']}: {wrong}"
