@@ -20,6 +20,7 @@ row (a strip that scrolls by itself), steps (each one higher than the last), dro
 """
 import argparse
 import html
+import json
 import os
 import sys
 from pathlib import Path
@@ -73,7 +74,7 @@ class Html:
         enter = ' class="enter"' if one["enter"] else ""
         if kind == "film":
             seen = (f'<video{enter} src="{self.path(one["src"])}" poster="{self.path(one["poster"])}" width="{one["size"][0]}" height="{one["size"][1]}" muted playsinline controls preload="none" '
-                    f'aria-label="{esc(one["alt"])}" data-play="{esc(__import__("json").dumps(one["play"], ensure_ascii=False))}"></video>')
+                    f'aria-label="{esc(one["alt"])}" data-play="{esc(json.dumps(one["play"], ensure_ascii=False))}"></video>')
         else:
             seen = self.img(one["src"], one["size"], one["alt"], first, enter)
             if one.get("ground"):
