@@ -152,7 +152,7 @@ def test_a_failed_film_leaves_the_old_one(filmed, tmp_path):
     assert tool(filmed, script="film.py").returncode == 0
     before = held(filmed)
     done = tool(filmed, script="film.py", path=breaks(tmp_path))
-    assert done.returncode == 1 and "ffmpeg" in done.stderr and held(filmed) == before
+    assert done.returncode == 1 and "ffmpeg stopped" in done.stderr and "Command '" not in done.stderr and held(filmed) == before
 
 
 @pytest.mark.parametrize("sizes", [{"size": [321, 181]}, {"tall": [181, 320]}])
@@ -196,3 +196,15 @@ def test_the_tall_film_is_called_old_like_the_wide_one(filmed, monkeypatch):
     put(filmed, [{**SHOTS[0], "words": ["Tea"]}, SHOTS[1]], tall=[180, 320])
     found = motion_check.check(filmed)["findings"]
     assert [(one["kind"], one["where"]) for one in found] == [("old-film", "film/film.mp4"), ("old-film", "film/film-tall.mp4")]
+
+
+@pytest.mark.parametrize("shots, more, says", [
+    (SHOTS, {"ink": "blue"}, "`ink`: the record has no colour blue"), ([{**SHOTS[0], "ground": "blue"}], {}, "`ground`: the record has no colour blue"),
+    ([{"mark": True}], {}, "names no table in motion.mark"),
+])
+def test_a_name_that_the_record_does_not_have_is_a_sentence(filmed, edit, shots, more, says):
+    put(filmed, shots, **more)
+    if "motion.mark" in says:
+        edit(filmed, lambda d: d["motion"].pop("mark"))
+    done = tool(filmed, script="film.py")
+    assert done.returncode == 1 and says in done.stderr

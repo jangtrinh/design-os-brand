@@ -4,6 +4,7 @@ A film is one that the record names, the tall one beside it, the mark in motion,
 
 What needs eyes is told and not judged: whether the move is recognised, and whether the page still says everything with motion switched off.
 """
+import base64
 import io
 import json
 import posixpath
@@ -97,6 +98,18 @@ def _read(folder, one):
     return page, text, whole, page.code + code, unread
 
 
+def _still_inside(address):
+    """A still picture written into the page itself, such as the one dot that holds a place."""
+    head, _, body = address.strip().partition(",")
+    if not (head.lower().startswith("data:image/") and head.lower().endswith(";base64")):
+        return False
+    try:
+        with Image.open(io.BytesIO(base64.b64decode(body))) as picture:
+            return not getattr(picture, "is_animated", False)
+    except (OSError, ValueError):
+        return False
+
+
 def _plays(folder, one):
     """({file of the brand that the page plays: whether it loops}, what it plays that is not in the brand folder)."""
     page, text, whole, _, _ = _read(folder, one)
@@ -104,6 +117,7 @@ def _plays(folder, one):
     found = {name: False for name in loaded if name.lower().endswith(VIDEO) or name.lower().endswith(flashes.PICTURES) and flashes.moves(rec.inside(folder, name))}
     away = []
     addresses = [*page.played, *((address, False, False) for address in CSS_URL.findall(REMARK.sub("", whole)))]
+    addresses = [one for one in addresses if not _still_inside(one[0])]
     for address, video, loops in addresses:
         bare = re.split(r"[?#]", address.strip())[0]
         film = video or bare.lower().endswith(VIDEO) or address.strip().lower().startswith(("data:image/gif", "data:video"))
@@ -233,8 +247,11 @@ def check(folder):
             found, told = found + wrong, told + [f"not verified: {line}" for line in open_]
         except motion.MotionError as error:
             found.append({"kind": "table", "where": said["mark"], "advice": str(error)})
-        except flashes.FilmError:
-            pass                                                # `films` holds this file too, and the loop above has named it
+        except flashes.FilmError as error:                      # the loop above names a film that cannot be read; this one it read
+            name = re.sub(r"\.json$", ".mp4", said["mark"])
+            if not any(one["where"] == name for one in found):
+                told.append(f"not verified: {name}, whether it ends on the approved mark")
+                found.append({"kind": "not-verified", "where": name, "advice": f"run `python studio/motion.py BRAND` again, after you move away a film that you made yourself: {error}"})
     for one in pages(data):
         try:
             moves, still, unread = _page(folder, one)

@@ -173,6 +173,13 @@ def main():
     if "motion" not in data:
         raise FilmError("the record has no `motion`; decide how the brand moves first")
     plan = table(path, say.table)
+    roles = {one["role"] for one in data.get("colours", [])}
+    for row in (plan, *plan["shots"], *(row.get("tall", {}) for row in plan["shots"])):
+        for key in ("ground", "ink"):
+            if key in row and (not isinstance(row[key], str) or row[key] not in roles):
+                raise FilmError(f"`{key}`: the record has no colour {row[key]}")
+    if any(row.get("mark") for row in plan["shots"]) and "mark" not in data["motion"]:
+        raise FilmError('a shot shows the mark, and the record names no table in motion.mark')
     if "music" in plan and not plan.get("music_from"):
         raise FilmError("write into `music_from` where the music comes from and what its licence allows")
     names = [one for one in ("wide", "tall") if ("size" if one == "wide" else "tall") in plan and say.only in (None, one)]

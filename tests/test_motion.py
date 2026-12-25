@@ -1,4 +1,6 @@
 """The mark in motion and the safety of films: each fault is planted once, and the check must name it."""
+import base64
+import io
 import json
 import os
 import shutil
@@ -14,6 +16,7 @@ from design_os_brand import checks, flashes, gates, motion, motion_check, record
 from shipped import FOLDERS, ROOT
 
 sys.path.insert(0, str(ROOT / "studio"))
+import film as studio_film  # noqa: E402
 import motion as studio_motion  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not (which("ffmpeg") and which("rsvg-convert")), reason="needs ffmpeg and rsvg-convert")
@@ -201,8 +204,12 @@ def test_the_tool_makes_its_own_files_again_and_those_from_before_it_signed_them
 @pytest.mark.parametrize("folder", [one for one in FOLDERS if "mark" in rec.load(one).get("motion", {})], ids=lambda one: one.name)
 def test_the_files_in_the_examples_are_known_as_made_by_the_tools(folder):
     beside = folder / rec.load(folder)["motion"]["mark"]
-    assert motion.made_svg(beside.with_suffix(".svg")) and motion.made_mark_film(beside.with_suffix(".mp4"))
-    assert all(motion.made_film(folder / one["file"]) for one in rec.load(folder)["motion"].get("films", []))
+    data = rec.load(folder)
+    films = [folder / one["file"] for one in data["motion"].get("films", [])]
+    targets = [(beside.with_suffix(".svg"), motion.made_svg), (beside.with_suffix(".mp4"), motion.made_mark_film), *((one, motion.made_film) for one in films),
+               *((one.with_name("seen.json"), studio_film.seen_by(one.with_suffix(".json"))) for one in films)]
+    assert all(path.is_file() and ours(path) for path, ours in targets)
+    assert [motion.refused(folder, data, path, ours) for path, ours in targets] == [None] * len(targets)
 
 
 def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):
@@ -214,7 +221,7 @@ def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):
 def test_a_film_that_cannot_be_encoded_leaves_the_old_one(moving, tmp_path):
     before = held(moving)
     done = tool(moving, path=breaks(tmp_path))
-    assert done.returncode == 1 and "ffmpeg" in done.stderr and held(moving) == before
+    assert done.returncode == 1 and "ffmpeg stopped" in done.stderr and "Command '" not in done.stderr and held(moving) == before
 
 
 def test_an_odd_size_is_said_before_anything_is_drawn(moving):
@@ -359,4 +366,24 @@ def test_a_remark_is_no_still_version(moving, edit, code):
 def test_a_still_version_is_found_beside_an_address(moving, edit, code):
     shown(moving, edit, "<style>a{transition: color .2s}</style>" + code)
     (moving / "page/x.css").write_text("a{}", encoding="utf-8")
+    assert kinds(moving) == []
+
+
+def test_a_mark_film_whose_last_picture_cannot_be_read_does_not_pass(moving):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=white:s=320x180:r=1:d=3", str(moving / "motion/mark.mp4")], check=True, timeout=60)
+    result = motion_check.check(moving)
+    assert [one["kind"] for one in result["findings"]] == ["not-verified"] and any("mark.mp4" in line for line in result["told"])
+
+
+def test_a_move_without_a_hold_is_made(moving):
+    table(moving, hold=0)
+    done = tool(moving)
+    assert done.returncode == 0, done.stderr
+    assert kinds(moving) == []
+
+
+def test_a_still_picture_written_into_the_page_is_no_film(moving, edit):
+    one = io.BytesIO()
+    Image.new("P", (1, 1)).save(one, "GIF")
+    shown(moving, edit, f'<img src="data:image/gif;base64,{base64.b64encode(one.getvalue()).decode()}">')
     assert kinds(moving) == []

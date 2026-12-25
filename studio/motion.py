@@ -20,9 +20,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from design_os_brand import motion, record as rec  # noqa: E402
 
 
+def run(command, **more):
+    """rsvg-convert or ffmpeg. Its own words go to the screen; the error says which of the two to look at."""
+    try:
+        subprocess.run(command, check=True, **more)
+    except (OSError, subprocess.SubprocessError):
+        raise motion.MotionError(f"{command[0]} stopped or is not installed; read its message above, or install it") from None
+
+
 def draw(scene, second, out):
     """One moment as a PNG."""
-    subprocess.run(["rsvg-convert", "-o", str(out)], input=motion.picture(scene, second).encode(), check=True, timeout=60)
+    run(["rsvg-convert", "-o", str(out)], input=motion.picture(scene, second).encode(), timeout=60)
     return out
 
 
@@ -32,10 +40,10 @@ def film(scene, out):
     moves, whole = round(plan["seconds"] * motion.FPS), round((plan["seconds"] + plan["hold"]) * motion.FPS)
     with tempfile.TemporaryDirectory() as room, ThreadPoolExecutor(6) as many, motion.whole(out) as part:
         list(many.map(lambda n: draw(scene, n / motion.FPS, Path(room) / f"{n:05}.png"), range(moves + 1)))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(motion.FPS), "-i", f"{room}/%05d.png",
-                        "-vf", f"tpad=stop_mode=clone:stop_duration={(whole - moves - 1) / motion.FPS:.4f},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(motion.FPS), "-i", f"{room}/%05d.png",
+                        "-vf", f"tpad=stop_mode=clone:stop_duration={max(0, whole - moves - 1) / motion.FPS:.4f},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                         "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-metadata", f"comment={motion.NOTE}", "-movflags", "+faststart", str(part)], check=True, timeout=600)
+                        "-metadata", f"comment={motion.NOTE}", "-movflags", "+faststart", str(part)], timeout=600)
 
 
 def sheet(scene, out):
@@ -71,7 +79,7 @@ def main():
             sheet(scene, say.sheet)
     except (motion.MotionError, rec.RecordError) as error:
         sys.exit(str(error))
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError) as error:
         sys.exit(f"cannot make the films: {error}")
     print(f"wrote {beside.with_suffix('.svg')} and {beside.with_suffix('.mp4')}")
 
