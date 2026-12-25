@@ -72,7 +72,7 @@ def weave_height(t, where, weave):
     """The rise of the yarns, about 0 to 1, from the pattern place in mm."""
     split = t.node("ShaderNodeSeparateXYZ", {0: where}).outputs
     drift = t.node("ShaderNodeTexNoise", {"Vector": where, "Scale": 0.16, "Detail": 3.0}).outputs["Fac"]
-    x = t.math("ADD", split[0], t.math("MULTIPLY", drift, 2.6))
+    x = t.math("ADD", split[0], t.math("MULTIPLY", drift, 0.5 if weave == "twill" else 2.6))
     y = split[1]
     if weave == "jersey":
         u, v = t.math("DIVIDE", x, 1.15), t.math("DIVIDE", y, 1.05)
@@ -84,7 +84,7 @@ def weave_height(t, where, weave):
         over = t.math("MULTIPLY", t.math("SINE", u), t.math("SINE", v))
         rows = t.math("ABSOLUTE", t.math("SINE", t.math("ADD", u, v)))
         return t.math("ADD", 0.5, t.math("ADD", t.math("MULTIPLY", over, 0.45), t.math("MULTIPLY", rows, 0.2)))
-    slant = t.math("MULTIPLY", t.math("ADD", x, y), 2 * pi / 1.6)
+    slant = t.math("MULTIPLY", t.math("ADD", x, y), 2 * pi / 0.95)
     return t.math("ADD", 0.5, t.math("MULTIPLY", t.math("SINE", slant), 0.5))
 
 
@@ -206,7 +206,7 @@ def tubes(name, runs, radius, skin, sides=6):
         side /= np.maximum(np.linalg.norm(side, axis=1), 1e-9)[:, None]
         over = np.cross(side, along)
         for i in range(n):
-            r = radius * (0.4 if i in (0, n - 1) else 1.0)
+            r = radius * (0.7 if i in (0, n - 1) else 1.0)
             points.extend(line[i] + r * (cos(a) * side[i] + sin(a) * over[i]) for a in ang)
         faces.extend((start + i * sides + s, start + i * sides + (s + 1) % sides, start + (i + 1) * sides + (s + 1) % sides, start + (i + 1) * sides + s)
                      for i in range(n - 1) for s in range(sides))
@@ -288,7 +288,8 @@ def embroidery(name, one, origin, place, angle=38.0, pitch=0.42, longest=6.5):
             if ink[a] < 0 or b - a < 3:
                 continue
             step = int(longest / 0.2)
-            cuts = [a, *range(a + step // (1 + row % 2), b - 3, step), b - 1]
+            phase = int(step * ((row * 0.382) % 1))                  # stitch ends are spread over the rows, not along the outline
+            cuts = [a, *(c for c in range(phase + step * ((a - phase) // step), b - 3, step) if c > a + 3), b - 1]
             for p, q in zip(cuts, cuts[1:]):
                 shade = tuple((colours[ink[a]] * 255).round().astype(int).clip(0, 255))
                 found.setdefault(shade, []).append(spots[np.linspace(p, q, max(3, int((q - p) / 5) + 2)).round().astype(int)] + start)
@@ -299,7 +300,7 @@ def embroidery(name, one, origin, place, angle=38.0, pitch=0.42, longest=6.5):
         runs = []
         for p, w in zip(np.split(pos, ends), np.split(way, ends)):
             high_ = np.full((len(p), 1), 0.75)
-            high_[[0, -1]] = 0.2                                     # a stitch goes into the cloth at its two ends
+            high_[[0, -1]] = 0.58                                    # a stitch goes into the cloth at its two ends
             runs.append((p + w * high_, w))
         tubes(f"{name} thread", runs, 0.27, thread_skin(f"{name} satin", "#%02x%02x%02x" % shade, 0.4), sides=5)
 

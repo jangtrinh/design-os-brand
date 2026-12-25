@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import drape  # noqa: E402
 import values  # noqa: E402
 
 LIMITS = {"round": (500, 660), "front": (85, 130)}
@@ -113,6 +114,12 @@ class Panel:
         th, t = self.angles(spots)
         return self.crown.point(th, t), self.crown.normal(th, t), np.ones(len(th), bool)
 
+    def bridged(self, spots):
+        """For a sewn label: it is stiff and goes over the seam instead of into it."""
+        th, t = self.angles(spots)
+        way = self.crown.normal(th, t)
+        return self.crown.plain(th, t) + way * 2.0, way, np.ones(len(th), bool)
+
 
 def shape_of(goods, item):
     """The size and the face of the cap, with every print checked against its panel."""
@@ -170,7 +177,7 @@ def body(cloth, crown, goods, skin, lining):
                 cloth.print_layer(outer, one, (0, 0))
         sheet(cloth, f"{name} {where}", crown, (lo, hi), 0.0, outer, panel.pattern)
         for one in rows:
-            cloth.add_thread(one, (0, 0), panel)
+            cloth.add_thread(one, (0, 0), panel.bridged if one["process"] == "woven" else panel)
     sheet(cloth, f"{name} inside", crown, (-180, 180), -1.9, lining, round_uv, flip=True, rows=60)
     th = np.radians(np.linspace(-180, 180, 577))
     rim = [crown.point(th, crown.low(th) + step, 0.0) for step in (0.0, 0.01)]
@@ -254,27 +261,31 @@ def visor(cloth, crown, goods, skin, thread):
     tip = crown.a * sin(VISOR_TURN)
     half = lambda x: 0.3 + (VISOR_HALF - 0.3) * np.sqrt(np.clip((tip - np.abs(x)) / 6.0, 0, 1))  # noqa: E731  the two sheets close at the tips
     rows, cols = 110, len(s)
-    levels = [0.42, 0.53, 0.64, 0.75, 0.86, 0.955]
+    out = np.gradient(far, axis=0)
+    out = np.stack([out[:, 1], -out[:, 0]], -1)
+    out /= np.linalg.norm(out, axis=1, keepdims=True) + 1e-12
+    out *= np.sign((out * (far - near * 0.6)).sum(1, keepdims=True) + 1e-9)
+    lines = []                                                       # rows of thread that run along the edge until they meet the crown
+    for inset in (4.0, 9.5, 15.0, 20.5, 26.0, 31.5):
+        row = far - out * inset * k
+        clear = row[:, 1] < -crown.b * np.sqrt(np.clip(1 - (row[:, 0] / crown.a) ** 2, 0, 1)) - 2.5
+        clear &= np.abs(row[:, 0]) < crown.a * sin(VISOR_TURN) - 3
+        lines.append(row[clear])
     v = np.linspace(0, 1, rows)
     flat = start[None] + (far - start)[None] * v[:, None, None]
     spots = flat.reshape(-1, 2)
-    hollow = -0.45 * np.exp(-((np.abs(v[:, None] - np.array(levels)).min(1)) * VISOR_LONG * k / 1.3) ** 2)     # each row of thread pinches the cloth
-    dent = np.repeat(hollow, cols) * np.clip((tip - np.abs(spots[:, 0])) / 20, 0, 1)
+    pinch = np.min([drape.seg_dist(spots, line) for line in lines], axis=0)
+    dent = -0.45 * np.exp(-(pinch / 1.3) ** 2)                       # each row of thread pinches the cloth
     z, thick = height(spots), half(spots[:, 0])
     top = np.column_stack([spots, z + thick + dent])
     under = np.column_stack([spots, z - thick - dent * 0.6])
     cloth.mesh(f"{name} visor top", top, grid(rows, cols, True), [skin], uvs={"mm": spots})
     cloth.mesh(f"{name} visor under", under, grid(rows, cols), [skin], uvs={"mm": spots})
-    out = np.gradient(far, axis=0)
-    out = np.stack([out[:, 1], -out[:, 0]], -1)
-    out /= np.linalg.norm(out, axis=1, keepdims=True) + 1e-12
-    out *= np.sign((out * (far - near * 0.6)).sum(1, keepdims=True) + 1e-9)
     ez, eh = height(far), half(far[:, 0])
     lip = np.concatenate([np.column_stack([far + out * (eh * sin(w))[:, None], ez + eh * cos(w)]) for w in np.linspace(0, pi, 10)])
     cloth.mesh(f"{name} visor edge", lip, grid(10, cols), [skin], uvs={"mm": np.column_stack([lip[:, 0], lip[:, 1] + lip[:, 2]])})
     a = np.arange(rows * cols).reshape(rows, cols)
     tris = np.concatenate([np.stack([a[:-1, :-1], a[:-1, 1:], a[1:, 1:]], -1).reshape(-1, 3), np.stack([a[:-1, :-1], a[1:, 1:], a[1:, :-1]], -1).reshape(-1, 3)])
-    lines = [(start + (far - start) * level)[np.abs(s) < 0.64 + 0.2 * level] for level in levels]   # the rows stop short of the tips
     for points, up in ((top, 1.0), (under, -1.0)):
         surface = cloth.Surface(points, spots, tris, 1.0)
         surface.normals = np.tile([0.0, 0.0, up], (len(points), 1))
