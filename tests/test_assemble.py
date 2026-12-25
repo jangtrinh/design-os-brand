@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from design_os_brand import assemble, dieline, record as rec, validation
+from design_os_brand import assemble, dieline, own_files, record as rec, validation
 from shipped import FOLDERS, LABEL, ROOT, copy, needs_press, surface_of
 
 SKILL = ROOT / "skills/es-brand-identity"
@@ -31,6 +31,9 @@ def test_an_example_builds_from_its_spec_and_passes_validate(folder, tmp_path):
     assert validation.judge(tmp_path / "new")["problems"] == []
     surface = surface_of(source)
     assert (tmp_path / "new" / surface["artwork"]).read_bytes() == (source / surface["artwork"]).read_bytes()
+    made = json.loads((tmp_path / "new" / own_files.MADE).read_text(encoding="utf-8"))
+    assert {line["tool"] for line in made.values()} == {"motion.py", "film.py", "site.py"}
+    assert [own_files.kept(tmp_path / "new", line["tool"], tmp_path / "new" / name) for name, line in made.items()] == [None] * len(made)
 
 
 def test_a_spec_never_carries_an_approval(source, spec, tmp_path):

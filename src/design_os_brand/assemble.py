@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from design_os_brand import checks, compose, dieline, gates, kit, printfile, proof, record as rec
+from design_os_brand import checks, compose, dieline, gates, kit, own_files, printfile, proof, record as rec
 
 KEYS = {"record", "layouts"}
 
@@ -69,6 +69,7 @@ def _fill(room, drawings, record, layouts, names):
     for name in names:
         rec.inside(room, name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(rec.inside(drawings, name), rec.inside(room, name))
+    own_files.carry(drawings, room, names)
     for name, plan in layouts.items():
         _put(room, name, json.dumps(plan, ensure_ascii=False, indent=1) + "\n")
     rec.save(room, record)

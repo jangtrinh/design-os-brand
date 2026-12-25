@@ -42,6 +42,15 @@ def remember(folder, tool, *outs):
         part.write_text(json.dumps(dict(sorted(held.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def carry(source, folder, names):
+    """A copy of a brand takes the lines about its files along, so that the tools know their own files there too."""
+    held = {name: line for name, line in _made(source).items() if name in names}
+    if held:
+        path = rec.inside(folder, MADE)
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(held, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def kept(folder, tool, out):
     """Why the file that is there must stay, or nothing."""
     if not Path(out).exists():
