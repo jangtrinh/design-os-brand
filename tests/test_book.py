@@ -2,6 +2,7 @@ import json
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -245,3 +246,174 @@ def test_help_is_an_answer(name):
     done = subprocess.run([sys.executable, str(ROOT / f"studio/{name}.py"), "--help"], capture_output=True, text=True)
     assert done.returncode == 0 and "BRAND" in done.stdout
     assert subprocess.run([sys.executable, str(ROOT / f"studio/{name}.py")], capture_output=True).returncode == 1
+
+
+def told(pdf):
+    """The text of a PDF in the order it was written, with every run of spaces and line ends as one space."""
+    out = subprocess.run(["pdftotext", "-raw", str(pdf), "-"], capture_output=True, encoding="utf-8", check=True).stdout
+    assert unicodedata.is_normalized("NFC", out)
+    return " ".join(out.split())
+
+
+@pytest.fixture
+def poppler(has_rsvg):
+    if not all(map(shutil.which, ("pdftotext", "pdftoppm", "pdffonts"))):
+        pytest.skip("poppler is not installed")
+
+
+def one_page(studio, page, room, layer=True):
+    """One page as `book.main` writes it, or without its text."""
+    room.mkdir()
+    names, settings = studio[1].embedded(room, [font for *_, font in page.told])
+    (room / "page.svg").write_text(page.svg(names if layer else None), encoding="utf-8")
+    subprocess.run(["rsvg-convert", "--unlimited", "-f", "pdf", "-o", str(room / "page.pdf"), str(room / "page.svg")], check=True, env=settings)
+    subprocess.run(["pdftoppm", "-r", "48", "-png", "-singlefile", str(room / "page.pdf"), str(room / "seen")], check=True)
+    return room / "page.pdf", (room / "seen.png").read_bytes()
+
+
+def printed(folder):
+    """The sentences of the two records that the book prints."""
+    data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
+    plan = json.loads((folder / "board/board.json").read_text(encoding="utf-8"))
+    base, mark, colours = data["foundation"], data["mark"], {c["role"]: c for c in data["colours"]}
+    rows = [base["promise"], base["audience"], *base["proof"], *base["refuses"], data["taste"]["heroes"][0]["why"]]
+    rows += [form["use"] for form in mark.get("forms", [])] + [plan.get("white", {}).get("line", "")]
+    rows += [rule["statement"] for rule in data["rules"]] + data["taste"]["vetoes"] + plan["open"] + [plan["sample"]]
+    rows += [one[key] for one in plan.get("objects", []) for key in ("name", "line")]
+    rows += [row[key] for row in plan.get("drawings", []) if not row.get("titled") for key in ("name", "size")]
+    for role in plan["inks"]:
+        rows += [colours[role]["name"], "#" + "".join(f"{round(v * 255):02x}" for v in colours[role]["srgb"])]
+    pairs = [p for p in data["pairs"] if p["use"] == "text" and {p["front"], p["back"]} <= set(colours)][:3]
+    rows += [f"{colours[p['front']]['name'].lower()} trên {colours[p['back']]['name'].lower()}" for p in pairs]
+    rows += [face["family"] for face in data["type"]]
+    import flats
+    rows += [flats.short(data, s) for s in data["surfaces"] if "artwork" in s and "dieline" in s and s["id"] not in plan.get("leave", [])]
+    return [" ".join(row.split()) for row in rows if row]
+
+
+@pytest.mark.parametrize("name", sorted(path.parent.name for path in ROOT.glob("examples/*/brand.json")))
+def test_every_sentence_of_the_record_comes_back_from_the_pdf(studio, poppler, tmp_path, name):
+    folder = ROOT / "examples" / name
+    studio[0].main(folder, tmp_path / "book.pdf")
+    said, wanted = told(tmp_path / "book.pdf"), printed(folder)
+    assert len(wanted) > 20 and [row for row in wanted if unicodedata.normalize("NFC", row) not in said] == []
+    assert out_of_order(said, reading(folder)) is None
+
+
+def reading(folder):
+    """What the book says from the first page to the last."""
+    data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
+    plan = json.loads((folder / "board/board.json").read_text(encoding="utf-8"))
+    base = data["foundation"]
+    rows = [base["promise"], base["audience"], *base["proof"], *base["refuses"], *(rule["statement"] for rule in data["rules"])]
+    return rows + [one["line"] for one in plan.get("objects", [])] + plan["open"]
+
+
+def out_of_order(said, rows):
+    """The first row that does not come after the one before it."""
+    at = 0
+    for row in (unicodedata.normalize("NFC", " ".join(row.split())) for row in rows):
+        at = said.find(row, at)
+        if at < 0:
+            return row
+        at += len(row)
+
+
+def test_words_in_the_wrong_order_are_seen():
+    assert out_of_order("một hai ba", ["một", "ba"]) is None and out_of_order("một hai ba", ["ba", "một"]) == "một"
+
+
+@pytest.mark.parametrize("font", ("examples/lung-deo/fonts/NationalPark-Regular.ttf", "fonts/ngay-ngan/variable/NgayNgan[wght].ttf"))
+def test_marks_codes_and_numbers_come_back_with_the_layout_kept(studio, poppler, tmp_path, font):
+    folder = bare(tmp_path / "bare")
+    shutil.copyfile(ROOT / font, folder / "fonts/test.ttf")
+    data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
+    data["type"] = [{**data["type"][0], "file": "fonts/test.ttf"}]
+    (folder / "brand.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    page, rows = studio[1].Page(folder, 1200, 500), ("Con đường uốn khúc trong logo", "một tôm hai lá", "#235142", "C90 M45 Y75 K45, 80 °C, 9,0")
+    for n, row in enumerate(rows):
+        page.say(40, 90 + n * 90, row, 44)
+    pdf = one_page(studio, page, tmp_path / "page")[0]
+    out = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, encoding="utf-8", check=True).stdout
+    assert unicodedata.is_normalized("NFC", out) and [line.strip() for line in out.splitlines() if line.strip()] == list(rows)
+
+
+def test_the_text_changes_no_pixel_and_without_it_nothing_comes_back(studio, poppler, tmp_path):
+    made = studio[0].Book(BRAND)
+    made.why()
+    page, promise = made.pages[0], made.data["foundation"]["promise"]
+    held, seen = one_page(studio, page, tmp_path / "with")
+    bare, before = one_page(studio, page, tmp_path / "without", layer=False)
+    assert promise in told(held) and promise not in told(bare) and seen == before
+
+
+def test_marks_typed_apart_come_back_composed(studio, poppler, tmp_path):
+    page = studio[1].Page(BRAND, 600, 200)
+    apart = unicodedata.normalize("NFD", "một tôm hai lá")
+    page.say(20, 100, apart + "\u00a0150\u00a0×\u00a050 <&>", 30)
+    assert "một tôm hai lá 150 × 50 <&>" in told(one_page(studio, page, tmp_path / "page")[0])
+
+
+def test_a_variable_font_gives_its_words(studio, poppler, tmp_path):
+    folder = bare(tmp_path / "bare")
+    shutil.copyfile(ROOT / "fonts/ngay-ngan/variable/NgayNgan[wght].ttf", folder / "fonts/Ngay[wght].ttf")
+    data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
+    data["type"] = [{**data["type"][0], "family": "Ngay Ngan", "file": "fonts/Ngay[wght].ttf"}]
+    (folder / "brand.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    studio[0].main(folder, tmp_path / "book.pdf")
+    said = told(tmp_path / "book.pdf")
+    assert data["foundation"]["promise"] in said and all(row["statement"] in said for row in data["rules"])
+    fonts = subprocess.run(["pdffonts", str(tmp_path / "book.pdf")], capture_output=True, text=True, check=True).stdout.splitlines()[2:]
+    assert fonts and all("BookFace0" in row and " yes " in row for row in fonts)
+
+
+def test_a_drawing_with_live_text_stops_the_book(studio, tmp_path):
+    folder = bare(tmp_path / "bare")
+    master = folder / "mark/master.svg"
+    master.write_text(master.read_text(encoding="utf-8").replace("</svg>", '<text x="1" y="9">Trà</text></svg>'), encoding="utf-8")
+    with pytest.raises(SystemExit, match="mark/master.svg holds live text"):
+        studio[0].main(folder, tmp_path / "book.pdf")
+    assert not (tmp_path / "book.pdf").exists()
+
+
+def test_without_a_grid_the_columns_stand_where_they_did(studio):
+    import board
+    at, side = board.places({})
+    assert side == 72 and [wide for _, wide in at] == [470, 700, 460, 434]
+    assert [round(x, 2) for x, _ in at] == [72, 606, 1370, 1894]
+    made = studio[0].Book(BRAND)
+    assert made.side == 130
+    assert made.row(3, 80) == [(130 + n * ((2400 - 260 - 160) / 3 + 80), (2400 - 260 - 160) / 3) for n in range(3)]
+
+
+def test_a_grid_moves_the_columns_of_the_page_and_the_book(studio, tmp_path):
+    import board
+    grid = {"columns": 12, "gutter": 24, "margin": 0.05}
+    at, side = board.places({"grid": grid})
+    step = (2400 - 240 - 11 * 24) / 12
+    assert side == 120 and [round(x, 2) for x, _ in at] == [round(120 + n * 3 * (step + 24), 2) for n in range(4)]
+    assert at[-1][0] + at[-1][1] == pytest.approx(2400 - 120)
+    folder = bare(tmp_path / "bare")
+    board.main(folder)
+    path = folder / "board/board.json"
+    path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "grid": grid}, ensure_ascii=False), encoding="utf-8")
+    assert board.current(folder) is None
+    made = studio[0].Book(folder)
+    made.why()
+    starts = {round(x, 2) for x, *_ in made.pages[0].told}
+    assert starts == {round(120 + n * 4 * (step + 24), 2) for n in range(3)}
+
+
+@pytest.mark.parametrize("grid, said", [
+    ({"columns": 12, "gutter": 24}, "needs `columns`, `gutter` and `margin`"),
+    ({"columns": 12, "gutter": 24, "margin": 100, "rows": 3}, "nothing else"),
+    ({"columns": 0, "gutter": 24, "margin": 100}, "whole number"),
+    ({"columns": 12, "gutter": -1, "margin": 100}, "0 or more"),
+    ({"columns": 12, "gutter": 24, "margin": 0.4}, "leaves no room"),
+    ({"columns": 12, "gutter": 300, "margin": 100}, "leaves no room"),
+    ({"columns": 2, "gutter": 24, "margin": 100}, "4 blocks"),
+    ({"columns": 4, "gutter": 180, "margin": 600}, "narrower than")])
+def test_a_grid_that_cannot_be_laid_out_is_told(studio, grid, said):
+    import board
+    with pytest.raises(SystemExit, match=said):
+        board.places({"grid": grid})
