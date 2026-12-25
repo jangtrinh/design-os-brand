@@ -4,7 +4,8 @@
   docs/assets/img/*.webp    the printed sheet, one corner of it before the cut, and the pictures of both brands
 
 Run it after an example changes: python3 scripts/site_assets.py. It needs librsvg. The clips and the two group pictures
-(film/*-open*.mp4, img/*-open*.webp, img/*-all*.webp) are Blender pictures of the same print files, made for the film.
+(film/*-open*.mp4, img/*-open*.webp, img/*-all*.webp) are Blender pictures of the same print files, made for the film. The two pictures of
+web pages (img/*-page.webp) are the first screen of examples/*/page/index.html in a browser, 1440 by 1080 pixels.
 """
 import json
 import subprocess
@@ -23,8 +24,8 @@ from design_os_brand import fold, poses, record as rec  # noqa: E402
 OUT, TEA = ROOT / "docs/assets", ROOT / "examples/lung-deo"
 SHEET_PX, CORNER_PX, CORNER = 8, 44, (118, 8.4, 46, 28)
 WIDE, WEBP = 1600, {"quality": 84, "method": 6}
-PICTURES = {"lung-deo": ("halfway", "levels", "refill", "sachet", "coasters"),
-            "cham-pha": ("cham", "mam", "bags", "picks")}
+PICTURES = {"lung-deo": ("stage/halfway", "stage/levels", "stage/refill", "stage/sachet", "stage/coasters", "goods/shirt", "goods/mug", "launch/story"),
+            "cham-pha": ("stage/cham", "stage/mam", "stage/bags", "stage/picks", "goods/shirt", "goods/bag")}
 
 
 def crease_tree(box, entry):
@@ -82,9 +83,9 @@ def main():
     fine.crop([round(v * CORNER_PX) for v in (x, y, x + w, y + h)]).save(OUT / "img/corner.webp", **WEBP)
     for brand, names in PICTURES.items():
         for name in names:
-            picture = Image.open(ROOT / f"examples/{brand}/stage/{name}.jpg").convert("RGB")
+            picture = Image.open(ROOT / f"examples/{brand}/{name}.jpg").convert("RGB")
             picture.thumbnail((WIDE, WIDE), Image.LANCZOS)
-            picture.save(OUT / f"img/{brand}-{name}.webp", **WEBP)
+            picture.save(OUT / f"img/{brand}-{Path(name).name}.webp", **WEBP)
     print(f"{len(box.panels)} panels, {sum(len(v) for v in PICTURES.values())} pictures")
 
 

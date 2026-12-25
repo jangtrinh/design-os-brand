@@ -56,6 +56,12 @@ in pink and their fold and tear lines in dashed blue. `--help` lists the extra k
 mark is shown all in white. `drawings` adds pages for the maker with measured drawings of the pieces that are not flat print: a tray, a bowl, a card of bamboo, or a sheet that
 shows how a box is glued. A drawing with its own title gets the whole page when its row says `"titled": true`.
 
+The words of the book are text, so they can be searched and copied. The PDF therefore holds the letters of your fonts: check that their licence allows it.
+A drawing with live text stops the book, because it would need a font that the reader may not have; turn its words into outlines.
+
+`grid` in the same file, such as `{"columns": 12, "gutter": 32, "margin": 0.05}`, lines up the columns of the brand page and of most rows in the book. Without it, both keep
+their own columns. Look at both: a brand with many inks needs the room that the plain page gives them.
+
 ## Clothes and things to use
 
 A scene item can name a row of `goods` in place of a pack:
@@ -102,6 +108,19 @@ by themselves, taken from `pictures`.
 
 It writes `seen.json` beside the film, a list of what each shot shows. Name that list in `places`, and the film in `motion.films`: `kit` then counts what people see, and
 `motion` measures flashes and tells when the film is older than its table, a picture, the mark or a colour. The examples keep the wide film; the tall one comes from the same command.
+
+## A web page
+
+```bash
+python studio/site.py BRAND
+```
+
+`page/page.json` in the brand folder is the whole page: one sentence and one button on top, then chapters, then one closing line with the same button. Each chapter after the first
+says how it follows the one before, with `then`: "but" or "so". A chapter shows pictures, drawings, a film, a thing from `goods` or a surface, and the tool marks on the page
+which part of the kit that is, so `kit` can count it. Fonts and colours come from the record, and so does the way things come in. `style` names a file of the brand's own css
+for what makes this page look like this brand. `--help` lists the layouts. `--check` says whether the page still matches its table.
+
+The page stands in the brand folder beside the files that it shows and loads nothing from a network. Open it in a browser at 375, 768 and 1440 pixels before you show it.
 
 ## The launch
 

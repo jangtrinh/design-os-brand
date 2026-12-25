@@ -240,6 +240,14 @@ class Table:
         path = self.file(name, "style", {".css"})
         css = path.read_text(encoding="utf-8")
         bare = re.sub(r"/\*.*?\*/", " ", css, flags=re.S)
+        depth = 0
+        for number, line in enumerate(re.sub(r"/\*.*?\*/", lambda m: "\n" * m[0].count("\n"), css, flags=re.S).split("\n"), 1):
+            for sign in re.findall(r"[{}]", line):
+                depth += 1 if sign == "{" else -1
+                if depth < 0:
+                    raise SiteError(f"{name}, line {number}: this }} closes nothing, and a browser drops the rule after it; take it out")
+        if depth:
+            raise SiteError(f"{name} opens {depth} more {{ than it closes; a browser drops what follows")
         for found, why in ((r"</style", "a closing style tag"), (r"@import", "@import"), (r"blur\s*\(", "a blur"), (r"\binfinite\b", "motion that never ends"),
                            (r"cubic-bezier|\blinear\s*\(", "an ease of its own (use var(--ease))"), (r"\\", "a backslash")):
             if re.search(found, bare, re.I):

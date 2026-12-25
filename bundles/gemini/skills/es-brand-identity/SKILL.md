@@ -94,7 +94,7 @@ follows, in order, and stops at the first fault.
 | A viewer sees something crude in the mark | Drop the idea and start from another one |
 | `launch` finds `contrast` or `outside-the-safe-area` | Move the words with `stand`, `share` or `crop` in the table, and make the picture again. Never edit the picture |
 | `goods` finds `line`, `gap`, `letter`, `cannot-stand-there` or `cannot-be-seen` | Draw it wider, print it larger, move it with `at`, or take another ink. A maker who prints finer gives a number: write it into `printer_limits` with where it comes from |
-| `kit` finds `no-place` or `old-picture` | Show the part where it belongs, or write in `places.left_out` why nobody sees it. Render an old picture again |
+| `kit` finds `no-place`, `old-picture`, `no-such-file` or `only-on-this-computer` | Show the part, or say in `places.left_out` why nobody sees it. Render an old picture again. Write each path from the brand folder |
 
 ## References
 

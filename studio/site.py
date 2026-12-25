@@ -192,6 +192,9 @@ def main(argv=None):
         return 1
     print("\n".join(chain))
     print(out.name, "written")
+    for face in rec.load(args.brand)["type"]:
+        if face.get("outlined_only"):
+            print(f"not verified: {face['family']} is typed on this page and the record says `outlined_only`; look at its accents on a Windows computer")
     return 0
 
 

@@ -28,6 +28,9 @@
   The check measures every film against the flash limits of WCAG 2.2 and stops a page that has no still version. Both examples have a moving mark.
 - `studio/film.py` makes a short film from one table, wide and tall: pictures, words, and the brand's own move. It writes the list of what people see in it, so that `kit`
   can count it. `motion` tells when a film is older than its table, a picture, the mark or a colour.
+- `studio/site.py` makes a web page from one table: one sentence and one button on top, then chapters that each follow by but or so, with the brand's own letters, colours and
+  move. Both examples have one.
+- The words of the brand book are text, so a reader can search and copy them, and `grid` in `board.json` lines up the columns. A drawing with live text stops the book.
 - The folder to hand over holds the clothes and things, the launch, the motion and the page too, each with a page for the person who makes or posts them.
 - `studio/lines.py` turns a model file into a drawing in lines of one width, with the hidden parts left out. Lines shorter than the pen can show are dropped.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for

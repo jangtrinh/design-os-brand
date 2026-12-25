@@ -2,7 +2,7 @@
 
 From a brief to a box a printer can make, with one record that every step reads.
 
-A command line tool your AI agent uses to make a logo, a label and a box, and to check them for print.
+A command line tool your AI agent uses to make a logo, a box, clothes, a web page and a film, and to check them.
 
 **[See it on the website](https://jangtrinh.github.io/design-os-brand/)** · [Tiếng Việt](https://jangtrinh.github.io/design-os-brand/vi/)
 
@@ -21,7 +21,7 @@ the label shows what the law asks. An owner approves the rest, in their own word
 | The way from A to Z | [Twenty-four steps](skills/es-brand-identity/workflow.md), each with the words you say to your agent. [Bản tiếng Việt](docs/quy-trinh-a-z.md) |
 | The skill | `es-brand-identity` for Claude Code, Codex, Gemini CLI and Grok Build |
 | The knowledge | [Fourteen guides](skills/es-brand-identity/references) on marks, colour, cartons, Vietnamese letters, food labels, names, clothes, picture sizes, shops, motion and pictures of people, with the source beside each claim |
-| The studio | Pictures, the brand page, the brand book and the folder you hand over, all made from the print files |
+| The studio | Pictures of packs, clothes and things, launch pictures, the mark in motion, a film, a web page, the brand book and the folder you hand over. All of it is made from the print files and the record |
 | A typeface | [Ngay Ngan](fonts/ngay-ngan), our own sans for Vietnamese in nine weights, open under the SIL Open Font License |
 | Two finished brands | Every file in [examples](examples), and the hand-over folders on the [release page](https://github.com/jangtrinh/design-os-brand/releases) |
 
@@ -100,6 +100,11 @@ Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesi
 
 <!-- examples:end -->
 
+## A real brand made with it
+
+Both brands above are invented. JANG is not: it belongs to the person who makes this tool. It went through the same steps, from the mark to
+a typeface, boxes, clothes, a web page and a film. [See it on jang.work/brand](https://www.jang.work/brand). Its source files are not in this repository.
+
 ## What it does
 
 | Step | Command | Result |
@@ -115,6 +120,7 @@ Printed by flexo on adhesive-label; digital on adhesive-label; gravure on adhesi
 | Go past the pack | `kit` | Each thing you made and where people see it, a listed picture that does not exist, patterns that do not join, AI pictures without a label, words the brand refuses |
 | Make clothes and things to use | `goods` | Lines, gaps and letters too small for the way each shirt, bag or mug is printed, inks the file should not have, a print larger than its area or one under a handle or on a seam |
 | Move | `motion` | Films that flash, a page that moves for people who switched motion off, a moving mark that ends on another mark |
+| Show all of it | `studio/site.py`, `studio/film.py` | A web page and a short film, each made from one table |
 | Launch | `launch` | Launch pictures with a wrong size, words that cannot be read, numbers without a source, posts that still wait for something |
 | Before you hand over | `validate`, `look` | One line for each problem, and one picture of everything an eye must judge |
 

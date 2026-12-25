@@ -364,7 +364,7 @@ Cho thương hiệu một cách chuyển động, lấy từ chính logo. Nói r
 Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mình đã làm. Phần sau nối phần trước bằng nhưng hoặc vì vậy. Đầu trang có một câu và một nút. Rồi chứng minh món nào trong bộ cũng có chỗ.
 ```
 
-- **AI làm**: Gắn `data-part` vào chỗ cho thấy từng món, và ghi các cảnh phim thành một danh sách. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu.
+- **AI làm**: Viết trang thành một bảng, `page/page.json`: mỗi đoạn nói một điều, cho thấy điều đó, và nối đoạn trước bằng nhưng hoặc vì vậy. `python studio/site.py BRAND` dựng trang và tự đánh dấu hình nào cho thấy món nào. Viết phim trong `film/film.json` rồi chạy `python studio/film.py BRAND`. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu.
 - **Bạn nhận**: Một trang, một phim, `places` trong `brand.json`
 - **Xong khi**: Phép kiểm `kit` đạt, và món nào bỏ ra ngoài cũng có lý do.
 - **Bạn quyết**: Cho ra mắt

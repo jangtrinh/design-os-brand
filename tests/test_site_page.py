@@ -177,6 +177,8 @@ def test_a_picture_that_cannot_be_read(tmp_path, capsys):
     ("@media (prefers-reduced-motion:no-preference){h1{animation:x var(--slow) infinite}}", "never ends"),
     ("@media (prefers-reduced-motion:no-preference){h1{transition:color var(--slow) cubic-bezier(0,2,1,1)}}", "ease of its own"),
     ("@import 'x.css';", "@import"),
+    ("@media (max-width:56rem){h1{margin:0}\n}\n}\nh2{margin:0}", "line 3: this } closes nothing"),
+    ("@media (max-width:56rem){h1{margin:0}", "opens 1 more {"),
     ("h1{background:url(https://example.invalid/a.png)}", "must be a path"),
     ("h1{background:url(../gone.png)}", "names no file"),
     ("</style><script>", "closing style tag"),
@@ -262,7 +264,8 @@ def test_an_example_page_is_current_and_whole(folder):
     data = rec.load(folder)
     left_out = {row["part"] for row in data["places"].get("left_out", [])}
     shown = {part for held in re.findall(r'data-part="([^"]*)"', text) for part in held.split()}
-    assert shown == set(kit.parts(data)) - left_out
+    in_film = {part for shows in json.loads((folder / "film/seen.json").read_text(encoding="utf-8")).values() for part in shows if part.startswith("pictures/film-")}
+    assert shown == set(kit.parts(data)) - left_out - in_film                     # the closer pictures of the film are seen there
     assert any(one["kind"] == "page" and one["file"] == "page/index.html" for one in data["places"]["seen_in"])
     assert kit.check(folder)["ok"] and motion_check.check(folder)["ok"]
     assert all(re.search(r' width="\d+" height="\d+" alt="', tag) for tag in re.findall(r"<img [^>]*>", text))

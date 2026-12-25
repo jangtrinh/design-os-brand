@@ -21,6 +21,9 @@ import workflow  # noqa: E402
 DOCS, HOME, REPO = ROOT / "docs", "https://jangtrinh.github.io/design-os-brand/", "https://github.com/jangtrinh/design-os-brand"
 DATE = "2026-12-24"
 SIZES = {"levels": (800, 1000)}
+PAST = (("wide", "shirt", ("lung-deo", "goods"), (1600, 1000)), ("tall", "story", ("lung-deo", "launch"), (900, 1600)), ("third", "mug", ("lung-deo", "goods"), (1600, 1000)),
+        ("third", "shirt", ("cham-pha", "goods"), (1600, 1200)), ("third", "bag", ("cham-pha", "goods"), (1600, 1200)),
+        ("half", "page", ("lung-deo", "page"), (1440, 1080)), ("half", "page", ("cham-pha", "page"), (1440, 1080)))
 CORNER, TRIM, PRESS = (118, 8.4, 46, 28), "#e4007f", "#17231c"
 
 
@@ -111,6 +114,17 @@ def steps(data, words, lang):
     return "\n  ".join(out)
 
 
+def piece(shape, link, picture, size, line, root):
+    return (f'<a class="{shape}" href="{link}"><img src="{root}assets/img/{picture}.webp" width="{size[0]}" height="{size[1]}" alt="" loading="lazy">'
+            f'<span>{escape(line)}</span></a>')
+
+
+def past(words, root):
+    """What comes after the pack. Each picture leads to the folder that holds its files."""
+    made = "".join(piece(shape, f"{REPO}/tree/main/examples/{'/'.join(at)}", f"{at[0]}-{name}", size, words["past"][f"{at[0]}-{name}"], root) for shape, name, at, size in PAST)
+    return f'<div class="shelf">{made}</div>'
+
+
 def brand(kind, folder, words, root):
     said, files = words[kind], f"{REPO}/tree/main/examples/{folder}"
     names = list(said["pictures"])
@@ -118,7 +132,7 @@ def brand(kind, folder, words, root):
     for n, name in enumerate(names):
         w, h = SIZES.get(name, (1500, 1000) if kind == "tea" else (1333, 1000))
         shape = ("wide", "tall", "third", "third", "third")[n] if kind == "tea" else "half"
-        shelf.append(f'<a class="{shape}" href="{files}"><img src="{root}assets/img/{folder}-{name}.webp" width="{w}" height="{h}" alt="" loading="lazy"><span>{escape(said["pictures"][name])}</span></a>')
+        shelf.append(piece(shape, files, f"{folder}-{name}", (w, h), said["pictures"][name], root))
     ends = f'<a class="plain" href="{files}">{words["see_files"]}</a>'
     if kind == "salt":
         ends += f'<a class="plain" href="{REPO}/releases/tag/v0.1.0">{words["download"]}</a>'
@@ -203,7 +217,7 @@ def page(lang, everything, data, mark, stamp):
         "gap_drawing": gap_drawing(mark, words), "corner_drawing": corner_drawing(root, words),
         "signs": "".join(f"<span>{escape(c)}</span>" for c in mark["letters"]), "steps": steps(data, words, lang),
         "tea_brand": brand("tea", "lung-deo", words, root), "salt_brand": brand("salt", "cham-pha", words, root),
-        "film_section": film(words, lang, root) if everything["film"] else "", "commands": commands(words), "start": data["start"][lang],
+        "past_shelf": past(words, root), "film_section": film(words, lang, root) if everything["film"] else "", "commands": commands(words), "start": data["start"][lang],
         "facts": "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in words["facts"]),
         "limits": "".join(f"<li>{x}</li>" for x in words["limits"]), "other_text": "".join(f"<p>{x}</p>" for x in words["other_text"]),
         "faq": "".join(f"<details{'' if n else ' open'}><summary>{q}</summary><p>{a}</p></details>" for n, (q, a) in enumerate(words["faq"])),

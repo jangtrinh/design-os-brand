@@ -758,8 +758,8 @@
     "vi": "Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mình đã làm. Phần sau nối phần trước bằng nhưng hoặc vì vậy. Đầu trang có một câu và một nút. Rồi chứng minh món nào trong bộ cũng có chỗ."
    },
    "do": {
-    "en": "Put `data-part` on the element that shows a part, and write the shots of the film as a list. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.",
-    "vi": "Gắn `data-part` vào chỗ cho thấy từng món, và ghi các cảnh phim thành một danh sách. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu."
+    "en": "Write the page as one table, `page/page.json`: each chapter says one thing, shows it, and follows by but or so. `python studio/site.py BRAND` makes the page and marks which part each picture shows. Write the film as `film/film.json`; `python studio/film.py BRAND` makes it. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.",
+    "vi": "Viết trang thành một bảng, `page/page.json`: mỗi đoạn nói một điều, cho thấy điều đó, và nối đoạn trước bằng nhưng hoặc vì vậy. `python studio/site.py BRAND` dựng trang và tự đánh dấu hình nào cho thấy món nào. Viết phim trong `film/film.json` rồi chạy `python studio/film.py BRAND`. Khai cả hai trong `places`. Chạy `design-os-brand -C BRAND kit`, lệnh này kể ra món nào chưa ai thấy. Mở trang ở bề ngang 375, 768 và 1440 điểm ảnh, rồi xem phim tới hết. Xong thì dừng. Bấm đăng là việc của chủ thương hiệu."
    },
    "makes": {
     "en": "One page, one film, `places` in `brand.json`",

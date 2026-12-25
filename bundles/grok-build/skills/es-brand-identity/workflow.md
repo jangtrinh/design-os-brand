@@ -463,7 +463,7 @@ Làm một trang và một phim khoảng một phút, cho thấy mọi thứ mì
 Make one page, and a film of about a minute, that show everything we made. Each part follows the last one by but or therefore. The top has one sentence and one button. Then prove that every part of the kit has a place.
 ```
 
-- **The agent**: Put `data-part` on the element that shows a part, and write the shots of the film as a list. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.
+- **The agent**: Write the page as one table, `page/page.json`: each chapter says one thing, shows it, and follows by but or so. `python studio/site.py BRAND` makes the page and marks which part each picture shows. Write the film as `film/film.json`; `python studio/film.py BRAND` makes it. Name both in `places`. Run `design-os-brand -C BRAND kit`: it lists what nobody sees. Open the page at 375, 768 and 1440 pixels and play the film to the end. Then stop. Posting is the owner's own act.
 - **You get**: One page, one film, `places` in `brand.json`
 - **Done when**: The `kit` check passes, and each part that is left out has a reason.
 - **You decide**: Show it to the world
