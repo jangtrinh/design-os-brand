@@ -7,7 +7,6 @@ A part inside a `template` or a `hidden` element is not counted: people must com
 A picture that a page loads or a list names is shown there, with or without data-part, and the record must say what it is.
 """
 import json
-from xml.etree import ElementTree
 
 from design_os_brand import launch, named, record as rec, shots, onpage, tiles, words as say
 
@@ -99,17 +98,6 @@ def _pictured(folder, data, place):
     return [name for name in onpage.files(folder, place["file"], values) if onpage.raster(name)]
 
 
-def _files_as_parts(folder, data):
-    """The part that a picture file is. A finished launch picture is also the photo it was made from, unless the words of that photo are printed on it."""
-    found = {onpage.plain(folder, one["file"]): f"{section}/{one['id']}" for section in ("drawings", "pictures") for one in data.get(section, [])}
-    labels = {onpage.plain(folder, one["file"]): one["label"] for one in data.get("pictures", []) if "label" in one}
-    for row in launch.table(folder, data)["pictures"] if "launch" in data else ():
-        source = onpage.plain(folder, row["picture"]) if "picture" in row else None
-        if source in labels and not say.holds(" ".join(row["words"]), labels[source]):
-            found[onpage.plain(folder, row["file"])] = found[source]
-    return found
-
-
 def _launch(folder, data):
     """What the launch pictures show, as the parts of one more place, and the words that go out with each part."""
     shown, texts = {}, {}
@@ -127,16 +115,6 @@ def _launch(folder, data):
     return shown, texts
 
 
-def _live_text(folder, name):
-    """The words of a drawing that holds them as text, or None when it holds none that can be read."""
-    try:
-        raw = rec.inside(folder, name).read_text(encoding="utf-8")
-        root = None if "<!ENTITY" in raw else ElementTree.fromstring(raw)
-    except (OSError, UnicodeDecodeError, ElementTree.ParseError):
-        return None
-    return None if root is None else " ".join("".join(node.itertext()) for node in root.iter() if node.tag.split("}")[-1] == "text").strip() or None
-
-
 def _on_packs(folder, data):
     """The words on each surface: those that this tool sets from a layout, or else the text in the artwork; nothing when nobody can read them."""
     for surface in data.get("surfaces", []):
@@ -148,14 +126,14 @@ def _on_packs(folder, data):
                 raise KitError(f"surface {surface['id']}: {surface['layout']} cannot be read: {error}") from None
             yield surface["id"], " ".join(line if isinstance(line, str) else json.dumps(line, ensure_ascii=False) for line in lines)
         elif "artwork" in surface:
-            yield surface["id"], _live_text(folder, surface["artwork"])
+            yield surface["id"], onpage.live_text(folder, surface["artwork"])
 
 
 def check(folder):
     """Read every place, then name what has none, what is unknown, what does not join and what the brand would not say."""
     data = rec.load(folder)
     known, found, seen, words, behind, web = parts(data), [], {}, {}, {}, {}
-    places, as_part, nobody = data.get("places", {"seen_in": []}), _files_as_parts(folder, data), []
+    places, as_part, nobody = data.get("places", {"seen_in": []}), onpage.as_parts(folder, data), []
     found += [{"kind": "no-such-file", "place": f"pictures/{one['id']}", "text": one["file"], "advice": "`pictures` names this file, and the brand folder has none with something in it"}
               for one in data.get("pictures", []) if not _there(folder, one["file"])]
     for place in places["seen_in"]:

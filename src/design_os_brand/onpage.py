@@ -5,8 +5,9 @@ A link that waits for a click shows nothing by itself, and neither does a `templ
 import posixpath
 import unicodedata
 from html.parser import HTMLParser
+from xml.etree import ElementTree
 
-from design_os_brand import named, record as rec, shots
+from design_os_brand import launch, named, record as rec, shots, words
 
 SILENT = ("script", "style", "template")
 INSIDE = ("a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr")   # these do not end a word
@@ -85,3 +86,24 @@ def unknown(folder, data, names):
     posters = {posixpath.splitext(plain(folder, one["file"]))[0] for one in data.get("motion", {}).get("films", [])}
     return [name for name in names if raster(name) and name not in known and posixpath.splitext(name)[0] not in posters
             and posixpath.splitext(name)[0] + ".svg" not in there and shots.scene_of(folder, name) is None]
+
+
+def as_parts(folder, data):
+    """The part that a picture file is. A finished launch picture is also the photo it was made from, unless the words of that photo are printed on it."""
+    found = {plain(folder, one["file"]): f"{section}/{one['id']}" for section in ("drawings", "pictures") for one in data.get(section, [])}
+    labels = {plain(folder, one["file"]): one["label"] for one in data.get("pictures", []) if "label" in one}
+    for row in launch.table(folder, data)["pictures"] if "launch" in data else ():
+        source = plain(folder, row["picture"]) if "picture" in row else None
+        if source in labels and not words.holds(" ".join(row["words"]), labels[source]):
+            found[plain(folder, row["file"])] = found[source]
+    return found
+
+
+def live_text(folder, name):
+    """The words of a drawing that holds them as text, or None when it holds none that can be read."""
+    try:
+        raw = rec.inside(folder, name).read_text(encoding="utf-8")
+        root = None if "<!ENTITY" in raw else ElementTree.fromstring(raw)
+    except (OSError, UnicodeDecodeError, ElementTree.ParseError):
+        return None
+    return None if root is None else " ".join("".join(node.itertext()) for node in root.iter() if node.tag.split("}")[-1] == "text").strip() or None
