@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 from shutil import which
+from xml.etree import ElementTree
 
 import pytest
 
@@ -128,3 +129,14 @@ def test_the_receipt_goes_stale_when_the_film_changes(moving):
     flash(moving / "motion/mark.mp4", 1)
     with pytest.raises(gates.GateError, match="motion"):
         gates._require_receipt(moving, rec.load(moving), "motion")
+
+
+@pytest.mark.parametrize("notes", ["", '<title>Tea &amp; Co</title><defs/><sodipodi:namedview id="view"/>'])
+def test_a_mark_saved_by_a_drawing_program_is_not_refused(moving, notes):
+    master = DOTS.replace('viewBox="0 0 100 40">', 'viewBox="0 0 100 40" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
+                          'xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.0.dtd">' + notes)
+    master = master.replace('<path d="M0 0', '<path inkscape:label="Tea &amp; &lt;Co&gt;" data-name="&quot;Tea&quot; &amp; Co" d="M0 0')
+    (moving / "mark/master.svg").write_text(master, encoding="utf-8")
+    make(moving)
+    ElementTree.fromstring((moving / "motion/mark.svg").read_text(encoding="utf-8"))
+    assert kinds(moving) == []

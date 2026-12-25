@@ -74,15 +74,29 @@ def _colour(data, role):
     raise MotionError(f"the record has no colour {role}")
 
 
+def _markup(node):
+    """One path of the master as text of its own, with every attribute escaped and its namespaces declared."""
+    path = ElementTree.Element("path", node.attrib)
+    return ElementTree.tostring(path, encoding="unicode").removesuffix(" />") + "/>"
+
+
+def _draws_nothing(node):
+    """What a drawing program keeps beside the drawing: notes of its own, a title, an empty list of definitions."""
+    space, _, tag = node.tag.rpartition("}")
+    return space not in ("", "{http://www.w3.org/2000/svg") or tag in ("title", "desc", "metadata") or tag == "defs" and not len(node)
+
+
 def _paths(folder, data):
     """The paths of the master as text, each with its shape, and the box of the drawing."""
     text = rec.inside(folder, data["mark"]["master"]).read_text(encoding="utf-8")
     root = ElementTree.fromstring(text)
     found = []
     for node in root:
+        if _draws_nothing(node):
+            continue
         if node.tag.rsplit("}", 1)[-1] != "path":
             raise MotionError("the master holds more than plain paths; export the mark as filled paths without groups")
-        markup = "<path " + " ".join(f'{key}="{value}"' for key, value in node.attrib.items()) + "/>"
+        markup = _markup(node)
         found.append((markup, svg.read_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{root.get("viewBox")}">{markup}</svg>').shapes[0]))
     return found, [float(v) for v in re.split(r"[\s,]+", root.get("viewBox").strip())]
 
