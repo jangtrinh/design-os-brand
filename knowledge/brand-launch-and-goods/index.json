@@ -36,6 +36,62 @@
     "links_in_count": 3
   },
   {
+    "id": "apple-cancel-motion",
+    "path": "claims/apple-cancel-motion.md",
+    "sha256": "453b4dd81f3ece344846160567c3eda9ba599c89442dfc89f9320f824172bd3c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "developer-apple-com-tutorials-data-design-human-interface"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "apple-frequent-interactions",
+    "path": "claims/apple-frequent-interactions.md",
+    "sha256": "6d4704365323f5502a2a446103e758658c0747dfa73b4dce60a85ba585eb2891",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "developer-apple-com-tutorials-data-design-human-interface"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "apple-motion-1x1",
     "path": "claims/apple-motion-1x1.md",
     "sha256": "5b2032f696ee0e1d29e153329fea3801bbebca249d935174744e328e0424f4c0",
@@ -136,6 +192,62 @@
     "links_in_count": 1
   },
   {
+    "id": "apple-motion-only-signal",
+    "path": "claims/apple-motion-only-signal.md",
+    "sha256": "dd96dcd94c323900699cadf7ae37c9a54a23903b4d2c6cc8a779003711521160",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "developer-apple-com-tutorials-data-design-human-interface"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "apple-motion-purpose",
+    "path": "claims/apple-motion-purpose.md",
+    "sha256": "6d97836157ed16d81d49c0b2e0ba6974263a7a976e2c0230df1ba6d06d705dd7",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "developer-apple-com-tutorials-data-design-human-interface"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "apple-motion-safe-text",
     "path": "claims/apple-motion-safe-text.md",
     "sha256": "8a967cf5a937a3de4ba77a3a58fdf263103565b405edab90dca01d277bf080a4",
@@ -157,6 +269,342 @@
       {
         "link_type": "cites",
         "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "apple-oscillation",
+    "path": "claims/apple-oscillation.md",
+    "sha256": "edde06712c55d1118ced9903a040ac15068751954dcfc47eacbab47a26659a46",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "developer-apple-com-tutorials-data-design-human-interface"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-110",
+    "path": "claims/carbon-duration-110.md",
+    "sha256": "92cad6379cb9c1f3a36a4310d2828970239b5b797742b2d9f5dde6efbcb3625c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-150",
+    "path": "claims/carbon-duration-150.md",
+    "sha256": "e6b66d328e5ba11219cb284a06bb00be10d6afa7599c64ad5509bfcc29466ee0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-240",
+    "path": "claims/carbon-duration-240.md",
+    "sha256": "8116d0ac69d08cb1d7463657050399fdd367d946fd6bda90b5dd53e7434250bf",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-400",
+    "path": "claims/carbon-duration-400.md",
+    "sha256": "d6fb8521404bb7de077e9bb39295a16371480311bf4065a71e215e2588bc14e8",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-70",
+    "path": "claims/carbon-duration-70.md",
+    "sha256": "f52cbf41736da5c826d6da1b928eeba27231f6985acd073b5b69204ab0de0015",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-700",
+    "path": "claims/carbon-duration-700.md",
+    "sha256": "b830e00b4a872252b748dcc2a3049f4dddc18396f8da6c6e848e4da188f86838",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-duration-grows",
+    "path": "claims/carbon-duration-grows.md",
+    "sha256": "8f7da1831fb33d74e4883753a6a9abbc61a50a43d46deb70f963a06b9f110a0c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-entrance-productive",
+    "path": "claims/carbon-entrance-productive.md",
+    "sha256": "eb30470013a081ba5b948d9ee70060d60b033e0c98d6f4219f87c80ba393935f",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-exit-productive",
+    "path": "claims/carbon-exit-productive.md",
+    "sha256": "970baa0d5db5733e93549187f5d313a667c64447b94337860fa6211b66f1cf4d",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-expressive-use",
+    "path": "claims/carbon-expressive-use.md",
+    "sha256": "90fd27f259a831b63603b5ea466c7f7b1aedbd4a578767d075554f7a79c1f9ae",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "carbon-standard-productive",
+    "path": "claims/carbon-standard-productive.md",
+    "sha256": "7711174b174f58822ffb174d28abc3c7b3e5b843b17455ddd0daea4f486fd574",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-carbon-design-system-carbon"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
       }
     ],
     "source_count": 1,
@@ -1128,6 +1576,118 @@
       {
         "link_type": "cites",
         "source_id": "picture-sizes-for-channels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "fluent-flashes",
+    "path": "claims/fluent-flashes.md",
+    "sha256": "b961a575391a1e1f0c85f0feab77df54530608c1999725f31d960e0dc9b98c12",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "fluent2-microsoft-design-motion"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "fluent-linear",
+    "path": "claims/fluent-linear.md",
+    "sha256": "9da3fab80f8696db70d2c9ce1414ea7b175a4dbc00f7a77c56ac94487cd3232b",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "fluent2-microsoft-design-motion"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "fluent-no-motion-setting",
+    "path": "claims/fluent-no-motion-setting.md",
+    "sha256": "f63f40c0e4bbc785622dcb6838a9477fb92e4a0058ea48e49b949c43f0618a41",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "fluent2-microsoft-design-motion"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "fluent-size-and-distance",
+    "path": "claims/fluent-size-and-distance.md",
+    "sha256": "94ceb60cd7f53dabca5f4541e6e8f57a737ba31b27e1473b21e63162fb241e91",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "fluent2-microsoft-design-motion"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
       }
     ],
     "source_count": 1,
@@ -2367,6 +2927,258 @@
     "links_in_count": 1
   },
   {
+    "id": "material-duration-grows",
+    "path": "claims/material-duration-grows.md",
+    "sha256": "b6ebe7d83f27ee9aac84faedab4e831b38782a8c70e78a0030ef81e2bc606019",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "material-duration-long",
+    "path": "claims/material-duration-long.md",
+    "sha256": "dec7b3c0d9b02db0b969442cc816d74933c276c8c011eb40056d3afc2f96116e",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "material-duration-medium",
+    "path": "claims/material-duration-medium.md",
+    "sha256": "62bb11a484a9ed3bff804a500efec8c593d8f0e9ea3beee7ec6d6c604a8f40c2",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "material-duration-short",
+    "path": "claims/material-duration-short.md",
+    "sha256": "1bb90e45b70bba73376cd5a02a00e62489ec7200e808c7fa82b535bb52eccc7a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "material-enter-curve",
+    "path": "claims/material-enter-curve.md",
+    "sha256": "14c4b2122f0a717073fb6fc4be8585f6675e87dbe7756981323a630f5e6e41cd",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "material-exit-curve",
+    "path": "claims/material-exit-curve.md",
+    "sha256": "08184166d97f7e64242a6aa2414ef9efe7ed9a0e47b19d8d3843eb2f96433817",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "material-standard-curve",
+    "path": "claims/material-standard-curve.md",
+    "sha256": "0711c9b4c676b0e87a82b2cb5b04675e9453d26eb6da1d0ad440e620c51299c0",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-material-components-material"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "mdn-motion-triggers",
+    "path": "claims/mdn-motion-triggers.md",
+    "sha256": "24deea408853bf35e59ded3aa2ee25ca739f4e5e43bb3b7c63b469dd9370c350",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-mdn-content-main-files-en-us-web"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "mdn-reduced-motion-query",
+    "path": "claims/mdn-reduced-motion-query.md",
+    "sha256": "67c26e77ed5736dfba6a7df0dd6dbf2175c2bc852cf0ed30003a40dff3c87693",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-mdn-content-main-files-en-us-web"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
     "id": "mug-transfer-line-expressprint",
     "path": "claims/mug-transfer-line-expressprint.md",
     "sha256": "28afebc49fc96b7f1a36ba67fc13809f96222eb82a4b7fec18e2695cc2780fcd",
@@ -3144,6 +3956,174 @@
       {
         "link_type": "cites",
         "source_id": "goods-and-clothes-print-limits"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wcag-flash-limit",
+    "path": "claims/wcag-flash-limit.md",
+    "sha256": "0789beee334441a0e7ce12be115d6da5872d0dcead5e61169042e4be31fb1d44",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-sc-20"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wcag-interaction-motion",
+    "path": "claims/wcag-interaction-motion.md",
+    "sha256": "15e9e24f4023aea08f63759a121a1195ca3fb9194ccb5aae5d1eb625f33be686",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-understanding-21"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wcag-pause-five-seconds",
+    "path": "claims/wcag-pause-five-seconds.md",
+    "sha256": "dd9030e99252d33a712412bd73723347455d5af6f75d5da1877e482ee1d2d7b6",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-sc-20-2"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "webdev-autoplay-reduced",
+    "path": "claims/webdev-autoplay-reduced.md",
+    "sha256": "bfc3d3c69aaa882143567e1043f57eb3584c1fabd385657acea5a36c385f02dc",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "web-dev-articles-prefers-reduced-motion"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "webdev-ease-out-default",
+    "path": "claims/webdev-ease-out-default.md",
+    "sha256": "1f277aab6668122bf42acf1e0f4e268e8911baaf7bf6cea0e72c30a2e3c76493",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "web-dev-articles-choosing-the-right-easing"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "webdev-ease-out-range",
+    "path": "claims/webdev-ease-out-range.md",
+    "sha256": "f9f27b7a3b1f192e0b008bbe3cffdf5061534d0e5c593f5887662d656b30b404",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "web-dev-articles-choosing-the-right-easing"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-for-a-brand"
       }
     ],
     "source_count": 1,
@@ -4860,6 +5840,167 @@
     "links_in_count": 0
   },
   {
+    "id": "motion-for-a-brand",
+    "path": "motion-for-a-brand.md",
+    "sha256": "748d38e6614b4efd01628ce86c494f348b1e13dc7f60d0819c347ae49348e025",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "interface",
+    "trust_tier": "draft",
+    "when": [
+      "A motion rule, transition or animated mark is about to be made."
+    ],
+    "description": "Durations, easing curves, reduced motion and flash rules taken from public design systems and WCAG.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-grows"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-duration-grows"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "fluent-size-and-distance"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-70"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-110"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-150"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-240"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-400"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-duration-700"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-duration-short"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-duration-medium"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-duration-long"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "webdev-ease-out-range"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "webdev-ease-out-default"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-standard-curve"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-enter-curve"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "material-exit-curve"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-standard-productive"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-entrance-productive"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-exit-productive"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "carbon-expressive-use"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-motion-purpose"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-frequent-interactions"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-cancel-motion"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "mdn-reduced-motion-query"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "webdev-autoplay-reduced"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "fluent-no-motion-setting"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-interaction-motion"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-flash-limit"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wcag-pause-five-seconds"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-motion-only-signal"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "mdn-motion-triggers"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "fluent-flashes"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "fluent-linear"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "apple-oscillation"
+      }
+    ],
+    "links_in": [],
+    "source_count": 7,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
     "id": "picture-sizes-for-channels",
     "path": "picture-sizes-for-channels.md",
     "sha256": "946c09ef43fb0fe36d8f22f0065a1f5a502bbfd01d32ae37ced4b071467b5302",
@@ -5341,6 +6482,45 @@
     "links_in_count": 1
   },
   {
+    "id": "developer-apple-com-tutorials-data-design-human-interface",
+    "path": "sources/developer-apple-com-tutorials-data-design-human-interface.md",
+    "sha256": "f112c42833d40f6753b33b7d2ad29ddb5f301fb9e2da2d7a70c8d4b19ef68f1a",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-cancel-motion"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-frequent-interactions"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-motion-only-signal"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-motion-purpose"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "apple-oscillation"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 5
+  },
+  {
     "id": "developers-facebook-com-documentation-sharing-webmasters",
     "path": "sources/developers-facebook-com-documentation-sharing-webmasters.md",
     "sha256": "bfa42e11158d4e18c80fb69ec494aa1424a145a094c6e671a0cc94c022aa3d87",
@@ -5393,6 +6573,41 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "fluent2-microsoft-design-motion",
+    "path": "sources/fluent2-microsoft-design-motion.md",
+    "sha256": "cabba1d205a7e36462b35aa71ebb57cfa8ebc5ee517bd0acf3d41e3d858392cc",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "fluent-flashes"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "fluent-linear"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "fluent-no-motion-setting"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "fluent-size-and-distance"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
   },
   {
     "id": "help-apple-com-itc-albummotionguide-en-lproj-static-html",
@@ -5779,6 +6994,212 @@
       {
         "link_type": "supported-by",
         "source_id": "garment-area-rapid"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "raw-githubusercontent-com-carbon-design-system-carbon",
+    "path": "sources/raw-githubusercontent-com-carbon-design-system-carbon.md",
+    "sha256": "2b6604c81231210ec43a85db6b3959597989b5edf68f1ca4aef37823c9e31390",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-110"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-150"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-240"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-400"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-70"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-700"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-duration-grows"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-entrance-productive"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-exit-productive"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-expressive-use"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "carbon-standard-productive"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 11
+  },
+  {
+    "id": "raw-githubusercontent-com-material-components-material",
+    "path": "sources/raw-githubusercontent-com-material-components-material.md",
+    "sha256": "de4e11c92574d7fb6f044709b8703fb8a41e685e672ab2a36ef98d088fde8cb2",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "material-duration-grows"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "material-duration-long"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "material-duration-medium"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "material-duration-short"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "material-enter-curve"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "material-exit-curve"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "material-standard-curve"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 7
+  },
+  {
+    "id": "raw-githubusercontent-com-mdn-content-main-files-en-us-web",
+    "path": "sources/raw-githubusercontent-com-mdn-content-main-files-en-us-web.md",
+    "sha256": "e0e80f7dfb5d8a0019ae9a1cf0349f19f169e7ea5ec930c2876071e8490253a9",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "mdn-motion-triggers"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "mdn-reduced-motion-query"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-sc-20-2",
+    "path": "sources/raw-githubusercontent-com-w3c-wcag-main-guidelines-sc-20-2.md",
+    "sha256": "b40ea6dd5e1c87a497b93afeb37b8bf3e4cdf797a9b784ed450f2c4a4a2ce700",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-pause-five-seconds"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "raw-githubusercontent-com-w3c-wcag-main-guidelines-sc-20",
+    "path": "sources/raw-githubusercontent-com-w3c-wcag-main-guidelines-sc-20.md",
+    "sha256": "1bdcbdb24dc108df86fa4a736aa65857b775c23cb82ff52000da7f394af86187",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-flash-limit"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "raw-githubusercontent-com-w3c-wcag-main-understanding-21",
+    "path": "sources/raw-githubusercontent-com-w3c-wcag-main-understanding-21.md",
+    "sha256": "e2e65782650ab39f0a3ebac290e3e2aabd1b563c547a7b709b8f774f5215249c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "wcag-interaction-motion"
       }
     ],
     "source_count": 1,
@@ -6189,6 +7610,56 @@
     "source_count": 1,
     "evidence_age_days": 0,
     "links_in_count": 3
+  },
+  {
+    "id": "web-dev-articles-choosing-the-right-easing",
+    "path": "sources/web-dev-articles-choosing-the-right-easing.md",
+    "sha256": "7f81f13322e7d31ec035f874e542c19739629bdf934ebe3d3e83935170fe9d0c",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "webdev-ease-out-default"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "webdev-ease-out-range"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "web-dev-articles-prefers-reduced-motion",
+    "path": "sources/web-dev-articles-prefers-reduced-motion.md",
+    "sha256": "2b54efe2cc0542e3e72646a798af1c9ec65daf6b573a4d97f9ccd1fb75d34507",
+    "ontology_sha256": "85a39f0999a7dca31e855e61739379dbb7e4595e5592c9ec1922afdb81e1cfa2",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "webdev-autoplay-reduced"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
   },
   {
     "id": "wiki-bambulab-com-en-makerworld-tutorials-model-upload",
