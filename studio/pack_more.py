@@ -6,7 +6,7 @@ import re
 import shutil
 from pathlib import Path
 
-from design_os_brand import kit, launch
+from design_os_brand import kit, launch, named
 from page import rec
 
 NAMES = {
@@ -81,7 +81,7 @@ def _pages(pack, words):
     for place in pack.data.get("places", {}).get("seen_in", []):
         if place["kind"] == "page":
             for name in [place["file"], *kit.needed(pack.brand, {"places": {"seen_in": [place]}})]:
-                source, to = rec.inside(pack.brand, name), pack.room("web") / name
+                source, to = named.on_disk(pack.brand, name), pack.room("web") / name
                 if not source.is_file():
                     raise SystemExit(f"cannot pack: {place['file']} loads {name}, and the brand folder has no such file")
                 to.parent.mkdir(parents=True, exist_ok=True)

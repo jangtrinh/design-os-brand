@@ -103,6 +103,8 @@ def unknown(folder, data, names):
     records = [*data.get("pictures", []), *data.get("drawings", []), *data.get("goods", [])]
     known = {one["file"] for one in records if "file" in one} | {print_["file"] for thing in data.get("goods", []) for print_ in thing["prints"]}
     known |= {surface["artwork"] for surface in data.get("surfaces", []) if "artwork" in surface}
+    mark = data.get("mark", {})                                  # the brand's own, also when it is a picture file
+    known |= {name for name in (mark.get("master"), *(form["file"] for form in mark.get("forms", [])), data.get("today", {}).get("mark")) if name}
     known = {plain(folder, name) for name in known}
     there = set(named.there(folder))
     posters = {posixpath.splitext(plain(folder, one["file"]))[0] for one in data.get("motion", {}).get("films", [])}

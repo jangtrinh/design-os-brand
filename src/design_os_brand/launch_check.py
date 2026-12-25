@@ -1,5 +1,5 @@
 """What is wrong with the launch pictures and the posts, what nobody could judge, and what each post still waits for."""
-from datetime import date
+from datetime import datetime, timedelta, timezone
 
 from design_os_brand import blanks, compose, gates, kit, launch, limits, record as rec, onpage, words
 
@@ -108,7 +108,7 @@ def _posts(folder, data, rows):
             elif name not in made and onpage.unknown(folder, data, [onpage.plain(folder, name)]):
                 yield {"kind": "picture-nobody-described", "place": post["id"], "text": name, "advice": "write it into `pictures`: what it shows, how it was made, and who in it said yes"}
         met, known = post.get("met"), [*data["identity"]["owners"], post["posted_by"]]
-        if met and met["on"] > date.today().isoformat():
+        if met and met["on"] > datetime.now(timezone(timedelta(hours=14))).date().isoformat():   # no clock on earth is further ahead
             yield {"kind": "met-on-a-day-to-come", "place": post["id"], "text": met["on"], "advice": "nobody can have said it yet; write the day on which the person said it"}
         if met and met["who"] not in known:
             yield {"kind": "nobody-we-know", "place": post["id"], "text": met["who"], "advice": f"only a person can say that a need is met: {', '.join(dict.fromkeys(known))}"}
@@ -162,7 +162,7 @@ def _told(data, rows, notes, wait, measured):
     lines += [f"not verified: {row['file']}, nobody measured whether the mark can be seen: it is no SVG file, or an older version of the tool made the picture; make it again with `python studio/launch.py`" for row in rows["pictures"]
               if row.get("mark") != "none" and any("size" not in one and "inks" not in one for one in notes.get(row["file"], {}).get("boxes", []))]
     lines += [f"not verified: {where}, `{f'{number} {unit}'.strip()}` is covered by the fact \"{bare}\", which does not say {number} of what; read the two together"
-              for where, number, unit, same, bare in _numbers(rows) if bare is not None and not (same and unit)]
+              for where, number, unit, same, bare in _numbers(rows) if bare is not None and not (same and unit) and not set("/:") & set(number)]
     older = [row["file"] for row in rows["pictures"] if row["file"] in notes and "seal" not in notes[row["file"]]]
     lines += [f"not verified: {', '.join(older)}, made by an older version of the tool, so nobody can tell whether the numbers in {launch.MADE} were edited; make the pictures again"] if older else []
     lines += [f"not verified: {where}, the number written as `{one}` has no fact to be matched with" for where, text in _said(rows) for one in words.number_words(text)]

@@ -537,7 +537,7 @@ def test_words_that_count_nothing_are_left_alone(text):
 
 
 def test_a_confirmation_from_a_day_that_has_not_come_is_a_fault(ready):
-    later = (date.today() + timedelta(days=2)).isoformat()
+    later = (date.today() + timedelta(days=3)).isoformat()                        # later than today in every time zone
     rows(ready, lambda t: t["posts"][1]["met"].update(on=later))
     assert [(one["kind"], one["place"]) for one in launch_check.check(ready)["findings"]] == [("met-on-a-day-to-come", "open")]
 
@@ -554,3 +554,14 @@ def test_a_number_edited_in_the_list_of_made_pictures_is_found(ready, studio):
     made["launch/story.png"].pop("seal")
     note.write_text(json.dumps(made), encoding="utf-8")
     assert any(line.startswith("not verified: launch/story.png, made by an older version") for line in launch_check.check(ready)["told"])
+
+
+@pytest.mark.parametrize("fact, post", [("On sale 12/1.", "Open 12/1."), ("Open at 9:00.", "Come at 9:00.")])
+def test_a_sourced_date_or_time_leaves_nothing_to_read(ready, fact, post):
+    rows(ready, lambda t: (t["facts"].append({"says": fact, "from": "the shop"}), t["posts"][0].update(words=post)))
+    result = launch_check.check(ready)
+    assert result["ok"] and not [line for line in result["told"] if "is covered by" in line]
+
+
+def test_ten_times_is_told_in_vietnamese_too():
+    assert words.number_words("Ngon g\u1ea5p r\u01b0\u1ee1i, b\u1ec1n m\u01b0\u1eddi l\u1ea7n") == ["g\u1ea5p r\u01b0\u1ee1i", "m\u01b0\u1eddi l\u1ea7n"]

@@ -437,3 +437,11 @@ def test_words_drawn_in_artwork_without_a_layout_are_read_or_said_to_be_unread(k
     put(kitted, "box/artwork.svg", TILE.format(WHOLE))
     assert kinds(kitted) == [] and [line for line in kit.check(kitted)["told"] if "tea-box" in line] == [
         "not verified: nobody read the words on tea-box: there is no layout and the artwork holds no live text; read it for what the brand never writes"]
+
+
+def test_a_mark_that_is_a_picture_file_is_known(kitted, edit):
+    for name in ("master.png", "white.png"):
+        put(kitted, f"mark/{name}", "a picture")
+    edit(kitted, lambda d: (d["mark"].update(forms=[{"id": "white", "file": "mark/white.png", "use": "on dark"}]), d.update(today={"mark": "mark/master.png", "used_on": ["the sign"], "keep": ["x"], "leave": ["y"]})))
+    second(kitted, edit, '<img src="../mark/white.png" data-part="mark/white"><img src="../mark/master.png">')
+    assert kinds(kitted) == []

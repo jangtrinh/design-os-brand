@@ -35,7 +35,7 @@ def _needs(folder, place):
 
 
 def _there(folder, name):
-    path = rec.inside(folder, name)
+    path = named.on_disk(folder, name)
     return path.is_file() and path.stat().st_size > 0
 
 

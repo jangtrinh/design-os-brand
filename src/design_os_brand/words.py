@@ -7,7 +7,7 @@ SAME = {"percent": "%", "phầntrăm": "%", "us$": "$", "usd": "$", "eur": "€"
 MEASURES = {"%", "‰", "$", "€", "£", "¥", "₫", "°c", "°f", "g", "gram", "kg", "mg", "oz", "lb", "ml", "cl", "l", "lít", "mm", "cm", "m", "km", "inch", "h", "px"}
 COUNTED = re.compile(r"(?<!\w)("
                      r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand)\s+times|hundreds?|thousands?|millions?|billions?|dozens?|half|twice|thrice|doubled?|tripled?"
-                     r"|(?:hàng|vài|mấy|cả|gần|hơn|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?:chục|trăm)|gấp\s+(?:đôi|ba|bốn|năm|sáu|mười|rưỡi|nhiều\s+lần)|nghìn|ngàn|triệu|tỷ|tỉ|nửa"
+                     r"|(?:hàng|vài|mấy|cả|gần|hơn|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?:chục|trăm)|gấp\s+(?:đôi|ba|bốn|năm|sáu|mười|rưỡi|nhiều\s+lần)|(?:hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+lần|nghìn|ngàn|triệu|tỷ|tỉ|nửa"
                      r")(?!\w)")
 TONES = "\u0300\u0301\u0303\u0309\u0323"
 SYLLABLE = re.compile(r"[^\W\d_][^\W\d_\u0300-\u036f]*(?:[\u0300-\u036f]+[^\W\d_]*)*")

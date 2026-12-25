@@ -60,14 +60,14 @@ def _nfc(text):
     return unicodedata.normalize("NFC", text)
 
 
-def _on_disk(folder, name):
+def on_disk(folder, name):
     """The file for a name, also when the disk stores its accents apart from their letters."""
     path = rec.inside(folder, name)
     return path if path.exists() else next((one for one in rec.inside(folder, ".").rglob("*") if _nfc(one.relative_to(rec.inside(folder, ".")).as_posix()) == name), path)
 
 
 def content(folder, name):
-    return _on_disk(folder, name).read_text(encoding="utf-8", errors="replace")
+    return on_disk(folder, name).read_text(encoding="utf-8", errors="replace")
 
 
 def matches(folder, base, value, files):

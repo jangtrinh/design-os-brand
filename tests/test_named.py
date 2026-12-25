@@ -1,6 +1,8 @@
 """A file that a list or a page names is found however it is written there, and one that is missing is told."""
 import json
+import os
 import unicodedata
+from pathlib import Path
 
 import pytest
 
@@ -149,3 +151,15 @@ def test_accents_stored_apart_name_the_same_file(shop, monkeypatch, disk, writte
     assert kinds(shop) == []
     if (shop / "page" / "\u0111\u1eb9p.jpg").is_file():                             # a disk that takes both spellings as one file
         assert approve_all(shop, monkeypatch) == "approved" and rec.problems(rec.load(shop)) == []
+
+
+def test_a_name_stored_apart_is_found_on_a_disk_that_keeps_the_two_spellings_apart(shop, monkeypatch):
+    """Some disks take one spelling for the other and some do not. This makes every disk the second kind."""
+    def exact(path):
+        return os.path.lexists(path) and all(part.name in os.listdir(part.parent) for part in (path, *path.parents) if part.parent != part)
+    put(shop, "shop.json", "{}")
+    put(shop, "page/" + unicodedata.normalize("NFD", "\u0111\u1eb9p.css"), "p{}")
+    put(shop, "page/index.html", PAGE.format(words="Tea", label="Picture made with AI") + f'<link rel="stylesheet" href="{chr(0x111) + chr(0x1eb9)}p.css">')
+    monkeypatch.setattr(Path, "is_file", lambda path: exact(path) and os.path.isfile(path))
+    monkeypatch.setattr(Path, "exists", exact)
+    assert kinds(shop) == []
