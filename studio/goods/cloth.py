@@ -88,6 +88,15 @@ def weave_height(t, where, weave):
     return t.math("ADD", 0.5, t.math("MULTIPLY", t.math("SINE", slant), 0.5))
 
 
+def albedo(colour):
+    """The surface colour that reads as `colour` under the studio's light. Its view takes a little off every tone,
+    and more than half of a very dark one, so that much is given back first."""
+    lin = np.array(stage.linear(colour)[:3])
+    low = float(lin.min())
+    lost = (low / 6.25) ** 0.5 - low if low < 0.08 else 0.04
+    return np.minimum(lin * 0.92 + lost, 0.9)
+
+
 def cotton(name, colour, weave="jersey"):
     """Matt cotton: the weave, uneven yarn, loose fibre. Reads the UV map "mm"."""
     made = bpy.data.materials.new(f"{name} {colour} {weave}")
@@ -103,16 +112,16 @@ def cotton(name, colour, weave="jersey"):
     for value, much in ((slub, 0.3), (fibre, 0.34), (mottle, 0.12)):
         shade = t.math("ADD", shade, t.math("MULTIPLY", t.math("SUBTRACT", value, 0.5), much))
     shade.node.name = "shade"
-    lin = np.array(stage.linear(colour)[:3])
+    lin = albedo(colour)
     dark = float(lin.mean()) < 0.2
-    t.put(base["Base Color"], t.scaled(tuple(lin * (0.8 if dark else 0.94)), shade))
+    t.put(base["Base Color"], t.scaled(tuple(lin), shade))
     height = t.math("ADD", t.math("MULTIPLY", knit, 0.55), t.math("ADD", t.math("MULTIPLY", slub, 0.9), t.math("MULTIPLY", fibre, 0.6)))
     deep = {"jersey": 0.18, "canvas": 0.32, "twill": 0.2}[weave]
     bump = t.node("ShaderNodeBump", {"Strength": 0.55, "Distance": deep * MM, "Height": height})
     t.put(base["Normal"], bump.outputs["Normal"])
     base["Roughness"].default_value = 0.85
     base["Specular IOR Level"].default_value = 0.2
-    base["Sheen Weight"].default_value = 0.12 if dark else 0.08
+    base["Sheen Weight"].default_value = 0.16 if dark else 0.08
     base["Sheen Roughness"].default_value = 0.5
     base["Sheen Tint"].default_value = (*np.clip(lin * 3 + 0.06, 0, 1), 1)
     return made
