@@ -358,7 +358,7 @@ def test_a_variable_font_gives_its_words(studio, poppler, tmp_path):
     folder = bare(tmp_path / "bare")
     shutil.copyfile(ROOT / "fonts/ngay-ngan/variable/NgayNgan[wght].ttf", folder / "fonts/Ngay[wght].ttf")
     data = json.loads((folder / "brand.json").read_text(encoding="utf-8"))
-    data["type"] = [{**data["type"][0], "family": "Ngay Ngan", "file": "fonts/Ngay[wght].ttf"}]
+    data["type"] = [{**face, "family": "Ngay Ngan", "file": "fonts/Ngay[wght].ttf"} for face in data["type"]]
     (folder / "brand.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     studio[0].main(folder, tmp_path / "book.pdf")
     said = told(tmp_path / "book.pdf")

@@ -52,4 +52,4 @@ def test_the_kit_tells_what_nobody_measured_about_a_drawing(stall, edit):
     (stall / "drawings").mkdir()
     (stall / "drawings/bean.svg").write_text(MARK, encoding="utf-8")
     edit(stall, lambda d: d.update(drawings=[{"id": "bean", "file": "drawings/bean.svg", "kind": "drawing", "job": "Shows what is inside", "used_on": ["stamp"]}]))
-    assert any("whether bean can be seen where `used_on` says" in line for line in kit.check(stall)["told"])
+    assert any("whether drawings/bean can be seen where `used_on` says" in line for line in kit.check(stall)["told"])
