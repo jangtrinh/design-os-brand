@@ -138,3 +138,11 @@ def test_what_stops_a_check_is_one_line(jar, capsys, monkeypatch, error, words):
     assert run(jar, "mark") == 2
     said = capsys.readouterr().err
     assert said.startswith("cannot run: ") and words in said and said.count("\n") == 1
+
+
+def test_status_still_answers_when_the_launch_table_is_broken(tmp_path, capsys):
+    folder = copy(next(one for one in FOLDERS if "launch" in rec.load(one)), tmp_path)
+    (folder / rec.load(folder)["launch"]).write_text("{", encoding="utf-8")
+    assert run(folder, "status") in (0, 1)
+    said = capsys.readouterr().out
+    assert "foundation" in said and "launch/launch.json cannot be read" in said

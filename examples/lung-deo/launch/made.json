@@ -37,7 +37,8 @@
     "contrast": 7.46
    }
   ],
-  "stretched": 1.0
+  "stretched": 1.0,
+  "seal": "da415b6a37f1d05becbbc1f778d65a4030c2f8a3e6cfa12b81e771af31feaa9c"
  },
  "launch/story.jpg": {
   "from": "489525255d68adf5082158493b6b8790d5ff01f29c05ed558d7ad6740eee3250",
@@ -77,7 +78,8 @@
     "contrast": 7.46
    }
   ],
-  "stretched": 1.0
+  "stretched": 1.0,
+  "seal": "a0a6fa1542410d050b654e0410e6ccb1de12337a69aee319d8e78ee10e5d57c3"
  },
  "launch/link.jpg": {
   "from": "680f248780a13f77e745b9e6f880b4fd0ec89f1878f299fa81a1f96b38718e5e",
@@ -130,7 +132,8 @@
     "contrast": 6.75
    }
   ],
-  "stretched": 0.47
+  "stretched": 0.47,
+  "seal": "906381d002d38dc16a6ac0e5476703bff20b89a3ba5b3cea8179720c4b80bdc0"
  },
  "launch/quang-cao-vuong.jpg": {
   "from": "12338d578c205695b51c355e1d0c5b6b8970a4ce4c72a1e0640f1c54e20f979a",
@@ -148,7 +151,8 @@
     "contrast": 7.46
    }
   ],
-  "stretched": 0.83
+  "stretched": 0.83,
+  "seal": "1fc6f46f290ccb2f13d08822d89113f4b10c3650aa82996778d7efc9d97b8497"
  },
  "launch/ca-nha.jpg": {
   "from": "f3546ab05d2a0b4d7a72d9998ee8bd94907cdecc85c4a3231c89e39ba0ee3ba7",
@@ -199,7 +203,8 @@
     "contrast": 9.02
    }
   ],
-  "stretched": 0.9
+  "stretched": 0.9,
+  "seal": "8a6f735b44f10f548da584b8ad707137a98f9411e2cccbc5057441b9ff8662a0"
  },
  "launch/di-tiep.jpg": {
   "from": "fac6a9f989e6c6048c5f4a765b2ec3da989de3d9213dfbb69f594c64ccae5ece",
@@ -250,6 +255,7 @@
     "contrast": 9.02
    }
   ],
-  "stretched": 0.97
+  "stretched": 0.97,
+  "seal": "5537de0511c7a3060da98dc9f164b1cf70455ca21071d1347620cf9b7814a551"
  }
 }

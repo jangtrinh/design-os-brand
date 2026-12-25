@@ -85,7 +85,7 @@ def _still_inside(address):
 def played(folder, one):
     """({file of the brand that the page plays: whether it loops}, what it plays that is not in the brand folder)."""
     page, text, whole, _, _ = read(folder, one)
-    loaded, _ = named.read(folder, one["file"], REMARK.sub("", text))
+    loaded, _, _ = named.read(folder, one["file"], REMARK.sub("", text))
     found = {name: False for name in loaded if name.lower().endswith(VIDEO) or name.lower().endswith(flashes.PICTURES) and flashes.moves(rec.inside(folder, name))}
     away = []
     # a file that a style names is found by `named`, from the folder of the style; only what is not a file is left to find here

@@ -102,3 +102,8 @@ def test_link_out_of_the_folder_is_refused(brand, tmp_path):
 def test_saved_file_is_readable_json(brand):
     text = (brand / "brand.json").read_text(encoding="utf-8")
     assert json.loads(text) and text.endswith("}\n") and "\\u" not in text
+
+
+def test_a_file_is_found_however_the_disk_stores_its_accents(tmp_path):
+    (tmp_path / unicodedata.normalize("NFD", "trà.svg")).write_text("x", encoding="utf-8")
+    assert rec.inside(tmp_path, unicodedata.normalize("NFC", "trà.svg")).read_text(encoding="utf-8") == "x"

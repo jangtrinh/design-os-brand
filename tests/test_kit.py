@@ -6,7 +6,7 @@ from PIL import Image
 
 from design_os_brand import checks, early, gates, kit, record as rec, shots, tiles, validation, words
 
-SEEN = "not verified: whether clouds can be seen where `used_on` says; look at each thing"
+SEEN = "not verified: whether drawings/clouds can be seen where `used_on` says; look at each thing"
 TILE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{}</svg>'
 WHOLE = '<circle cx="0" cy="10" r="4" fill="#1a3326"/><circle cx="20" cy="10" r="4" fill="#1a3326"/>'
 PAGE = """<!doctype html><title>Trà Mây</title><style>.x{{}} /* cheap */</style>
@@ -445,3 +445,11 @@ def test_a_mark_that_is_a_picture_file_is_known(kitted, edit):
     edit(kitted, lambda d: (d["mark"].update(forms=[{"id": "white", "file": "mark/white.png", "use": "on dark"}]), d.update(today={"mark": "mark/master.png", "used_on": ["the sign"], "keep": ["x"], "leave": ["y"]})))
     second(kitted, edit, '<img src="../mark/white.png" data-part="mark/white"><img src="../mark/master.png">')
     assert kinds(kitted) == []
+
+
+def test_the_receipt_goes_old_when_the_words_in_an_artwork_change(kitted):
+    checks.run_check(kitted, "kit")
+    art = next(one["artwork"] for one in rec.load(kitted)["surfaces"] if "artwork" in one)
+    put(kitted, art, TILE.format('<text x="1" y="9">số một</text>'))
+    with pytest.raises(gates.GateError, match="older than the files"):
+        gates._require_receipt(kitted, rec.load(kitted), "kit")

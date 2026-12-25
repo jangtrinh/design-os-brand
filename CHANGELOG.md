@@ -40,6 +40,11 @@
 - `studio/site.py` stops on a record with problems, on a style tag inside a comment of the css, and on css that loads from a network. A file name with `#` or `%` loads.
 - A drawing inside another drawing is refused: its size was read wrong, so a line of 0.1 mm could pass as 1 mm. `rotate()` with no angle, a broken receipt and a
   record that is not UTF-8 each give one sentence.
+- `kit` reads which pictures a page loads and a post carries. One that the record does not describe is a finding, and so is a link that works only on this
+  computer or only on a disk that ignores capitals. A web address is told as not verified.
+- No tool writes over the approved mark, a file that the record names for another purpose, or a picture, a template or a film that somebody changed.
+- `launch` matches a number with its sign and unit, so `$50` is no source for `50 €`, and tells of numbers written as words.
+- The folder to hand over keeps the folders of the launch pictures, so two files with one name both arrive, and it carries every picture of every post.
 - A second knowledge pack, `brand-launch-and-goods`: six guides on what a full kit holds, print limits for clothes and goods, picture sizes for
   channels, rules of shops, motion, and people and AI pictures. 179 claims with their quotes.
 - Ngay Ngan 1.1 has an italic in nine weights and a variable file. It leans 10 degrees and keeps the widths of the upright. The upright looks the same as in

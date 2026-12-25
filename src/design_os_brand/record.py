@@ -101,6 +101,9 @@ def inside(folder, relative):
     """Resolve a path from the record and refuse one that leaves the brand folder, links included."""
     root = Path(folder).resolve()
     path = (root / relative).resolve()
+    if not path.exists():                                        # some disks store an accent apart from its letter
+        apart = (root / unicodedata.normalize("NFD", str(relative))).resolve()
+        path = apart if apart.exists() else path
     if not path.is_relative_to(root):
         raise RecordError(f"{relative} points outside the brand folder")
     return path

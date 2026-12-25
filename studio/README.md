@@ -136,6 +136,7 @@ python studio/calendar_page.py BRAND calendar.html
 The record names one file in `launch`. Each row of its `pictures` is one picture: which channel, which size, which words, which photo. Change a word in the
 table and make them again; a finished picture is never edited. The sizes and the areas an app covers come from the knowledge pack, by name. `--help` lists the layouts.
 `--templates OUT` writes the same pictures as SVG files with live text, for somebody who works in a design tool. The hidden layer `Safe-area` shows what an app leaves free.
+A picture or a template that you changed by hand is kept and named, never written over. `--templates` takes an empty folder, or one with its own unchanged templates.
 
 `posts` in the same file is the calendar. The second command makes a page to post from: words to copy, pictures, what must be true first, and who posts.
 Nothing here posts by itself. `design-os-brand -C BRAND launch` then checks sizes, readable words, numbers without a source, and pictures that are out of date.

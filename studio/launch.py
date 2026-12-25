@@ -27,7 +27,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, TTLibError
 from PIL import Image
 
 import repeat
@@ -269,5 +269,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (launch.LaunchError, rec.RecordError) as error:
+    except (launch.LaunchError, rec.RecordError, typeface.FontError, svg.SvgError, TTLibError, OSError) as error:
         raise SystemExit(f"cannot run: {error}") from None

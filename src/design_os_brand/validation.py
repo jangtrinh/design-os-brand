@@ -176,7 +176,10 @@ def open_lines(folder):
     found += [f"taste: hero {hero['id']} is {hero['file']}, not a picture" for hero in data.get("taste", {}).get("heroes", [])
               if not hero["file"].lower().endswith(gates.PICTURES)]
     if "launch" in data:
-        found += [f"post {post['id']} waits for: {'; '.join(launch.waiting(post))}" for post in launch.table(folder, data).get("posts", []) if launch.waiting(post)]
+        try:
+            found += [f"post {post['id']} waits for: {'; '.join(launch.waiting(post))}" for post in launch.table(folder, data).get("posts", []) if launch.waiting(post)]
+        except launch.LaunchError as error:                         # `status` must still say how far the brand is
+            found.append(f"{data['launch']}: {str(error).splitlines()[0]}")
     for surface in data.get("surfaces", []):
         if not artwork.lacks(folder, surface):
             left = blanks.of(artwork.load(folder, surface))

@@ -19,7 +19,7 @@ def _files(data, name, folder=None):
     if name == "launch":
         return list(dict.fromkeys([*launch.files(folder, data), *marks, *fonts]))
     found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts,
-             "kit": gates.files_of(data, gates.LAUNCH, folder) + [s["layout"] for s in data.get("surfaces", []) if "layout" in s] if name == "kit" else []}[name]
+             "kit": gates.files_of(data, gates.LAUNCH, folder) + [s.get("layout", s.get("artwork")) for s in data.get("surfaces", []) if {"layout", "artwork"} & set(s)] if name == "kit" else []}[name]
     return list(dict.fromkeys(found))
 
 
