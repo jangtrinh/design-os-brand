@@ -95,23 +95,27 @@ def surface(body, seed=1, fold=1.0, hang=False):
         side = 2 * u / w - 1                                  # -1 at the left seam, 1 at the right one
         inside = _step(np.minimum(u, w - u) / 40) * _step((h - v) / 40)
         rise = sum(_ridge(u, v, *m) for m in marks) * fold
+        half = body["strap"] / 2                              # a sewn foot holds the cloth under it flat
+        under_foot = _step((half + 22 - np.abs(np.abs(u - w / 2) - 0.2 * w)) / 18) * _step((SEWN + 36 - v) / 32)
+        rise = rise * (1 - under_foot)
         across = u - w / 2 - 1.2 * side * np.sin(pi * v / h)
         if hang:
             grip = 0.2 * w                                    # the handles hold here; cloth beyond them sags
             x = u - w / 2
-            sag = np.where(np.abs(x) < grip, 20 * (1 - (x / grip) ** 2), 34 * np.clip((np.abs(x) - grip) / (w / 2 - grip), 0, 1) ** 1.5)
+            sag = 9 * (1 - np.exp(-((x - grip) / 48) ** 2)) * (1 - np.exp(-((x + grip) / 48) ** 2))      # smooth everywhere
             gape = 30 * np.exp(-(v / 75) ** 2) * np.clip(1 - (x / (0.42 * w)) ** 2, 0, 1) * (1 - 0.75 * np.exp(-((np.abs(x) - grip) / 30) ** 2))
             depth = THICK / 2 + gape + inside * np.clip(16 * np.sin(pi * np.clip(v / h, 0, 1)) ** 0.7 + rise * (1 if layer == 0 else 0.4), 0, None)
             z = LIFT + h - v - sag * (1 - v / h) ** 2
             across = across - 13 * side * np.abs(side) * np.clip(1 - v / h, 0, 1) ** 2      # the handles draw the top in
-            return np.stack([across, -depth if layer == 0 else depth, z], -1)
+            wave = 11 * np.clip(v / h, 0, 1) ** 2 * np.sin(u / w * 2.6 * pi + seed)     # the foot of the bag is not a ruled line
+            return np.stack([across, (-depth if layer == 0 else depth) + wave, z], -1)
         under = THICK / 2 + 0.45 * np.clip(rise, 0, None) * inside
         if layer:
             z = under
         else:
             loft = 3.2 + 5.0 * np.exp(-(v / 55) ** 2) * np.clip(1 - side * side, 0, 1)
             z = under + THICK + inside * np.clip(loft + rise, 0.3, None)
-        droop = np.clip(1 - side * side, 0, 1) * np.exp(-(v / 90) ** 2) * (10 if layer == 0 else 1.5)       # the mouth gapes
+        droop = np.clip(1 - side * side, 0, 1) * np.exp(-(v / 55) ** 2) * (10 if layer == 0 else 1.5)       # the mouth gapes
         uneven = 2.2 * side ** 9 * np.sin(v / h * 9 + seed)                                                    # no sewn edge is a ruled line
         foot = 2.2 * (v / h) ** 12 * np.sin(u / w * 8 + seed * 2)
         return np.stack([across + uneven, h / 2 - v - droop - foot, z], -1)
@@ -178,7 +182,7 @@ def handle_path(body, at, layer, hang, count=160):
     else:
         lean = 18.0 if layer == 0 else -105.0                 # the two handles fall apart, so that both are seen
         mouth_l, mouth_r = sewn[-1], foot(1, 0)
-        y0, low = mouth_l[1], (STRAP_THICK * 1.65 if layer == 0 else STRAP_THICK / 2)
+        y0, low = mouth_l[1], STRAP_THICK / 2
         knots = [mouth_l]
         for dx, dy in ((-8, 0.3), (-3, 0.63), (grip * 0.3, 0.88), (grip * 0.65, 0.98), (grip, 1.0), (grip * 1.35, 0.98), (grip * 1.7, 0.88), (2 * grip + 3, 0.63),
                        (2 * grip + 8, 0.3)):
@@ -190,6 +194,11 @@ def handle_path(body, at, layer, hang, count=160):
         for p in loop:                                        # the strap comes down off the bag onto the table just past the mouth
             off = _step((p[1] - y0) / 45)
             p[2] = low + (p[2] - low) + (1 - off) * max(0.0, (mouth_l[2] if p[0] < 0 else mouth_r[2]) - low)
+        if layer == 0:                                        # the front handle rises only where it crosses the back one
+            below = handle_path(body, at, 1, hang, 600)[0]
+            for p in loop:
+                near = np.min(np.hypot(*(below[:, :2] - p[:2]).T))
+                p[2] = max(p[2], STRAP_THICK / 2 + STRAP_THICK * 1.15 * _step((body["strap"] * 1.6 - near) / (body["strap"] * 0.6)))
         line = np.array(sewn + loop + [foot(1, v) for v in np.linspace(0, SEWN, 24)[1:]])
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
     fine = np.linspace(0, run[-1], max(count, int(run[-1] / 4)))

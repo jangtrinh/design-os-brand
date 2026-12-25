@@ -194,7 +194,7 @@ def _print_on(skin, one, around):
 
     process = one["process"]
     if process == "engraving":                       # the coat is gone: bare brushed steel, a hair below the surface
-        change("Base Color", studio.linear("#c9c9c6"))  # noqa: F821
+        change("Base Color", studio.linear("#b9bfc3"))  # noqa: F821
         change("Metallic", 1.0)
         brush, stretched = nodes.new("ShaderNodeTexNoise"), nodes.new("ShaderNodeMapping")
         stretched.inputs["Scale"].default_value = (0.25, 9.0, 1.0)     # fine streaks round the bottle, as on brushed steel

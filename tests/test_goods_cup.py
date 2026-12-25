@@ -149,6 +149,16 @@ def test_folds_keep_the_width_of_a_print_and_never_cross_the_layers(hang):
 
 
 @pytest.mark.parametrize("hang", [False, True])
+def test_folds_keep_the_height_of_a_print(hang):
+    body = bag.layout({"id": "x", "kind": "bag"})
+    at = bag.surface(body, seed=3, hang=hang)
+    v = np.linspace(120, 280, 300)
+    for u in (80, 114, 150, 190, 230, 266, 300):
+        column = at(np.full_like(v, u), v)
+        assert np.linalg.norm(np.diff(column, axis=0), axis=1).sum() == pytest.approx(160, rel=0.03), u
+
+
+@pytest.mark.parametrize("hang", [False, True])
 def test_a_handle_is_sewn_to_the_face_and_stays_above_the_table(hang):
     body = bag.layout({"id": "x", "kind": "bag"})
     at = bag.surface(body, hang=hang)
