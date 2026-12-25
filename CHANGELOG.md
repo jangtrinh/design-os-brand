@@ -2,6 +2,8 @@
 
 ## Not released yet
 
+- Ngay Ngan 1.1 has an italic in nine weights and a variable file. It leans 10 degrees and keeps the widths of the upright. The upright looks the same as in
+  1.0; six of its characters lost points that lay on top of each other.
 - Ngay Ngan, a typeface for Vietnamese in nine weights and one variable file, in `fonts/ngay-ngan/`. It is open under the SIL Open Font License 1.1.
 - A website in English and Vietnamese at <https://jangtrinh.github.io/design-os-brand/>: a tea box that folds from its own print sheet, how its mark was made,
   the fifteen steps with words to copy, both brands, and a film of about one minute in each language.
