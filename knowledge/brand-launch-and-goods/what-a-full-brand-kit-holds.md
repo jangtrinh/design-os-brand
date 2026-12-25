@@ -86,8 +86,7 @@ This guide shows which parts public brand guidelines hold, and which of them a s
 
 ## Core Knowledge Content
 ### How many of the 8 kits list each part
-A part counts when the frozen page of that kit names it in a menu or a list.
-
+Observed: a part counts when the frozen page of that kit names it in a menu or a list.
 | Part | Kits out of 8 | Which |
 |---|---|---|
 | Logo | 8 | Dropbox, Cloudflare, Red Hat, Lenovo, ZEISS, IBM, Atlassian, GitHub |
@@ -149,7 +148,7 @@ A part counts when the frozen page of that kit names it in a menu or a list.
 <!-- ease:claim id=kit-github-swag-motion -->
 
 ### What a small brand needs first
-The order below is a decision made for this guide, not a fact from the pages. It puts the parts that all eight kits carry first, then the parts that a brand meets as soon as it sells and posts.
+Decision: the order below is a choice made for this guide, not a fact from the pages. It puts the parts that all eight kits carry first, then the parts that a brand meets as soon as it sells and posts.
 
 1. Decision: logo, colour and typography come first. All eight kits have them.
 2. Decision: photography rules and picture sizes come next, because shop listings and posts need pictures at once.
