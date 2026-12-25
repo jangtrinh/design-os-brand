@@ -1,5 +1,5 @@
 """The checks by name, what each one needs and reads, and how a run is recorded."""
-from design_os_brand import artwork, colour, gates, goods, kit, launch, launch_check, mark, motion_check, record as rec, tokens, typeface
+from design_os_brand import artwork, colour, gates, goods, kit, launch, launch_check, mark, motion_check, plays, record as rec, tokens, typeface
 
 NEEDS = {"mark": ("mark", "surfaces"), "colour": ("colours", "pairs", "surfaces"), "type": ("type",),
          "artwork": ("mark", "colours", "type", "surfaces"), "tokens": ("mark", "colours", "pairs", "type"),
@@ -15,7 +15,7 @@ def _files(data, name, folder=None):
     if name == "goods":
         return list(dict.fromkeys(one["file"] for thing in data["goods"] for one in thing["prints"]))
     if name == "motion":
-        return list(dict.fromkeys([data["mark"]["master"], *gates.moving_files(data, folder), *(one["file"] for one in motion_check.pages(data))]))
+        return list(dict.fromkeys([data["mark"]["master"], *gates.moving_files(data, folder), *(one["file"] for one in plays.pages(data))]))
     if name == "launch":
         return list(dict.fromkeys([*launch.files(folder, data), *marks, *fonts]))
     found = {"mark": marks, "colour": [], "type": fonts, "artwork": marks + fonts + boxes, "tokens": [tokens.FILE] + fonts,

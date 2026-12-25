@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 import pytest
 from PIL import Image
 
-from design_os_brand import checks, flashes, gates, motion, motion_check, record as rec, svg
+from design_os_brand import checks, flashes, gates, motion, motion_check, own_files, record as rec, svg
 from shipped import FOLDERS, ROOT
 
 sys.path.insert(0, str(ROOT / "studio"))
@@ -206,10 +206,10 @@ def test_the_files_in_the_examples_are_known_as_made_by_the_tools(folder):
     beside = folder / rec.load(folder)["motion"]["mark"]
     data = rec.load(folder)
     films = [folder / one["file"] for one in data["motion"].get("films", [])]
-    targets = [(beside.with_suffix(".svg"), motion.made_svg), (beside.with_suffix(".mp4"), motion.made_mark_film), *((one, motion.made_film) for one in films),
+    targets = [(beside.with_suffix(".svg"), own_files.made_svg), (beside.with_suffix(".mp4"), own_files.made_mark_film), *((one, own_files.made_film) for one in films),
                *((one.with_name("seen.json"), studio_film.seen_by(one.with_suffix(".json"))) for one in films)]
     assert all(path.is_file() and ours(path) for path, ours in targets)
-    assert [motion.refused(folder, data, path, ours) for path, ours in targets] == [None] * len(targets)
+    assert [own_files.refused(folder, data, path, ours) for path, ours in targets] == [None] * len(targets)
 
 
 def test_the_sheet_does_not_replace_a_picture_of_ones_own(moving):

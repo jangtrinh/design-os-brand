@@ -30,7 +30,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from design_os_brand import launch, motion, shots as making, svg, typeface
+from design_os_brand import launch, motion, own_files, shots as making, svg, typeface
 from film_shot import FilmError, Shot
 from launch import behind
 from page import rec
@@ -58,7 +58,7 @@ def frame(shots, starts, n):
 
 
 def write(shots, starts, seconds, music, note, out):
-    with motion.whole(out) as part:
+    with own_files.whole(out) as part:
         encode(shots, starts, seconds, music, note, part)
 
 
@@ -91,7 +91,7 @@ def stills(shots, out):
     page = Image.new("RGB", (4 * (wide + 10) + 10, -(-len(tiles) // 4) * (high + 10) + 10), "white")
     for n, tile in enumerate(tiles):
         page.paste(tile.resize((wide, high), Image.LANCZOS), (10 + n % 4 * (wide + 10), 10 + n // 4 * (high + 10)))
-    motion.save_sheet(page, out)
+    own_files.save_sheet(page, out)
 
 
 def seen_by(path):
@@ -191,11 +191,11 @@ def main():
     films = {name: path.with_suffix(".mp4") if name == "wide" else path.with_name(path.stem + "-tall.mp4") for name in names}
     listed = say.only != "tall" or "size" not in plan
     if say.stills:
-        targets = [(say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall"), motion.made_sheet) for name in names]
+        targets = [(say.stills if name == "wide" else say.stills.with_stem(say.stills.stem + "-tall"), own_files.made_sheet) for name in names]
     else:
-        targets = [(out, motion.made_film) for out in films.values()] + ([(path.with_name("seen.json"), seen_by(path))] if listed else [])
+        targets = [(out, own_files.made_film) for out in films.values()] + ([(path.with_name("seen.json"), seen_by(path))] if listed else [])
     for out, ours in targets:
-        why = motion.refused(say.brand, data, out, ours)
+        why = own_files.refused(say.brand, data, out, ours)
         if why:
             raise FilmError(why)
     seen = {}
@@ -212,7 +212,7 @@ def main():
         print(f"wrote {out}, {seconds:.1f} s")
         seen = seen or {f"{out.relative_to(say.brand)} {int(start) // 60}:{int(start) % 60:02} {' / '.join(shot.row.get('words', [])) or ('the mark' if shot.row.get('mark') else 'no words')}": shows(data, shot.row) for shot, start in zip(shots, starts)}
     if seen and listed:
-        with motion.whole(path.with_name("seen.json")) as part:
+        with own_files.whole(path.with_name("seen.json")) as part:
             part.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 

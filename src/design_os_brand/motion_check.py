@@ -4,35 +4,21 @@ A film is one that the record names, the tall one beside it, the mark in motion,
 
 What needs eyes is told and not judged: whether the move is recognised, and whether the page still says everything with motion switched off.
 """
-import base64
 import io
 import json
 import posixpath
 import re
 import subprocess
-from html.parser import HTMLParser
 from shutil import which
-from urllib.parse import unquote
 
 import numpy as np
 from PIL import Image
 
-from design_os_brand import flashes, limits, motion, named, record as rec, shots
+from design_os_brand import flashes, limits, motion, own_files, plays, record as rec, shots
 
 MOVES = re.compile(r"@keyframes|\banimation(-name)?\s*:|\btransition(-property)?\s*:|\.animate\(|requestAnimationFrame|<animate|<video[^>]*\bautoplay|scroll-behavior\s*:\s*smooth", re.I)
 STILL = re.compile(r"prefers-reduced-motion", re.I)
-BESIDE = re.compile(r"""<(?:link\b[^>]*\bhref|script\b[^>]*\bsrc)\s*=\s*["']([^"']+\.(?:css|js|mjs))[^"']*["']""", re.I)
-VIDEO = (".mp4", ".m4v", ".mov", ".webm", ".mkv", ".ogv")
-REMARK = re.compile(r"<!--.*?-->", re.S)
-TEXT = r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'"""                    # a string, which may hold what looks like the start of a remark
-CSS_REMARK = re.compile(rf"({TEXT})|/\*.*?\*/", re.S)
-JS_REMARK = re.compile(rf"({TEXT}|`(?:\\.|[^`\\])*`)|/\*.*?\*/|//[^\n]*", re.S)
-CSS_URL = re.compile(r"""url\(\s*["']?([^"')]+)""", re.I)
 CODED = 14                                                      # how far, of 255, a square of a film may lie from the drawing: what the coding of a film changes
-
-
-def pages(data):
-    return [one for one in data.get("places", {}).get("seen_in", []) if one["kind"] == "page"]
 
 
 def _tall(file):
@@ -51,97 +37,12 @@ def _made(folder, data):
     return list({file: (name, file) for name, file in reversed(found)}.values())[::-1]
 
 
-class _Page(HTMLParser):
-    """What a page plays, the style and script that it holds, and the ones that it links."""
-
-    def __init__(self):
-        super().__init__()
-        self.played, self.code, self.linked = [], [], []           # played: (address, inside a video, it loops)
-        self.video, self.inside = None, ""
-
-    def handle_starttag(self, tag, attrs):
-        held = dict(attrs)
-        if tag == "video":
-            self.video = "loop" in held
-        if tag in ("video", "source", "img"):
-            sizes = [part.split()[0] for part in (held.get("srcset") or "").split(",") if part.strip()]
-            self.played += [(one, tag != "img" and self.video is not None, bool(self.video)) for one in [held.get("src"), *sizes] if one]
-        if held.get("media"):
-            self.code.append(CSS_REMARK.sub(lambda m: m[1] or " ", held["media"]))
-        self.linked += [re.split(r"[?#]", one)[0] for one in [held.get("href") if tag == "link" else held.get("src") if tag == "script" else None] if one]
-        self.inside = tag if tag in ("style", "script") else ""
-
-    def handle_endtag(self, tag):
-        self.video, self.inside = None if tag == "video" else self.video, ""
-
-    def handle_data(self, data):
-        if self.inside:
-            self.code.append((CSS_REMARK if self.inside == "style" else JS_REMARK).sub(lambda m: m[1] or " ", data))
-
-
-def _read(folder, one):
-    """A page: its parts, its text with every linked file, the linked style and script that are real, and what could not be read."""
-    path = rec.inside(folder, one["file"])
-    text, unread = path.read_text(encoding="utf-8"), []
-    page, code = _Page(), []
-    page.feed(text)
-    whole = text
-    for name in BESIDE.findall(text):
-        try:
-            beside = rec.inside(folder, str((path.parent / name).resolve().relative_to(rec.inside(folder, ".").resolve()))).read_text(encoding="utf-8")
-        except (OSError, ValueError, rec.RecordError):
-            unread.append(name)
-            continue
-        whole += beside
-        if name in page.linked:
-            code.append((CSS_REMARK if name.lower().endswith(".css") else JS_REMARK).sub(lambda m: m[1] or " ", beside))
-    return page, text, whole, page.code + code, unread
-
-
-def _still_inside(address):
-    """A still picture written into the page itself, such as the one dot that holds a place."""
-    head, _, body = address.strip().partition(",")
-    if not (head.lower().startswith("data:image/") and head.lower().endswith(";base64")):
-        return False
-    try:
-        with Image.open(io.BytesIO(base64.b64decode(body))) as picture:
-            return not getattr(picture, "is_animated", False)
-    except (OSError, ValueError):
-        return False
-
-
-def _plays(folder, one):
-    """({file of the brand that the page plays: whether it loops}, what it plays that is not in the brand folder)."""
-    page, text, whole, _, _ = _read(folder, one)
-    loaded, _ = named.read(folder, one["file"], REMARK.sub("", text))
-    found = {name: False for name in loaded if name.lower().endswith(VIDEO) or name.lower().endswith(flashes.PICTURES) and flashes.moves(rec.inside(folder, name))}
-    away = []
-    # a file that a style names is found by `named`, from the folder of the style; only what is not a file is left to find here
-    styled = [address for address in CSS_URL.findall(REMARK.sub("", whole)) if named.WEB.match(address.strip())]
-    addresses = [*page.played, *((address, False, False) for address in styled)]
-    addresses = [one for one in addresses if not _still_inside(one[0])]
-    for address, video, loops in addresses:
-        bare = re.split(r"[?#]", address.strip())[0]
-        film = video or bare.lower().endswith(VIDEO) or address.strip().lower().startswith(("data:image/gif", "data:video"))
-        if not (film or bare.lower().endswith((".gif", ".apng")) or named.WEB.match(address.strip()) and bare.lower().endswith(".webp")):
-            continue
-        near = posixpath.normpath(posixpath.join("" if bare.startswith("/") else posixpath.dirname(one["file"]), unquote(bare).lstrip("/")))
-        here = None if named.WEB.match(address.strip()) else next((name for name in named.there(folder) if name == near), None)
-        if here is None:
-            away.append(address.strip()[:120])
-        elif loops:
-            found[here] = True
-        elif video:
-            found.setdefault(here, False)
-    return found, list(dict.fromkeys(away))
-
-
 def films(folder, data):
     """Every film of the record as (name, file): those that were made, and those that a page plays."""
     found = _made(folder, data)
-    for one in pages(data):
+    for one in plays.pages(data):
         try:
-            found += [(file, file) for file in _plays(folder, one)[0] if file not in [held for _, held in found]]
+            found += [(file, file) for file in plays.played(folder, one)[0] if file not in [held for _, held in found]]
         except (OSError, UnicodeDecodeError):                    # `check` names a page that cannot be read
             continue
     return found
@@ -167,7 +68,7 @@ def _old(folder, file):
 
 def _page(folder, one):
     """Whether a page moves, whether it has a still version, and what could not be read."""
-    _, _, whole, code, unread = _read(folder, one)
+    _, _, whole, code, unread = plays.read(folder, one)
     return bool(MOVES.search(whole)), any(map(STILL.search, code)), unread
 
 
@@ -184,7 +85,7 @@ def _mark(folder, data):
     scene, said = motion.scene(folder, data), data["motion"]["mark"]
     beside = {end: rec.inside(folder, re.sub(r"\.json$", end, said)) for end in (".svg", ".mp4")}
     for path in beside.values():
-        why = motion.refused(folder, data, path, lambda there: True)    # a film made elsewhere is judged below for what it shows
+        why = own_files.refused(folder, data, path, lambda there: True)    # a film made elsewhere is judged below for what it shows
         if why:
             return [{"kind": "in-the-way", "where": said, "advice": why}], []
     missing = [path.name for path in beside.values() if not path.is_file()]
@@ -214,12 +115,12 @@ def check(folder):
         found.append({"kind": "times", "where": "motion.times", "advice": "a large change takes longer than a small one; the record says the opposite"})
     most = limits.pick("flash-area", "screen")["value"] / 100
     loops, made = {}, [file for _, file in _made(folder, data)]
-    for one in pages(data):
+    for one in plays.pages(data):
         try:
-            plays, away = _plays(folder, one)
+            shown, away = plays.played(folder, one)
         except (OSError, UnicodeDecodeError):
             continue                                            # the loop over the pages below names it
-        loops.update({file: loop or loops.get(file, False) for file, loop in plays.items()})
+        loops.update({file: loop or loops.get(file, False) for file, loop in shown.items()})
         for address in away:
             told.append(f"not verified: {one['file']} plays {address}, which is not a file of the brand folder, so nobody has seen whether it flashes")
             found.append({"kind": "not-measured", "where": one["file"], "advice": f"put {address} in the brand folder and let the page play it from there, or take it off the page"})
@@ -254,7 +155,7 @@ def check(folder):
             if not any(one["where"] == name for one in found):
                 told.append(f"not verified: {name}, whether it ends on the approved mark")
                 found.append({"kind": "not-verified", "where": name, "advice": f"run `python studio/motion.py BRAND` again, after you move away a film that you made yourself: {error}"})
-    for one in pages(data):
+    for one in plays.pages(data):
         try:
             moves, still, unread = _page(folder, one)
         except (OSError, UnicodeDecodeError) as error:
