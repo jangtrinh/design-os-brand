@@ -6,8 +6,7 @@ A command line tool your AI agent uses to make a logo, a box, clothes, a web pag
 
 **[See it on the website](https://jangtrinh.github.io/design-os-brand/)** · [Tiếng Việt](https://jangtrinh.github.io/design-os-brand/vi/)
 
-<!-- Product Hunt launch badge: remove this line after 26 Dec 2026, 15:01 UTC+7. -->
-[![DESIGN:OS Brand on Product Hunt](https://img.shields.io/badge/Product%20Hunt-launching%20today-235142?style=flat-square&logo=producthunt&logoColor=white)](https://www.producthunt.com/products/design-os-brand?launch=design-os-brand)
+[![Unikorn: 1st Product of the Week, 27 Dec 2026](https://img.shields.io/badge/Unikorn-1st%20Product%20of%20the%20Week-235142?style=flat-square)](https://unikorn.vn/p/designos-brand-hq3v96) [![DESIGN:OS Brand on Product Hunt](https://img.shields.io/badge/Product%20Hunt-view%20the%20product-235142?style=flat-square&logo=producthunt&logoColor=white)](https://www.producthunt.com/products/design-os-brand)
 
 You draw the mark and choose the colours, or your coding agent does. The tool measures what can be measured: whether the thinnest line
 survives the press, how far a colour moves in print, whether the font has every Vietnamese letter, whether the ink runs past the cut and
